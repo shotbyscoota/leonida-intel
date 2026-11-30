@@ -20,7 +20,7 @@ How to make one original GTA VI Short a day without filming every day: record 7 
 
 ## Where clips go on the site
 
-The site scans the SX Exclusive channel every 30 minutes. A video shows on **SX TV** when its title has **GTA 6**, **GTA VI** or **#GTA6** in it (`content/config.json` › `yourChannel.onlyIfTitleHas`). Private videos never show; they appear once they are public.
+The site scans the SX Exclusive channel every 4 hours. A video shows on **SX TV** when its title has **GTA 6**, **GTA VI** or **#GTA6** in it (`content/config.json` › `yourChannel.onlyIfTitleHas`). Private videos never show; they appear once they are public.
 
 The site republishes new videos within about 3 hours. To put one up front right away, pin it:
 ```

@@ -234,3 +234,22 @@ test('reclassify fixes old buckets; rejected rules keep checked-wrong items out 
   assert.ok(I.isRejected({ title: 'GTA 6 Mario Easter Egg', publisher: 'shattered.io' }, rules));
   assert.deepEqual(I.rejectProblems({ title: 'x' }), ['needs a why (one sentence: what was wrong)']);
 });
+
+test('the Actions run starts from whichever ledger copy scanned last (cache or repo)', () => {
+  const PICK = join(dirname(fileURLToPath(import.meta.url)), 'pick-ledger.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'ledger-'));
+  const repo = join(dir, 'repo.json'), cache = join(dir, 'cache.json');
+  const put = (p, lastScan, tag) => writeFileSync(p, JSON.stringify({ lastScan, items: {}, tag }));
+  // repo copy newer (a desk run committed it): keep it
+  put(repo, '2026-11-30T00:21:15.978Z', 'repo'); put(cache, '2026-11-26T00:08:00.000Z', 'cache');
+  execFileSync(process.execPath, [PICK, cache, repo]);
+  assert.equal(JSON.parse(readFileSync(repo, 'utf8')).tag, 'repo');
+  // cache copy newer (scans since the last publish): use it
+  put(cache, '2026-11-30T04:17:00.000Z', 'cache');
+  execFileSync(process.execPath, [PICK, cache, repo]);
+  assert.equal(JSON.parse(readFileSync(repo, 'utf8')).tag, 'cache');
+  // no cache copy at all (first run, or the cache was evicted): repo copy untouched
+  put(repo, '2026-11-30T00:21:15.978Z', 'repo');
+  execFileSync(process.execPath, [PICK, join(dir, 'missing.json'), repo]);
+  assert.equal(JSON.parse(readFileSync(repo, 'utf8')).tag, 'repo');
+});

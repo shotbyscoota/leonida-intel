@@ -1,13 +1,14 @@
 # Leonida Intel research scan (runs from main, the default branch).
-# Every 30 minutes: read Rockstar, the gaming outlets, the topic searches and the two YouTube channels,
-# update the research ledger, and commit dist/data/feed.js when a publish is due.
+# Every 4 hours (minute 17, UTC): read Rockstar, the gaming outlets, the topic searches and the two YouTube
+# channels, update the research ledger, and commit dist/data/feed.js when a publish is due
+# (content/config.json "publish": how often a new feed may go live).
 # Netlify (site "gtadropz") is linked to this repo and deploys on those commits; there is no
 # GitHub Pages deploy any more, so there is exactly one public site.
-# Each run uses about 1 Actions minute (about 1,440 a month on the 30-minute schedule).
+# Each run uses about 1 Actions minute (about 180 a month on the 4-hour schedule; free on a public repo).
 name: scan-and-publish
 on:
   schedule:
-    - cron: "*17 */4 * * *"
+    - cron: "17 */4 * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -39,20 +40,27 @@ jobs:
           node tools/audit-map.mjs
       # The ledger (first-seen / last-checked per finding) lives in the Actions cache between runs,
       # and is committed only together with a publish, so the history is not one commit per scan.
+      # The repo copy can be newer than the cache (a desk run on the PC commits it), so the run starts
+      # from whichever copy scanned last (tools/pick-ledger.mjs). The cache copy sits in .ledger-cache/.
       - name: Restore scan ledger
         uses: actions/cache/restore@v4
         with:
-          path: data/scan-state.json
-          key: scan-state-${{ github.run_id }}
-          restore-keys: scan-state-
+          path: .ledger-cache/scan-state.json
+          key: scan-ledger-${{ github.run_id }}
+          restore-keys: scan-ledger-
+      - name: Start from the newer ledger (cache or repo)
+        run: node tools/pick-ledger.mjs .ledger-cache/scan-state.json
       - name: Scan sources
         run: node tools/update-feed.mjs ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
+      - name: Copy the ledger for the cache
+        if: always()
+        run: mkdir -p .ledger-cache && cp data/scan-state.json .ledger-cache/scan-state.json
       - name: Save scan ledger
         if: always()
         uses: actions/cache/save@v4
         with:
-          path: data/scan-state.json
-          key: scan-state-${{ github.run_id }}
+          path: .ledger-cache/scan-state.json
+          key: scan-ledger-${{ github.run_id }}
       - name: Commit the feed if a publish happened
         run: |
           if [ -n "$(git status --porcelain dist/data/feed.js)" ]; then
