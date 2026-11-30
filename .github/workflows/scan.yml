@@ -17,7 +17,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["content/**", "tools/**", ".github/workflows/update.yml"]
+    paths: ["content/**", "tools/**", ".github/workflows/scan.yml"]
 permissions:
   contents: write
 concurrency:

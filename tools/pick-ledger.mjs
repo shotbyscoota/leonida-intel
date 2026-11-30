@@ -1,6 +1,6 @@
 // Picks the scan ledger a GitHub Actions run starts from. There are two copies: the one the Actions cache kept
 // from the last scan, and the one committed to the repo (a desk run on the PC commits it too). The copy with the
-// later lastScan wins and ends up at data/scan-state.json. Used by .github/workflows/update.yml.
+// later lastScan wins and ends up at data/scan-state.json. Used by .github/workflows/scan.yml.
 //   node tools/pick-ledger.mjs <cache copy> [repo copy, default data/scan-state.json]
 import { readFileSync, copyFileSync, existsSync } from 'node:fs';
 

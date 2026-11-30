@@ -24,7 +24,7 @@ From this folder, with the map Python (`%USERPROFILE%\tools\map-venv\Scripts\pyt
 4. `python tools/make-netlify.py`, then drag the zip into Netlify (site gtadropz, Deploys).
 
 ## On its own (no one at the keyboard)
-Every 4 hours (minute 17, UTC) GitHub Actions (`.github/workflows/update.yml`) runs `tools/update-feed.mjs`, which reads:
+Every 4 hours (minute 17, UTC) GitHub Actions (`.github/workflows/scan.yml`) runs `tools/update-feed.mjs`, which reads:
 - **Rockstar's own pages** (Newswire and Support, via Google News `site:` searches) → **Official**.
 - **Gaming outlets' own RSS**: GameSpot, IGN, Eurogamer, PC Gamer, VGC, Push Square, Pure Xbox → **Reported**.
 - **Topic searches** (patches, cheats, glitches, secrets) on Google News → **Reported** if the publisher is on the trusted list in `content/config.json`, otherwise **Unverified**.
