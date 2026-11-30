@@ -7,3 +7,7 @@ footage/
 *.mov
 .netlify/
 .env
+
+# local working files: map source data and old upload packages (see local/README.md); never pushed
+local/
+__pycache__/

@@ -37,7 +37,7 @@ const D = (v) => new Date(/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v + 'T12:00:00' 
 // the same numbers as that project's data, so any pin can be checked against it. The page works in km.
 const U = 0.032, MX0 = 400, MY0 = 488, QK = 1 / (MAP.world.q || 20);
 const W = ([x, y]) => [(x - MX0) * U, (MY0 - y) * U];
-/** A delta-encoded ring or line (integers in 1/20 unit) as a flat km array, with its bounding box. */
+/** A delta-encoded ring or line (integers in 1/q unit) as a flat km array, with its bounding box. */
 function decodeLine(a) {
   const n = a.length >> 1, o = new Float32Array(n * 2); let X = 0, Y = 0, x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (let i = 0; i < n; i++) {
@@ -60,7 +60,7 @@ const placed = places.filter((p) => p.w);
 const EXACT = { spot: 1, mapped: 1 };
 
 /* ---------- the full map: land, water, roads, rails and buildings, loaded after first paint ---------- */
-// data/leonida.js is about 0.8 MB, so the light outline draws first and the full map fades in.
+// data/leonida.js is about 2 MB, so the light outline draws first and the full map fades in.
 let WORLD = null, cityFade = 0, cityT0 = 0;
 function decodeWorld(c) {
   const L = (list) => (list || []).map(decodeLine);
@@ -78,7 +78,7 @@ function decodeWorld(c) {
   const R = c.roads || {};
   return { land: decodePolys(c.land), shallow: decodePolys(c.shallow), park: decodePolys(c.park), sand: decodePolys(c.sand),
     urban: decodePolys(c.urban), paved: decodePolys(c.paved), hw: L(R.highway), main: L(R.main), st: L(R.street), minor: L(R.minor),
-    rail: L(c.rail), bld };
+    rail: L(c.rail), road: decodePolys(c.road), bld };
 }
 function loadWorld() {
   const s = document.createElement('script');
@@ -385,6 +385,21 @@ function worldSteps(S) {
   fills(WORLD.park, '#4dff88', 0.09);
   fills(WORLD.urban, '#fff3e4', 0.045);
   fills(WORLD.paved, '#fff3e4', 0.12);
+  // The street surfaces traced from the in-game map (every street, car park aisle and cul-de-sac),
+  // as asphalt; the open data's centre lines glow on top of them further down.
+  const surf = WORLD.road.length > 0;
+  if (surf) fills(WORLD.road, ROAD, clamp01((7 - d) / 2.5));
+  // Close in, roads get their real width (an asphalt band under the light centre line), so the street
+  // grid reads like a street map; further out they stay hairlines. With the traced street surfaces only
+  // the highways need it (the in-game map draws them in another colour, so they are not in the trace).
+  const ppu = pj().f / d * 0.032;   // pixels per map unit (32 m) at the centre of the view
+  for (const [list, metres] of surf ? [[WORLD.hw, 28]] : [[WORLD.minor, 8], [WORLD.st, 12], [WORLD.main, 18], [WORLD.hw, 28]]) {
+    const w = metres / 32 * ppu; if (w < 2.2) continue;
+    for (let i = 0; i < list.length; i += 1300) {
+      const part = list.slice(i, i + 1300);
+      S.push(heavy(2, () => { setup('source-over'); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; strokeLines(part, ROAD, w, clamp01((w - 2.2) / 3)); }));
+    }
+  }
   // the detailed coast (pink) and inland water (teal), one glow pass per step; the path carries over
   if (d < COAST_FAR) {
     let any = false, anyH = false;
@@ -402,7 +417,7 @@ function worldSteps(S) {
 }
 
 /* ---------- city cache ---------- */
-// The dense part of the map (water, parks, the street grid and 5,500 buildings) is a
+// The dense part of the map (water, parks, the streets and about 6,000 buildings) is a
 // picture in a canvas of its own. While the map moves, that picture is laid onto the new view in thin
 // horizontal bands (within a band the ground plane is close to a flat, affine stretch), which costs a
 // few image copies instead of redrawing the city. A fresh picture is drawn in a second, hidden canvas a
@@ -557,6 +572,7 @@ const EDGE = ['#19e3d0', '#ff2e7e', '#ffb547'];
 // catch the most light (sky glow), so a block reads as a solid: bright top, a lit side, a dark side.
 const SHADE = Array.from({ length: 8 }, (_, i) => { const lit = i / 7; return `rgb(${Math.round(20 + 74 * lit)},${Math.round(13 + 47 * lit)},${Math.round(36 + 86 * lit)})`; });
 const ROOF = '#6a5288', ROOF_SMALL = '#4b3b66', BASE_SMALL = '#0d0816', SHADOW = 'rgba(4,0,12,0.5)';
+const ROAD = '#33284a';   // asphalt, a step lighter than the land
 // Shadows fall away from the light, half as long as the block is tall (in the drawn, exaggerated height).
 const SH = [-LIGHT[0] * 0.5, -LIGHT[1] * 0.5];
 // Window rows: a faint lit line along each floor of a tall wall, warm or cool by the block's class.

@@ -27,7 +27,18 @@ test('the map geometry is Leonida from the Open GTA 6 Map data, credited, with t
   assert.match(world.changes, /heights/i, 'says what we changed (CC BY)');
   const [x0, y0, x1, y1] = world.bbox;
   assert.ok(x0 > 150 && y0 > 150 && x1 < 850 && y1 < 850, 'inside the map box the pins use');
-  assert.ok(world.bld.length > 1000 && world.blk.length > 1000 && world.roads.highway.length > 100);
+  assert.ok(world.roads.highway.length > 100);
+});
+
+test('buildings, streets and parks are traced from the GTADB.ORG in-game map tiles, credited', () => {
+  assert.match(world.source, /GTA VI Map Tiles \(CC BY 4\.0\), GTADB\.ORG.*commit [0-9a-f]{40}.*Rockstar/, 'tile source, licence, exact commit, whose map art');
+  assert.match(world.changes, /traced/i, 'says the outlines are traced, not copied');
+  assert.ok(world.bld.length > 5000, 'thousands of real building outlines');
+  assert.equal(world.blk.length, 0, 'no illustrative lots once the real buildings are there');
+  assert.ok(world.road.length > 1000 && world.park.length > 300, 'street surfaces and parks');
+  const html = readFileSync(join(root, 'dist/map.html'), 'utf8');
+  const credit = html.match(/<p class="credit" id="credit">([\s\S]*?)<\/p>/)[1];
+  for (const want of [/Open GTA 6 Map/, /GTADB\.ORG/, /CC BY 4\.0/, /Rockstar/, /illustrative/]) assert.match(credit, want);
 });
 
 test('a place without a source, or with a bad link, is refused', () => {

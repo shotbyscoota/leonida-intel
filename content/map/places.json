@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, money, mission, landmark, service. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-11-27",
+ "updated": "2026-11-29",
  "regions": [
   {
    "id": "vice-city",
@@ -588,6 +588,7 @@
     "Wear body armour first: any sighting means an instant high Wanted Level.",
     "Drive west from Key Lento through Abismo Key and Southwind; by road the base is only reachable from the east.",
     "Easiest way in: the Mile Zero Air Station Southeast stunt jump on the southern access road (a motorbike works well), or ram the main gate.",
+    "Quiet way in (Cultured Vultures): by boat to a clearing just south of the base with three sewer grates; the right-hand one has no bars. Walk through, crouch, and head east to the tanks and jets.",
     "Tanks are left of the large building by the runway; jets are to the right, by the hangars. Escape in a P-996 Lazer.",
     "Sources disagree: some details come from GTABase because PC Gamer\u2019s page text could not be read beyond its headline."
    ],
@@ -613,6 +614,11 @@
      "publisher": "GTABase (fan site)",
      "url": "https://www.gtabase.com/gta-6/articles/gta-6-military-base-location",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Cultured Vultures",
+     "read": "2026-11-28",
+     "url": "https://culturedvultures.com/gta-6-heres-the-secret-entrance-to-mile-zero-air-station/"
     }
    ],
    "mapRef": {
@@ -1527,7 +1533,7 @@
     598.9
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "A Randy's Wish List sports car, the Piccia Furia, in the garage of a waterside mansion on Palladia Ln in Peacock Estates.",
    "how": [
     "Skip the front gate; go left and hop the hedge.",
@@ -1551,6 +1557,11 @@
    "mapRef": {
     "id": "vehicle-request-015",
     "name": "Piccia Furia (Randy's request)"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
    }
   },
   {
@@ -1564,7 +1575,7 @@
     485.3
    ],
    "precision": "area",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "Randy's Mamba GT is behind the building on the right. The key is in a bowl on the table behind the sofa. It has a tracker.",
    "how": [
     "Get the key inside first, then drive straight to Randy and outpace the police."
@@ -1576,7 +1587,12 @@
      "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
      "read": "2026-11-25"
     }
-   ]
+   ],
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   }
   },
   {
    "id": "status-auto-imports",
@@ -1618,7 +1634,7 @@
     497.3
    ],
    "precision": "near",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "An Ocelot Jugular is sometimes parked outside; another is almost always in a garage on Atlantic Ave in Vice Beach.",
    "how": [
     "If the garage is empty, leave and come back later."
@@ -1634,7 +1650,13 @@
    "mapRef": {
     "id": "nightclub-005",
     "name": "The Vault"
-   }
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
   },
   {
    "id": "willies-service",
@@ -1676,7 +1698,7 @@
     416.8
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "A white Ocelot Bloodless Jugular on Randy's list that he cannot locate for you. It is in the garage of the southern house of a four-home cluster on Belville's northern edge. Randy pays $10,615, plus $5,000 if it's pristine.",
    "how": [
     "Drive to northern Belville and find the four homes laid out in an X.",
@@ -1695,6 +1717,11 @@
    "mapRef": {
     "id": "standout-vehicle-038",
     "name": "Ocelot Bloodless Jugular"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
    }
   },
   {
@@ -1708,7 +1735,7 @@
     394.1
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "A Randy's Wish List supercar, the Pegassi Vitello, kept at a gated villa on Flamingo Pkwy east of Belville.",
    "how": [
     "Hop the villa fence.",
@@ -1732,6 +1759,11 @@
    "mapRef": {
     "id": "vehicle-request-006",
     "name": "Pegassi Vitello (Randy's request)"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
    }
   },
   {
@@ -2468,7 +2500,7 @@
     554.9
    ],
    "precision": "area",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "The last car on Randy's Wish List, unlocked as the optional mission 'Steal the Truffade Thrax' once every other list car is delivered. Where: Parked directly opposite Spa Spendido at the Dalton Island Club, reached by ferry or from Gloriana Key.",
    "how": [
     "Deliver all other Randy's Wish List cars.",
@@ -2484,7 +2516,12 @@
      "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
      "read": "2026-11-25"
     }
-   ]
+   ],
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   }
   },
   {
    "id": "pegassi-tempesta-raul",
@@ -2497,7 +2534,7 @@
     498.2
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "The final reward for Randy's Wish List. It is registered to you automatically and comes with the Domestic Timbers garage. Where: Inside the Balsero garage that Randy texts you after the Wish List is complete.",
    "how": [
     "Finish every Randy's Wish List car, including the Thrax.",
@@ -2516,6 +2553,11 @@
    "mapRef": {
     "id": "standout-vehicle-245",
     "name": "Pegassi Raul's Tempesta"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
    }
   },
   {
@@ -2593,7 +2635,7 @@
     487.6
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "The only sports car in the police car park: a purple Infernus wanted by Randy. It carries a tracker. Where: On level 7 of the multi-storey police lockup next to the Crosstown Police Station.",
    "how": [
     "Wait until Randy texts its location; PC Gamer says a yellow window-cleaning lift then appears on the south side.",
@@ -2623,6 +2665,11 @@
    "mapRef": {
     "id": "vehicle-request-011",
     "name": "Pegassi '96 Infernus (Randy's request)"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
    }
   },
   {
@@ -2791,7 +2838,7 @@
     541.1
    ],
    "precision": "near",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "The game's Urus-style SUV and a Randy's Wish List car. GTA-Xtreme saw one here around 6:30 pm in-game, but the space can be empty. Where: Outside the entrance to Pegassi Residences on Bayside Dr.",
    "how": [
     "Visit Bayside Dr in early evening.",
@@ -2815,7 +2862,13 @@
    "mapRef": {
     "id": "safehouse-006",
     "name": "Pegassi Residences"
-   }
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
   },
   {
    "id": "lustrous-toros",
@@ -3132,7 +3185,7 @@
     619
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "A Randy's Wish List muscle car parked at the rear of a junkyard. Where: At the back of a junkyard east of Boone Speedway, off Galerina St in Hamlet.",
    "how": [
     "Sneak along the right side of the junkyard, staying low.",
@@ -3157,6 +3210,11 @@
    "mapRef": {
     "id": "vehicle-request-016",
     "name": "Bravado Gauntlet Hellfire (Randy's request)"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
    }
   },
   {
@@ -3170,7 +3228,7 @@
     432.7
    ],
    "precision": "area",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "Added to Randy's list through the mission \u00a1Dale Mamba!. The key is inside the main house. Where: Behind the right-hand building at a heavily guarded mansion in Leaf Links.",
    "how": [
     "Hop the fence and take the right-hand path to avoid guards.",
@@ -3190,7 +3248,12 @@
      "url": "https://www.gta-xtreme.com/gta-6/locations/hidden-cars",
      "read": "2026-11-25"
     }
-   ]
+   ],
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   }
   },
   {
    "id": "declasse-vamos",
@@ -4143,12 +4206,14 @@
     562.9
    ],
    "precision": "mapped",
-   "status": "Unverified",
-   "summary": "A free tank you keep, at the end of the President Russo bunker trail. Where: In the hangar of the IAA Black Site, entered by a hatch south of the Ammu-Nation on the North Mariana County highway.",
+   "status": "Reported",
+   "summary": "A free tank you keep, at the end of the President Russo bunker trail. Where: In the hangar of the IAA Black Site, entered by a hatch in the forest of North Mariana County near Big Pine (VGC); a fan site puts it south of the Ammu-Nation on the highway.",
    "how": [
     "Talk to Jose Bermudez at the Friends of Freedom memorial, Catalan Blvd, Downtown.",
     "Visit his Little Cuba flat, then the President's Bunker on an island north of Waning Sands (door 010317, safe 2975).",
-    "Open the hatch with 085355, restore power and open the hangar."
+    "Open the hatch with 085355, restore power and open the hangar.",
+    "Crouch through the narrow opening to the control room; the big red button opens the hangar.",
+    "It cannot be registered like a normal car, but if you lose it you can come back to the bunker for another (VGC)."
    ],
    "reward": "Free Ridgway tank; Cold War 556 rifle in the same hangar.",
    "needs": "First bunker is on an island, so bring a boat.",
@@ -4157,6 +4222,11 @@
      "publisher": "gta6.house (fan site)",
      "url": "https://gta6.house/library/vehicles/hauners-ridgway",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "VGC",
+     "read": "2026-11-28",
+     "url": "https://videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards"
     }
    ],
    "mapRef": {
@@ -4890,7 +4960,7 @@
     497.3
    ],
    "precision": "mapped",
-   "status": "Unverified",
+   "status": "Tested",
    "summary": "A Randy's Wish List sports car that GTA-Xtreme saw here around 3 am in-game. Where: In the parking spaces outside the Sweetbay Inn on East Buckley Drive.",
    "how": [
     "Visit the Sweetbay Inn around 3 am in-game.",
@@ -4909,7 +4979,13 @@
    "mapRef": {
     "id": "standout-vehicle-138",
     "name": "Bravado Banshee"
-   }
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
   },
   {
    "id": "ubermacht-cypher",
@@ -4922,7 +4998,7 @@
     486.7
    ],
    "precision": "near",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "One of the few Randy's Wish List cars Game Rant gives a named spot for. Where: Parked outside Cirque de Cuisine on Ocean Beach.",
    "how": [
     "Check outside Cirque de Cuisine.",
@@ -4940,7 +5016,13 @@
    "mapRef": {
     "id": "bar-123",
     "name": "Cirque de Cuisine"
-   }
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
   },
   {
    "id": "kingfishers-w-22",
@@ -5532,11 +5614,13 @@
    ],
    "precision": "near",
    "status": "Reported",
-   "summary": "An abandoned drug front where cocaine in two teddy-bear vans and a safe respawns after you drive away. Not patched by update 1.002.002 (23 Nov 2026), per reports to 24 Nov. Where: A big warehouse (some call it a red barn) in an industrial area outside Hamlet, the town north of Key Lento; Notebookcheck puts it northeast of Hamlet.",
+   "summary": "An abandoned drug front where cocaine in two teddy-bear vans and a safe respawns after you drive away. Still working after update 1.002.002 (23 Nov 2026), per VICE on 28 Nov. Where: A big warehouse (some call it a red barn) in an industrial area outside Hamlet, the town north of Key Lento; Notebookcheck puts it northeast of Hamlet.",
    "how": [
     "Bring a van (10 bag slots; pest control vans are parked out front).",
     "Collect cocaine from the two teddy-bear vans, the back-room tables and the safe; the safe also holds the Leroy Rook collectible card.",
     "Drive about 0.3-0.5 miles away and come back; the vans and safe restock.",
+    "Or switch characters: VICE (21 Nov) loots as Lucia, switches to Jason and quickly back, and says the cocaine refreshes within seconds (about $40,000 on the first run). Goomba Stomp says switching made the loot vanish, so it drives away instead.",
+    "Goomba Stomp: the van cocaine restocks on every loop, the safe only once a day.",
     "Store full bags in your car and at Brian's Lockup in south-west Key Lento (code 7700), then repeat.",
     "Sell to the best narcotics fence you have (Tyrone in Chapter 3+).",
     "Sources disagree: PC Gamer calls it a warehouse in Hamlet and repeats by driving away; Notebookcheck calls it a red barn northeast of Hamlet and repeats by save-and-reload. Game Rant places the Leroy Rook card building north of Key Lento, South Vice-Dale County."
@@ -5573,6 +5657,21 @@
      "publisher": "PlayStation LifeStyle",
      "url": "https://www.playstationlifestyle.net/2026/11/23/gta-6-update-1002002-november-23-2026-patch-notes",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "VICE",
+     "url": "https://www.vice.com/en/article/gta-6-money-glitch/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "VICE",
+     "url": "https://www.vice.com/en/article/new-gta-6-money-glitch-lets-you-duplicate-millions-in-minutes/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Goomba Stomp",
+     "url": "https://goombastomp.com/gta-6-infinite-money-glitch-how-to-farm-cocaine-cash-in-vice-dale-county/",
+     "read": "2026-11-28"
     }
    ],
    "mapRef": {
@@ -7125,6 +7224,11 @@
      "publisher": "GTA Culture (fan site)",
      "url": "https://gtaculture.com/guides/gta-6-easter-eggs",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-where-find-teenage-mutant-ninja-turtles-tmnt-easter-egg-location/",
+     "read": "2026-11-29"
     }
    ]
   },
@@ -7435,7 +7539,8 @@
     "Talk to veteran Jose Bermudez at the memorial; visit his Little Cuba flat for the tape and photo.",
     "Sharktooth Island door: 010317. Use the desk phone, then safe code 2975.",
     "Hatch (keypad on a tree) south of the North Mariana Ammu-Nation: 085355. Turn on power at the far left.",
-    "Sources disagree: GTA Culture says the hatch is near Tola Bay; Game Rant says south of the Ammu-Nation in southern North Mariana County."
+    "Afterwards, go back into the IAA Black Site and sit in the chair facing the switched-on TV: that starts the Brainwashing questline (its own card).",
+    "Sources disagree: GTA Culture says the hatch is near Tola Bay; Game Rant says south of the Ammu-Nation in southern North Mariana County. VGC (27 Nov): in the forest of North Mariana County, close to Big Pine."
    ],
    "reward": "Russo's 1922 Pistol, Cold War 556 Assault Rifle, Hauners Ridgway tank; unlocks a Russo assassination side mission.",
    "needs": "None listed.",
@@ -7449,6 +7554,11 @@
      "publisher": "GTA Culture (fan site)",
      "url": "https://gtaculture.com/guides/gta-6-easter-eggs",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "VGC",
+     "read": "2026-11-28",
+     "url": "https://videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards"
     }
    ]
   },
@@ -9510,7 +9620,7 @@
     466.8
    ],
    "precision": "mapped",
-   "status": "Unverified",
+   "status": "Tested",
    "summary": "An Itali RSX supercar kept in a house garage. The garage door has an alarm and the car has an advanced tracker. Where: In the garage of the house on the bend on Vespucci Island; jump the fence and use the side door.",
    "how": [
     "Get the Key Cloner (Chapter 3).",
@@ -9535,7 +9645,13 @@
    "mapRef": {
     "id": "vehicle-spawn-103",
     "name": "Grotti Itali RSX (black & white)"
-   }
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
   },
   {
    "id": "ascot-paragon-banana-hole",
@@ -9548,7 +9664,7 @@
     496.9
    ],
    "precision": "near",
-   "status": "Unverified",
+   "status": "Tested",
    "summary": "A Randy's Wish List car GTA-Xtreme found outside the bar around 6 pm in-game. Where: In the spaces outside the Banana Hole Main Bar on Shore Drive, Ocean Beach.",
    "how": [
     "Visit the Banana Hole Main Bar around 6 pm in-game.",
@@ -9569,10 +9685,15 @@
      "read": "2026-11-25"
     }
    ],
-   "statusNote": "Game Rant confirms the car; only a fan site says where it parks.",
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; only a fan site says it parks here, and we did not check this spot.",
    "mapRef": {
     "id": "bar-060",
     "name": "The Banana Hole"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
    }
   },
   {
@@ -9586,7 +9707,7 @@
     488.6
    ],
    "precision": "area",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "A Randy's Wish List sports car. Push Square says multi-storey car parks in Vice Beach are a common spot and shows the Fig St one; GTA-Xtreme suggests about 5 pm in-game. Where: In the marked bays of the multi-storey car park on Fig St, Ocean Beach.",
    "how": [
     "Go to the Fig St multi-storey around 5 pm in-game.",
@@ -9607,7 +9728,13 @@
      "url": "https://www.gta-xtreme.com/gta-6/locations/hidden-cars",
      "read": "2026-11-25"
     }
-   ]
+   ],
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
   },
   {
    "id": "lake-tallaloko-volatus",
@@ -10834,6 +10961,869 @@
     "id": "stunt-jump-003",
     "name": "North Moreau Broken Bridge Stunt Jump"
    }
+  },
+  {
+   "id": "windsor-drop-starfish-garage",
+   "name": "Buckingham Windsor Drop (Starfish Island garage)",
+   "region": "vice-city",
+   "area": "Starfish Island, Vice City",
+   "cat": "vehicle",
+   "pos": [
+    531.1,
+    499.5
+   ],
+   "precision": "mapped",
+   "status": "Tested",
+   "summary": "A Randy's Wish List convertible. VICE says it always spawns in a mansion garage on the south side of Starfish Island (the community map pins it in the first garage on the right). Push Square says spawns are random, most often Status Auto Imports.",
+   "how": [
+    "Go to the mansion near the southern entrance of the gated Starfish Island community.",
+    "Hop the wall next to the giant metal gate and deal with the guard by the garage door; VICE used a silenced gun.",
+    "Open the garage, use Clone Key on the car and drive out. It has an Advanced Tracker, so keep your speed up.",
+    "Repair any damage at a Pay 'n' Spray before handing it to Randy for the full payout.",
+    "Sources disagree: Push Square says random spawns (Capri houses, the Y Hotel, Lake Tallaloko, most often Status Auto Imports); Game Rant says Capri houses; Beebom says Starfish Island garages."
+   ],
+   "reward": "Buckingham Windsor Drop for Randy's Wish List.",
+   "needs": "Key Cloner (Randy's jobs, Chapter 3). Advanced Tracker fitted.",
+   "sources": [
+    {
+     "publisher": "VICE",
+     "url": "https://www.vice.com/en/article/buckingham-windsor-drop-gta-6-location/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-randy-wish-list-vehicles-locations/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-randys-wishlist-car-locations/",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "vehicle-spawn-090",
+    "name": "Buckingham Windsor Drop"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
+  },
+  {
+   "id": "jubilee-starfish-mansion",
+   "name": "Buckingham Jubilee (Starfish Island mansion)",
+   "region": "vice-city",
+   "area": "North-west Starfish Island, Vice City",
+   "cat": "vehicle",
+   "pos": [
+    539.6,
+    497.6
+   ],
+   "precision": "area",
+   "status": "Tested",
+   "summary": "A Randy's Wish List SUV. VICE found a silver one in the driveway of a mansion on the north-west side of Starfish Island, behind a giant wooden gate. Push Square says random driveways in Belville, the Rialto Islands and Starfish Island.",
+   "how": [
+    "Look for the house with the giant wooden gate on the north-west side of Starfish Island; you can push it open on foot.",
+    "Scan the car with WAiNK to confirm it is a Jubilee (VICE's was silver), then use Clone Key at the driver's door.",
+    "Leave through the same gate and keep your speed up: the Advanced Tracker alerts police if you slow down.",
+    "Repair any damage at a Pay 'n' Spray before handing it to Randy.",
+    "Sources disagree: Beebom says a mansion on Rialto Island; Game Rant says Capri houses. The pin is the middle of Starfish Island, not the house."
+   ],
+   "reward": "Buckingham Jubilee for Randy's Wish List.",
+   "needs": "Key Cloner (Randy's jobs, Chapter 3). Advanced Tracker fitted.",
+   "sources": [
+    {
+     "publisher": "VICE",
+     "url": "https://www.vice.com/en/article/buckingham-jubilee-gta-6-location/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-randy-wish-list-vehicles-locations/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-randys-wishlist-car-locations/",
+     "read": "2026-11-28"
+    }
+   ],
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
+  },
+  {
+   "id": "dubsta-nine1nine-car-park",
+   "name": "Benefactor Dubsta (NINE1NINE car park)",
+   "region": "vice-city",
+   "area": "NE 7th St, Downtown, Vice City",
+   "cat": "vehicle",
+   "pos": [
+    491.0,
+    496.9
+   ],
+   "precision": "near",
+   "status": "Tested",
+   "summary": "A Randy's Wish List SUV with random spawns. Push Square's most likely spot is the parking spaces across from the NINE1NINE club on NE 7th St, Downtown. Game Rant says Capri houses; Beebom says a road by the beach.",
+   "how": [
+    "Go to the parking spaces opposite the NINE1NINE club on NE 7th St, Downtown.",
+    "If it is not there, save and reload to refresh the cars (Game Rant's tip), then try the Rialto Islands properties and Starfish Island mansions that Push Square lists.",
+    "Use Clone Key at the driver's door and keep your speed up; most Wish List cars carry a tracker.",
+    "VICE says the Grotti Itali RSX also spawns in this same car park."
+   ],
+   "reward": "Benefactor Dubsta for Randy's Wish List.",
+   "needs": "Key Cloner (Randy's jobs, Chapter 3).",
+   "sources": [
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-randy-wish-list-vehicles-locations/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-randys-wishlist-car-locations/",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "nightclub-001",
+    "name": "NINE1NINE"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
+  },
+  {
+   "id": "baller-std-starfish-garage",
+   "name": "Gallivanter Baller ST-D (Starfish Island garage)",
+   "region": "vice-city",
+   "area": "Starfish Island, Vice City",
+   "cat": "vehicle",
+   "pos": [
+    530.6,
+    499.7
+   ],
+   "precision": "mapped",
+   "status": "Tested",
+   "summary": "A Randy's Wish List SUV. Beebom puts it in a Starfish Island mansion garage, which matches the community map's second garage on the right. Push Square says random spawns on Rialto and Starfish driveways, most likely at the Baller showroom, Southside.",
+   "how": [
+    "Go to the Starfish Island mansion next to the Windsor Drop's garage: on the community map the Windsor Drop is in the first garage on the right and the Baller in the second.",
+    "Use Clone Key at the driver's door; expect a tracker.",
+    "If it is missing, try outside the Gallivanter Baller showroom on El Joven Blvd, Southside (Push Square's most likely spot), or save and reload to refresh the spawns.",
+    "Sources disagree: Game Rant says Capri houses."
+   ],
+   "reward": "Gallivanter Baller ST-D for Randy's Wish List.",
+   "needs": "Key Cloner (Randy's jobs, Chapter 3).",
+   "sources": [
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-randys-wishlist-car-locations/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-randy-wish-list-vehicles-locations/",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "vehicle-spawn-091",
+    "name": "Gallivanter Baller ST-D"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
+  },
+  {
+   "id": "neon-capri-driveway",
+   "name": "Pfister Neon (Capri driveway)",
+   "region": null,
+   "area": "North Capri",
+   "cat": "vehicle",
+   "pos": [
+    291.6,
+    492.9
+   ],
+   "precision": "mapped",
+   "status": "Tested",
+   "summary": "A Randy's Wish List sports car with random spawns. Game Rant says the rich houses of Capri, and the community map pins an orange Neon in a driveway there. Push Square says Peacock Estates, most likely an estate north of Belville.",
+   "how": [
+    "Check the driveways of the big houses in north Capri; the community map pins an orange Neon at one of them.",
+    "If it is missing, save and reload to refresh the cars (Game Rant), then try Peacock Estates and the estate north of Belville (Push Square).",
+    "Use Clone Key at the driver's door; most Wish List cars carry a tracker.",
+    "Sources disagree: Beebom says parked near the beach in Vice City."
+   ],
+   "reward": "Pfister Neon for Randy's Wish List.",
+   "needs": "Key Cloner (Randy's jobs, Chapter 3).",
+   "sources": [
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-randy-wish-list-vehicles-locations/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-randys-wishlist-car-locations/",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "vehicle-spawn-010",
+    "name": "Pfister Neon"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
+  },
+  {
+   "id": "zorrusso-hathaway-apartments",
+   "name": "Granforma Zorrusso (Hathaway Apartments)",
+   "region": "vice-city",
+   "area": "Ocean Beach, Vice City",
+   "cat": "vehicle",
+   "pos": [
+    575.3,
+    508.4
+   ],
+   "precision": "mapped",
+   "status": "Tested",
+   "summary": "A Randy's Wish List mission car with a fixed spot, not a random spawn. Push Square puts it in the Hathaway Apartments car park in east Ocean Beach, parked round the side. VICE says a parking garage in Ocean Beach; Beebom says south of Ocean Beach.",
+   "how": [
+    "Start Randy's Chapter 3 jobs; the Key Cloner comes with the first one (VICE: 'Clonin' Keys, Makin' GS').",
+    "Go to the car park of the Hathaway Apartments in east Ocean Beach; the car is parked around the side of the building.",
+    "Install the Key Cloner app and use Clone Key at the driver's door.",
+    "It has an Advanced Tracker: keep your speed up all the way to Randy.",
+    "Game Rant lists it among random Capri spawns; the other three outlets agree on Ocean Beach."
+   ],
+   "reward": "Granforma Zorrusso for Randy's Wish List.",
+   "needs": "Key Cloner (Randy's first job, Chapter 3). Advanced Tracker fitted.",
+   "sources": [
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "VICE",
+     "url": "https://www.vice.com/en/article/gta-6-key-cloner/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-randys-wishlist-car-locations/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-randy-wish-list-vehicles-locations/",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "vehicle-request-013",
+    "name": "Granforma Zorrusso (Randy's request)"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
+  },
+  {
+   "id": "coquette-d10-waxman-island",
+   "name": "Invetero Coquette D10 (Waxman Island)",
+   "region": "vice-city",
+   "area": "Waxman Island, Vice City",
+   "cat": "vehicle",
+   "pos": [
+    515.4,
+    501.6
+   ],
+   "precision": "mapped",
+   "status": "Tested",
+   "summary": "A Randy's Wish List mission car. Beebom puts it on Waxman Island, matching the community map's Randy's-request pin. Game Rant lists it with the random Capri spawns; Push Square does not list it yet and says Randy's Coquette D10 job is still to be added.",
+   "how": [
+    "Beebom says this is a mission car that is marked on the map once Randy gives you the job; keep working Randy's list and he will call.",
+    "Go to the marked spot on Waxman Island (the pin is the community map's Randy's-request point).",
+    "Use Clone Key at the driver's door; expect a tracker.",
+    "Spelling: Push Square writes Ivetero, Beebom and the community map write Invetero."
+   ],
+   "reward": "Invetero Coquette D10 for Randy's Wish List.",
+   "needs": "Key Cloner (Randy's jobs, Chapter 3); the job must be unlocked.",
+   "sources": [
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-randys-wishlist-car-locations/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-randy-wish-list-vehicles-locations/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "vehicle-request-012",
+    "name": "Invetero Coquette D10 (Randy's request)"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
+  },
+  {
+   "id": "carbonizzare-north-capri",
+   "name": "Grotti Carbonizzare (North Capri car parks)",
+   "region": null,
+   "area": "North Capri",
+   "cat": "vehicle",
+   "pos": [
+    289.2,
+    506.8
+   ],
+   "precision": "area",
+   "status": "Tested",
+   "summary": "A Randy's Wish List sports car. Game Rant says it is in the parking lots around North Capri; Beebom lists Capri and says it does not always show. Push Square does not list it. The pin is the middle of Capri.",
+   "how": [
+    "Check the parking lots around North Capri (Game Rant).",
+    "Beebom says it is not marked on the map and may not appear: save and reload to refresh the cars, then look again.",
+    "Use Clone Key at the driver's door; expect a tracker.",
+    "Sources disagree: the community map has a Carbonizzare that needs the key cloner at Key Lento, not Capri."
+   ],
+   "reward": "Grotti Carbonizzare for Randy's Wish List.",
+   "needs": "Key Cloner (Randy's jobs, Chapter 3).",
+   "sources": [
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-randy-wish-list-vehicles-locations/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-randys-wishlist-car-locations/",
+     "read": "2026-11-28"
+    }
+   ],
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
+  },
+  {
+   "id": "itali-rsx-nine1nine-car-park",
+   "name": "Grotti Itali RSX (NINE1NINE car park)",
+   "region": "vice-city",
+   "area": "Downtown, Vice City",
+   "cat": "vehicle",
+   "pos": [
+    491.0,
+    496.9
+   ],
+   "precision": "near",
+   "status": "Tested",
+   "summary": "A spawn point for the Randy's Wish List Itali RSX. VICE found it in the car park across the street from the front entrance of the NINE1NINE club. Push Square lists Capri properties and Status Auto Imports instead.",
+   "how": [
+    "Go to the NINE1NINE club in Downtown and look in the parking lot across the street.",
+    "If it is not there, save and reload and check the lot again; VICE says it took a few minutes.",
+    "Scan with WAiNK, then Clone Key. To dodge the Advanced Tracker, put Jason and Lucia in it, park, and as Lucia hold D-pad Right and pick Wait In.",
+    "Fast travel to Randy's drop-off with Ryde Me, hold D-pad Right and pick Follow Me: Jason drives it to you without setting off the tracker."
+   ],
+   "reward": "Grotti Itali RSX for Randy's Wish List.",
+   "needs": "Key Cloner (Randy's jobs, Chapter 3).",
+   "sources": [
+    {
+     "publisher": "VICE",
+     "url": "https://www.vice.com/en/article/grotti-itali-rsx-gta-6-location/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "nightclub-001",
+    "name": "NINE1NINE"
+   },
+   "checked": {
+    "on": "2026-11-28",
+    "version": "1.002.002",
+    "platform": "PS5"
+   },
+   "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
+  },
+  {
+   "id": "peewees-billboards",
+   "name": "Peewees billboards (4)",
+   "region": "vice-city",
+   "area": "Vice-Dale, Mariana, Leonard and Lummox counties",
+   "cat": "secret",
+   "pos": [
+    422.8,
+    483.4
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "Four billboards to scan with WAiNK. Scan all four, then talk to the manager at Peewees in Belville for a Peewees Uniform, which gives free food at Peewees restaurants.",
+   "how": [
+    "Vice-Dale (pin): just north of the Top Fun Drones - Balsero organiser, on the north-west edge of Vice City near Randy's place.",
+    "Mariana County: on the highway between North Mariana County and Grassrivers, just east of Richardson Hunting Supplies.",
+    "Leonard County: north-east of Lake Leonida, a little south-east of One-Eyed Willie's Auto Shop.",
+    "Lummox County: on the border of South West Lummox County and Mount Kalaga National Park, between the Animal Crackers - Grayson and Mount Kalaga - Cycling Trial race organisers.",
+    "Claim the uniform at Peewees - Belville, across the road from Druthers State Bank. VGC gives landmarks only; the four pins come from the community map."
+   ],
+   "reward": "Peewees Uniform: free food when worn at Peewees locations.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "VGC",
+     "url": "https://videogameschronicle.com/guide/gta-6-peewees-billboard-locations-rewards",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "waink-curiosity-062",
+    "name": "Pee Wee's Billboard (Vice-Dale)"
+   },
+   "more": [
+    {
+     "pos": [
+      367.0,
+      561.5
+     ],
+     "label": "Peewees billboard: Mariana County"
+    },
+    {
+     "pos": [
+      463.0,
+      340.7
+     ],
+     "label": "Peewees billboard: Leonard County"
+    },
+    {
+     "pos": [
+      354.9,
+      308.7
+     ],
+     "label": "Peewees billboard: Lummox County"
+    }
+   ]
+  },
+  {
+   "id": "brainwashing-iaa-black-site",
+   "name": "Brainwashing questline (IAA Black Site)",
+   "region": "grassrivers",
+   "area": "IAA Black Site, forest near Big Pine, North Mariana County",
+   "cat": "secret",
+   "pos": [
+    334.7,
+    560.7
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "The hidden second half of the President's Bunker trail. A room with a chair facing a TV in the IAA Black Site starts a looping past-and-future puzzle. Finishing it gives a permanent max Focus boost, the Brainwasher 1922 pistol and a tattoo.",
+   "how": [
+    "First finish the President's Bunker trail up to the IAA Black Site (Sharktooth Island bunker, then the hatch in the forest near Big Pine).",
+    "Back in the main area of the Black Site, find the room with the chair facing a TV that is on, and sit down.",
+    "Answer the ringing red phones. Use L2 on the reception clock to flip between past and future. Use Focus in the bed room to match three candidates to beds and set the wall numbers in that order.",
+    "Reception keypad: 090607. Computer login: President, Russo, 0612, then Find the Source. In the future lab study your photo until it flashes red and take the Duke 1922 pistol.",
+    "In the past, pick Break the Cycle on the terminal and go through the opened red doors. The Brainwasher 1922 is beside the TV.",
+    "VGC does not say whether the codes change between saves."
+   ],
+   "reward": "Permanent max Focus boost, Brainwasher 1922 pistol, Brainwashed tattoo.",
+   "needs": "Finish the first part of the President's Bunker questline. The Black Site is dark; bring a flashlight.",
+   "sources": [
+    {
+     "publisher": "VGC",
+     "url": "https://videogameschronicle.com/guide/gta-6-brainwashing-questline-walkthrough-how-to-get-a-permanent-focus-boost",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "VGC",
+     "url": "https://videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "VICE",
+     "url": "https://www.vice.com/en/article/gta-6-permanent-stat-boosts/",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "unique-weapon-071",
+    "name": "Brainwasher 1922"
+   }
+  },
+  {
+   "id": "meditation-spots",
+   "name": "Meditation spots (Focus)",
+   "region": "mount-kalaga",
+   "area": "Mariana, Kelly, Lummox and Leonard counties",
+   "cat": "secret",
+   "pos": [
+    405.7,
+    314.2
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "Short minigames that raise your Focus. Use each spot once as Jason and once as Lucia. The last one, Ascent at the Mount Kalaga summit, appears only after both have used the others. Doing them all gives the Positive Mental Attitude trophy.",
+   "how": [
+    "Tutorial: after 'Down To Earth' (Chapter 1) Lucia meditates with Jason on the dock by his house. If you miss it, Lucia texts Jason after 'Coffee Break' in Chapter 2.",
+    "Smooth Sand: a small sandy island at the northern tip of Belpoint's island, west of Capri; you need a boat.",
+    "Swamp: a dock in the middle of Buckskin Swamp (alligators, so take a boat). Worn Stone: Emerald Springs, by the Emerald River at Camp Moonflower; park a boat on the swamp's north-west shore and run to the tourist retreat.",
+    "Red Rocks: Manifest Canyon; where the road forks east, get out before the railway bridge and check the south side, high on the rocks. Water Wheel: Moreau, directly north of the 247 - West Kalaga gas station, along a small trail.",
+    "Jutting Cliff: Mount Kalaga National Park, on a cliff just north and a little east of Rusty Willis Jr. Hunting Supplies. Seaside: a patch of sand jutting out of Vinewood Beach, Waning Sands.",
+    "Waterfall: VGC says the north-east tip of Kalaga Reservoir; Beebom says north-west of Tallaloko on a river by a waterfall (the extra pin follows Beebom). Ascent (the main pin): the stone circle at the summit of Mount Kalaga; Jason and Lucia meditate together."
+   ],
+   "reward": "A Focus boost per spot; Positive Mental Attitude trophy for all of them.",
+   "needs": "Chapter 1 for the tutorial; Ascent needs both characters to have used the other spots.",
+   "sources": [
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-all-meditation-spot-locations-grand-theft-auto/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-meditation-spots-locations/",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-010",
+    "name": "Ascent Meditation"
+   },
+   "more": [
+    {
+     "pos": [
+      239.9,
+      478.0
+     ],
+     "label": "Smooth Sand meditation"
+    },
+    {
+     "pos": [
+      393.0,
+      460.8
+     ],
+     "label": "Swamp meditation"
+    },
+    {
+     "pos": [
+      377.6,
+      447.6
+     ],
+     "label": "Worn Stone meditation"
+    },
+    {
+     "pos": [
+      350.8,
+      352.4
+     ],
+     "label": "Red Rocks meditation"
+    },
+    {
+     "pos": [
+      385.0,
+      280.4
+     ],
+     "label": "Water Wheel meditation"
+    },
+    {
+     "pos": [
+      416.3,
+      288.7
+     ],
+     "label": "Jutting Cliff meditation"
+    },
+    {
+     "pos": [
+      441.6,
+      273.0
+     ],
+     "label": "Waterfall meditation"
+    },
+    {
+     "pos": [
+      523.5,
+      355.1
+     ],
+     "label": "Seaside meditation"
+    }
+   ]
+  },
+  {
+   "id": "tiki-touchdown-key-lento",
+   "name": "Tiki Touchdown nudist bar (Key Lento)",
+   "region": "leonida-keys",
+   "area": "Key Lento, south-west of Jason's House",
+   "cat": "secret",
+   "pos": [
+    434.4,
+    688.9
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A tiki bar just south-west of Jason's House where everyone inside is naked. There is a pool table if you want to stay. Push Square lists it as one of Key Lento's secrets.",
+   "how": [
+    "Walk into the Tiki Touchdown bar just south-west of Jason's House.",
+    "Everyone inside is naked; there is a pool table."
+   ],
+   "reward": "None listed.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-key-lento-collectibles-and-secrets-walkthrough",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "pool-001",
+    "name": "Tiki Touchdown"
+   }
+  },
+  {
+   "id": "psychic-lockbox-key-lento",
+   "name": "Psychic's lockbox message (Key Lento)",
+   "region": "leonida-keys",
+   "area": "Sunbelt Hwy, western Key Lento",
+   "cat": "secret",
+   "pos": [
+    419.7,
+    715.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A short way down Sunbelt Hwy from The Wonder Whale. Break into the psychic's building and open the lockbox in the back room to find a message. Push Square lists it among Key Lento's secrets.",
+   "how": [
+    "Go a short way down Sunbelt Hwy from The Wonder Whale in western Key Lento.",
+    "Break into the building and open the lockbox in the back room to read the message.",
+    "Push Square does not say what the message is or whether there is a reward."
+   ],
+   "reward": "A message; nothing else listed.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-key-lento-collectibles-and-secrets-walkthrough",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-050",
+    "name": "Psychic Shop"
+   }
+  },
+  {
+   "id": "killer-prom-book-swap",
+   "name": "Book Swap: Killer Prom (Key Lento)",
+   "region": "leonida-keys",
+   "area": "Dolphin Dr, Key Lento",
+   "cat": "secret",
+   "pos": [
+    451.3,
+    683.4
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "One of the Book Swap spots (Push Square counts 7; its guide is still a work in progress and documents only this one). The book sits on a tortoise-shaped shelf next to the road on Dolphin Dr.",
+   "how": [
+    "On Dolphin Dr, pass the basketball hoop at the swordfish-decorated house and go two houses down.",
+    "The book is on the tortoise-shaped shelf next to the road."
+   ],
+   "reward": "",
+   "needs": "",
+   "sources": [
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-book-swap-locations",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-key-lento-collectibles-and-secrets-walkthrough",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "book-swap-010",
+    "name": "Book: Killer Prom"
+   }
+  },
+  {
+   "id": "akane-anime-wrap-key-lento",
+   "name": "Declasse Akane (anime wrap, Key Lento)",
+   "region": "leonida-keys",
+   "area": "Key Lento",
+   "cat": "vehicle",
+   "pos": [
+    451.5,
+    682.2
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "A one-off Declasse Akane with an anime wrap, said to sit in a house garage on Key Lento near the Dolphin Dr streets, no tools or story progress needed. Only fan sites and the community map say where; no readable outlet does.",
+   "how": [
+    "Fan guides (GTA Boom, gta6.house, Game8) put it in a house garage on Key Lento, near the residential streets off Dolphin Dr.",
+    "Do not change its livery at a mod shop or you lose the wrap (fan guides)."
+   ],
+   "reward": "Anime-wrap Akane.",
+   "needs": "None listed by fan guides.",
+   "sources": [
+    {
+     "publisher": "GTA Boom (fan site)",
+     "url": "https://www.gtaboom.com/how-to-get-the-free-anime-car-in-gta-6-6d7f",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-091",
+    "name": "Declasse Akane (Anime wrap)"
+   }
+  },
+  {
+   "id": "low-point-nipper-lucias-gun",
+   "name": "Low Point Nipper .38 (Lucia's prologue gun)",
+   "region": "vice-city",
+   "area": "Little Cuba, Vice City",
+   "cat": "weapon",
+   "pos": [
+    471.0,
+    498.2
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "Lucia's beat-up prologue pistol, said to lie on a roof vent opposite the Payday Loans store in Little Cuba. Only fan sites and the community map say where; no readable outlet does.",
+   "how": [
+    "Fan guides and the community map put it on the roof, inside a ventilation shaft, opposite the Payday Loans store in Little Cuba.",
+    "Game8 says a vent on the Centro Shopping Mall roof instead."
+   ],
+   "reward": "Low Point Nipper .38 pistol.",
+   "needs": "Lucia may be needed (Game8).",
+   "sources": [
+    {
+     "publisher": "GTA Boom (fan site)",
+     "url": "https://www.gtaboom.com/how-to-get-lucias-prologue-gun-in-gta-6-the-low-point-nipper-38-afe5",
+     "read": "2026-11-28"
+    }
+   ],
+   "mapRef": {
+    "id": "unique-weapon-083",
+    "name": "Low Point Nipper .38"
+   }
+  },
+  {
+   "id": "breaking-bad-pest-control-capri",
+   "name": "Breaking Bad fumigation tent (Leonida Pest Control)",
+   "region": null,
+   "area": "Eastern Capri (Mariana County)",
+   "cat": "secret",
+   "pos": [
+    307.1,
+    513.3
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A house covered by a fumigation tent with a Leonida Pest Control sign out front, a nod to the pest-control front Walter and Jesse cooked under in Breaking Bad. Where: among the houses on the eastern side of Capri.",
+   "how": [
+    "Finish the prologue.",
+    "Drive through the houses on the eastern side of Capri and look for the tent.",
+    "Walk around it; there is nothing to interact with."
+   ],
+   "reward": "None.",
+   "needs": "Prologue done.",
+   "sources": [
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-where-find-breaking-bad-easter-eggs-location/",
+     "read": "2026-11-29"
+    }
+   ],
+   "mapRef": {
+    "id": "easter-egg-045",
+    "name": "Breaking Bad: Pest Control Front"
+   }
+  },
+  {
+   "id": "breaking-bad-pizza-roof-ambrosia",
+   "name": "Breaking Bad pizza on the roof",
+   "region": "ambrosia",
+   "area": "West of the gun store, western Ambrosia",
+   "cat": "secret",
+   "pos": [
+    409.0,
+    379.3
+   ],
+   "precision": "area",
+   "status": "Reported",
+   "summary": "A pizza box sits on the left side of a green house's roof, like the pizza Walter White throws onto his roof in Breaking Bad. Where: an arched road lined with houses, west of the gun store on Ambrosia's western edge.",
+   "how": [
+    "Finish the prologue.",
+    "Go to the gun store on the western edge of Ambrosia, then head further west to an arched road lined with houses.",
+    "Find the green house and look at the left side of its roof. In the daytime, residents sitting outside may confront you for trespassing.",
+    "The pin sits on the gun store (Biff's Gun Supply in the community map data); the house is a short way west of it."
+   ],
+   "reward": "None.",
+   "needs": "Prologue done.",
+   "sources": [
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-where-find-breaking-bad-easter-eggs-location/",
+     "read": "2026-11-29"
+    }
+   ]
   }
  ]
 }

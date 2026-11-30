@@ -21,6 +21,178 @@
   },
   "entries": [
     {
+      "id": "lucia-topless-glitch",
+      "cat": "glitch",
+      "status": "Reported",
+      "title": "Lucia topless glitch: a long denim jacket, a bulletproof vest and an explosive leave Lucia topless; GTA BOOM says it still works after update 1.002.002, but some players say a top now comes back",
+      "publisher": "Game Rant + GTA BOOM",
+      "url": "https://gamerant.com/gta-6-lucia-topless-glitch/",
+      "date": "2026-11-24T00:00:00Z",
+      "version": "1.002.002",
+      "evidence": "Game Rant (24 Nov), Chapter 2 or later: in the Wardrobe put on a long denim jacket, set Wear Style 3/3 and Remove Tank Top 2/2, and save it as a trunk outfit. Change into another outfit, put on a bulletproof vest from the Item Wheel, then switch to the jacket outfit at your car. Back at the Wardrobe, change shoes and save. Break the vest with an explosive or gunfire. GTA BOOM (24 Nov) says it still works after 1.002.002.",
+      "note": "It does not stick: the game adds a top when Lucia changes clothes, so redo it each time. GTA BOOM gives no platform or test details, and some Game Rant readers say a top now comes back when the vest breaks. The patch notes list no clothing change.",
+      "lastChecked": "2026-11-29T23:59:00Z"
+    },
+    {
+      "id": "patch-1-002-002-graphics-claims",
+      "cat": "patch",
+      "status": "Reported",
+      "title": "Did update 1.002.002 make GTA 6 look worse on PS5? Players disagree, nothing has been measured, and some say a quick HDR and resolution reset brings the launch look back",
+      "publisher": "Dexerto + Notebookcheck",
+      "url": "https://dexerto.com/gta/gta-6-players-say-simple-ps5-settings-trick-fixes-graphics-downgrade-after-first-patch-3431987",
+      "date": "2026-11-29T00:00:00Z",
+      "platform": "PS5",
+      "version": "1.002.002",
+      "evidence": "Reddit posters, mostly on PS5 and PS5 Pro, say textures look blurrier, pop-in is worse and lighting is weaker since the patch (Notebookcheck, 28 Nov). The reset players share (Dexerto, 29 Nov): close the game, turn HDR off and set the PS5 to 1080p, restart the console, then turn HDR back on, go back to your usual resolution and start the game. One commenter found their TV had dropped its HDMI port to an older mode.",
+      "note": "Rockstar has not commented; the patch notes list no graphics change and nobody has published before-and-after measurements. Some say the reset did nothing. ElAnalistaDeBits revisited its launch spots and saw no change (se7en.ws, citing iXBT.games). It only touches display settings.",
+      "lastChecked": "2026-11-29T23:59:00Z"
+    },
+    {
+      "id": "tenebrae-lux",
+      "cat": "secret",
+      "status": "Reported",
+      "title": "Tenebrae Lux, a black-and-white puzzle game on the console at Jason's house, has 11 notes, a bunker phone code and a secret ending",
+      "publisher": "Game Rant",
+      "url": "https://gamerant.com/gta-6-tenebrae-lux-walkthrough/",
+      "date": "2026-11-20T00:00:00Z",
+      "platform": "PS5 + Xbox Series X|S",
+      "version": "1.002.002",
+      "evidence": "Game Rant: you play it on the JoyStation in Jason's house; the phone puzzle means spotting differences in the bunker room. Push Square (work in progress): it is the JoySystem, unlocked in the Chapter 1 mission Feng Shui, lost in Chapter 2, back in Chapter 3. 11 notes, 5 beach board puzzles, a bridge poem puzzle, a moon puzzle, lighthouse doors (take the door farthest from the man's). Two endings; the secret one needs all 11 notes, the dock door and a second run within 20 minutes.",
+      "note": "Push Square says some puzzles are randomised, so its bunker phone number may not match yours (Push Square: six digits built from room clues). Neither guide lists a reward or trophy. Eurogamer's walkthrough could not be read.",
+      "lastChecked": "2026-11-28T23:59:00Z"
+    },
+    {
+      "id": "permanent-stat-boosts",
+      "cat": "secret",
+      "status": "Reported",
+      "title": "Nine ways to permanently raise Health, Stamina or Focus in GTA 6, from the alien rescue to the Hell mission and the shooting ranges",
+      "publisher": "VICE",
+      "url": "https://www.vice.com/en/article/gta-6-permanent-stat-boosts/",
+      "date": "2026-11-27T00:00:00Z",
+      "platform": "PS5 + Xbox Series X|S",
+      "version": "1.002.002",
+      "evidence": "Focus: Shirley's rum (Key Lento, Chapter 1 only), Iguana Shooting Challenge (road works east of Port Gellhorn), Brainwashed (IAA Black Site), gold on every course at Griffin and Rodgers Ranch ranges. Health: Circles of Hell (red-lit garage, North Port Gellhorn, at night). Stamina: The Final Flush, Mushroom Obstacle Course (Lake Tallaloko), Kyle's Mutated Strawberry. Health, Stamina and Focus: the alien abduction rescue.",
+      "note": "VICE says the Hell garage opens 10 PM-4 AM; VGC says midnight-4 AM. VICE is unsure whether The Final Flush boost can be redone after you leave the plant. Alien, Hell and Brainwashing already have map cards.",
+      "lastChecked": "2026-11-28T23:59:00Z"
+    },
+    {
+      "id": "weather-cache-fix",
+      "cat": "glitch",
+      "status": "Reported",
+      "title": "Stuck weather after update 1.002.002: PS5 players clear the system cache from Safe Mode and say storms come back; results are mixed",
+      "publisher": "VICE + PlayStation LifeStyle",
+      "url": "https://www.vice.com/en/article/how-to-fix-gta-6s-weather-glitch-without-waiting-for-another-rockstar-update/",
+      "date": "2026-11-28T00:00:00Z",
+      "platform": "PS5",
+      "version": "1.002.002",
+      "evidence": "Shut the PS5 down fully (not Rest Mode). Hold the power button until the second beep to start Safe Mode and connect the controller with a USB cable. Pick Clear Cache and Rebuild Database, then Clear System Software Cache, and restart. Choose it by name, not number: it is option 6 on current PS5 software, and option 7, Reset PS5, deletes everything (Sony's Safe Mode page). PlayStation LifeStyle says saves stay. Found by X user @mauricioce85796.",
+      "note": "Rockstar has not confirmed it. Mixed: several X posters say a storm came at once; GAMINGbible's writer felt a change but was unsure it was the same bug; Handheld Guru says it may not work at once. Weather may need some play time. No tested Xbox fix.",
+      "lastChecked": "2026-11-28T23:59:00Z"
+    },
+    {
+      "id": "advanced-tracker-bypass",
+      "cat": "glitch",
+      "status": "Reported",
+      "title": "Advanced tracker bypass: let Jason drive the stolen exotic car while Lucia leads in her own car, and the tracker never alerts police",
+      "publisher": "VICE",
+      "url": "https://www.vice.com/en/article/gta-6-advanced-tracker-removal-glitch/",
+      "date": "2026-11-26T00:00:00Z",
+      "platform": "PS5 + Xbox Series X|S",
+      "evidence": "Use Key Cloner on an exotic car from Randy's Wish List. Put Jason and Lucia in it without moving; hold D-pad Right and pick Wait In for Jason. Lucia gets out and into her own car (a Scooter Bros call-in works). Hold D-pad Right again and pick Follow Me for Jason. Drive to Randy's, then take the stolen car in. VICE got no police alert, no damage and a $30k perfect bonus.",
+      "note": "VICE names no game version or console and does not say if Rockstar knows. It says you can do this before unlocking Advanced Tracker Removal. May be patched. Not tested by the desk.",
+      "lastChecked": "2026-11-28T23:59:00Z"
+    },
+    {
+      "id": "xbox-60fps-quick-resume",
+      "cat": "glitch",
+      "status": "Reported",
+      "title": "Xbox Series X|S Quick Resume glitch lifts the 30 fps cap, but the game runs sped up and Digital Foundry measured about 36 fps, not 60",
+      "publisher": "Pure Xbox (quoting Digital Foundry)",
+      "url": "https://www.purexbox.com/news/2026/11/gta-6-glitch-unlocks-the-fps-on-xbox-series-xs-but-with-multiple-drawbacks",
+      "date": "2026-11-22T00:00:00Z",
+      "platform": "Xbox Series X|S",
+      "evidence": "Found by Reddit user Meowwie64. Set the Xbox to 60Hz, start GTA 6, switch to 120Hz when the six stars show on the loading screen, launch another game without quitting GTA 6, then return through Quick Resume. Gameplay and timers speed up, audio does not. Digital Foundry: about 36 fps average over an hour on Series X, drops under 30, Series S worse.",
+      "note": "Needs a 120Hz display. Risks named: crashes, bugs, overheating. Whether it still works after 1.002.002 is not in the sources we read; a GamesRadar+ headline (23 Nov) says it looked safe for now (page body could not be read). PS5 not affected. Not tested by the desk.",
+      "lastChecked": "2026-11-28T23:59:00Z"
+    },
+    {
+      "id": "ps5-crash-ce-108255-1",
+      "cat": "glitch",
+      "status": "Reported",
+      "title": "PS5 crash with error CE-108255-1 is still reported after update 1.002.002; no fix is confirmed, and a few players got PS Store refunds",
+      "publisher": "Gizmodo + Notebookcheck",
+      "url": "https://gizmodo.com/gta-vi-crashing-ps5-2000845327",
+      "date": "2026-11-25T00:00:00Z",
+      "platform": "PS5",
+      "version": "1.002.002",
+      "evidence": "Gizmodo (25 Nov): some PS5 owners still get CE-108255-1 at startup or mid-game after Rockstar's crash fix. Notebookcheck (24 Nov): reinstalling, rebuilding the database and changing display settings did not help one player. Notebookcheck (29 Nov): a Reddit player shared a Sony India support reply saying the error is under investigation; after troubleshooting failed, the PS Store refunded the game as faulty.",
+      "note": "No public word from Rockstar or Sony; the Sony reply is one player's support ticket, and PS Store refunds are rare exceptions. Notebookcheck says Xbox refunds are easier to get. Sony's error text is generic. Gizmodo's overheating idea is a guess.",
+      "lastChecked": "2026-11-29T23:59:00Z"
+    },
+    {
+      "id": "cheat-codes-18-of-61",
+      "cat": "cheat",
+      "status": "Reported",
+      "title": "Cheats: 18 of 61 have a published D-pad input, including $250,000 and Cycle Weather; the other 43 are still TBA",
+      "publisher": "Red Bull + Shane the Gamer",
+      "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
+      "date": "2026-11-21T00:00:00Z",
+      "platform": "PS5 + Xbox Series X|S",
+      "evidence": "Open the phone (D-pad Up), hold L1 and press R1 (LB, RB on Xbox), then enter the code. $250,000: Up, Right, Down, Left, Up, Left, Down, Right. Cycle Weather: Down, Right, Up, Down, Right, Up, Right. Both unlock when the story ends, as do Unlimited Focus and Attack Force. Any cheat stops saving and switches off trophies/achievements for the session. Both outlets list the same 18.",
+      "note": "Neither says how the codes were checked. Everything Edinburgh (20 Nov) called only the $250,000 code confirmed and gave another unlock for it (earn $250,000 from fenced goods). Not tested by the desk.",
+      "lastChecked": "2026-11-28T23:59:00Z"
+    },
+    {
+      "id": "stash-bag-dupe",
+      "cat": "glitch",
+      "status": "Tested",
+      "title": "Stash bag duplication: drop and re-grab a bag while crouched to stack its value",
+      "publisher": "Game Rant + ComicBook.com, tested by our desk",
+      "url": "https://gamerant.com/gta-6-unlimited-money-glitch-stash-bag-duplication-grand-theft-auto-6/",
+      "date": "2026-11-27T17:31:00Z",
+      "platform": "PS5",
+      "version": "1.002.002",
+      "glitch": {
+        "reproducesOnLatest": true
+      },
+      "tested": {
+        "on": "2026-11-27",
+        "version": "1.002.002",
+        "platform": "PS5"
+      },
+      "evidence": "Crouch while holding the stash bag. Open the weapon wheel (L1/LB), press R1/RB for Items and hold Circle/B on the bag to drop it. Without touching the left stick, turn the camera with the right stick until the pick-up prompt shows, then pick it up. Each pick-up adds the bag's value again, about 12 times a bag (ComicBook.com reports a $130,000 cap; VICE got $277,200 in one bag). Then sell it to Tyrone and start a new bag. Steps from Game Rant and ComicBook.com, 27 Nov.",
+      "note": "Desk check 27 Nov: it works for us on PS5, update 1.002.002. Single player. VICE (28 Nov): the BuckMe app stops at $2 million and shows the rest as pending until you spend. Rockstar is expected to patch it; we re-test after every update.",
+      "lastChecked": "2026-11-28T23:59:00Z"
+    },
+    {
+      "id": "raul-plan-softlock",
+      "cat": "glitch",
+      "status": "Reported",
+      "title": "Raul never calls in \"Raul's Plan\" (about 72% through the story): the softlock and the workaround players report",
+      "publisher": "Game Rant",
+      "url": "https://gamerant.com/gta-6-raul-plan-glitch-not-calling-lucia-fix-how-ps5-xbox/",
+      "date": "2026-11-26T16:14:00Z",
+      "platform": "PS5 + Xbox Series X|S",
+      "version": "1.002.002",
+      "evidence": "Lucia is told to wait for Raul's call and it never comes, so the main story stops; the 23 Nov update did not fix it. Workaround Game Rant reports: finish all of Yasmani's jobs, including the optional paid tips; clear Lucia's phone notifications; split Lucia and Jason and save as Lucia in the Vice City hotel room; hard-reset the console (hold power 10-30 s); leave the room as Lucia. Valentina should call with a new mission; after it and paying the lawyer $75,000, Raul calls.",
+      "note": "Not tested by the desk. Game Rant says some cases are a missed requirement, not a bug, and a reader says the workaround failed for them. Keep several manual saves.",
+      "lastChecked": "2026-11-27T23:59:00Z"
+    },
+    {
+      "id": "missing-persons-softlock",
+      "cat": "glitch",
+      "status": "Reported",
+      "title": "Missing Persons can leave you stuck as Lucia from Chapter 3 on, which stops the story",
+      "publisher": "GAMINGbible",
+      "url": "https://www.gamingbible.com/news/gta-6-missing-persons-softlock-glitch-838670-20261123",
+      "date": "2026-11-23T15:20:00Z",
+      "platform": "PS5 + Xbox Series X|S",
+      "version": "1.002.002",
+      "evidence": "From Chapter 3, while you can only play as Jason, the Kelly County Missing Persons mission switches you to Lucia and you can't switch back, so the story can't go on. No workaround yet; players still reported it after update 1.002.002. Advice: skip Missing Persons whenever you can't switch freely, and rotate 3-5 manual saves (a new one every hour); autosave only runs after big story missions.",
+      "note": "Not tested by the desk.",
+      "lastChecked": "2026-11-27T23:59:00Z"
+    },
+    {
       "id": "patch-1-002-002",
       "cat": "patch",
       "status": "Reported",
@@ -82,6 +254,406 @@
       "title": "GTA 6 Hyde Island Saw mission: Complete guide with screen shots",
       "checked": "2026-11-26",
       "why": "Repeat: the Hyde Island hunt is already in the ledger as Reported by GameSpot, Rock Paper Shotgun and GAMINGbible; guides disagree on the cash prize."
+    },
+    {
+      "title": "GTA 6 Stash Bag Money Glitch—Duplication Trick To Make Millions",
+      "checked": "2026-11-27",
+      "why": "Repeat: the stash bag duplication is on the board as a desk Tested card (steps from Game Rant and ComicBook.com)."
+    },
+    {
+      "title": "Major GTA 6 Glitch Is Locking Players Out Of Finishing The Story",
+      "checked": "2026-11-27",
+      "why": "Repeat: the Raul's Plan softlock is on the board as a desk card with Game Rant's workaround."
+    },
+    {
+      "title": "GTA 6 players urged to avoid major glitch which softlocks your save",
+      "checked": "2026-11-27",
+      "why": "Repeat: the Missing Persons softlock is on the board as a desk card (GAMINGbible)."
+    },
+    {
+      "title": "AI-Powered GTA 6 PC Ports Now Have Multiplayer as Modders Unlock 30 and 60 FPS",
+      "checked": "2026-11-27",
+      "why": "Not a secret a player can use: unofficial ports and hacked consoles; Rockstar has released GTA VI on PS5 and Xbox Series X|S only."
+    },
+    {
+      "title": "GTA 6 Frame Rate Unlock Arrives on Jailbroken PS5 Consoles",
+      "checked": "2026-11-27",
+      "why": "Needs a jailbroken PS5; not a secret or a patch for a normal console."
+    },
+    {
+      "title": "Modders have released an unofficial patch for running GTA 6 at up to 60 frames per second on a hacked PS5 Pro.",
+      "checked": "2026-11-27",
+      "why": "Not a Rockstar patch: a mod for hacked consoles, filed under patches by mistake."
+    },
+    {
+      "title": "GTA 6 New Zealand trick for Xbox, PS5: How to play hours early",
+      "checked": "2026-11-27",
+      "why": "Out of date: the New Zealand trick only mattered before launch on 19 Nov."
+    },
+    {
+      "title": "\"That’s Why You Lost To Speed\"- Agent00 Fires Back at Kai Cenat After GTA 6 Cheat Codes Controversy",
+      "checked": "2026-11-27",
+      "why": "Streamer drama, not a cheat code."
+    },
+    {
+      "title": "This New GTA 6 Infinite Money Glitch is Easily the Best One Yet",
+      "why": "Repeat: this is the Game Rant article behind the Tested card stash-bag-dupe.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Ultra-Fast GTA 6 Stash Bag Money Glitch Lets Users Make $1.5 Million in 5 Minutes",
+      "why": "Repeat: same stash bag duplication; ComicBook.com is already named in stash-bag-dupe.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "New GTA 6 Money Glitch Lets You Duplicate Millions in Minutes",
+      "why": "Repeat: same stash bag duplication; VICE's higher one-bag figure goes in the stash-bag-dupe note.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "One GTA 6 Stash Bag Glitch Run Paid Out $122,400",
+      "why": "Repeat: the stash bag duplication is on the board as the Tested card stash-bag-dupe. One sale result from a fan site.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Infinite Money Glitch: How to Farm Cocaine Cash in Vice-Dale County",
+      "why": "Repeat: this is the Hamlet teddy-bear warehouse, already a map spot (hamlet-teddy-bear-warehouse).",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Patch Notes: Weather Fixed, Money Glitch Still Alive",
+      "why": "Aggregator roundup of the patch card and the warehouse map spot.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6's unlimited money glitch is solving everyone’s shopping problems, and it’s so easy to do",
+      "why": "Lifestyle headline with no checkable steps; the money glitches are already on the board.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How To Perform the Infinite Money Glitch in GTA 6",
+      "why": "Headline only (the page could not be read): a launch-week money glitch headline, most likely the Hamlet warehouse already on the map (hamlet-teddy-bear-warehouse).",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How To Do The GTA 6 Infinity Money Glitch (If You Must)",
+      "why": "Headline only (the page could not be read): a launch-week money glitch headline, most likely the Hamlet warehouse already on the map (hamlet-teddy-bear-warehouse).",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Does GTA 6’s Infinite Money Glitch Still Work After Today’s Patch? Here’s What We Know",
+      "why": "Headline only (the page could not be read): a launch-week money glitch headline, most likely the Hamlet warehouse already on the map (hamlet-teddy-bear-warehouse).",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How To Fix Weather Bug In GTA 6—Rain, Storms & More",
+      "why": "Repeat: the cache-clear weather fix is on the board as the desk card weather-cache-fix.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How to unlock GTA 6 hurricanes and fix the weather bug on PS5",
+      "why": "Repeat: the cache-clear weather fix is on the board as the desk card weather-cache-fix. Hurricanes are the map spot freddie-doomsday-compound.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How To Fix The GTA VI Weather Bug And Make It Rain",
+      "why": "Repeat: the cache-clear weather fix is on the board as the desk card weather-cache-fix.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Weather Glitch on PS5? Here is the Quick Fix!",
+      "why": "Repeat: the cache-clear weather fix is on the board as the desk card weather-cache-fix.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Players have found a simple way to fix a weather bug in GTA 6 on the PlayStation 5 console.",
+      "why": "Repeat: the cache-clear weather fix is on the board as the desk card weather-cache-fix.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Weather Still Not Varied Even After the Patch? PS5 Players Are Sharing a Method That May Help Rain and Thunderstorms Kick In",
+      "why": "Repeat: the cache-clear weather fix is on the board as the desk card weather-cache-fix.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 players fix the weather system themselves after Rockstar's latest patch left them hanging: \"It's super easy and takes like two minutes\"",
+      "why": "Repeat: the cache-clear weather fix is on the board as the desk card weather-cache-fix.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Players Discover Simple PS5 Fix for the Game’s Missing Weather Effects",
+      "why": "Repeat: the cache-clear weather fix is on the board as the desk card weather-cache-fix.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How to Fix Stuck Weather in GTA 6",
+      "why": "Repeat: the cache-clear weather fix is on the board as the desk card weather-cache-fix.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Three reasons GTA 6 players aren’t seeing all the ‘dynamic weather’, and how to fix this",
+      "why": "Repeat: the cache-clear weather fix is on the board as the desk card weather-cache-fix. Headline only.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 PS5 and PS5 Pro players note downgraded graphics following first update",
+      "why": "Player claims from one Reddit thread, no side-by-side shots, Rockstar silent and the patch notes list no graphics change. Re-check if Rockstar or Digital Foundry comments.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 latest patch allegedly downgrades texture quality and lighting effects",
+      "why": "Player claims from one Reddit thread, no side-by-side shots, Rockstar silent and the patch notes list no graphics change. Re-check if Rockstar or Digital Foundry comments.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Update Fixes Seven Bugs but Raises Graphics Concerns",
+      "why": "Player claims from one Reddit thread, no side-by-side shots, Rockstar silent and the patch notes list no graphics change. Re-check if Rockstar or Digital Foundry comments.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Players Report Reduced Graphics After First Update",
+      "why": "Player claims from one Reddit thread, no side-by-side shots, Rockstar silent and the patch notes list no graphics change. Re-check if Rockstar or Digital Foundry comments.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Did GTA 6 get a graphics downgrade? PS5 players say update 01.002.002 looks worse; Rockstar hasn't confirmed",
+      "why": "Player claims from one Reddit thread, no side-by-side shots, Rockstar silent and the patch notes list no graphics change. Re-check if Rockstar or Digital Foundry comments.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Did GTA 6 get downgraded from the trailers? Digital Foundry says no, but the patch question is open",
+      "why": "Player claims from one Reddit thread, no side-by-side shots, Rockstar silent and the patch notes list no graphics change. Re-check if Rockstar or Digital Foundry comments. Digital Foundry's 'no downgrade' compares the game with the trailers, not the patch.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Why would a patch make GTA 6 look worse? The 30fps squeeze behind the PS5 downgrade claims",
+      "why": "Player claims from one Reddit thread, no side-by-side shots, Rockstar silent and the patch notes list no graphics change. Re-check if Rockstar or Digital Foundry comments.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 unofficial 60 FPS patch on Jailbroken PS5 - Here's what you need to know",
+      "why": "Needs a jailbroken PS5; not a patch or a secret for a normal console.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 60fps glitch isn't all it's cracked up to be, tech analysis shows",
+      "why": "Repeat: the Xbox Quick Resume frame-rate glitch is on the board as the desk card xbox-60fps-quick-resume.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Xbox FPS glitch: what the tests actually found",
+      "why": "Repeat: the Xbox Quick Resume frame-rate glitch is on the board as the desk card xbox-60fps-quick-resume.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Raylo's Black Friday Deals Mean You Can Get A PS5 With GTA 6 & Other Consoles Right Away at Under £20 a Month",
+      "why": "Shopping deal, not news a player can use in the game.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Softlock Bug Keeps You From Finishing the Main Story",
+      "why": "Repeat: the Raul's Plan softlock is on the board as the desk card raul-plan-softlock (Player One's copy of this story, which we read, is that bug).",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 players say the first patch still leaves Jason benched",
+      "why": "Repeat: Jason stuck after Missing Persons is on the board as the desk card missing-persons-softlock. Headline only.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6's First Patch Fixes Story-Blocking Phone Calls, but Players Say One Problem Is Still There",
+      "why": "Repeat: update 1.002.002 is on the board as the patch card patch-1-002-002. Headline only.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Update 1.002.002: Every Fix, 39 Million Players & the PC Leak Truth",
+      "why": "Repeat: update 1.002.002 is on the board as the patch card patch-1-002-002. Video.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Update 01.002.002 Patch Notes: Fixes & What's Still Broken",
+      "why": "Repeat: update 1.002.002 is on the board as the patch card patch-1-002-002.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 update brings in fixes for autosave, crashing, and more",
+      "why": "Repeat: update 1.002.002 is on the board as the patch card patch-1-002-002.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 update patch size revealed: 603 MB on PS5, 1.60 GB on Xbox",
+      "why": "Repeat: update 1.002.002 is on the board as the patch card patch-1-002-002. Sizes go in patches.json, sourced to VICE (dataminer Tex2); Geo News names no source.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Patch Notes and Updates Tracker",
+      "why": "Repeat: update 1.002.002 is on the board as the patch card patch-1-002-002.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 updates: every patch, what changed, what's next",
+      "why": "Repeat: update 1.002.002 is on the board as the patch card patch-1-002-002.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6’s Worst Feature Needs to Be Patched ASAP",
+      "why": "Opinion headline; Polygon cannot be fetched, so nothing checkable.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Bugs Tracker: All Bugs We’ve Spotted So Far",
+      "why": "Roundup of mostly pre-launch pop-ins and clipping; the one softlock it lists is already a card.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6: All Cheat Codes (and How To Unlock Them)",
+      "why": "Repeat: the cheat list is on the board as the desk card cheat-codes-18-of-61.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Cheat Codes and How to Unlock Them on PS5 and Xbox",
+      "why": "Repeat: the cheat list is on the board as the desk card cheat-codes-18-of-61.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 - Vehicle Spawn Cheat Codes Explained and Breakdown",
+      "why": "Repeat: the cheat list is on the board as the desk card cheat-codes-18-of-61.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 Cheat Codes List: Every Confirmed Code & Input (Updated)",
+      "why": "Repeat: the cheat list is on the board as the desk card cheat-codes-18-of-61.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How to Enter Cheat Codes in GTA 6—GTA 6 Cheat Code Guide",
+      "why": "Repeat: the cheat list is on the board as the desk card cheat-codes-18-of-61. Insider Gaming cannot be fetched; headline only.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "‘GTA VI’ Crashing on PS5 Means the PC Version Can’t Come Soon Enough",
+      "why": "Repeat: the PS5 CE-108255-1 crash is on the board as the desk card ps5-crash-ce-108255-1.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 update fails to fix PS5 crash CE-108255-1, as patch disappoints console owners",
+      "why": "Repeat: the PS5 CE-108255-1 crash is on the board as the desk card ps5-crash-ce-108255-1.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How To Get A Helicopter In GTA 6",
+      "why": "GameSpot cannot be read; the site already has ten helicopter and aircraft spots.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How To Open Bank Vaults In GTA 6",
+      "why": "Repeat of the large-bank-vaults card (PC Gamer).",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How to get the Snap Gun in GTA 6",
+      "why": "Repeat: the Snap Gun is covered on the yasmani-fence card (Chapter 3 reward).",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Where to find the Progen Purple Drank Emerus location in GTA 6",
+      "why": "Repeat of the purple-drank-emerus card.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Where To Find Principe Emilio's Lectro In GTA 6—Fastest Motorcycles Location & Stats",
+      "why": "Repeat of the emilios-lectro card.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Where To Find Bravado Devil's Rope Gauntlet In GTA 6—Fastest Cars Location & Stats",
+      "why": "Repeat of the devils-rope-gauntlet card.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6 has a staggering number of enterable buildings, player discovers",
+      "why": "A Reddit user's building count with no place to find in game; nothing checkable.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How To Play Tennis And All Court Locations In GTA 6",
+      "why": "GameSpot cannot be read and no readable outlet lists tennis court locations.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "All GTA 6 Book Swap Locations",
+      "why": "GameSpot cannot be read; Push Square's work-in-progress guide gives one spot, now the killer-prom-book-swap card.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How to Unlock Hurricanes in GTA 6 (And Score a Pretty Sweet Car in the Process)",
+      "why": "Repeat of the freddie-doomsday-compound card.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "How to unlock hurricanes in GTA 6",
+      "why": "Repeat of the freddie-doomsday-compound card.",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "GTA 6: NEW $200K MONEY GLITCH IN JUST 1 MINUTE! (NOT THE OLD METHOD)",
+      "why": "YouTube clickbait with no written steps; nothing checkable.",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "GTA 6 Infinite Stash Bag Money Glitch – How to Make Millions in Minutes",
+      "why": "Repeat: the stash bag duplication is on the board as the Tested desk card stash-bag-dupe.",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "GTA 6 money glitch earns you $1M in 5 minutes, but it's so easy it'll probably be fixed soon",
+      "why": "Repeat: same stash bag duplication as the Tested desk card stash-bag-dupe.",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "Can Jason and Lucia cheat on each other in GTA 6?",
+      "why": "Not a cheat code: a story question about the couple.",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "Some PS5 players are noticing worse visuals in GTA 6 after the latest patch",
+      "why": "Repeat: the graphics claims are on the board as the desk card patch-1-002-002-graphics-claims.",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "Players suspect Rockstar Games of secretly downgrading GTA 6 graphics after the release of the first patch.",
+      "why": "Repeat: the graphics claims are on the board as the desk card patch-1-002-002-graphics-claims.",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "Comparison shots of GTA 6 with patch 01.002.002 show the difference in lighting between day and night scenes.",
+      "why": "Repeat: the graphics claims are on the board as the desk card patch-1-002-002-graphics-claims.",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "Did GTA 6 get a graphics downgrade? Players say update 01.002.002 looks worse; Rockstar hasn't confirmed",
+      "why": "Repeat: the graphics claims are on the board as the desk card patch-1-002-002-graphics-claims.",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "PS Store issues rare GTA 6 PS5 refunds, as crashes persist after first update",
+      "why": "Repeat: the refunds are folded into the desk card ps5-crash-ce-108255-1 (29 Nov).",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "GTA 6 crashing on PS5 or Xbox? Check the error code before changing settings",
+      "why": "Generic crash advice; the PS5 crash is on the board as the desk card ps5-crash-ce-108255-1.",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "How to Fix GTA 6’s Weather Glitch Without Waiting for Another Rockstar Update",
+      "why": "Repeat: this is the VICE article behind the weather-cache-fix desk card.",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "How to Do the Advanced Tracker Removal Glitch in GTA 6",
+      "why": "Repeat: this is the VICE article behind the advanced-tracker-bypass desk card.",
+      "checked": "2026-11-29"
     }
   ]
 }
