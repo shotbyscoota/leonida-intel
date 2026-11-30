@@ -2,6 +2,16 @@
   "_help": "The patch log on the site, newest first. status: Official only when the source link is Rockstar's own page; Reported when an outlet quotes it. Add a row for every title update.",
   "patches": [
     {
+      "version": "1.003.000",
+      "date": "2026-11-30",
+      "platforms": "PS5 + Xbox Series X|S",
+      "size": "1.178 GB on PS5; 2.34 GB on Xbox Series X|S (Push Square, Game Rant)",
+      "summary": "Second update, over 100 fixes in 10 sections: many crashes and progress blockers, Xbox frame rate after Quick Resume, stuck first-person view, stuck weather, the Chapter 3 character switch, BuckMe interest and stunt jumps.",
+      "status": "Reported",
+      "source": "Push Square + Game Rant, quoting Rockstar Support",
+      "url": "https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here"
+    },
+    {
       "version": "1.002.002",
       "date": "2026-11-23",
       "platforms": "PS5 + Xbox Series X|S",

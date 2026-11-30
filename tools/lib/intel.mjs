@@ -244,6 +244,7 @@ export function applyDesk(ledger, entries = [], now, warn = () => {}) {
     if (e.cheat) item.cheat = { input: clean(e.cheat.input || '', 160), unlock: clean(e.cheat.unlock || '', 200), affectsSaves: e.cheat.affectsSaves ?? null, affectsAchievements: e.cheat.affectsAchievements ?? null };
     if (e.glitch) item.glitch = { reproducesOnLatest: e.glitch.reproducesOnLatest ?? null };
     if (e.tested) item.tested = { on: clean(e.tested.on || '', 30), version: clean(e.tested.version || '', 20), platform: clean(e.tested.platform || '', 60) };
+    if (e.status === 'Patched' && e.patchedIn) item.patchedIn = clean(e.patchedIn, 20);   // the update that fixed it, shown on the red stamp
     ledger.items[id] = item;
   }
 }
@@ -267,7 +268,9 @@ export function select(ledger, { perCat = 8, leadsPerCat = 3, maxAgeDays = 30, n
   for (const cat of CATS) {
     const pool = Object.values(ledger.items || {}).filter((v) => v.cat === cat && (v.desk || new Date(t(v)) >= cut))
       .sort((a, b) => (b.desk ? 1 : 0) - (a.desk ? 1 : 0) || RANK[a.status] - RANK[b.status] || t(b).localeCompare(t(a)));
-    out.push(...pool.filter((v) => v.status !== 'Unverified').slice(0, perCat), ...pool.filter((v) => v.status === 'Unverified').slice(0, leadsPerCat));
+    const checked = pool.filter((v) => v.status !== 'Unverified');
+    const keep = Math.max(perCat, checked.filter((v) => v.desk).length);   // desk cards are hand-checked: the cap only trims scanner cards
+    out.push(...checked.slice(0, keep), ...pool.filter((v) => v.status === 'Unverified').slice(0, leadsPerCat));
   }
   return out.map(({ tkey, ...v }) => v);
 }

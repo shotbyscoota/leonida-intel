@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leonida Intel · GTA VI patches, cheats, glitches and secrets</title>
-<meta name="description" content="Unofficial GTA VI desk: Rockstar updates, patch notes, cheats, glitches and secrets, each labelled with its source. Rescanned every 30 minutes.">
+<meta name="description" content="Unofficial GTA VI desk: Rockstar updates, patch notes, cheats, glitches and secrets, each labelled with its source. Rescanned every 4 hours.">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="gaming">
 <meta name="theme-color" content="#0b0a0c">
@@ -28,7 +28,7 @@
 :root{
   --ink:#0b0a0c; --ink-2:#151318; --line:#2a2630;
   --bone:#fff3e4; --mute:#b7aeb9;
-  --pink:#ff2e7e; --orange:#ff8a1f; --yellow:#ffd23f; --teal:#19e3d0;
+  --pink:#ff2e7e; --orange:#ff8a1f; --yellow:#ffd23f; --teal:#19e3d0; --red:#ff3b30;
   --sunset:linear-gradient(100deg,#ff2e7e 0%,#ff5a4e 45%,#ff8a1f 100%);
   --side:max(20px,4.5vw); --max:1500px;
   --ease:cubic-bezier(.2,.75,.2,1);
@@ -431,7 +431,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
 
 /* ---------- post-launch (v5): intel board, patch log, labels ---------- */
 .lab.Tested{background:#4dff88;border-color:#4dff88;color:var(--ink)}
-.lab.Patched{background:none;border-color:var(--mute);color:var(--mute);text-decoration:line-through}
+.lab.Patched{background:#d91c1c;border-color:#d91c1c;color:#fff}
 .lab.Unverified{background:none;border:2px dashed var(--yellow);color:var(--yellow)}
 #wire .lab.Unverified,#facts .lab.Unverified{color:var(--ink);border-color:var(--ink)}
 #intel{background:var(--ink-2)}
@@ -441,6 +441,12 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
 .card{border:2px solid var(--line);background:var(--ink);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s var(--ease)}
 .card:hover{border-color:var(--bone);transform:translateY(-2px)}
 .card.lead-u{border-style:dashed;background:none}
+/* Patched: red rubber stamp (Anton, double rule) slapped on at an angle, faint red hazard stripes on the card */
+.card.patched{border-color:rgba(255,59,48,.5);background:repeating-linear-gradient(-45deg,transparent 0 16px,rgba(255,59,48,.045) 16px 32px),var(--ink)}
+.card.patched:hover{border-color:var(--red)}
+.stamp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;padding:7px 11px 6px;margin:2px 0 4px 2px;border:4px double var(--red);color:var(--red);font:400 24px/.9 var(--poster);letter-spacing:.07em;text-transform:uppercase;transform:rotate(-6deg);transform-origin:left center;animation:stamp .45s cubic-bezier(.2,1.4,.4,1) both}
+.stamp small{font:700 9px/1 var(--body);letter-spacing:.16em}
+@keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(1.7)}to{opacity:1;transform:rotate(-6deg) scale(1)}}
 .card .ctop{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .card h3{margin:0;font:700 19px/1.25 var(--body)}
 .card h3 a{text-decoration:none}
@@ -584,7 +590,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
       </div>
     </div>
     <div class="clock in" id="clock" style="--d:.9s">
-      <p class="where">The desk · <b id="desk-scan">rescans every 30 minutes</b></p>
+      <p class="where">The desk · <b id="desk-scan">rescans every 4 hours</b></p>
       <div class="cd" aria-label="Findings on the intel board by label">
         <div><b id="n-official">00</b><small>Official</small></div>
         <div><b id="n-tested">00</b><small>Tested</small></div>
@@ -606,7 +612,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="tear teal">Scanner · every 30 min</span>
+        <span class="tear teal">Scanner · every 4 hours</span>
         <h2 class="poster" id="intel-h">The intel <span class="neon">board</span></h2>
       </div>
       <p class="lede">Rockstar's own word first, then what named outlets report, then street leads nobody has checked. Every card says who said it, when we first saw it and when we last checked.</p>
@@ -615,7 +621,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
       <span><span class="lab Official">Official</span> Rockstar's own page</span>
       <span><span class="lab Tested">Tested</span> we reproduced it</span>
       <span><span class="lab Reported">Reported</span> a named outlet said it</span>
-      <span><span class="lab Patched">Patched</span> fixed or outdated</span>
+      <span><span class="lab Patched">Patched</span> fixed by an update, or outdated</span>
       <span><span class="lab Unverified">Unverified</span> a lead, treat as rumour</span>
     </div>
     <div class="tabs" role="tablist" aria-label="Intel categories" id="intel-tabs">
@@ -658,7 +664,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
         <span class="tear teal">Channel 06 · on air</span>
         <h2 class="poster" id="tv-h">SX <span class="neon">TV</span></h2>
       </div>
-      <p class="lede">SX Exclusive's GTA VI Shorts next to every official drop from Rockstar. Only GTA VI uploads show here, picked up by the 30-minute scan.</p>
+      <p class="lede">SX Exclusive's GTA VI Shorts next to every official drop from Rockstar. Only GTA VI uploads show here, picked up by the scan every 4 hours.</p>
     </div>
     <div class="tv-grid">
       <div>
@@ -729,7 +735,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
   <div class="wrap">
     <div class="mast">
       <h2 class="poster" id="wire-h">The Wire<span class="script">daily</span></h2>
-      <div class="meta"><div>Leonida Intel · post-launch edition</div><div class="fresh"><i aria-hidden="true"></i><span id="fresh">Updates itself every 30 minutes</span></div></div>
+      <div class="meta"><div>Leonida Intel · post-launch edition</div><div class="fresh"><i aria-hidden="true"></i><span id="fresh">Scans every 4 hours</span></div></div>
     </div>
     <div class="paper">
       <article class="lead" id="lead">
@@ -836,7 +842,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
   <div class="wrap">
     <span class="script neon" aria-hidden="true">see you in</span>
     <h2 class="poster fill-sunset" id="close-h">Leonida</h2>
-    <p>Check back after every update. The scanner reads Rockstar and the outlets every 30 minutes, and this page republishes when it finds something new.</p>
+    <p>Check back after every update. The scanner reads Rockstar and the outlets every 4 hours. New Rockstar posts go up at once; outlet finds go up in a weekly roundup, and desk checks go up when we test something.</p>
     <button class="btn hot" type="button" data-play="launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Play the launch trailer</button>
   </div>
 </section>

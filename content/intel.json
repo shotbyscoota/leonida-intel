@@ -21,6 +21,20 @@
   },
   "entries": [
     {
+      "id": "patch-1-003-000",
+      "cat": "patch",
+      "status": "Reported",
+      "title": "Update 1.003.000: over 100 fixes, from Xbox frame rate and stuck first-person view to weather and the Chapter 3 character switch",
+      "publisher": "Push Square + Game Rant (quoting Rockstar Support)",
+      "url": "https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here",
+      "date": "2026-11-30T00:00:00Z",
+      "platform": "PS5 + Xbox Series X|S",
+      "version": "1.003.000",
+      "evidence": "Rockstar's notes as quoted: many crashes; many progress blockers in every chapter; wrong frame rate on Xbox Series X|S after resuming; stuck first-person view after using the phone; weather stuck or changing too fast; no character switch in Chapter 3; BuckMe interest blocked; stunt jumps not counting; Ultimate Edition items missing in stores. 1.178 GB on PS5 (rolled out in waves), 2.34 GB on Xbox.",
+      "note": "Catering Truck: rebooting the game now clears the copy that blocked it. The stash bag duplication glitch is not named; the one stash bag fix is about dye packs. Same list on Game Rant (30 Nov). The desk could not open Rockstar's own page, so this stays Reported.",
+      "lastChecked": "2026-11-30T15:40:00Z"
+    },
+    {
       "id": "lucia-topless-glitch",
       "cat": "glitch",
       "status": "Reported",
@@ -78,7 +92,7 @@
     {
       "id": "weather-cache-fix",
       "cat": "glitch",
-      "status": "Reported",
+      "status": "Patched",
       "title": "Stuck weather after update 1.002.002: PS5 players clear the system cache from Safe Mode and say storms come back; results are mixed",
       "publisher": "VICE + PlayStation LifeStyle",
       "url": "https://www.vice.com/en/article/how-to-fix-gta-6s-weather-glitch-without-waiting-for-another-rockstar-update/",
@@ -86,8 +100,9 @@
       "platform": "PS5",
       "version": "1.002.002",
       "evidence": "Shut the PS5 down fully (not Rest Mode). Hold the power button until the second beep to start Safe Mode and connect the controller with a USB cable. Pick Clear Cache and Rebuild Database, then Clear System Software Cache, and restart. Choose it by name, not number: it is option 6 on current PS5 software, and option 7, Reset PS5, deletes everything (Sony's Safe Mode page). PlayStation LifeStyle says saves stay. Found by X user @mauricioce85796.",
-      "note": "Rockstar has not confirmed it. Mixed: several X posters say a storm came at once; GAMINGbible's writer felt a change but was unsure it was the same bug; Handheld Guru says it may not work at once. Weather may need some play time. No tested Xbox fix.",
-      "lastChecked": "2026-11-28T23:59:00Z"
+      "note": "1.003.000 (30 Nov) fixed \"multiple weather-related issues which resulted in weather progression being stuck or transitioning very rapidly\". Update first. The cache steps above are what players tried before; Rockstar never backed them. Not re-tested by the desk.",
+      "lastChecked": "2026-11-30T15:40:00Z",
+      "patchedIn": "1.003.000"
     },
     {
       "id": "advanced-tracker-bypass",
@@ -105,15 +120,16 @@
     {
       "id": "xbox-60fps-quick-resume",
       "cat": "glitch",
-      "status": "Reported",
+      "status": "Patched",
       "title": "Xbox Series X|S Quick Resume glitch lifts the 30 fps cap, but the game runs sped up and Digital Foundry measured about 36 fps, not 60",
       "publisher": "Pure Xbox (quoting Digital Foundry)",
       "url": "https://www.purexbox.com/news/2026/11/gta-6-glitch-unlocks-the-fps-on-xbox-series-xs-but-with-multiple-drawbacks",
       "date": "2026-11-22T00:00:00Z",
       "platform": "Xbox Series X|S",
       "evidence": "Found by Reddit user Meowwie64. Set the Xbox to 60Hz, start GTA 6, switch to 120Hz when the six stars show on the loading screen, launch another game without quitting GTA 6, then return through Quick Resume. Gameplay and timers speed up, audio does not. Digital Foundry: about 36 fps average over an hour on Series X, drops under 30, Series S worse.",
-      "note": "Needs a 120Hz display. Risks named: crashes, bugs, overheating. Whether it still works after 1.002.002 is not in the sources we read; a GamesRadar+ headline (23 Nov) says it looked safe for now (page body could not be read). PS5 not affected. Not tested by the desk.",
-      "lastChecked": "2026-11-28T23:59:00Z"
+      "note": "Patched in 1.003.000 (30 Nov). Rockstar's notes: \"Fixed an issue that resulted in incorrect framerate on XBOX Series X and S consoles after resuming the game\" (via Push Square and Game Rant). Not re-tested by the desk.",
+      "lastChecked": "2026-11-30T15:40:00Z",
+      "patchedIn": "1.003.000"
     },
     {
       "id": "ps5-crash-ce-108255-1",
@@ -126,8 +142,8 @@
       "platform": "PS5",
       "version": "1.002.002",
       "evidence": "Gizmodo (25 Nov): some PS5 owners still get CE-108255-1 at startup or mid-game after Rockstar's crash fix. Notebookcheck (24 Nov): reinstalling, rebuilding the database and changing display settings did not help one player. Notebookcheck (29 Nov): a Reddit player shared a Sony India support reply saying the error is under investigation; after troubleshooting failed, the PS Store refunded the game as faulty.",
-      "note": "No public word from Rockstar or Sony; the Sony reply is one player's support ticket, and PS Store refunds are rare exceptions. Notebookcheck says Xbox refunds are easier to get. Sony's error text is generic. Gizmodo's overheating idea is a guess.",
-      "lastChecked": "2026-11-29T23:59:00Z"
+      "note": "1.003.000 (30 Nov) fixes \"a significant number of issues that were causing the game to crash\" but does not name CE-108255-1. No word from Rockstar or Sony on this code; the Sony reply is one support ticket, and PS Store refunds are rare. Gizmodo's overheating idea is a guess.",
+      "lastChecked": "2026-11-30T15:40:00Z"
     },
     {
       "id": "cheat-codes-18-of-61",
@@ -161,8 +177,8 @@
         "platform": "PS5"
       },
       "evidence": "Crouch while holding the stash bag. Open the weapon wheel (L1/LB), press R1/RB for Items and hold Circle/B on the bag to drop it. Without touching the left stick, turn the camera with the right stick until the pick-up prompt shows, then pick it up. Each pick-up adds the bag's value again, about 12 times a bag (ComicBook.com reports a $130,000 cap; VICE got $277,200 in one bag). Then sell it to Tyrone and start a new bag. Steps from Game Rant and ComicBook.com, 27 Nov.",
-      "note": "Desk check 27 Nov: it works for us on PS5, update 1.002.002. Single player. VICE (28 Nov): the BuckMe app stops at $2 million and shows the rest as pending until you spend. Rockstar is expected to patch it; we re-test after every update.",
-      "lastChecked": "2026-11-28T23:59:00Z"
+      "note": "Desk check 27 Nov: it works for us on PS5, 1.002.002. Single player. Not named in the 1.003.000 notes (its one stash bag fix is about dye packs). Not re-tested on 1.003.000 yet. VICE: BuckMe stops at $2 million and holds the rest until you spend.",
+      "lastChecked": "2026-11-30T15:40:00Z"
     },
     {
       "id": "raul-plan-softlock",
@@ -175,13 +191,13 @@
       "platform": "PS5 + Xbox Series X|S",
       "version": "1.002.002",
       "evidence": "Lucia is told to wait for Raul's call and it never comes, so the main story stops; the 23 Nov update did not fix it. Workaround Game Rant reports: finish all of Yasmani's jobs, including the optional paid tips; clear Lucia's phone notifications; split Lucia and Jason and save as Lucia in the Vice City hotel room; hard-reset the console (hold power 10-30 s); leave the room as Lucia. Valentina should call with a new mission; after it and paying the lawyer $75,000, Raul calls.",
-      "note": "Not tested by the desk. Game Rant says some cases are a missed requirement, not a bug, and a reader says the workaround failed for them. Keep several manual saves.",
-      "lastChecked": "2026-11-27T23:59:00Z"
+      "note": "Not named in the 1.003.000 notes, which fix \"a significant number of issues across all chapters that were blocking progress\"; we can't tell if this is one. Game Rant says some cases are a missed requirement. Keep several manual saves. Not tested by the desk.",
+      "lastChecked": "2026-11-30T15:40:00Z"
     },
     {
       "id": "missing-persons-softlock",
       "cat": "glitch",
-      "status": "Reported",
+      "status": "Patched",
       "title": "Missing Persons can leave you stuck as Lucia from Chapter 3 on, which stops the story",
       "publisher": "GAMINGbible",
       "url": "https://www.gamingbible.com/news/gta-6-missing-persons-softlock-glitch-838670-20261123",
@@ -189,8 +205,9 @@
       "platform": "PS5 + Xbox Series X|S",
       "version": "1.002.002",
       "evidence": "From Chapter 3, while you can only play as Jason, the Kelly County Missing Persons mission switches you to Lucia and you can't switch back, so the story can't go on. No workaround yet; players still reported it after update 1.002.002. Advice: skip Missing Persons whenever you can't switch freely, and rotate 3-5 manual saves (a new one every hour); autosave only runs after big story missions.",
-      "note": "Not tested by the desk.",
-      "lastChecked": "2026-11-27T23:59:00Z"
+      "note": "1.003.000 (30 Nov): \"Fixed an issue in Chapter 3 that resulted in the player being unable to switch characters\" after the mission Rockstar calls Missing Tourists. Restart the game fully after updating. Nobody has confirmed that stuck saves recover. Not re-tested by the desk.",
+      "lastChecked": "2026-11-30T15:40:00Z",
+      "patchedIn": "1.003.000"
     },
     {
       "id": "patch-1-002-002",
@@ -222,15 +239,17 @@
     {
       "id": "first-person-after-patch",
       "cat": "glitch",
-      "status": "Unverified",
-      "title": "Players say the first-person glitch still works after update 1.002.002",
-      "publisher": "Player posts, via Pure Xbox",
-      "url": "https://www.purexbox.com/news/2026/11/gta-6-update-now-live-on-xbox-series-xs-includes-seven-official-fixes",
+      "status": "Patched",
+      "title": "First-person glitch: update 1.003.000 fixes the player being stuck in first-person view after using the phone",
+      "publisher": "Push Square (quoting Rockstar Support)",
+      "url": "https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here",
       "date": "2026-11-23T11:00:00Z",
       "version": "1.002.002",
-      "evidence": "Pure Xbox passes on player impressions and says to take them with a pinch of salt.",
-      "note": "Lead only. Re-test on 1.002.002 before filming.",
-      "lastChecked": "2026-11-25T15:00:00Z"
+      "evidence": "Rockstar's 1.003.000 notes, as quoted by Push Square and Game Rant: \"Fixed an issue that resulted in the player being stuck in a first-person view after using the in-game phone.\" Players had used that stuck view to play in first person.",
+      "note": "We read this fix as the end of the first-person glitch. Pure Xbox had passed on player reports (23 Nov) that it still worked after 1.002.002. Not re-tested by the desk.",
+      "lastChecked": "2026-11-30T15:40:00Z",
+      "patchedIn": "1.003.000",
+      "platform": "PS5 + Xbox Series X|S"
     }
   ],
   "_help_rejected": "rejected: automatic findings a person checked and found wrong, or a repeat of a story already on the board. Each rule names a title (the headline as the scanner saw it), a url, or a whole publisher, plus why (one sentence). Matching items never show again. Desk entries above are never rejected.",
@@ -654,6 +673,21 @@
       "title": "How to Do the Advanced Tracker Removal Glitch in GTA 6",
       "why": "Repeat: this is the VICE article behind the advanced-tracker-bypass desk card.",
       "checked": "2026-11-29"
+    },
+    {
+      "title": "How To Use GTA 6 Mod Menu on PS5—Installing and Running Mods, Explained",
+      "why": "Needs a jailbroken PS5; not a secret or a patch for a normal console.",
+      "checked": "2026-11-30"
+    },
+    {
+      "publisher": "IMDb",
+      "why": "A film and TV database page, not a games outlet; it does not report glitches.",
+      "checked": "2026-11-30"
+    },
+    {
+      "title": "Comedian Says She Kept Her GTA 6 Role Secret From Her Husband for Two Years",
+      "why": "Celebrity news about a cast member, not an in-game secret.",
+      "checked": "2026-11-30"
     }
   ]
 }

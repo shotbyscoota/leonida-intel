@@ -1,5 +1,5 @@
 /* Leonida Intel v5: post-launch desk, same Vice City after dark look.
-   Reads window.LEONIDA_FEED (data/feed.js), written by tools/update-feed.mjs after each 30-minute scan.
+   Reads window.LEONIDA_FEED (data/feed.js), written by tools/update-feed.mjs after each scan (every 4 hours; it publishes weekly, or at once for Rockstar posts).
    Every string from the feed is set with textContent; nothing from a source is ever parsed as HTML. */
 (() => {
 'use strict';
@@ -80,8 +80,12 @@ function card(i) {
   if (i.platform) metaBits.push(' · ' + i.platform);
   if (i.version) metaBits.push(' · v' + i.version);
   if (i.date) metaBits.push(' · ' + dateFmt.format(D(i.date)));
+  const patched = i.status === 'Patched';
+  // Patched cards get a red rubber stamp in place of the small label; it is still text, so screen readers read it.
+  const label = patched ? h('span', { class: 'stamp' }, 'Patched ', h('small', { text: i.patchedIn ? 'in update ' + i.patchedIn : 'or outdated' }))
+    : h('span', { class: 'lab ' + i.status, text: i.status });
   const kids = [
-    h('div', { class: 'ctop' }, h('span', { class: 'lab ' + i.status, text: i.status === 'Patched' ? 'Patched / outdated' : i.status }), h('span', { text: i.kind === 'desk' ? 'Desk' : i.kind === 'official' ? 'Primary source' : '' })),
+    h('div', { class: 'ctop' }, label, h('span', { text: i.kind === 'desk' ? 'Desk' : i.kind === 'official' ? 'Primary source' : '' })),
     h('h3', {}, safe(i.url) ? h('a', ext(i.url), i.title) : i.title),
     h('p', { class: 'meta' }, ...metaBits),
   ];
@@ -91,7 +95,7 @@ function card(i) {
   if (i.evidence) kids.push(h('p', { class: 'ev', text: i.evidence }));
   if (i.note) kids.push(h('p', { class: 'warn', text: i.note }));
   kids.push(h('p', { class: 'meta', text: `First seen ${timeFmt.format(new Date(i.firstSeen))} · last checked ${ago(i.lastChecked) || timeFmt.format(new Date(i.lastChecked))}` }));
-  return h('article', { class: 'card' + (i.status === 'Unverified' ? ' lead-u' : '') }, ...kids);
+  return h('article', { class: 'card' + (i.status === 'Unverified' ? ' lead-u' : '') + (patched ? ' patched' : '') }, ...kids);
 }
 for (const cat of ['official', 'patch', 'cheat', 'glitch', 'secret']) {
   const panel = el('p-' + cat);
@@ -230,8 +234,8 @@ for (const d of (FEED.drops || []).slice(0, 3)) {
   drops.append(h('article', { class: 'drop' }, ...kids));
 }
 if (FEED.updated) {
-  const t = new Date(FEED.updated), old = Date.now() - t > 13 * 3600e3;
-  el('fresh').textContent = 'Published ' + new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(t) + ' · ' + ago(FEED.updated) + ' · scans every 30 min';
+  const t = new Date(FEED.updated), old = Date.now() - t > 8 * 24 * 3600e3;   // publishes weekly, so only older than 8 days is stale
+  el('fresh').textContent = 'Published ' + new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(t) + ' · ' + ago(FEED.updated) + ' · scans every 4 hours';
   el('fresh').parentElement.classList.toggle('stale', old);
 }
 

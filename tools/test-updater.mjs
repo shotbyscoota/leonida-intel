@@ -163,6 +163,25 @@ test('desk claims need proof to show as Tested', () => {
   assert.equal(by['desk:r1'].status, 'Unverified', 'a Reported claim with no source is not shown as Reported');
 });
 
+test('a Patched desk card carries the update that fixed it, and only a sourced Patched card does', () => {
+  const desk = [
+    { id: 'p1', cat: 'glitch', status: 'Patched', title: 'Fps glitch', url: 'https://x.example/p', patchedIn: '1.003.000' },
+    { id: 'p2', cat: 'glitch', status: 'Patched', title: 'Unsourced fix', patchedIn: '1.003.000' },
+    { id: 'p3', cat: 'glitch', status: 'Reported', title: 'Still works', url: 'https://x.example/q', patchedIn: '1.003.000' },
+    // 8 more checked desk glitches: with p1 and p3 that is 10, over the default cap of 8. Patched sorts last, so p1 is the one a cap would cut.
+    ...Array.from({ length: 8 }, (_, n) => ({ id: 'f' + n, cat: 'glitch', status: 'Reported', title: 'Filler glitch ' + n, url: 'https://x.example/f' + n })),
+  ];
+  const s = site({ desk });
+  run(s);
+  const by = Object.fromEntries(feed(s).intel.filter((i) => i.desk).map((i) => [i.id, i]));
+  assert.ok(by['desk:p1'], 'desk cards are never cut by the per-category cap');
+  assert.equal(by['desk:p1'].status, 'Patched');
+  assert.equal(by['desk:p1'].patchedIn, '1.003.000', 'the stamp names the update');
+  assert.equal(by['desk:p2'].status, 'Unverified', 'a Patched claim with no source is not shown as Patched');
+  assert.equal(by['desk:p2'].patchedIn, undefined, 'no stamp version on a card that is not Patched');
+  assert.equal(by['desk:p3'].patchedIn, undefined);
+});
+
 test('glitches from before the latest patch are flagged', () => {
   const s = site({ patches: [{ version: '1.002.002', date: '2026-11-23', status: 'Reported', url: 'https://x.example' }] });
   writeFileSync(join(s.fx, 'search.xml'), rss([{ t: 'GTA 6 wall glitch found - PC Gamer', l: 'https://news.google.com/rss/articles/OLD1', d: 'Fri, 20 Nov 2026 10:00:00 GMT', s: 'PC Gamer', su: 'https://pcgamer.com' }]));
