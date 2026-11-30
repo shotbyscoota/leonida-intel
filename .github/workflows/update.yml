@@ -7,7 +7,7 @@
 name: scan-and-publish
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*17 */4 * * *"
   workflow_dispatch:
     inputs:
       force:
