@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, money, mission, landmark, service. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-11-29",
+ "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
+ "updated": "2026-11-30",
  "regions": [
   {
    "id": "vice-city",
@@ -5200,19 +5200,20 @@
    "id": "swamp-bait-akulus",
    "name": "Swamp Bait Akulus revolver",
    "region": "vice-city",
-   "area": "Marsh south-west of Hamlet",
+   "area": "Hunter's cabin in the Pelican Valley marsh, south-west of Hamlet",
    "cat": "weapon",
    "pos": [
-    421.4,
-    610.6
+    400.4,
+    639.5
    ],
-   "precision": "area",
+   "precision": "mapped",
    "status": "Reported",
-   "summary": "A unique Akulus revolver that Dexerto rates S-tier, lying on a shack floor in the marshes. Where: On the floor of a waterfront shack in the marsh south-west of Hamlet.",
+   "summary": "A unique Akulus revolver that Dexerto rates S-tier, lying on the floor of a half-collapsed hunter's cabin in the Pelican Valley marsh. Where: The larger, open-front shack of the two in the marsh south-west of Hamlet; the Cruel Huntsman's SM-69 is on the same cabin's side deck.",
    "how": [
-    "Travel to the marsh south-west of Hamlet.",
-    "Find the waterfront shack and pick the revolver up off the floor.",
-    "Sources disagree: Fan guides seen in search (not opened) put it at a hunter's cabin in Pelican Valley next to the Cruel Huntsman's SM-69; Dexerto says a shack in the marsh south-west of Hamlet. These may be the same area."
+    "Head into the marsh south-west of Hamlet (Pelican Valley) and find the two shacks on the water. Mind the alligators.",
+    "Go into the larger, open-front shack (not the small shed) and pick the revolver up off the floor.",
+    "Walk round to the wooden side deck for the Cruel Huntsman's SM-69 sniper rifle beside the carcasses.",
+    "GTABase's map marks it as weapon-spawn-025, which the Open GTA 6 Map labels 'Gold Revolver' at this cabin. That map's separate 'Swamp Bait Akulus' record in Buckskin Swamp is not backed by any guide."
    ],
    "reward": "Swamp Bait Akulus revolver",
    "needs": "None listed; wildlife in the marsh.",
@@ -5221,8 +5222,22 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/swamp-bait-akulus/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "GTABase",
+     "url": "https://www.gtabase.com/gta-6/weapons/swamp-bait-akulus",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "GTA BOOM",
+     "url": "https://www.gtaboom.com/gta-6-where-to-find-four-hidden-weapons-in-pelican-valley-and-the-griffin-bunker-in-chapter-1-13f1",
+     "read": "2026-11-30"
     }
-   ]
+   ],
+   "mapRef": {
+    "id": "weapon-spawn-025",
+    "name": "Gold Revolver"
+   }
   },
   {
    "id": "cruel-huntsmans-sm-69",
@@ -9303,16 +9318,17 @@
    "area": "Southside, Vice City (south of VCIA)",
    "cat": "weapon",
    "pos": [
-    503.9,
-    489.7
+    456.2,
+    589.3
    ],
-   "precision": "region",
+   "precision": "mapped",
    "status": "Reported",
    "summary": "An Expanded gun store with five bundles, including the unique Honky Tonk Mustang .357 and Star Spangled 556. Its locked back office holds two free basic guns, but breaking in sets off the alarm. Where: In the small Southside neighbourhood just south of Vice City International Airport.",
    "how": [
     "Bundles: Klose K17 MCD $5,055, Girardi Super400 $7,445, ADB M350 machine gun $13,455 (browse menu); Honky Tonk Mustang .357 $3,780 and Star Spangled 556 $3,050 (display cases).",
     "Break open the locked office in the far corner to steal a Duke 556 and a Girardi ES9; use the recorder there to delete camera footage.",
-    "Sources disagree: Game Rant lists the ADB M350 bundle at Phil's for $13,455; Dexerto says the ADB M350 is sold at Big Shots for $10,000."
+    "Sources disagree: Game Rant lists the ADB M350 bundle at Phil's for $13,455; Dexerto says the ADB M350 is sold at Big Shots for $10,000.",
+    "The pin is the Open GTA 6 Map's record, beside the Gator Plaza car park about 1.7 km south of the airport. That record's text says Hamlet; Game Rant and Gamer.org say Southside. The Hamlet store is Big Shots."
    ],
    "reward": "Unique Honky Tonk Mustang .357 and Star Spangled 556; free Duke 556 and Girardi ES9 from the office",
    "needs": "Cash; the office break-in triggers alarms and staff react.",
@@ -9326,8 +9342,17 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/weapons/machine-guns/adb-m350/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Gamer.org",
+     "url": "https://www.gamer.org/gta-6-phils-ammunation-location-weapons-robbery/",
+     "read": "2026-11-30"
     }
-   ]
+   ],
+   "mapRef": {
+    "id": "ammu-nation-001",
+    "name": "Phil's Ammu-Nation"
+   }
   },
   {
    "id": "minigun",
@@ -11506,28 +11531,25 @@
    }
   },
   {
-   "id": "meditation-spots",
-   "name": "Meditation spots (Focus)",
-   "region": "mount-kalaga",
-   "area": "Mariana, Kelly, Lummox and Leonard counties",
-   "cat": "secret",
+   "id": "meditation-jasons-house",
+   "name": "Meditation introduction at Jason's house",
+   "region": "leonida-keys",
+   "area": "Jason's House, Key Lento",
+   "cat": "meditation",
    "pos": [
-    405.7,
-    314.2
+    438.4,
+    684.9
    ],
    "precision": "mapped",
    "status": "Reported",
-   "summary": "Short minigames that raise your Focus. Use each spot once as Jason and once as Lucia. The last one, Ascent at the Mount Kalaga summit, appears only after both have used the others. Doing them all gives the Positive Mental Attitude trophy.",
+   "summary": "Lucia's meditation tutorial, outside Jason's house in Key Lento. It is offered in Chapter 1 only and has no map marker. If you skip it, Lucia offers a make-up session on a hill east of Port Gellhorn in Chapter 2.",
    "how": [
-    "Tutorial: after 'Down To Earth' (Chapter 1) Lucia meditates with Jason on the dock by his house. If you miss it, Lucia texts Jason after 'Coffee Break' in Chapter 2.",
-    "Smooth Sand: a small sandy island at the northern tip of Belpoint's island, west of Capri; you need a boat.",
-    "Swamp: a dock in the middle of Buckskin Swamp (alligators, so take a boat). Worn Stone: Emerald Springs, by the Emerald River at Camp Moonflower; park a boat on the swamp's north-west shore and run to the tourist retreat.",
-    "Red Rocks: Manifest Canyon; where the road forks east, get out before the railway bridge and check the south side, high on the rocks. Water Wheel: Moreau, directly north of the 247 - West Kalaga gas station, along a small trail.",
-    "Jutting Cliff: Mount Kalaga National Park, on a cliff just north and a little east of Rusty Willis Jr. Hunting Supplies. Seaside: a patch of sand jutting out of Vinewood Beach, Waning Sands.",
-    "Waterfall: VGC says the north-east tip of Kalaga Reservoir; Beebom says north-west of Tallaloko on a river by a waterfall (the extra pin follows Beebom). Ascent (the main pin): the stone circle at the summit of Mount Kalaga; Jason and Lucia meditate together."
+    "After 'Down To Earth' (Chapter 1) Lucia invites Jason to meditate. Accept and follow her outside; guides put the spot on the balcony with the training gear or on the dock.",
+    "Follow the breathing prompts: L2 or R2 (LT or RT on Xbox) when the meter fills, and the right stick to keep your attention centred.",
+    "Sources disagree on whether skipping it costs the trophy: Game Checklists says Positive Mental Attitude unlocks without it, and Item Level says the Chapter 2 make-up covers it."
    ],
-   "reward": "A Focus boost per spot; Positive Mental Attitude trophy for all of them.",
-   "needs": "Chapter 1 for the tutorial; Ascent needs both characters to have used the other spots.",
+   "reward": "A Focus boost. Item Level says the other spots only work after this introduction (or its Chapter 2 make-up).",
+   "needs": "Chapter 1, right after 'Down To Earth'. Counts once.",
    "sources": [
     {
      "publisher": "VGC",
@@ -11535,73 +11557,433 @@
      "read": "2026-11-28"
     },
     {
+     "publisher": "Item Level",
+     "url": "https://itemlevel.net/gta-6-all-meditation-locations-comprehensive-guide/",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "Game Checklists",
+     "url": "https://game-checklists.com/gta6/meditation-spots-checklist/",
+     "read": "2026-11-30"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-002",
+    "name": "Jason's House Meditation"
+   }
+  },
+  {
+   "id": "meditation-learn-together-port-gellhorn",
+   "name": "Learn to Meditate Together (hill east of Port Gellhorn)",
+   "region": "port-gellhorn",
+   "area": "Hilltop east of Port Gellhorn, Kelly County",
+   "cat": "meditation",
+   "pos": [
+    326.8,
+    405.8
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "The make-up for the introduction if you skipped it at Jason's house. After 'Coffee Break' (Chapter 2) Lucia invites Jason again, and the map shows a purple Learn to Meditate Together marker on a grassy hilltop east of Port Gellhorn.",
+   "how": [
+    "Finish 'Coffee Break' in Chapter 2. If no invitation comes, check Lucia's messages and let some in-game time pass (Item Level).",
+    "Pick the purple LEARN TO MEDITATE TOGETHER icon on the map and set a destination. The GPS route leaves the main road east onto a wooded dirt track.",
+    "Park by the grassy ridge path and run up the rocky bank to the clearing where Lucia waits. Press Triangle (Y on Xbox) beside her to start.",
+    "Follow the breathing prompts: L2 or R2 (LT or RT on Xbox) when the meter fills, and the right stick to keep your attention centred."
+   ],
+   "reward": "A Focus boost, and it stands in for the Chapter 1 introduction.",
+   "needs": "Chapter 2 after 'Coffee Break', only if you skipped the Chapter 1 session. Counts once.",
+   "sources": [
+    {
+     "publisher": "Item Level",
+     "url": "https://itemlevel.net/gta-6-all-meditation-locations-comprehensive-guide/",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "Nerds Chalk",
+     "url": "https://nerdschalk.com/how-to-meditate-grand-theft-auto-vi",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-meditation-spot-locations-around-leonida-positive-mental-attitude/",
+     "read": "2026-11-30"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-011",
+    "name": "Meditation Spot"
+   }
+  },
+  {
+   "id": "meditation-smooth-sand",
+   "name": "Smooth Sand meditation",
+   "region": null,
+   "area": "Sandbar off the north tip of Belpoint, west of Capri",
+   "cat": "meditation",
+   "pos": [
+    239.9,
+    478.0
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "On the small sandbar at the northern end of Belpoint's island, west of Capri. A stone pattern in the sand marks the seat. Swim or take a boat.",
+   "how": [
+    "Take a boat (or swim) to the sandbar off the northern tip of Belpoint, west of Capri.",
+    "Meditate once as Jason and once as Lucia: each one counts toward the 18 meditations on the counter."
+   ],
+   "reward": "A permanent Focus boost each time. Every spot done as both characters unlocks Ascent and the Positive Mental Attitude trophy.",
+   "needs": "The meditation introduction with Lucia first (Chapter 1 at Jason's house, or the Chapter 2 make-up east of Port Gellhorn).",
+   "sources": [
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-all-meditation-spot-locations-grand-theft-auto/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Item Level",
+     "url": "https://itemlevel.net/gta-6-all-meditation-locations-comprehensive-guide/",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "Game Checklists",
+     "url": "https://game-checklists.com/gta6/meditation-spots-checklist/",
+     "read": "2026-11-30"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-003",
+    "name": "Smooth Sand Meditation"
+   }
+  },
+  {
+   "id": "meditation-swamp",
+   "name": "Swamp meditation",
+   "region": "port-gellhorn",
+   "area": "Buckskin Swamp, Kelly County",
+   "cat": "meditation",
+   "pos": [
+    393.0,
+    460.8
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "On the wooden dock beside the lookout tower in the middle of Buckskin Swamp. Alligators live here, so come by airboat or boat.",
+   "how": [
+    "Take an airboat or small boat into the middle of Buckskin Swamp and head for the lookout tower; the spot is on the dock beside it.",
+    "Meditate once as Jason and once as Lucia: each one counts toward the 18 meditations on the counter."
+   ],
+   "reward": "A permanent Focus boost each time. Every spot done as both characters unlocks Ascent and the Positive Mental Attitude trophy.",
+   "needs": "The meditation introduction with Lucia first (Chapter 1 at Jason's house, or the Chapter 2 make-up east of Port Gellhorn).",
+   "sources": [
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-all-meditation-spot-locations-grand-theft-auto/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-meditation-spot-locations-around-leonida-positive-mental-attitude/",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "Item Level",
+     "url": "https://itemlevel.net/gta-6-all-meditation-locations-comprehensive-guide/",
+     "read": "2026-11-30"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-001",
+    "name": "Swamp Meditation"
+   }
+  },
+  {
+   "id": "meditation-worn-stone",
+   "name": "Worn Stone meditation",
+   "region": "port-gellhorn",
+   "area": "Camp Moonflower, Emerald River, Kelly County",
+   "cat": "meditation",
+   "pos": [
+    377.6,
+    447.6
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "At the water's edge of the Emerald River at Camp Moonflower, a tourist retreat just west of Buckskin Swamp.",
+   "how": [
+    "From the swamp, park a boat on its north-west shore and run to the camp (VGC), then walk down to the water's edge by the dock.",
+    "Meditate once as Jason and once as Lucia: each one counts toward the 18 meditations on the counter."
+   ],
+   "reward": "A permanent Focus boost each time. Every spot done as both characters unlocks Ascent and the Positive Mental Attitude trophy.",
+   "needs": "The meditation introduction with Lucia first (Chapter 1 at Jason's house, or the Chapter 2 make-up east of Port Gellhorn).",
+   "sources": [
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-all-meditation-spot-locations-grand-theft-auto/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-meditation-spot-locations-around-leonida-positive-mental-attitude/",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "Item Level",
+     "url": "https://itemlevel.net/gta-6-all-meditation-locations-comprehensive-guide/",
+     "read": "2026-11-30"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-004",
+    "name": "Worn Stone Meditation"
+   }
+  },
+  {
+   "id": "meditation-red-rocks",
+   "name": "Red Rocks meditation",
+   "region": "port-gellhorn",
+   "area": "Manifest Canyon, Kelly County",
+   "cat": "meditation",
+   "pos": [
+    350.8,
+    352.4
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "High on the red rocks of Manifest Canyon, on the south side of the road just before the railway bridge over the highway.",
+   "how": [
+    "Drive into Manifest Canyon. Where the road forks east, get out before the railway bridge and climb the rocks on the south side.",
+    "Game Rant: east of Top Fun Drones - Port Gellhorn, on top of a small cliff.",
+    "Meditate once as Jason and once as Lucia: each one counts toward the 18 meditations on the counter."
+   ],
+   "reward": "A permanent Focus boost each time. Every spot done as both characters unlocks Ascent and the Positive Mental Attitude trophy.",
+   "needs": "The meditation introduction with Lucia first (Chapter 1 at Jason's house, or the Chapter 2 make-up east of Port Gellhorn).",
+   "sources": [
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-all-meditation-spot-locations-grand-theft-auto/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-meditation-spot-locations-around-leonida-positive-mental-attitude/",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "Item Level",
+     "url": "https://itemlevel.net/gta-6-all-meditation-locations-comprehensive-guide/",
+     "read": "2026-11-30"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-005",
+    "name": "Red Rocks Meditation"
+   }
+  },
+  {
+   "id": "meditation-water-wheel",
+   "name": "Water Wheel meditation",
+   "region": "mount-kalaga",
+   "area": "Lawton Co. Paper Mill ruins, south Moreau, Lummox County",
+   "cat": "meditation",
+   "pos": [
+    385.0,
+    280.4
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "Across from the old water wheel at the ruined Lawton Co. Paper Mill, on the river in south Moreau, below the MacAlister Gold Mine.",
+   "how": [
+    "Take the small trail directly north of the 247 - West Kalaga gas station (VGC) to the mill ruins by the river.",
+    "Meditate once as Jason and once as Lucia: each one counts toward the 18 meditations on the counter."
+   ],
+   "reward": "A permanent Focus boost each time. Every spot done as both characters unlocks Ascent and the Positive Mental Attitude trophy.",
+   "needs": "The meditation introduction with Lucia first (Chapter 1 at Jason's house, or the Chapter 2 make-up east of Port Gellhorn).",
+   "sources": [
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-all-meditation-spot-locations-grand-theft-auto/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Item Level",
+     "url": "https://itemlevel.net/gta-6-all-meditation-locations-comprehensive-guide/",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "Game Checklists",
+     "url": "https://game-checklists.com/gta6/meditation-spots-checklist/",
+     "read": "2026-11-30"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-006",
+    "name": "Water Wheel Meditation"
+   }
+  },
+  {
+   "id": "meditation-jutting-cliff",
+   "name": "Jutting Cliff meditation",
+   "region": "mount-kalaga",
+   "area": "Mount Kalaga National Park, Lummox County",
+   "cat": "meditation",
+   "pos": [
+    416.3,
+    288.7
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "On a cliff at the foot of a lookout tower, looking down over a mine, north of Kalaga Reservoir. The last stretch is on foot.",
+   "how": [
+    "Start at Rusty Willis Jr. Hunting Supplies and go a little north and east to the cliff by the tower (VGC, Game Rant).",
+    "Meditate once as Jason and once as Lucia: each one counts toward the 18 meditations on the counter."
+   ],
+   "reward": "A permanent Focus boost each time. Every spot done as both characters unlocks Ascent and the Positive Mental Attitude trophy.",
+   "needs": "The meditation introduction with Lucia first (Chapter 1 at Jason's house, or the Chapter 2 make-up east of Port Gellhorn).",
+   "sources": [
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-all-meditation-spot-locations-grand-theft-auto/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-meditation-spot-locations-around-leonida-positive-mental-attitude/",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "Item Level",
+     "url": "https://itemlevel.net/gta-6-all-meditation-locations-comprehensive-guide/",
+     "read": "2026-11-30"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-007",
+    "name": "Jutting Cliff Meditation"
+   }
+  },
+  {
+   "id": "meditation-waterfall",
+   "name": "Waterfall meditation",
+   "region": "mount-kalaga",
+   "area": "Above a waterfall, north-west of Tallaloko, Lummox County",
+   "cat": "meditation",
+   "pos": [
+    441.6,
+    273.0
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "On a rock platform between two bigger rocks above a waterfall, north-west of Tallaloko and north-east of Kalaga Reservoir. Jump across to reach it.",
+   "how": [
+    "VGC and Game Rant give it from Kalaga Reservoir (its north-east side); Beebom and Item Level from Tallaloko (north-west of it). Both fit this pin.",
+    "Meditate once as Jason and once as Lucia: each one counts toward the 18 meditations on the counter."
+   ],
+   "reward": "A permanent Focus boost each time. Every spot done as both characters unlocks Ascent and the Positive Mental Attitude trophy.",
+   "needs": "The meditation introduction with Lucia first (Chapter 1 at Jason's house, or the Chapter 2 make-up east of Port Gellhorn).",
+   "sources": [
+    {
      "publisher": "Beebom",
      "url": "https://beebom.com/gta-6-meditation-spots-locations/",
      "read": "2026-11-28"
+    },
+    {
+     "publisher": "Item Level",
+     "url": "https://itemlevel.net/gta-6-all-meditation-locations-comprehensive-guide/",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-meditation-spot-locations-around-leonida-positive-mental-attitude/",
+     "read": "2026-11-30"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-008",
+    "name": "Waterfall Meditation"
+   }
+  },
+  {
+   "id": "meditation-seaside",
+   "name": "Seaside meditation",
+   "region": null,
+   "area": "Vinewood Beach, Waning Sands, Leonard County",
+   "cat": "meditation",
+   "pos": [
+    523.5,
+    355.1
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A rocky outcrop on the beach north-east of Waning Sands. Walk east along the shore from Waning Sands until you reach the rocks.",
+   "how": [
+    "Game Rant puts it in the northern part of Waning Sands' Vinewood Beach; Item Level about halfway along the eastern beach.",
+    "Meditate once as Jason and once as Lucia: each one counts toward the 18 meditations on the counter."
+   ],
+   "reward": "A permanent Focus boost each time. Every spot done as both characters unlocks Ascent and the Positive Mental Attitude trophy.",
+   "needs": "The meditation introduction with Lucia first (Chapter 1 at Jason's house, or the Chapter 2 make-up east of Port Gellhorn).",
+   "sources": [
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-all-meditation-spot-locations-grand-theft-auto/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-meditation-spot-locations-around-leonida-positive-mental-attitude/",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "Item Level",
+     "url": "https://itemlevel.net/gta-6-all-meditation-locations-comprehensive-guide/",
+     "read": "2026-11-30"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-009",
+    "name": "Seaside Meditation"
+   }
+  },
+  {
+   "id": "meditation-ascent",
+   "name": "Ascent meditation (Mount Kalaga summit)",
+   "region": "mount-kalaga",
+   "area": "Summit of Mount Kalaga, Lummox County",
+   "cat": "meditation",
+   "pos": [
+    405.7,
+    314.2
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "The last one: a stone circle at the summit of Mount Kalaga where Jason and Lucia meditate together. It only appears on the map after every other meditation is done, and finishing it gives the Positive Mental Attitude trophy.",
+   "how": [
+    "Do the eight spots once as Jason and once as Lucia first. If the marker does not show, look for a spot one of them has not done yet (Item Level).",
+    "Bring both characters to the stone circle on the summit and meditate together."
+   ],
+   "reward": "The Positive Mental Attitude trophy and one more Focus boost.",
+   "needs": "Every other meditation done, as both Jason and Lucia. Counts once.",
+   "sources": [
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-all-meditation-spot-locations-grand-theft-auto/",
+     "read": "2026-11-28"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-meditation-spot-locations-around-leonida-positive-mental-attitude/",
+     "read": "2026-11-30"
+    },
+    {
+     "publisher": "Item Level",
+     "url": "https://itemlevel.net/gta-6-all-meditation-locations-comprehensive-guide/",
+     "read": "2026-11-30"
     }
    ],
    "mapRef": {
     "id": "meditation-010",
     "name": "Ascent Meditation"
-   },
-   "more": [
-    {
-     "pos": [
-      239.9,
-      478.0
-     ],
-     "label": "Smooth Sand meditation"
-    },
-    {
-     "pos": [
-      393.0,
-      460.8
-     ],
-     "label": "Swamp meditation"
-    },
-    {
-     "pos": [
-      377.6,
-      447.6
-     ],
-     "label": "Worn Stone meditation"
-    },
-    {
-     "pos": [
-      350.8,
-      352.4
-     ],
-     "label": "Red Rocks meditation"
-    },
-    {
-     "pos": [
-      385.0,
-      280.4
-     ],
-     "label": "Water Wheel meditation"
-    },
-    {
-     "pos": [
-      416.3,
-      288.7
-     ],
-     "label": "Jutting Cliff meditation"
-    },
-    {
-     "pos": [
-      441.6,
-      273.0
-     ],
-     "label": "Waterfall meditation"
-    },
-    {
-     "pos": [
-      523.5,
-      355.1
-     ],
-     "label": "Seaside meditation"
-    }
-   ]
+   }
   },
   {
    "id": "tiki-touchdown-key-lento",

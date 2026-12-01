@@ -20,6 +20,7 @@ const CATS = {
   weapon: { label: 'Weapons', color: '#ff2e7e' },
   vehicle: { label: 'Vehicles', color: '#19e3d0' },
   secret: { label: 'Secrets', color: '#ffd23f' },
+  meditation: { label: 'Meditation', color: '#b57bff' },   // purple, like the game's own meditation icon
   money: { label: 'Money', color: '#4dff88' },
   mission: { label: 'Missions', color: '#ff8a1f' },
   landmark: { label: 'Landmarks', color: '#fff3e4' },

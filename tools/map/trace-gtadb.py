@@ -16,7 +16,8 @@ pictures: we trace outlines from them and draw those in our own style. Fetch onl
 (never clone the whole repo: it is about 4 GB). Needs numpy, shapely and opencv-python-headless.
 How: buildings are the map's blue-grey, roads its light grey. Elevated highways and rail lines are drawn
 in the same blue-grey as buildings, so the Open GTA 6 Map highway and rail lines are erased from the
-building colour first; then thin blue-grey that runs over the roads (the Metromover, walkways) is dropped,
+building colour first (except blue-grey too wide for an elevated line, about 24 m or more across: that is
+a building beside the tracks); then thin blue-grey that runs over the roads (the Metromover, walkways) is dropped,
 while thin pieces on open ground (trailers, sheds) stay. Optional x0 y0 x1 y1 (map units)
 traces just that window into gtadb-trace.window.json, for trying a change.
 """
@@ -76,11 +77,14 @@ def enc(coords):
 
 
 def polys(g):
+    """The polygons in a geometry, also inside nested collections: make_valid can hand back a big building
+    as a MultiPolygon inside a GeometryCollection, and looking only one level down dropped it (audit of
+    30 Nov 2026: the large three-tower building at 491,547 was missing)."""
     if g.is_empty:
         return []
     if g.geom_type == 'Polygon':
         return [g]
-    return [q for q in getattr(g, 'geoms', []) if q.geom_type == 'Polygon']
+    return [q for p in getattr(g, 'geoms', []) for q in polys(p)]
 
 
 def contours_to_polys(mask, ox, oy, eps):
@@ -122,7 +126,8 @@ K3 = np.ones((3, 3), np.uint8)
 K11 = np.ones((11, 11), np.uint8)
 K17 = np.ones((17, 17), np.uint8)   # about 8.5 m: the Metromover is about 6 m wide
 K7 = np.ones((7, 7), np.uint8)
-K25 = np.ones((25, 25), np.uint8)   # about 5 m: thinner blue-grey is a rail line, a walkway, a trailer or a shed
+K25 = np.ones((25, 25), np.uint8)
+K49 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (49, 49))   # about 24 m across: wider than an elevated line   # about 5 m: thinner blue-grey is a rail line, a walkway, a trailer or a shed
 for cy in range(ty0, ty1, CH):
     for cx in range(tx0, tx1, CH):
         ex, ey = min(cx + CH, tx1), min(cy + CH, ty1)
@@ -139,7 +144,9 @@ for cy in range(ty0, ty1, CH):
         r, g, b = (img[:, :, i].astype(np.int16) for i in range(3))
         bmask = ((b - r >= 22) & (g - r >= 9) & (g - r <= 22) & (r >= 125) & (r <= 192) & (b >= 168)).astype(np.uint8) * 255
         rmask = ((r >= 198) & (b - r >= 5) & (b - r <= 16) & (np.abs(g - r) <= 4)).astype(np.uint8) * 255
-        # erase the highway and rail corridors from the building colour
+        # erase the highway and rail corridors from the building colour, except blue-grey too wide to be an
+        # elevated line (a disc about 24 m across fits inside it): that is a building beside the tracks. The
+        # disc rounds the corners off, so the kept part is grown back by about 4 m within the building colour.
         ox, oy = ax * 256, ay * 256
         u0, v0, u1, v1 = ox / PU, oy / PU, (ox + W) / PU, (oy + H) / PU
         corr = np.zeros((H, W), np.uint8)
@@ -148,7 +155,9 @@ for cy in range(ty0, ty1, CH):
                 continue
             pts = np.array([[round((x * PU - ox) * 4), round((y * PU - oy) * 4)] for x, y in c], np.int32)
             cv2.polylines(corr, [pts], False, 255, w, lineType=cv2.LINE_8, shift=2)
-        bmask[corr > 0] = 0
+        wide = cv2.dilate(cv2.morphologyEx(bmask, cv2.MORPH_OPEN, K49), K17)
+        bmask[(corr > 0) & (wide == 0)] = 0
+        del wide
         rmask = cv2.morphologyEx(rmask, cv2.MORPH_OPEN, K3)
         # Thin blue-grey (under about 8 m) is either an elevated line (Metromover, walkway), which runs
         # over the roads, or a trailer or shed, which stands on open ground: keep the thin pieces that

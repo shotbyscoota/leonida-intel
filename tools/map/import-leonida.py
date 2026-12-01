@@ -19,6 +19,10 @@ from GTADB.ORG's in-game map tiles (CC BY 4.0) by tools/map/trace-gtadb.py, whic
 than the poster's buildings. Without it, the poster's buildings are used and the rest of the built-up
 ground is filled with illustrative lots (houses, bigger blocks downtown and on the beach).
 
+The land (coastline, rivers, lakes, ponds) comes from content/map/gtadb-coast.json when it is there:
+traced from the same in-game tiles by tools/map/trace-coast.py. The poster's coastline missed whole
+islands and drew lakes on dry hills (audit of 30 Nov 2026). Without it, the poster's land is used.
+
 Needs shapely (pip install shapely==2.1.1). What it does, and what we changed (CC BY asks us to say):
 - simplifies every shape a little (corners closer than a metre or two) so the page stays light;
 - the shallow-water layer has the land taken out (in the data it covers the land too);
@@ -77,7 +81,17 @@ def clean(rings):
     return polys(g)
 
 # ---------- land and surfaces ----------
-land = [q for p in J('land.json') for q in clean(p)]
+def dec(e, q):
+    x = y = 0; pts = []
+    for i in range(0, len(e), 2): x += e[i]; y += e[i + 1]; pts.append((x / q, y / q))
+    return pts
+
+COAST = os.path.join(ROOT, 'content', 'map', 'gtadb-coast.json')
+coast = json.load(open(COAST, encoding='utf8')) if os.path.exists(COAST) else None
+if coast:   # the in-game coastline, traced from the tiles
+    land = [q for rings in coast['land'] for q in clean([dec(r, coast['q']) for r in rings])]
+else:       # the poster's
+    land = [q for p in J('land.json') for q in clean(p)]
 land_u = unary_union(land)
 surf = {}
 for f in J('surface.json')['features']:
@@ -90,15 +104,22 @@ out = {
     'units': 'Open GTA 6 Map units: 0-1024, y down, 1 unit = 32 m; stored x40, delta-encoded per ring',
     'q': Q,
 }
-out['land'] = [r for p in land for r in enc_poly(p, 0.1, 0.02)]
+if coast:
+    out['source'] += '; coastline, rivers and lakes: ' + coast['source']
+    out['changes'] += ' Coastline, rivers and lakes: ' + coast['changes']
+out['land'] = [r for p in land for r in enc_poly(p, 0.06 if coast else 0.1, 0.02)]
 # a light outline for the first paint (the page draws it before the full map arrives)
 out['coarse'] = [r for p in land if p.area > 1.5 for r in enc_poly(p, 0.45, 1.5)]
 # the data's shallow layer is everything that is not deep sea, land included: keep only the water part
 out['shallow'] = [r for p in surf.get('shallow', []) for r in enc_poly(p.difference(land_u), 0.3, 0.5)]
-out['park'] = [r for p in surf.get('park', []) for r in enc_poly(p, 0.15, 0.1)]
-out['sand'] = [r for p in surf.get('sand', []) for r in enc_poly(p, 0.15, 0.1)]
-out['urban'] = [r for p in surf.get('urban', []) for r in enc_poly(p, 0.2, 0.2)]
-out['paved'] = [r for p in surf.get('paved', []) for r in enc_poly(p, 0.1, 0.1)]
+# with the in-game coastline, the poster's beaches, parks and built-up ground stop at the water's edge
+# (13% of its beach shapes lay where the game shows water)
+land_cl = land_u.buffer(0.05) if coast else None
+on_land = lambda p: p.intersection(land_cl) if coast else p
+out['park'] = [r for p in surf.get('park', []) for r in enc_poly(on_land(p), 0.15, 0.1)]
+out['sand'] = [r for p in surf.get('sand', []) for r in enc_poly(on_land(p), 0.15, 0.1)]
+out['urban'] = [r for p in surf.get('urban', []) for r in enc_poly(on_land(p), 0.2, 0.2)]
+out['paved'] = [r for p in surf.get('paved', []) for r in enc_poly(on_land(p), 0.1, 0.1)]
 
 # ---------- roads and rails ----------
 roads = {}
@@ -155,11 +176,6 @@ def no_holes(p, depth=0):
     for q in split(p, LineString([(cx, p.bounds[1] - 1), (cx, p.bounds[3] + 1)])).geoms:
         if q.geom_type == 'Polygon' and q.area > 1e-4: out += no_holes(q, depth + 1)
     return out
-
-def dec(e, q):
-    x = y = 0; pts = []
-    for i in range(0, len(e), 2): x += e[i]; y += e[i + 1]; pts.append((x / q, y / q))
-    return pts
 
 trace = json.load(open(TRACE, encoding='utf8')) if os.path.exists(TRACE) else None
 if trace:
@@ -272,7 +288,7 @@ if trace and trace.get('park'):
     for rings in trace['park']:
         try: extra += polys(Polygon(dec(rings[0], tq), [dec(r, tq) for r in rings[1:]]).buffer(0))
         except Exception: pass
-    merged = unary_union(surf.get('park', []) + extra)
+    merged = on_land(unary_union(surf.get('park', []) + extra))
     out['park'] = [r for p in polys(merged) for r in enc_poly(p, 0.08, 0.1)]
     print('parks', len(out['park']))
 # the street surfaces from the in-game map (the open data has centre lines only, and not every street)

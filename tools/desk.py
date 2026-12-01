@@ -19,7 +19,7 @@ INTEL, PLACES = ROOT / "content" / "intel.json", ROOT / "content" / "map" / "pla
 PATCHES, LEDGER = ROOT / "content" / "patches.json", ROOT / "data" / "scan-state.json"
 CATS = ["official", "patch", "cheat", "glitch", "secret"]                 # same as tools/lib/intel.mjs
 STATUSES = ["Official", "Tested", "Reported", "Patched", "Unverified"]
-PLACE_CATS = ["weapon", "vehicle", "secret", "money", "mission", "landmark", "service"]
+PLACE_CATS = ["weapon", "vehicle", "secret", "meditation", "money", "mission", "landmark", "service"]
 PRECISION = ["spot", "mapped", "near", "area", "region"]
 CAPS = {"title": 220, "publisher": 60, "evidence": 500, "note": 300}      # the site cuts text past these
 

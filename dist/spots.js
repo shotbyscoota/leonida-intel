@@ -17,6 +17,7 @@ const CATS = {
   weapon: { label: 'Weapons', one: 'Weapon', color: '#ff2e7e', blurb: 'Unique and free guns, where they lie, and what it takes to get them.' },
   money: { label: 'Money', one: 'Money', color: '#4dff88', blurb: 'Robberies with their safe codes, stashes, collectibles you can sell, and money tricks.' },
   secret: { label: 'Secrets', one: 'Secret', color: '#ffd23f', blurb: 'Easter eggs, mysteries, hidden areas and nods to older games.' },
+  meditation: { label: 'Meditation', one: 'Meditation spot', color: '#b57bff', blurb: 'Every place Jason and Lucia can meditate for Focus, in purple like the game’s own icon, and the order that unlocks the last one.' },
   mission: { label: 'Missions', one: 'Mission', color: '#ff8a1f', blurb: 'Side jobs and strangers that start at a place on the map.' },
   service: { label: 'Shops', one: 'Shop', color: '#7ab8ff', blurb: 'Safehouses, garages, fences and gun counters.' },
   landmark: { label: 'Landmarks', one: 'Landmark', color: '#fff3e4', blurb: 'Named buildings and sights, with the real places fans match them to.' },

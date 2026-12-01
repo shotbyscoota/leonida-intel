@@ -114,13 +114,14 @@ for (const cat of ['official', 'patch', 'cheat', 'glitch', 'secret']) {
 }
 /* ---------- map spots: the map's places, by category, linked to the full list ---------- */
 const MAPDATA = window.LEONIDA_MAP;
-const SPOT_CATS = [['vehicle', 'Vehicles', '#19e3d0'], ['weapon', 'Weapons', '#ff2e7e'], ['money', 'Money', '#4dff88'], ['secret', 'Secrets', '#ffd23f'], ['mission', 'Missions', '#ff8a1f'], ['service', 'Shops', '#7ab8ff'], ['landmark', 'Landmarks', '#fff3e4']];
+const SPOT_CATS = [['vehicle', 'Vehicles', '#19e3d0'], ['weapon', 'Weapons', '#ff2e7e'], ['money', 'Money', '#4dff88'], ['secret', 'Secrets', '#ffd23f'], ['meditation', 'Meditation', '#b57bff'], ['mission', 'Missions', '#ff8a1f'], ['service', 'Shops', '#7ab8ff'], ['landmark', 'Landmarks', '#fff3e4']];
 const RANKS = { Official: 0, Tested: 1, Reported: 2, Unverified: 3, Patched: 4 };
 const FEATURED = {
   vehicle: ['royal-ruby-emerus', 'paul-walker-car', 'rhino-tank'],
   weapon: ['assassin-nipper', 'hauners-h-at-balsero-bunker', 'kingfishers-w-22'],
   money: ['brooks-boatworks', 'large-bank-vaults', 'ambrosia-raceway'],
   secret: ['ufo-abduction-kelly-county', 'vice-city-retro-portal', 'skunk-ape'],
+  meditation: ['meditation-ascent', 'meditation-learn-together-port-gellhorn', 'meditation-waterfall'],
   mission: ['gellhorn-bunker', 'kirk-skunk-ape-hunts', 'freddie-doomsday-compound'],
   service: ['jasons-house', 'moses-garage', 'ammu-nation-stores'],
   landmark: ['vice-city-casino', 'heath-tower', 'catalan-key-lighthouse'],
