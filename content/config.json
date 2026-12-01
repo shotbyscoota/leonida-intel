@@ -1,5 +1,5 @@
 {
-  "_help": "Edit this file to change what the site pulls in automatically. The scanner (tools/update-feed.mjs) runs every 4 hours on GitHub Actions, or by hand with: node tools/update-feed.mjs --force",
+  "_help": "Edit this file to change what the site pulls in automatically. The scanner (tools/update-feed.mjs) runs every 30 minutes on GitHub Actions, or by hand with: node tools/update-feed.mjs --force",
   "yourChannel": {
     "name": "SX Exclusive", "handle": "@SXExclusive", "channelId": "UCv7Oux0E9RDu2hLLTxG1QFg",
     "_onlyIfTitleHas": "Only videos whose title contains one of these (whole words, any case) appear on SX TV. Older SX music videos stay on YouTube, they just are not shown here. Put GTA 6 or #GTA6 in every GTA upload title.",
@@ -42,7 +42,7 @@
     "heartbeatHours": 168
   },
   "intelPublish": {
-    "_help": "New verified /intel guides publish in a weekly batch after the quality checks pass. Keep this separate from the discovery scan to protect Netlify credits.",
+    "_help": "New verified /intel guides publish in a weekly batch after the quality checks pass, and ride along free whenever the news feed publishes. Keep this separate from the discovery scan to protect Netlify credits: each deploy costs about 15 of the 300 monthly credits.",
     "everyMinutes": 10080
   }
 }

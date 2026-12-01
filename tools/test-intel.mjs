@@ -1,10 +1,95 @@
-import test from 'node:test';
+// Tests for ALL LEONIDA INTEL (/intel): verification rules, search, the batch importer, the agent pipeline
+// and the local desk (tools/admin/server.mjs). No network. Run from the site folder:
+//   node --test tools/test-intel.mjs
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { once } from 'node:events';
-import { buildModel, readJSON, P } from './intel/lib.mjs';
-import { createIndex, search } from '../dist/intel/search.mjs';
+import { spawn, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { verify, countOrigins, originKey, buildModel, contentScore, readJSON, P } from './intel/lib.mjs';
+import { createIndex, search, lev } from '../dist/intel/search.mjs';
 
+const node = (...a) => spawnSync(process.execPath, a, { cwd: P(), encoding: 'utf8', timeout: 120000 });
+
+test('a status comes from the evidence, not from the label', () => {
+  assert.equal(verify({ raw: 'Reported', origins: ['ign', 'vgc'] }).status, 'corroborated');
+  assert.equal(verify({ raw: 'Reported', origins: ['ign'] }).status, 'unverified');
+  assert.equal(verify({ raw: 'Official', origins: [] }).status, 'official');
+  assert.equal(verify({ raw: 'Reported', origins: ['ign', 'vgc'], disputed: true }).status, 'disputed');
+  assert.equal(verify({ raw: 'Patched', origins: ['ign', 'vgc'] }).status, 'patched');
+  assert.equal(verify({ raw: 'Tested', origins: [] }).status, 'gameplay', 'only the owner’s own test makes Gameplay verified');
+});
+
+test('copies and unread snippets are not independent confirmation', () => {
+  const two = [{ publisher: 'IGN', url: 'https://www.ign.com/a' }, { publisher: 'VGC', url: 'https://www.videogameschronicle.com/b' }];
+  assert.equal(countOrigins(two).length, 2);
+  // a search snippet nobody opened never counts
+  assert.equal(countOrigins([two[0], { ...two[1], unread: true }]).length, 1);
+  // a site that credits IGN counts as IGN, not as a second origin
+  const copy = { publisher: 'Some Blog', url: 'https://blog.example/c', origin: originKey(two[0]) };
+  assert.equal(countOrigins([two[0], copy]).length, 1);
+  // the same outlet twice is one origin
+  assert.equal(countOrigins([two[0], { ...two[0], url: 'https://www.ign.com/other' }]).length, 1);
+});
+
+test('the live model holds together', () => {
+  const m = buildModel();
+  const live = m.guides.filter((g) => g.state === 'published');
+  assert.ok(live.length >= 300, `about 340 live guides, got ${live.length}`);
+  assert.equal(new Set(m.guides.map((g) => g.url)).size, m.guides.length, 'every guide has its own URL');
+  for (const g of live) {
+    assert.ok(g.sources.length || g.tested || g.kind === 'desk', `${g.id} has a source or the owner's test`);
+    if (g.index) assert.ok(contentScore(g) >= 3, `${g.id} is indexed only with a real page`);
+    if (g.index) assert.ok(!['unverified', 'disputed'].includes(g.status), `${g.id}: unverified and disputed pages stay out of search engines`);
+  }
+  // editorial guides that a person held stay off the site
+  const held = m.guides.filter((g) => g.state === 'review');
+  for (const g of held) assert.ok(!live.includes(g));
+});
+
+test('search: typos, no-answer, and a real hit', () => {
+  const data = JSON.parse(fs.readFileSync(P('dist/data/intel-index.json'), 'utf8'));
+  const idx = createIndex(data.docs, data.cats);
+  const tank = search(idx, 'rhino tnk', { limit: 5 });
+  assert.ok(tank.results.some((r) => /rhino/.test(r.doc.i)), 'a typo still finds the Rhino');
+  const none = search(idx, 'xqzv blorf', { limit: 5 });
+  assert.equal(none.confident, false, 'nonsense gets the honest no-answer, not a guess');
+  const vault = search(idx, 'bank vault', { limit: 5 });
+  assert.ok(vault.confident && /vault/.test(vault.results[0].doc.i));
+  assert.equal(lev('tank', 'tnak'), 2);
+});
+
+test('the build check passes', () => {
+  const r = node('tools/intel/build.mjs', '--check');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
+test('the importer re-decides the status and never counts unread sources', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'intel-test-'));
+  const f = path.join(dir, 'batch.json');
+  fs.writeFileSync(f, JSON.stringify({ guides: [
+    { id: 'zz-test-two-sources', category: 'glitches-exploits', title: 'Test two sources', answer: 'x'.repeat(80), status: 'Community corroborated',
+      sources: [{ publisher: 'IGN', url: 'https://www.ign.com/a', how: 'read' }, { publisher: 'VGC', url: 'https://www.videogameschronicle.com/b', how: 'search snippet' }] },
+    { id: 'zz-test-fake-official', category: 'glitches-exploits', title: 'Test fake official', answer: 'y'.repeat(80), status: 'Officially confirmed',
+      sources: [{ publisher: 'IGN', url: 'https://www.ign.com/c', how: 'read' }] },
+  ] }));
+  const before = fs.readFileSync(P('content/intel/guides.json'), 'utf8');
+  const r = node('tools/intel/import-batch.mjs', f, '--hold', 'zz-test-fake-official');
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /live zz-test-two-sources .*raw Reported, 1 independent origin/);
+  assert.match(r.stdout, /HOLD zz-test-fake-official .*raw Reported/, '"Officially confirmed" without a Rockstar source is not official');
+  assert.equal(fs.readFileSync(P('content/intel/guides.json'), 'utf8'), before, 'a dry run writes nothing');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('the agent pipeline runs every agent in a dry run', () => {
+  const r = node('tools/intel/pipeline.mjs', '--dry');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  for (const a of ['discovery', 'verification', 'editorial', 'visual', 'seo', 'qc', 'publishing', 'maintenance']) assert.match(r.stdout, new RegExp(`ok\\s+${a}`));
+});
+
+// ---- from the Codex session (2026-12-01) ----
 test('guide verification never treats an unread Rockstar snippet as official', () => {
   const m = buildModel();
   const gtaPlus = m.guides.find((g) => g.id === 'gta-plus-story-mode-benefits');

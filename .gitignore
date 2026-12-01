@@ -12,3 +12,4 @@ footage/
 local/
 __pycache__/
 .ledger-cache/
+.intel-cache/

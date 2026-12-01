@@ -5,6 +5,8 @@
 //   node tools/intel/pipeline.mjs --only seo,qc   run some agents only
 //   node tools/intel/pipeline.mjs --links 8       maintenance also checks up to 8 cited links (off by default)
 //   node tools/intel/pipeline.mjs --mark-published   after a successful intel commit: remember what is live
+//   node tools/intel/pipeline.mjs --cache .ledger-cache   GitHub Actions: start from the cached copy when it is
+//                 newer than the repo copy (savedAt), and leave a copy there for the next run
 //
 // What each agent does (and does not do):
 //   discovery     new headlines from the scanner ledger (data/scan-state.json) -> leads, grouped by topic.
@@ -38,6 +40,16 @@ const now = new Date(), NOW = now.toISOString(), TODAY = NOW.slice(0, 10), RUN =
 const DAY = 864e5;
 const daysSince = (iso) => (iso ? (now - Date.parse(iso)) / DAY : Infinity);
 const writeJSON = (f, o) => { if (!DRY) fs.writeFileSync(f, `${JSON.stringify(o, null, 2)}\n`); };
+// pipeline memory between Actions runs: like the scan ledger, it is committed only with a publish and
+// cached in between. The newer copy (state.savedAt) wins, so a failed push simply retries next run.
+const CACHE = optv('--cache');
+const CACHED = ['intel-pipeline.json', 'intel-queue.json', 'intel-log.jsonl', 'intel-capture.json', 'intel-briefs.md'];
+if (CACHE && !DRY) {
+  const savedAt = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')).savedAt || ''; } catch { return ''; } };
+  const c = `${CACHE}/intel-pipeline.json`;
+  if (savedAt(c) > savedAt(F.state)) { for (const f of CACHED) if (fs.existsSync(`${CACHE}/${f}`)) fs.copyFileSync(`${CACHE}/${f}`, P(`data/${f}`)); console.log(`started from the cached pipeline state (${savedAt(c)})`); }
+}
+const saveCache = () => { if (!CACHE || DRY) return; fs.mkdirSync(CACHE, { recursive: true }); for (const f of CACHED) if (fs.existsSync(P(`data/${f}`))) fs.copyFileSync(P(`data/${f}`), `${CACHE}/${f}`); };
 
 const config = readJSON(P('content/config.json'));
 const pub = { everyMinutes: 4320, ...(config.intelPublish || {}) };
@@ -235,7 +247,7 @@ function liveHash() {
 }
 
 if (argv.includes('--mark-published')) {
-  state.publishedHash = liveHash(); state.lastPublish = NOW; state.intelDue = false;
+  state.publishedHash = liveHash(); state.lastPublish = NOW; state.intelDue = false; state.savedAt = NOW;
   writeJSON(F.state, state);
   console.log(`marked intel publish ${state.publishedHash} at ${NOW}`);
   process.exit(0);
@@ -258,9 +270,10 @@ queue.items = queue.items.filter((q) => q.state === 'open' || daysSince(q.update
 queue.updated = NOW;
 queue.counts = Object.fromEntries(Object.entries(queue.items.filter((q) => q.state === 'open').reduce((m, q) => ((m[q.type] = (m[q.type] || 0) + 1), m), {})).sort());
 if (!DRY) {
-  writeJSON(F.queue, queue); writeJSON(F.state, state);
+  state.savedAt = NOW; writeJSON(F.queue, queue); writeJSON(F.state, state);
   const old = fs.existsSync(F.log) ? fs.readFileSync(F.log, 'utf8').split('\n').filter(Boolean) : [];
   fs.writeFileSync(F.log, `${[...old, ...logLines].slice(-3000).join('\n')}\n`);
 }
+saveCache();
 console.log(`queue open: ${JSON.stringify(queue.counts)}${DRY ? ' (dry run, nothing written)' : ''}`);
 process.exit(failed ? 1 : 0);

@@ -1,9 +1,8 @@
-{"at":"2026-12-01T17:23:29.604Z","run":"20261201172329","agent":"discovery","ok":true,"ms":64,"scanned":671,"newLeads":407,"mergedIntoLeads":263}
-{"at":"2026-12-01T17:23:29.604Z","run":"20261201172329","agent":"verification","ok":true,"ms":1986,"leadsChecked":407,"alreadyCovered":65,"updateSignals":23}
-{"at":"2026-12-01T17:23:29.604Z","run":"20261201172329","agent":"editorial","ok":true,"ms":1,"needWriteup":72,"watching":219,"updateSignals":23}
-{"at":"2026-12-01T17:23:29.604Z","run":"20261201172329","agent":"visual","ok":true,"ms":3,"captureTasks":344,"top":["ascot-paragon-banana-hole","baller-std-starfish-garage","belville-jugular"]}
-{"at":"2026-12-01T17:23:29.604Z","run":"20261201172329","agent":"seo","ok":true,"ms":13,"issues":1,"thinConfirmedPages":4,"weakAnswers":0}
-{"at":"2026-12-01T17:23:29.604Z","run":"20261201172329","agent":"qc","ok":true,"ms":1223,"buildCheck":"ok","modelProblems":0}
-{"at":"2026-12-01T17:23:29.604Z","run":"20261201172329","agent":"publishing","ok":true,"ms":2,"promoted":0,"liveChanged":true,"throttleOk":true,"publishDue":true}
-{"at":"2026-12-01T17:23:29.604Z","run":"20261201172329","agent":"maintenance","ok":true,"ms":26,"recheck":4,"maybePatched":0,"leadsExpired":0,"linksChecked":0,"deadLinks":0}
-{"at":"2026-12-01T18:29:20.272Z","run":"20261201182920","agent":"editorial","ok":true,"ms":3,"needWriteup":72,"watching":219,"updateSignals":23}
+{"at":"2026-12-01T21:22:29.618Z","run":"20261201212229","agent":"discovery","ok":true,"ms":60,"scanned":671,"newLeads":407,"mergedIntoLeads":263}
+{"at":"2026-12-01T21:22:29.618Z","run":"20261201212229","agent":"verification","ok":true,"ms":1961,"leadsChecked":407,"alreadyCovered":65,"updateSignals":23}
+{"at":"2026-12-01T21:22:29.618Z","run":"20261201212229","agent":"editorial","ok":true,"ms":2,"needWriteup":72,"watching":219,"updateSignals":23}
+{"at":"2026-12-01T21:22:29.618Z","run":"20261201212229","agent":"visual","ok":true,"ms":2,"captureTasks":344,"top":["ascot-paragon-banana-hole","baller-std-starfish-garage","belville-jugular"]}
+{"at":"2026-12-01T21:22:29.618Z","run":"20261201212229","agent":"seo","ok":true,"ms":14,"issues":1,"thinConfirmedPages":3,"weakAnswers":0}
+{"at":"2026-12-01T21:22:29.618Z","run":"20261201212229","agent":"qc","ok":true,"ms":1334,"buildCheck":"ok","modelProblems":0}
+{"at":"2026-12-01T21:22:29.618Z","run":"20261201212229","agent":"publishing","ok":true,"ms":2,"promoted":0,"liveChanged":true,"throttleOk":true,"publishDue":true}
+{"at":"2026-12-01T21:22:29.618Z","run":"20261201212229","agent":"maintenance","ok":true,"ms":22,"recheck":4,"maybePatched":0,"leadsExpired":0,"linksChecked":0,"deadLinks":0}

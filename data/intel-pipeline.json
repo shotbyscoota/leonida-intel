@@ -677,5 +677,6 @@
   "publishedHash": "04d5055c4f1a1c62",
   "lastPublish": "2026-12-01T18:28:12.463Z",
   "qcOk": true,
-  "intelDue": false
+  "intelDue": true,
+  "savedAt": "2026-12-01T21:22:29.618Z"
 }

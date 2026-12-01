@@ -4,7 +4,11 @@
 # (content/config.json "publish": how often a new feed may go live).
 # Netlify (site "gtadropz") is linked to this repo and deploys on those commits; there is no
 # GitHub Pages deploy any more, so there is exactly one public site.
-# The public repo's Actions runs the scan; Netlify deploys remain throttled in content/config.json.
+# After the scan, the eight ALL LEONIDA INTEL agents run (tools/intel/pipeline.mjs: discovery, verification,
+# editorial, visual, seo, qc, publishing, maintenance; one log line each in data/intel-log.jsonl).
+# /intel goes live at most every content/config.json "intelPublish".everyMinutes (weekly), and rides along
+# free whenever the feed publishes. Each Netlify deploy costs about 15 of the 300 monthly credits.
+# The public repo's Actions runs the scan (about 1-2 minutes a run, free on a public repo).
 name: scan-and-publish
 on:
   schedule:
@@ -39,6 +43,7 @@ jobs:
           node tools/build-map.mjs --check
           node tools/audit-map.mjs
           node tools/intel/build.mjs --check
+          node --test tools/test-intel.mjs
       # The ledger (first-seen / last-checked per finding) lives in the Actions cache between runs,
       # and is committed only together with a publish, so the history is not one commit per scan.
       # The repo copy can be newer than the cache (a desk run on the PC commits it), so the run starts
@@ -53,24 +58,25 @@ jobs:
         run: node tools/pick-ledger.mjs .ledger-cache/scan-state.json
       - name: Scan sources
         run: node tools/update-feed.mjs ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
-      - name: Restore intel desk state
+      # The intel agents' memory (leads, review queue, log, capture list) is committed only with a publish
+      # and cached in between. pipeline.mjs --cache starts from whichever copy was saved last, so a queue
+      # decision made at the local desk and pushed is never overwritten by an older cache.
+      - name: Restore intel agent state
         uses: actions/cache/restore@v4
         with:
-          path: |
-            data/intel-pipeline.json
-            data/intel-queue.json
-            data/intel-log.jsonl
-          key: intel-desk-${{ github.run_id }}
-          restore-keys: intel-desk-
+          path: .intel-cache
+          key: intel-agents-${{ github.run_id }}
+          restore-keys: intel-agents-
       - name: Research, verify, and queue intel
         id: intel
-        run: node tools/intel/pipeline.mjs
-      - name: Build checked intel pages when a publish is due
-        if: steps.intel.outputs.intel_due == 'true'
-        run: |
-          node tools/intel/build.mjs
-          node tools/intel/pipeline.mjs --mark-published
-          node tools/check-links.mjs
+        run: node tools/intel/pipeline.mjs --cache .intel-cache
+      # saved before any publish is marked: if the push below fails, the next run retries the publish
+      - name: Save intel agent state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .intel-cache
+          key: intel-agents-${{ github.run_id }}
       - name: Copy the ledger for the cache
         if: always()
         run: mkdir -p .ledger-cache && cp data/scan-state.json .ledger-cache/scan-state.json
@@ -80,15 +86,6 @@ jobs:
         with:
           path: .ledger-cache/scan-state.json
           key: scan-ledger-${{ github.run_id }}
-      - name: Save intel desk state
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            data/intel-pipeline.json
-            data/intel-queue.json
-            data/intel-log.jsonl
-          key: intel-desk-${{ github.run_id }}
       - name: Attach the review queue and agent log
         if: always()
         uses: actions/upload-artifact@v4
@@ -100,15 +97,28 @@ jobs:
             data/intel-briefs.md
             data/intel-capture.json
           retention-days: 7
-      - name: Commit published feed and intel pages
+      - name: Build, commit and publish when due
+        if: ${{ !cancelled() }}
         run: |
-          if [ -n "$(git status --porcelain dist/data/feed.js dist/intel dist/data/intel-index.json dist/sitemap.xml dist/_redirects)" ]; then
-            git config user.name "leonida-feed-bot"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add dist/data/feed.js data/scan-state.json dist/intel dist/data/intel-index.json dist/sitemap.xml dist/_redirects content/intel/guides.json data/intel-pipeline.json
-            git commit -m "intel: publish checked batch $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase --autostash
-            git push
-          else
-            echo "No publish this run (throttled or nothing new)."
+          FEED="$(git status --porcelain dist/data/feed.js)"
+          INTEL=no
+          if [ "${{ steps.intel.outputs.intel_due }}" = "true" ]; then INTEL=yes; fi
+          # a feed publish deploys anyway, so checked intel rides along for free
+          if [ -n "$FEED" ] && [ "${{ steps.intel.outcome }}" = "success" ]; then INTEL=yes; fi
+          if [ -z "$FEED" ] && [ "$INTEL" = no ]; then echo "No publish this run (throttled or nothing new)."; exit 0; fi
+          if [ "$INTEL" = yes ]; then
+            node tools/intel/build.mjs
+            node tools/check-links.mjs
+            node tools/intel/pipeline.mjs --mark-published
           fi
+          git config user.name "leonida-feed-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/data/feed.js data/scan-state.json
+          if [ "$INTEL" = yes ]; then
+            git add dist/intel dist/data/intel-index.json dist/sitemap.xml dist/_redirects content/intel/guides.json
+            git add data/intel-pipeline.json data/intel-queue.json data/intel-log.jsonl data/intel-capture.json data/intel-briefs.md
+          fi
+          if git diff --cached --quiet; then echo "Nothing changed after all."; exit 0; fi
+          git commit -m "publish: $([ -n "$FEED" ] && echo 'feed ')$([ "$INTEL" = yes ] && echo 'intel ')$(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash
+          git push

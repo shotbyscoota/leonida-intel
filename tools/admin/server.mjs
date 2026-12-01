@@ -78,6 +78,8 @@ const server = http.createServer(async (req, res) => {
       const item = queue.items.find((x) => x.key === key);
       if (!item) return fail(res, 404, 'Queue item not found');
       item.state = next; item.updated = new Date().toISOString(); atomic('data/intel-queue.json', queue);
+      // bump the pipeline's savedAt so GitHub Actions starts from this copy, not an older cached one (pipeline.mjs --cache)
+      const pl = read('data/intel-pipeline.json', {}); pl.savedAt = item.updated; atomic('data/intel-pipeline.json', pl);
       return json(res, 200, { ok: true });
     }
     if (req.method === 'POST' && url.pathname === '/api/guide') {

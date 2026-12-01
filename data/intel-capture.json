@@ -84,14 +84,6 @@
       "priority": 9
     },
     {
-      "id": "gta-plus-story-mode-benefits",
-      "title": "What do GTA+ members get in GTA VI story mode, and how do I claim it?",
-      "url": "/intel/gta-plus-rewards/gta-plus-story-mode-benefits/",
-      "status": "official",
-      "what": "One shot of the moment in step 1 and one of the last step.",
-      "priority": 9
-    },
-    {
       "id": "itali-rsx-nine1nine-car-park",
       "title": "Grotti Itali RSX (NINE1NINE car park)",
       "url": "/intel/rare-vehicles/itali-rsx-nine1nine-car-park/",
@@ -137,14 +129,6 @@
       "url": "/intel/rare-vehicles/neon-capri-driveway/",
       "status": "gameplay",
       "what": "In game at North Capri: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 9
-    },
-    {
-      "id": "patch-1-003-000",
-      "title": "Update 1.003.000: over 100 fixes, from Xbox frame rate and stuck first-person view to weather and the Chapter 3 character switch",
-      "url": "/intel/updates-patches/patch-1-003-000/",
-      "status": "official",
-      "what": "One shot that shows what the guide describes.",
       "priority": 9
     },
     {
@@ -1132,6 +1116,14 @@
       "priority": 7
     },
     {
+      "id": "patch-1-003-000",
+      "title": "Update 1.003.000: over 100 fixes, from Xbox frame rate and stuck first-person view to weather and the Chapter 3 character switch",
+      "url": "/intel/updates-patches/patch-1-003-000/",
+      "status": "corroborated",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 7
+    },
+    {
       "id": "pay-n-spray",
       "title": "Pay 'n' Spray shops",
       "url": "/intel/vehicle-customization/pay-n-spray/",
@@ -1218,14 +1210,6 @@
       "status": "corroborated",
       "what": "One shot of the moment in step 1 and one of the last step.",
       "priority": 7
-    },
-    {
-      "id": "patch-1-002-002",
-      "title": "Update 1.002.002: seven fixes, from crashes and autosave to story phone calls",
-      "url": "/intel/updates-patches/patch-1-002-002/",
-      "status": "official",
-      "what": "One shot that shows what the guide describes.",
-      "priority": 6
     },
     {
       "id": "weather-cache-fix",
@@ -2628,6 +2612,14 @@
       "priority": 2
     },
     {
+      "id": "patch-1-002-002",
+      "title": "Update 1.002.002: seven fixes, from crashes and autosave to story phone calls",
+      "url": "/intel/updates-patches/patch-1-002-002/",
+      "status": "unverified",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 2
+    },
+    {
       "id": "permanent-stat-boosts",
       "title": "Nine ways to permanently raise Health, Stamina or Focus in GTA 6, from the alien rescue to the Hell mission and the shooting ranges",
       "url": "/intel/character-abilities/permanent-stat-boosts/",
@@ -2735,6 +2727,14 @@
       "id": "gta-plus-free-month-and-cancel",
       "title": "How do I claim the free month of GTA+ that comes with GTA VI, and how do I cancel it?",
       "url": "/intel/gta-plus-rewards/gta-plus-free-month-and-cancel/",
+      "status": "disputed",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 1
+    },
+    {
+      "id": "gta-plus-story-mode-benefits",
+      "title": "What do GTA+ members get in GTA VI story mode, and how do I claim it?",
+      "url": "/intel/gta-plus-rewards/gta-plus-story-mode-benefits/",
       "status": "disputed",
       "what": "One shot of the moment in step 1 and one of the last step.",
       "priority": 1
