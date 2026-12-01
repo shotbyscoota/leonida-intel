@@ -1,14 +1,14 @@
 # Leonida Intel research scan (runs from main, the default branch).
-# Every 4 hours (minute 17, UTC): read Rockstar, the gaming outlets, the topic searches and the two YouTube
+# Every 30 minutes (minutes 17 and 47, UTC): read Rockstar, the gaming outlets, the topic searches and the two YouTube
 # channels, update the research ledger, and commit dist/data/feed.js when a publish is due
 # (content/config.json "publish": how often a new feed may go live).
 # Netlify (site "gtadropz") is linked to this repo and deploys on those commits; there is no
 # GitHub Pages deploy any more, so there is exactly one public site.
-# Each run uses about 1 Actions minute (about 180 a month on the 4-hour schedule; free on a public repo).
+# The public repo's Actions runs the scan; Netlify deploys remain throttled in content/config.json.
 name: scan-and-publish
 on:
   schedule:
-    - cron: "17 */4 * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -26,7 +26,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,6 +38,7 @@ jobs:
           node tools/update-feed.mjs --check
           node tools/build-map.mjs --check
           node tools/audit-map.mjs
+          node tools/intel/build.mjs --check
       # The ledger (first-seen / last-checked per finding) lives in the Actions cache between runs,
       # and is committed only together with a publish, so the history is not one commit per scan.
       # The repo copy can be newer than the cache (a desk run on the PC commits it), so the run starts
@@ -52,6 +53,24 @@ jobs:
         run: node tools/pick-ledger.mjs .ledger-cache/scan-state.json
       - name: Scan sources
         run: node tools/update-feed.mjs ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
+      - name: Restore intel desk state
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/intel-pipeline.json
+            data/intel-queue.json
+            data/intel-log.jsonl
+          key: intel-desk-${{ github.run_id }}
+          restore-keys: intel-desk-
+      - name: Research, verify, and queue intel
+        id: intel
+        run: node tools/intel/pipeline.mjs
+      - name: Build checked intel pages when a publish is due
+        if: steps.intel.outputs.intel_due == 'true'
+        run: |
+          node tools/intel/build.mjs
+          node tools/intel/pipeline.mjs --mark-published
+          node tools/check-links.mjs
       - name: Copy the ledger for the cache
         if: always()
         run: mkdir -p .ledger-cache && cp data/scan-state.json .ledger-cache/scan-state.json
@@ -61,13 +80,33 @@ jobs:
         with:
           path: .ledger-cache/scan-state.json
           key: scan-ledger-${{ github.run_id }}
-      - name: Commit the feed if a publish happened
+      - name: Save intel desk state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/intel-pipeline.json
+            data/intel-queue.json
+            data/intel-log.jsonl
+          key: intel-desk-${{ github.run_id }}
+      - name: Attach the review queue and agent log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: intel-review-${{ github.run_id }}
+          path: |
+            data/intel-queue.json
+            data/intel-log.jsonl
+            data/intel-briefs.md
+            data/intel-capture.json
+          retention-days: 7
+      - name: Commit published feed and intel pages
         run: |
-          if [ -n "$(git status --porcelain dist/data/feed.js)" ]; then
+          if [ -n "$(git status --porcelain dist/data/feed.js dist/intel dist/data/intel-index.json dist/sitemap.xml dist/_redirects)" ]; then
             git config user.name "leonida-feed-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add dist/data/feed.js data/scan-state.json
-            git commit -m "feed: publish $(date -u +%Y-%m-%dT%H:%MZ)"
+            git add dist/data/feed.js data/scan-state.json dist/intel dist/data/intel-index.json dist/sitemap.xml dist/_redirects content/intel/guides.json data/intel-pipeline.json
+            git commit -m "intel: publish checked batch $(date -u +%Y-%m-%dT%H:%MZ)"
             git pull --rebase --autostash
             git push
           else

@@ -1,0 +1,4 @@
+{
+  "_help": "Per-guide desk overrides keyed by guide id (the place, card or how-to id). Keys: cat, also[], slug, difficulty, time, equipment, character, platforms[], mistakes[], alternatives[], media[], videos[], aliases[], missable, seoTitle, answer, disputed (true or a note), hidden, extraSources[]. The admin dashboard writes this file.",
+  "guides": {}
+}

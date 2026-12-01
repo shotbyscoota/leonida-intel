@@ -1,0 +1,1335 @@
+{
+  "_help": "New editorial guides for ALL LEONIDA INTEL. Fields: id, cat, also[], title, slug, answer (short direct answer, plain text), summary, difficulty (Easy|Medium|Hard), time, progress, equipment, character, platforms[], version, placeId (borrow a map spot), steps[] (plain text), notes[], mistakes[], alternatives[], rewards, missable, media[{src,alt,caption,w,h,marks[]}], videos[{id,title}], sources[{publisher,url,title,date,origin,quote}], officialClaim (true only when a Rockstar source itself says it), tested{on,version,platform}, state (review|published|scheduled|rejected), publishAt (ISO time for scheduled), lastVerified. Never invent sources, coordinates or screenshots.",
+  "guides": [
+    {
+      "id": "gta-plus-story-mode-benefits",
+      "cat": "gta-plus-rewards",
+      "also": [],
+      "slug": "gta-plus-story-mode-benefits",
+      "title": "What do GTA+ members get in GTA VI story mode, and how do I claim it?",
+      "answer": "Members can claim a widebody '90 Annis Venturas BLVD Elegy and a one-car garage in Crosstown once they reach Chapter 3, and they also get ongoing perks: 10% more when selling owned vehicles, 10% off at selected shops, and free transit and rental extras. The benefits are optional, need an active console membership, and PC members get none of them.",
+      "summary": "",
+      "aliases": [
+        "GTA+ Elegy",
+        "GTA+ Crosstown garage",
+        "GTA+ boosts",
+        "GTA Plus benefits GTA 6",
+        "free Elegy GTA 6"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "Chapter 3 for the car and garage",
+      "equipment": "",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Keep GTA+ active on your console and play through to Chapter 3. Rockstar's own wording, quoted by GamingBible, says both the car and the garage can be claimed in Chapter 3 while you are subscribed.",
+        "Pause the game, open Store, then GTA+. Find the benefit by name and read its description, since some benefits finish being claimed back in the game world (Rockstar support wording as shown in a search snippet).",
+        "To use the ongoing perks, switch GTA+ Boosts on in the Account menu. GTABase gives the path as Settings > Account > GTA+ Boosts; a search snippet of Rockstar's pages words it as Pause Menu > Account > Rockstar Games > GTA+ Boosts, so the labels may differ slightly.",
+        "Ongoing perks: 10% more on eligible owned-vehicle sales, 10% off weapon shops, clothing stores, hair salons, tattoo parlours and vehicle mod shops, and the transit extras (Scooter Bros Premium upgrades, premium RydeMe, free scooter, bike and Seashark rentals, free public transport). GTABase says the Scooter Bros Premium upgrades unlock in Chapter 2."
+      ],
+      "mistakes": [
+        "Waiting until the membership has lapsed: a search snippet of Rockstar's pages says a returning member cannot claim benefits that were offered while the membership was inactive.",
+        "Expecting the benefits on PC: they are for console GTA+ members only (search snippet of Rockstar's pages).",
+        "Forgetting that not every benefit can be toggled; the in-game GTA+ store page says which ones can."
+      ],
+      "alternatives": [
+        "Switch GTA+ Boosts off in the Account menu if you want a vanilla game without cancelling the membership.",
+        "Without GTA+, buy ordinary garages from the Vice City Real Estate app (see the garages guide)."
+      ],
+      "rewards": "Elegy (widebody, specially tuned) plus a Crosstown garage with a weapon locker and a way to fence stolen goods, 10% vehicle-sale bonus, 10% shop discounts, free transit and rental perks.",
+      "missable": false,
+      "notes": [
+        "Sources disagree: After cancelling: Gamerant and GTABase say the claimed car and garage stay yours, and search snippets of Rockstar's FAQ quote it as saying claimed benefits remain yours while unclaimed or ongoing ones end. A TrueAchievements report dated 18 Nov, seen only as a search snippet, says the car and garage go when you cancel. The Rockstar-quoting side is more specific, but it is secondhand here."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "GamingBible",
+          "url": "https://www.gamingbible.com/news/gta-6-locks-in-game-content-behind-subscription-767623-20261118",
+          "date": "2026-11-18",
+          "title": "GTA 6 locks in-game content behind subscription",
+          "origin": "rockstar"
+        },
+        {
+          "publisher": "GTABase",
+          "url": "https://www.gtabase.com/gta-6/articles/gta-plus-in-gta-6-free-month-benefits",
+          "date": "2026-11-19",
+          "title": "GTA+ in GTA 6: How to Claim Your Free Month & All Benefits"
+        },
+        {
+          "publisher": "Gamerant",
+          "url": "https://gamerant.com/gta-6-gta-plus-story-mode-benefits/",
+          "date": "2026-11-20",
+          "title": "GTA 6 GTA+ story mode benefits"
+        },
+        {
+          "publisher": "Dexerto",
+          "url": "https://www.dexerto.com/wikis/gta-6/all-gta-plus-rewards/",
+          "date": "2026-12-01",
+          "title": "Dexerto wiki: all GTA+ rewards in GTA 6"
+        },
+        {
+          "publisher": "TheGamer",
+          "url": "https://www.thegamer.com/gta-6-last-chance-pre-order-bonuses-gta-plus-perks/",
+          "date": "2026-11-19",
+          "title": "GTA 6 last chance pre-order bonuses and GTA+ perks"
+        },
+        {
+          "publisher": "Rockstar Games Support (via search-result snippet)",
+          "url": "https://support.rockstargames.com/articles/xnog5TdRlbJNQosdltLFS/claiming-gta-benefits-in-grand-theft-auto-vi",
+          "date": "2026-12-01",
+          "title": "Claiming GTA+ benefits in Grand Theft Auto VI (search snippet only, page not opened)",
+          "unread": true
+        },
+        {
+          "publisher": "TrueAchievements (search snippet only)",
+          "url": "https://www.trueachievements.com/news/grand-theft-auto-6-gta-plus-benefits",
+          "date": "2026-11-18",
+          "title": "Grand Theft Auto 6 GTA+ membership includes an exclusive car, garage, and discounts (search snippet only, page not opened)",
+          "unread": true
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": true,
+      "statusNote": "Rockstar’s own words, as reported by the outlets below. We do not read Rockstar’s site directly.",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "gta-plus-free-month-and-cancel",
+      "cat": "gta-plus-rewards",
+      "also": [],
+      "slug": "gta-plus-free-month-and-cancel",
+      "title": "How do I claim the free month of GTA+ that comes with GTA VI, and how do I cancel it?",
+      "answer": "Digital Standard or Ultimate Edition copies bought or pre-ordered before 20 Nov 2026 include one free month of GTA+, which renews at $7.99 a month in the US unless you cancel. Outlets disagree on where you redeem it: the console store (Beebom, and Rockstar's wording as shown in a search snippet) or the Store tab in the in-game pause menu (GTABase, TheGamer).",
+      "summary": "",
+      "aliases": [
+        "GTA+ free month",
+        "redeem GTA+ GTA 6",
+        "cancel GTA+",
+        "GTA+ Offers & Credits"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "",
+      "equipment": "",
+      "character": "",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Check you qualify: digital Standard or Ultimate Edition bought or pre-ordered before 20 Nov 2026 (GTABase, Beebom). GTABase says physical copies do not qualify; TheGamer says release day or earlier counts regardless of edition.",
+        "Redeem before the deadline: 31 Mar 2027 on PS5, or within 180 days of purchase on Xbox Series X|S (GTABase and Beebom agree).",
+        "Console-store route per Beebom: on PS5, open the PlayStation Store, find GTA+ and its free one-month offer; on Xbox, open the Microsoft Store, go to Offers & Credits and pick the free GTA+ month.",
+        "In-game route per GTABase: pause (Options on PS5, Menu on Xbox), choose Store, scroll to GTA+, accept with X or A, then confirm the purchase. TheGamer also says to pause and open the Store tab.",
+        "Already a subscriber? Beebom says the free month is added to your current plan and pushes your next bill back a month.",
+        "To stop renewal on PS5, GTABase gives Settings > Users & Accounts > Accounts > Payments and Subscriptions > Subscriptions > GTA+ > Cancel Subscription. On Xbox it is Profile & System > Settings > Account > Subscriptions > GTA+. You can also cancel on the PlayStation or Xbox account websites."
+      ],
+      "mistakes": [
+        "Leaving auto-renew on: GamingBible, TheGamer and GTABase all warn you are billed $7.99 when the free month ends unless you cancel first.",
+        "Cancelling does not remove items you already claimed (per the sources in the first GTA+ guide), but the ongoing discounts and transit perks stop."
+      ],
+      "alternatives": [
+        "If the in-game Store tab does not show the offer, try the console store route, which matches the Rockstar support wording seen in a search snippet."
+      ],
+      "rewards": "One month of GTA+ at no extra cost.",
+      "missable": false,
+      "notes": [
+        "Sources disagree: Where to redeem: Beebom and a search snippet of Rockstar's support page say through the console store, not in-game; GTABase and TheGamer describe the in-game pause menu Store tab. Eligibility wording also differs (GTABase: digital Standard or Ultimate only; TheGamer: any edition bought by release day)."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "GTABase",
+          "url": "https://www.gtabase.com/gta-6/articles/gta-plus-in-gta-6-free-month-benefits",
+          "date": "2026-11-19",
+          "title": "GTA+ in GTA 6: How to Claim Your Free Month & All Benefits"
+        },
+        {
+          "publisher": "Beebom",
+          "url": "https://beebom.com/how-to-redeem-free-gta-plus-bonus-in-gta-6/",
+          "date": "2026-11-19",
+          "title": "How to redeem free GTA+ bonus in GTA 6"
+        },
+        {
+          "publisher": "TheGamer",
+          "url": "https://www.thegamer.com/gta-6-last-chance-pre-order-bonuses-gta-plus-perks/",
+          "date": "2026-11-19",
+          "title": "GTA 6 last chance pre-order bonuses and GTA+ perks"
+        },
+        {
+          "publisher": "GamingBible",
+          "url": "https://www.gamingbible.com/news/gta-6-locks-in-game-content-behind-subscription-767623-20261118",
+          "date": "2026-11-18",
+          "title": "GTA 6 locks in-game content behind subscription"
+        },
+        {
+          "publisher": "Rockstar Games Support (via search-result snippet)",
+          "url": "https://support.rockstargames.com/articles/xnog5TdRlbJNQosdltLFS/claiming-gta-benefits-in-grand-theft-auto-vi",
+          "date": "2026-12-01",
+          "title": "Claiming GTA+ benefits in Grand Theft Auto VI (search snippet only, page not opened)",
+          "unread": true
+        },
+        {
+          "publisher": "Dexerto",
+          "url": "https://www.dexerto.com/wikis/gta-6/all-gta-plus-rewards/",
+          "date": "2026-12-01",
+          "title": "Dexerto wiki: all GTA+ rewards in GTA 6"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": true,
+      "statusNote": "Sources disagree on part of this. Who says what is under Good to know.",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "gta6-trophy-list-and-platinum",
+      "cat": "achievements-trophies",
+      "also": [],
+      "slug": "gta6-trophy-list-and-platinum",
+      "title": "How many trophies and achievements does GTA VI have, and is anything missable?",
+      "answer": "There are 55 trophies or achievements, all offline, with a platinum called Vice Got a Price! that needs every other one and is estimated at about 200 hours. Cheats switch trophies off, and outlets disagree on whether one Chapter 1 meditation is needed for the Positive Mental Attitude trophy.",
+      "summary": "",
+      "aliases": [
+        "GTA 6 platinum",
+        "Vice Got a Price",
+        "GTA 6 achievements",
+        "Positive Mental Attitude missable",
+        "A Long Road trophy"
+      ],
+      "difficulty": "",
+      "time": "About 200 hours to platinum (story about 60-80 hours)",
+      "progress": "Whole game",
+      "equipment": "",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Play with cheats off: Push Square, PowerPyx, GTABase and TheGamer all say using a cheat disables trophies and saving.",
+        "Do the story in order. Push Square lists a hidden trophy for each of the five chapters and for named story missions, and a Gold for the final mission, The End of the Road.",
+        "Save A Long Road (reach 100% completion, a Gold) for last; PowerPyx calls it the hardest. The 100% checklist has its own guide.",
+        "Money and collecting trophies from Push Square's list: try each of the 9 activity types, win 20 different races, buy all 8 garages (about $160,000 total), spend $100,000 across shops, earn $250,000 laundering marked bills, register 10 vehicles with Scooter Bros, and discover 100 vehicles.",
+        "Counted trophies: 250 of 397 stunts, gold in all 42 shooting-range challenges, a drone-race win at all 14 locations, 100 WAiNK locations, 50 of 80 challenges, and three collectible-card sets.",
+        "For Positive Mental Attitude, meditate at every marked spot, 18 in total. PowerPyx says a meditation with both characters counts twice. Do the Chapter 1 balcony meditation with Lucia anyway, because sources disagree on whether it is needed.",
+        "Make manual saves at the start and end of each chapter, since PowerPyx notes missions cannot be replayed."
+      ],
+      "mistakes": [
+        "Using any cheat code during a trophy run.",
+        "Trying Bad Luck, I Guess with Jason or a partner: Push Square says you must rob the Little Cuba Payday Loans store alone as Lucia and evade police.",
+        "Counting hourglass (time-sensitive) missions toward trophies: Push Square says they do not count."
+      ],
+      "alternatives": [
+        "Difficulty does not matter for trophies: Push Square says Accessible Combat and Reduced Vehicle Damage can stay on."
+      ],
+      "rewards": "Platinum Vice Got a Price! on PS5. On Xbox the set is worth 1,000 Gamerscore and the platinum equivalent is a 0G achievement, per GTABase.",
+      "missable": false,
+      "notes": [
+        "Sources disagree: Missable: Push Square and PowerPyx say nothing is missable, and PowerPyx says the Chapter 1 meditation at Jason's house is not needed. GTABase says it is possibly missable but unconfirmed; TheGamer calls Lucia's balcony meditation after Down to Earth missable; Gamerant says a skipped meditation moves to the Kelly County woods after Coffee Break. Counts: Push Square's list has 5 Silver, 47 Bronze and 27 hidden; PowerPyx and GTABase say 6 Silver and 46 Bronze, and GTABase says 28 hidden. TheGamer says Bad Luck, I Guess is easiest in the Prologue opening; Push Square says alone as Lucia in Little Cuba."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "Push Square",
+          "url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+          "date": "2026-12-01",
+          "title": "GTA 6 trophy guide and roadmap"
+        },
+        {
+          "publisher": "PowerPyx",
+          "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+          "date": "2026-11-18",
+          "title": "GTA 6 trophy guide and roadmap"
+        },
+        {
+          "publisher": "GTABase",
+          "url": "https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series",
+          "date": "2026-11-18",
+          "title": "GTA 6 achievements and trophies list (PS5 and Xbox Series)"
+        },
+        {
+          "publisher": "TheGamer",
+          "url": "https://www.thegamer.com/grand-theft-auto-6-gta-6-achievement-trophy-guide/",
+          "date": "2026-11-29",
+          "title": "GTA 6 achievement and trophy guide"
+        },
+        {
+          "publisher": "Gamerant",
+          "url": "https://gamerant.com/gta-6-missables-points-of-no-return-grand-theft-auto-6/",
+          "date": "2026-11-28",
+          "title": "GTA 6 missables and points of no return"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": true,
+      "statusNote": "Sources disagree on part of this. Who says what is under Good to know.",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "gta6-100-percent-checklist",
+      "cat": "unlockables",
+      "also": [],
+      "slug": "gta6-100-percent-checklist",
+      "title": "What do I need to reach 100% completion in GTA VI (the A Long Road checklist)?",
+      "answer": "The checklist has 35 lines and shows after the story under Progress > Stats > 100% Completion. Red Bull and PowerPyx agree on the core targets, such as 91 main missions, all 8 bank vaults, all 39 gang operations, 200 scanned vehicles and 100 studied animals, and Red Bull says nothing on it is permanently missable.",
+      "summary": "",
+      "aliases": [
+        "A Long Road",
+        "GTA 6 100%",
+        "100% completion checklist",
+        "GTA 6 completion percentage"
+      ],
+      "difficulty": "",
+      "time": "About 100-120 hours including the story (Red Bull)",
+      "progress": "Finish the story first",
+      "equipment": "",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "After the credits, pause and open Progress > Stats > 100% Completion to see your live counts (Red Bull and Gizmotimes; Red Bull's FAQ words the path slightly differently).",
+        "Story and tasks: finish the story (91 main missions), 100 optional tasks, 39 of 39 gang operations, 22 of 22 bank jobs, 7 of 7 payday-loan jobs, 34 of 35 Smash n Grabs, 50 of 91 stick-ups, and all 8 bank vaults.",
+        "Fence sales: $100,000 of drugs, $100,000 of jewellery, $250,000 of marked bills and $200,000 of vehicles.",
+        "Exploration: 5 of 7 Kenton treasure sets, 15 of 18 collectible-card sets, 100 WAiNK locations, 33 of 33 underwater discoveries, 30 of 34 magazines, books and comics, 15 of 18 meditations, 100 of 125 cocaine flamingos, both special playlists, and 70 of 79 styles.",
+        "Activities: 30 of 40 unique races, 10 of 13 race-challenge golds, gold at all 42 shooting-range challenges, 4 of 4 video games, 5 of 7 pool opponents, 2 of 3 mini-golf courses, 90 of 100 basketball hoops, 42 of 42 drone time trials, 300 of 397 stunts, 70 of 80 challenges, and all 15 of Bret's target decks.",
+        "Discoveries: scan 200 of 277 base vehicles, 50 of 66 standard weapons, and study 100 of 255 animal species.",
+        "Unlock the bank vaults by finishing the optional Chapter 4 mission That's Where The Money Is... (Red Bull; KeenGamer names the same mission)."
+      ],
+      "mistakes": [
+        "Skipping the zero-slack rows: both playlists, all 42 shooting-range golds, all 42 drone trials and all 33 underwater discoveries have no spare.",
+        "Assuming the story marks every gang operation: Red Bull says only 19 of the 39 are marked, so the rest must be found by exploring.",
+        "Leaving Kenton's treasure for late: Red Bull says he is unavailable after Chapter 1 until just before Chapter 3.",
+        "Trying to start the video games at home during Chapter 2; Red Bull says you cannot."
+      ],
+      "alternatives": [
+        "PowerPyx says Strangers & Freaks is not part of the 100% checklist, though a separate trophy needs 8 mission strands.",
+        "Individual optional encounters can expire, but Red Bull and Gizmotimes say other optional tasks can fill the 100-task line."
+      ],
+      "rewards": "The A Long Road Gold trophy (Push Square). The platinum needs more than the checklist.",
+      "missable": false,
+      "notes": [
+        "Sources disagree: Stunts: the checklist needs 300 of 397 but the Cunning Stunts trophy needs 250 (PowerPyx states both). Meditations: 15 of 18 for the checklist, all 18 for the trophy. Optional tasks: Red Bull says more than 100 exist, PowerPyx says more than 200. PowerPyx gives no exact WAiNK number; Red Bull and Push Square say 100."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/us-en/gta-6-100-percent-checklist",
+          "date": "2026-11-24",
+          "title": "GTA 6 100% checklist guide"
+        },
+        {
+          "publisher": "PowerPyx",
+          "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+          "date": "2026-11-18",
+          "title": "GTA 6 trophy guide and roadmap"
+        },
+        {
+          "publisher": "Gizmotimes",
+          "url": "https://www.gizmotimes.com/gaming/gta-6-100-percent-completion-checklist/56404",
+          "date": "2026-11-30",
+          "title": "GTA 6 100% Completion Checklist: A Long Road (35 requirements)",
+          "origin": "redbull"
+        },
+        {
+          "publisher": "Push Square",
+          "url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+          "date": "2026-12-01",
+          "title": "GTA 6 trophy guide and roadmap"
+        },
+        {
+          "publisher": "KeenGamer",
+          "url": "https://www.keengamer.com/articles/guides/gta-vi-best-ways-to-make-money-fast/",
+          "date": "2026-11-20",
+          "title": "GTA VI best ways to make money fast"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "early-money-chapters-1-2",
+      "cat": "money-making",
+      "also": [],
+      "slug": "early-money-chapters-1-2",
+      "title": "What is the fastest way to make money in the early game of GTA VI (Chapters 1 and 2)?",
+      "answer": "The early earners that outlets agree on are Illegal Operation robberies in Key Lento and the Kingfishers swamp hideouts, a warehouse east of Hamlet, treasure dives with Kenton, and from Chapter 2 selling stolen cars to Moses. Payouts run from about $900-$2,000 per stash to $13,000-$14,000 for the warehouse, and most Chapter 1 cash is lost at the end of the chapter (see the Chapter 1 guide).",
+      "summary": "",
+      "aliases": [
+        "GTA 6 early money",
+        "Three Sheets Liquor",
+        "Exotic Animals Front",
+        "Moses car selling",
+        "Kenton treasure"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "Chapter 1 to Chapter 2",
+      "equipment": "",
+      "character": "Jason",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Rob Illegal Operations. At Exotic Animals Front behind Three Sheets Liquor in Key Lento, go in the rear (KeenGamer and VICE say through a gap in the back wall; Red Bull says go at night from the southeast garden), beat the guards, and open the back-room safe. Red Bull puts the vent at about $1,300-$1,500 and the safe from under $1,000 to over $6,000.",
+        "Hit the Kingfishers hideouts in the swamps north-west of Key Lento (Fishing Shacks and Manatee Hotel). Red Bull puts Fishing Shacks near $2,000 if you search every enemy.",
+        "Take the red warehouse east of Hamlet in South Vice-Dale County: KeenGamer made about $14,400 selling to Donnie, and Red Bull puts it near $13,000 with no fight. KeenGamer says to compare offers from Brian and Donnie and to check messages and Jason's mailbox, as some buyers pay later.",
+        "Meet Kenton, then dive for sunken treasure with his boat and scanner. Red Bull says about $200 per coin and a couple of thousand per hunt; VICE says he pays only after he sells the valuables, a few hours later.",
+        "In Chapter 2, finish the Moses mission to open his Port Gellhorn garage, check cars with the WAiNK app for No Tracker, steal an unalarmed parked car with the slim jim, and sell it to him. Avoid taking cars from right outside his shop and avoid damaging them, since undamaged cars pay more (KeenGamer and Red Bull)."
+      ],
+      "mistakes": [
+        "Grinding Chapter 1 cash and leaving it in your pocket or checking account: it is lost at the end of the chapter unless it is in Family Savings.",
+        "Robbing stores with no register or standard convenience stores: Dork says they yield little.",
+        "Stealing moving cars: Dork says that nearly always brings police."
+      ],
+      "alternatives": [
+        "Selling stolen cars at a Pay n Spray works in Chapter 1 but has a limit per 24 in-game hours (VICE).",
+        "Races: Dork says wins pay well into the thousands, and restarting from the pause menu does not charge the buy-in again (single source).",
+        "Jewellery stores pay more than convenience stores and go best with both characters (Dork)."
+      ],
+      "rewards": "About $900-$2,000 per small stash, $13,000-$14,400 for the warehouse, and $1,000 to several thousand per Moses car.",
+      "missable": false,
+      "notes": [
+        "Sources disagree: Moses pays $1,000-$5,000 per car (KeenGamer) or $1,000-$20,000 (Red Bull). Store robberies: Red Bull lists them from Chapter 1; VICE says gas stations and jewellery stores unlock with Chapter 2 story progress. The Three Sheets entrance differs between Red Bull (night, southeast garden) and KeenGamer and VICE (rear wall gap)."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/int-en/gta-6-make-money-fast-single-player-guide",
+          "date": "2026-11-29",
+          "title": "GTA 6: The ultimate guide to making money fast in single-player mode"
+        },
+        {
+          "publisher": "KeenGamer",
+          "url": "https://www.keengamer.com/articles/guides/gta-vi-best-ways-to-make-money-fast/",
+          "date": "2026-11-20",
+          "title": "GTA VI best ways to make money fast"
+        },
+        {
+          "publisher": "VICE",
+          "url": "https://www.vice.com/en/article/gta-6-how-to-make-money-fast/",
+          "date": "2026-11-19",
+          "title": "GTA 6 how to make money fast"
+        },
+        {
+          "publisher": "Dork",
+          "url": "https://readdork.com/features/what-fastest-ways-earn-money-early-gta",
+          "date": "2026-12-01",
+          "title": "What are the fastest ways to earn money early in GTA 6?"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "late-money-chapters-3-5",
+      "cat": "money-making",
+      "also": [],
+      "slug": "late-money-chapters-3-5",
+      "title": "What are the best money-making methods in Chapters 3 to 5 of GTA VI?",
+      "answer": "From Chapter 3 the good earners are back-door jewellery and store robberies ($6,000-$25,000), Randy's high-end car deliveries ($20,000-$30,000+), small bank jobs with the Dye Pack Jammer, and from late Chapter 4 the eight large bank vaults at up to $205,000 each. Red Bull and KeenGamer both name the vaults, the Chapter 4 mission that unlocks them and the $205,000 ceiling.",
+      "summary": "",
+      "aliases": [
+        "GTA 6 bank vault money",
+        "Randy wish list payout",
+        "Yasmani jewellery jobs",
+        "Pilot Pete drops",
+        "dye pack jammer"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "Chapter 3 onward",
+      "equipment": "",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Jewellery and store robberies (Chapter 3): finish Yasmani's introductory jewellery jobs, pick a store from the Robberies section of the map, enter from the back (Red Bull says a snap gun avoids the alarm), take the safe first, then sell to Yasmani. KeenGamer says $10,000-$25,000; Red Bull says $6,000-$15,000.",
+        "Randy's deliveries (Chapter 3): finish the Clonin' Keys, Makin' Gs mission to get the Key Cloner, check Randy's Wish List in your phone reminders, steal a listed car, shake the police and deliver it undamaged. KeenGamer says $30,000+; Red Bull says up to $20,000.",
+        "Small bank jobs (Chapter 3): after the Credit Check mission and with the Dye Pack Jammer, Red Bull puts the 14 small banks at $5,000-$45,000 and says to plan a route that avoids roadblocks.",
+        "Large bank vaults (late Chapter 4): complete Yasmani's optional mission That's Where The Money Is..., then find an armoured van or buy a tip from Yasmani and follow it to a bank. The vault opens only when the cash truck arrives and you get four stars at once; KeenGamer suggests a fast motorcycle and switching vehicles, then delivering the money to Yasmani.",
+        "Pilot Pete (Chapter 4, met in Chapter 3): Red Bull says $10,000-$20,000 per timed plane run dropping drugs to buyers."
+      ],
+      "mistakes": [
+        "Trying banks before Chapter 3: Red Bull says they are locked out early and the dye packs in marked bills need the Jammer.",
+        "Emptying every display case in a jewellery store instead of taking the safe and the best items (KeenGamer).",
+        "Shooting and rough play on robberies, which raises heat; security footage must be destroyed (Red Bull)."
+      ],
+      "alternatives": [
+        "Demolition Derby at Ambrosia Raceway pays $3,800-$6,300 per win per Red Bull (single source).",
+        "Fences: Yasmani in Little Cuba pays well for jewellery and marked bills, and Tyrone buys narcotics (Red Bull beginner guide)."
+      ],
+      "rewards": "Up to $205,000 per large bank vault; $20,000-$30,000+ per Randy car.",
+      "missable": false,
+      "notes": [
+        "Sources disagree: Vault payout: Red Bull says $65,000-$205,000; KeenGamer says a typical run is $100,000-$200,000 with $205,000 as the top. Jewellery and Randy payout ranges also differ between the two guides, as noted in the steps."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/int-en/gta-6-make-money-fast-single-player-guide",
+          "date": "2026-11-29",
+          "title": "GTA 6: The ultimate guide to making money fast in single-player mode"
+        },
+        {
+          "publisher": "KeenGamer",
+          "url": "https://www.keengamer.com/articles/guides/gta-vi-best-ways-to-make-money-fast/",
+          "date": "2026-11-20",
+          "title": "GTA VI best ways to make money fast"
+        },
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/us-en/gta-6-beginners-guide",
+          "date": "2026-11-21",
+          "title": "GTA 6 beginner's guide: Essential tips and hidden mechanics"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "chapter-1-end-what-you-lose",
+      "cat": "beginner-guides",
+      "also": [],
+      "slug": "chapter-1-end-what-you-lose",
+      "title": "What do I lose at the end of Chapter 1 in GTA VI, and what should I do before Tourist Trap?",
+      "answer": "Starting the Tourist Trap mission is the point of no return for Chapter 1: you get three back-to-back missions and no free roam until Chapter 2. Jason's house, stash and car are lost and your checking balance resets, but Family Savings (up to $5,000) and your clothes carry over, so empty the stash, bank what you can and spend the rest first.",
+      "summary": "",
+      "aliases": [
+        "Tourist Trap point of no return",
+        "GTA 6 lose money Chapter 1",
+        "Family Savings",
+        "BuckMe savings $5,000",
+        "Jason's car lost"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "End of Chapter 1",
+      "equipment": "",
+      "character": "Jason",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Finish side content in Mariana County before you trigger Tourist Trap. Gamerant names Cal's fishing competitions and the old lady's scooter job, and its 28 Nov list adds Ring the Bell! (only before Swamped) and Shirley's two side missions as Chapter 1-only.",
+        "Empty the stash at Jason's house and put what you can into the BuckMe Family Savings account. Gamerant, KeenGamer and Dork all give $5,000 as the amount that carries over.",
+        "Spend the rest of your cash on guns and clothes. Gamerant and Dork say clothes survive; Dork also says tattoos and weapons do.",
+        "Skip car customisation: Jason's car is lost (Gamerant, Dork), and KeenGamer says money spent modifying the Ganado is wasted.",
+        "Hold off on big robberies and drug locations until Chapter 2 (Dork), then start Tourist Trap, which Gamerant says begins when you pick up Lucia from work after the Kat and Mattia call."
+      ],
+      "mistakes": [
+        "Starting Tourist Trap with a full stash or checking balance: Red Bull says story events at the end of Chapter 1 cost you the cash in your pockets and advises banking or spending first.",
+        "Assuming you can go back to the Keys: Gamerant says Chapter 1 moves Jason and Lucia to a different part of Leonida.",
+        "Expecting to keep the stash: Gamerant's 28 Nov list says it is lost and offers no way to protect it, though money in Jason's mailbox stays."
+      ],
+      "alternatives": [
+        "Gamerant says weapons are not lost for good: at the start of Chapter 2 a weapon locker at Ammu-Nation returns guns you already owned."
+      ],
+      "rewards": "Keeps up to $5,000 in Family Savings plus clothes (and, per Dork, tattoos and weapons).",
+      "missable": false,
+      "notes": [
+        "Sources disagree: What exactly resets: Red Bull describes only the cash in your pockets; Gamerant and Dork say the BuckMe checking balance goes to zero and the house stash is lost. Weapons: Dork lists them as kept, while Gamerant says you retrieve them from an Ammu-Nation locker. Gamerant's 28 Nov list also says a $5,000 rainy-day fund can be recovered at Jason's house, which no other outlet mentions."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "Gamerant",
+          "url": "https://gamerant.com/gta-6-chapter-1-point-of-no-return-grand-theft-auto-6/",
+          "date": "2026-11-20",
+          "title": "GTA 6 Chapter 1 point of no return"
+        },
+        {
+          "publisher": "Gamerant",
+          "url": "https://gamerant.com/gta-6-missables-points-of-no-return-grand-theft-auto-6/",
+          "date": "2026-11-28",
+          "title": "GTA 6 missables and points of no return",
+          "origin": "gamerant"
+        },
+        {
+          "publisher": "Dork",
+          "url": "https://readdork.com/features/do-you-keep-money-car-end-gta",
+          "date": "2026-12-01",
+          "title": "Do you keep your money and car at the end of GTA 6 Chapter 1?"
+        },
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/int-en/gta-6-make-money-fast-single-player-guide",
+          "date": "2026-11-29",
+          "title": "GTA 6: The ultimate guide to making money fast in single-player mode"
+        },
+        {
+          "publisher": "KeenGamer",
+          "url": "https://www.keengamer.com/articles/guides/gta-vi-best-ways-to-make-money-fast/",
+          "date": "2026-11-20",
+          "title": "GTA VI best ways to make money fast"
+        },
+        {
+          "publisher": "VGC",
+          "url": "https://www.videogameschronicle.com/guide/how-to-change-characters-in-gta-6/",
+          "date": "2026-11-18",
+          "title": "How to change characters in GTA 6"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "chapter-3-free-growler-and-missables",
+      "cat": "side-missions",
+      "also": [],
+      "slug": "chapter-3-free-growler-and-missables",
+      "title": "How do I get the free Growler and garage in Chapter 3, and what else can I miss before the Cartel Heist?",
+      "answer": "In Chapter 3, use the password Muffins, Queen, 15 on Vanessa's laptop in the Bayside apartment to find garage code 92665, which gives a free garage with a pink Growler. Do it, and grab the two apartment magazines, before The Cartel Heist ends, because Gamerant and Beebom both say they are lost after it.",
+      "summary": "",
+      "aliases": [
+        "92665 garage code",
+        "Vanessa laptop password",
+        "free Growler GTA 6",
+        "Muffins Queen 15",
+        "Chapter 3 missables"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "Chapter 3, before The Cartel Heist ends",
+      "equipment": "",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "In the Bayside apartment, study the framed dog photos and both sides of the bedroom sketch for the password clues. Gamerant and Beebom both give the password as Muffins, Queen, 15.",
+        "Log in on the laptop in the bedroom, browse Vanessa's Peekhole page, and read the fan message that carries the garage code 92665.",
+        "Go to the garage and enter the code. Gamerant puts it in a fenced area near Aunt Zola's Soul Food and Twa Ponya Tattoo; Beebom calls it the Del Rio Boulevard Garage near Aline's Thrift Store in La Perle. Drive the car out and register it (Beebom).",
+        "Pick up the Passion B.C. magazine beside the bathtub and the Two Pricks in the Brush magazine on the living-room table in front of the TV (Beebom spells it Bush). Both outlets say they cannot be collected once the heist is done.",
+        "Beebom adds: complete Race Against Yago as Jason when the hourglass marker appears on the Vice City map, and finish Dubious Provenance parts 2 and 3 before the chapter ends. Gamerant also warns that Race Against Yago is time-sensitive and that Dubious Provenance has to be finished before Chapter 3 ends."
+      ],
+      "mistakes": [
+        "Leaving the Bayside apartment for good before collecting the free car and the magazines.",
+        "Letting the Race Against Yago hourglass lapse: Beebom says you lose $3,800, the Brother to Brother mission and part of Strangers and Freaks; Gamerant says you lose the end of Yago's story.",
+        "Quitting a mission early for a unique weapon: Beebom (single source) says leaving the photo room in The Missing Link skips Monty's 1992 pistol, and quitting the safecracking practice in Safe Word skips Gil's Kalinga .50."
+      ],
+      "alternatives": [
+        "Gamerant says the free car helps if you are short on cash at the start of the chapter, and that nothing on the 100% checklist is permanently missable."
+      ],
+      "rewards": "A free garage with a pink Growler (Beebom values it at about $22,660) and two magazine collectibles.",
+      "missable": false,
+      "notes": [
+        "Sources disagree: The garage position differs: Gamerant names Aunt Zola's Soul Food and Twa Ponya Tattoo, Beebom names Aline's Thrift Store in La Perle and the Del Rio Boulevard Garage. Gamerant's 28 Nov missables list calls the laptop Boobie's, while its 24 Nov guide and Beebom say Vanessa's. Beebom says Chapter 3 has no exact point of no return and treats The Cartel Heist as the lock-in; Gamerant says the chapter ends at the heist with a Go Now or Hang Out choice and notes it could arguably be the heist start. Gamerant says handing Dubious Provenance's statue to Halifax can make you miss the Caught Slipping mission, which Beebom does not mention."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "Gamerant",
+          "url": "https://gamerant.com/gta-6-chapter-3-collectibles-growler-what-to-do/",
+          "date": "2026-11-24",
+          "title": "GTA 6 Chapter 3 collectibles and Growler: what to do"
+        },
+        {
+          "publisher": "Beebom",
+          "url": "https://beebom.com/gta-6-chapter-3-missables-items/",
+          "date": "2026-11-24",
+          "title": "GTA 6 Chapter 3 missables and items"
+        },
+        {
+          "publisher": "Gamerant",
+          "url": "https://gamerant.com/gta-6-missables-points-of-no-return-grand-theft-auto-6/",
+          "date": "2026-11-28",
+          "title": "GTA 6 missables and points of no return"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-01",
+      "state": "review",
+      "reviewNote": "Same car as the pink-growler how-to and the vanessas-growler map spot. Merge its missables and the garage-location dispute into those instead of a second page.",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "how-to-open-safes",
+      "cat": "vaults-safes",
+      "also": [],
+      "slug": "how-to-open-safes",
+      "title": "How do I open safes in GTA 6, and which ones have fixed codes?",
+      "answer": "Most safes in GTA 6 open with a four-digit code you can look up or find nearby, while a few can be cracked with the right tool or sticky bombs. VGC lists fixed codes for Brooks Boatworks (6823), Kingpin Bowling (0300), La Cascara Motel (6969) and Delights (2008), and says only the Avery Pawn Shop code changes per playthrough.",
+      "summary": "",
+      "aliases": [
+        "safe codes",
+        "safe combinations",
+        "6823",
+        "0300",
+        "6969",
+        "2008",
+        "how to crack a safe",
+        "Avery Pawn Shop safe"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "Varies by safe; the Avery Pawn Shop one needs the Hit Avery Pawn robbery",
+      "equipment": "Focus Mode to spot notes, Sticky bombs for safes that cannot be picked (Red Bull)",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Brooks Boatworks, Port Gellhorn: go into the office to the left of the main building in the Kolt and Associates compound and enter 6823 (VGC).",
+        "Kingpin Bowling: the safe is in a small office in the north-east corner. VGC gives 0300.",
+        "La Cascara Motel: the safe is on the top floor and uses 6969 (VGC).",
+        "Delights club: the safe is in the back office and is part of the Afternoon Delight mission. VGC gives 2008.",
+        "Avery Pawn Shop: this is the one VGC calls randomized. Point a weapon at an employee behind the counter during the Hit Avery Pawn robbery to get the four digits.",
+        "For any other safe, Red Bull says to look around the room for a note or clue and use Focus Mode to spot it. Some safes can be picked with the right tool and others need sticky bombs.",
+        "VICE says the safe in the back room of the Exotic Animals Front can be broken open without any code."
+      ],
+      "mistakes": [
+        "Typing a code from an older list for Kingpin Bowling without checking: the site's own map card notes that the GamesRadar+ list gives a slightly different number (0330), so if 0300 fails, try the other.",
+        "Assuming one code works for every playthrough: VGC says Avery Pawn Shop is randomized, and Red Bull says codes in general are randomized, so check in game when a listed code fails."
+      ],
+      "alternatives": [
+        "Skip the code: sticky bombs open safes that cannot be picked (Red Bull), and the Exotic Animals Front safe can be broken open (VICE).",
+        "The Marbelle Hotel safe (NW 8th St, southern Crosstown) and the President's Bunker are listed by VGC without a code. The bunker questline starts at the Friends of Freedom memorial on Catalan Boulevard by speaking to Jose Bermudez."
+      ],
+      "rewards": "Cash or loot inside the safe; the sources do not give amounts for most of these safes.",
+      "missable": false,
+      "notes": [
+        "Sources disagree: VGC says only the Avery Pawn Shop safe is randomized and the other four listed codes are fixed. Red Bull's beginner guide says safe codes are randomized but can be found nearby. The two do not agree on how many safes change, so use the VGC codes as a first try and fall back on looking for notes. The Kingpin Bowling code is also 0330 in the GamesRadar+ list noted on the site's map card. No source in this guide gives payouts."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "VGC",
+          "url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/",
+          "date": "2026-11-30",
+          "title": "GTA 6 safe codes: every safe combination and location"
+        },
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/us-en/gta-6-beginners-guide",
+          "date": "2026-11-21",
+          "title": "GTA 6 beginner's guide"
+        },
+        {
+          "publisher": "VICE",
+          "url": "https://www.vice.com/en/article/gta-6-how-to-make-money-fast/",
+          "date": "2026-11-19",
+          "title": "GTA 6: how to make money fast"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": true,
+      "statusNote": "Sources disagree on part of this. Who says what is under Good to know.",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "how-random-encounters-work",
+      "cat": "random-encounters",
+      "also": [],
+      "slug": "how-random-encounters-work",
+      "title": "How do random encounters trigger in GTA 6, and what do the known ones do?",
+      "answer": "Random encounters have no map marker: they start while you walk or drive around Leonida, and Kotaku says to follow shouting, sirens or loud noises and use Focus to find the source. Gamerant has written up two specific ones, the criminal who needs a ride (Jason only) and the truck with a polar bear in Vice City, but neither triggers on a guaranteed schedule.",
+      "summary": "",
+      "aliases": [
+        "random events",
+        "street events",
+        "carjacker encounter",
+        "polar bear truck",
+        "criminal random encounter",
+        "Dodos Rising protesters"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "Open world; the criminal ride needs Jason",
+      "equipment": "Focus (click both sticks) to locate a noise, A car and your phone for the criminal ride",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Move around the open world on foot or in a car and listen. Kotaku says events show up without a marker, for example a drug deal gone wrong or a search for a missing spouse.",
+        "When you hear shouting, sirens or other loud noise, click both sticks to use Focus and find where it comes from, then go and look (Kotaku).",
+        "Criminal ride (Gamerant, Jason only): the writer's most reliable trigger was to park behind Yasmani's shop, walk in for a few seconds, come back out, get into the car and open the phone. A criminal then asks you to run a red light and sends you to a destination where a shootout with a gang follows.",
+        "Only attack the criminal after he reaches the destination. Gamerant says attacking him early loses the loot, and that winning opens a warehouse with extra cash (no amount given). Repeating the same actions the next time makes him open fire and fails the encounter.",
+        "Polar bear truck (Gamerant): on the Vice City highways, a stopped truck is surrounded by protesters chanting Oppressor. Talk to both the protesters and the driver. Picking Run Them Over kills some protesters and you cannot free the bear; picking Open the Doors shows a polar bear that kills protesters and runs off. There is no reward, and the writer saw the event four times.",
+        "You can also join the Dodos Rising protesters for real missions (Gamerant)."
+      ],
+      "mistakes": [
+        "Attacking the criminal before the destination, which Gamerant says loses the loot.",
+        "Expecting a repeat: the criminal ride changes if you repeat the same actions, and no outlet has confirmed what makes events recur.",
+        "Expecting a reward from the polar bear truck: Gamerant found none."
+      ],
+      "alternatives": [
+        "Kotaku says you can hold L2 or LT on a police officer who has no gun to either calm him or provoke him; Kotaku notes this can erase a 1-star wanted level.",
+        "The Jet Ski Dog, Bud and the UFO are already covered as map cards on the site. Push Square's trophy list names The Truth Is Out There as the UFO encounter trophy."
+      ],
+      "rewards": "Varies. The criminal ride can unlock a warehouse with extra cash (Gamerant). The polar bear truck has no reward.",
+      "missable": false,
+      "notes": [],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "Kotaku",
+          "url": "https://kotaku.com/32-spoiler-free-tips-as-you-hop-into-grand-theft-auto-6-2000758016",
+          "date": "2026-11-18",
+          "title": "32 spoiler-free tips as you hop into Grand Theft Auto 6"
+        },
+        {
+          "publisher": "Gamerant",
+          "url": "https://gamerant.com/gta-6-criminal-random-encounter-should-you-provoke-kill-take-easy-drive/",
+          "date": "2026-11-22",
+          "title": "GTA 6 criminal random encounter: should you provoke, kill or take the easy drive"
+        },
+        {
+          "publisher": "Gamerant",
+          "url": "https://gamerant.com/gta-6-should-you-let-truck-driver-free-bear-open-door/",
+          "date": "2026-11-24",
+          "title": "GTA 6: should you let the truck driver free the bear"
+        },
+        {
+          "publisher": "Push Square",
+          "url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+          "date": "2026-12-01",
+          "title": "GTA 6 trophy guide and roadmap"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "collectible-types-and-counts",
+      "cat": "collectibles",
+      "also": [],
+      "slug": "collectible-types-and-counts",
+      "title": "What collectibles are in GTA 6, how many are there, and which ones do I need?",
+      "answer": "Red Bull lists collectible cards (18 sets, 480 cards), flamingos, WAiNK scans, underwater items, magazines, books and comics, Kenton sets, meditation spots, playlists and clothing styles, with a different required count for 100% on each. Push Square's trophy list ties three of them to trophies: 100 vehicles for Whip It Good, 100 WAiNK scans for You WAiNKer and all 18 meditations for Positive Mental Attitude.",
+      "summary": "",
+      "aliases": [
+        "collectibles list",
+        "collectible counts",
+        "collectible cards",
+        "flamingos",
+        "WAiNK scans",
+        "meditation spots",
+        "how many collectibles"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "Spread across the whole game; a few items are tied to chapters",
+      "equipment": "Phone WAiNK app (hold up on the D-pad to scan)",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Cards (Red Bull): there are 18 sets and 480 cards. Backyard Wrestling is the smallest set at 12 cards and five sets have 36 each. The Don't Touch My Deck trophy needs 3 completed sets, and 100% needs 15 of the 18 sets (at least 372 cards) plus 3 cards in each of five counties.",
+        "Card rules (Red Bull): selling a card still counts it, duplicates do not add progress, and each colour variant counts as its own card. Common cards sell for about $20 and Gold cards for over $1,000, so you can sell safely once a card is collected.",
+        "Other 100% counts (Red Bull checklist, 24 Nov): magazines, books and comics 30 of 34; underwater collectibles 33 of 33; Kenton sets 5 of 7; flamingos 100 of 125; meditations 15 of 18; WAiNK scans 100; playlists 2 of 2; clothing styles 70 of 79.",
+        "Meditation spots count separately for Jason and Lucia (Red Bull). PowerPyx also puts the meditation total at 18 for the trophy.",
+        "Push Square's trophy list names the three trophies tied to collecting: Whip It Good for 100 vehicles, You WAiNKer for 100 WAiNK scans, and Positive Mental Attitude for 18 meditations."
+      ],
+      "mistakes": [
+        "Skipping the two magazines in the Bayside apartment in Chapter 3: Gamerant says they cannot be collected after The Cartel Heist (see the Chapter 3 guide).",
+        "Worrying that books, magazines or cards are lost for good after a chapter turning point: Gamerant (28 Nov) says they move elsewhere, and Push Square's trophy page says some become inaccessible but are available in another place. Red Bull says two cards may become unreachable after Chapter 2, so it is worth checking."
+      ],
+      "alternatives": [
+        "The site already has map pins for meditation spots, so use the map to place those.",
+        "You do not need every item for 100%: the counts above are lower than the total for cards, magazines, Kenton sets, flamingos, meditations and styles."
+      ],
+      "rewards": "Trophies for the milestones above, and credit toward 100% completion. The outlets do not describe individual collectible rewards.",
+      "missable": false,
+      "notes": [
+        "Sources disagree: Red Bull's 24 Nov checklist gives 15 of 18 for the meditation requirement while the Positive Mental Attitude trophy is described by Push Square as needing all 18, so check which one a given list means. The two sources on whether some collectibles become unreachable after chapter changes only partly agree: Red Bull says two cards may be lost after Chapter 2, while Gamerant and Push Square say the items move."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/int-en/gta-6-collectible-card-sets",
+          "date": "2026-11-20",
+          "title": "GTA 6 collectible card sets"
+        },
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/us-en/gta-6-100-percent-checklist",
+          "date": "2026-11-24",
+          "title": "GTA 6 100% checklist"
+        },
+        {
+          "publisher": "PowerPyx",
+          "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/",
+          "date": "2026-11-18",
+          "title": "GTA 6 trophy guide and roadmap"
+        },
+        {
+          "publisher": "Push Square",
+          "url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+          "date": "2026-12-01",
+          "title": "GTA 6 trophy guide and roadmap"
+        },
+        {
+          "publisher": "Gamerant",
+          "url": "https://gamerant.com/gta-6-missables-points-of-no-return-grand-theft-auto-6/",
+          "date": "2026-11-28",
+          "title": "GTA 6 missables and points of no return"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "can-you-buy-garages-and-safehouses",
+      "cat": "properties-businesses",
+      "also": [],
+      "slug": "can-you-buy-garages-and-safehouses",
+      "title": "Can I buy houses, garages or businesses in GTA 6, and what do they do?",
+      "answer": "VGC says you cannot buy houses, but you can buy eight garages through the Vice City Real Estate app from Chapter 2, priced from $4,000 to $40,000. No outlet I read lists a buyable business, and the safehouses you get come from the story rather than a purchase.",
+      "summary": "",
+      "aliases": [
+        "buy a house",
+        "real estate app",
+        "safehouses",
+        "garage prices",
+        "Little Boxes trophy",
+        "Vice City Real Estate app"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "Real Estate app unlocks in Chapter 2 (Moses questline and the Daily Driver mission); Red Bull says garages are buyable once Jason and Lucia leave Key Lento",
+      "equipment": "Vice City Real Estate app on the phone",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Reach Chapter 2 and finish the Moses questline and the Daily Driver mission to unlock the Vice City Real Estate app (VGC).",
+        "Buy garages through the app. VGC lists them as: Mitchell Auto Center, Kelly County, $4,000; Persistence Road Garage, Belville, $7,600; 7th Avenue Garage, near the airport, $12,000; Store n' Bolt, northern Ambrosia, $16,800; Wyatt Motors, central Ambrosia, $21,600; Vela Rota Drive Garage, Capri, $24,000; Bonita Court Garage, Washington Island, $34,000; Atlantic Court Garage, Ocean Beach, $40,000.",
+        "All eight together come to $160,000, which matches the roughly $160,000 Push Square gives for the Little Boxes trophy (buy all 8 garages).",
+        "Use a garage to store vehicles for free, keep loadouts and drop off illegal goods (Red Bull). Kotaku says garages add storage slots.",
+        "Register any car you want to keep: VGC says parking does not save a vehicle automatically, so register it at a Pay 'N' Spray or at Moses' place.",
+        "Safehouses come with the story (VGC): Jason's house in the Keys from the start, the Starlet Motel at the end of Chapter 1, Boobie's Apartment in Bayside at the start of Chapter 3, the Y Hotel at the start of Chapter 4, and Pegassi Tower in Chapter 5 with hypercars and a helicopter."
+      ],
+      "mistakes": [
+        "Looking for a house to buy: VGC says houses are not purchasable.",
+        "Parking a car in a garage and assuming it is saved: VGC says it must be registered.",
+        "Counting the GTA+ Crosstown garage as one of the eight: Gamerant and Dexerto (in the GTA+ guide on this site) describe it as a separate single-car garage."
+      ],
+      "alternatives": [
+        "The site already has a map card for buyable garages; check it before adding more detail."
+      ],
+      "rewards": "Free vehicle storage, loadout storage, a place to drop off illegal goods and the Little Boxes trophy for all eight (Red Bull, Push Square).",
+      "missable": false,
+      "notes": [
+        "Sources disagree: Only VGC lists the eight garage names, locations and prices; Push Square, Red Bull and Gamerant agree on the count, the Real Estate app and the trophy total but do not repeat the list. Red Bull says garages become buyable once Jason and Lucia leave Key Lento, while VGC ties the app to Chapter 2 and the Moses and Daily Driver missions. No source covers buyable businesses, so none are claimed here."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "VGC",
+          "url": "https://www.videogameschronicle.com/guide/can-you-buy-houses-in-gta-6-property-garages-and-safehouses-explained/",
+          "date": "2026-11-24",
+          "title": "Can you buy houses in GTA 6? Property, garages and safehouses explained"
+        },
+        {
+          "publisher": "Push Square",
+          "url": "https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap",
+          "date": "2026-12-01",
+          "title": "GTA 6 trophy guide and roadmap"
+        },
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/us-en/gta-6-beginners-guide",
+          "date": "2026-11-21",
+          "title": "GTA 6 beginner's guide"
+        },
+        {
+          "publisher": "Gamerant",
+          "url": "https://gamerant.com/gta-6-how-swap-plates/",
+          "date": "2026-11-24",
+          "title": "How to swap plates in GTA 6"
+        },
+        {
+          "publisher": "Kotaku",
+          "url": "https://kotaku.com/32-spoiler-free-tips-as-you-hop-into-grand-theft-auto-6-2000758016",
+          "date": "2026-11-18",
+          "title": "32 spoiler-free tips as you hop into Grand Theft Auto 6"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "switch-jason-lucia-and-use-focus",
+      "cat": "character-abilities",
+      "also": [],
+      "slug": "switch-jason-lucia-and-use-focus",
+      "title": "How do I switch between Jason and Lucia, and what does Focus do?",
+      "answer": "Hold right on the D-pad and press R1 (PS5) or RB (Xbox) to switch, once the Coffee Break mission in Chapter 2 has unlocked it. Both characters share Focus (click L3 and R3), three stats (Strength, Cardio and Focus) and the habit of leaving a mission locked to one of them.",
+      "summary": "",
+      "aliases": [
+        "character switching",
+        "switch characters",
+        "Jason vs Lucia",
+        "Focus ability",
+        "Focus mode",
+        "switch greyed out",
+        "L3 R3"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "Switching unlocks after the Coffee Break mission in Chapter 2; Lucia first appears as playable in Discharge Time at the end of Chapter 1",
+      "equipment": "D-pad and R1 or RB, L3 and R3 for Focus",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Play through to Chapter 2. Coffee Break starts at the Starlet Motel after Breakfast Run, and VICE says switching opens after it. GTABase says both characters become available together after that mission.",
+        "Hold right on the D-pad, then press R1 on PS5 or RB on Xbox to change character (VICE). VGC and Red Bull describe the same D-pad switch.",
+        "If the switch is greyed out, VICE lists these causes: the current mission needs one particular character, the other character is unavailable, or the menu needs a nudge. Try stepping outside, reopening the menu, waiting, or saving and reloading.",
+        "VGC adds that after a swap the other character may call a RydeMe and leave, which can also grey out the option.",
+        "Use Focus by clicking both sticks (L3 plus R3). Red Bull says red marks lethal weak points and yellow marks non-lethal ones, and Focus can also target engines, fuel tanks and tyres. The Focus meter is the purple icon at the top left. Push Square mentions the yellow spots for non-lethal aiming.",
+        "Red Bull says the three tracked stats are Strength (max health), Cardio (max stamina) and Focus (slow-motion time), counted separately for each character, and that gains from activities are shared with a partner who trains with you."
+      ],
+      "mistakes": [
+        "Expecting free switching during all of the story: VGC says it is not available after the Gone Fishing mission, and that the Tourist Trap trio gives no open-world access to Lucia.",
+        "Expecting a clean unlock point: VGC says the exact trigger is unclear, and VICE says Coffee Break.",
+        "Assuming Focus belongs to Jason only. Earlier previews (Beebom, 23 Oct and 17 Nov) said that, but Red Bull's post-launch guide says both share it."
+      ],
+      "alternatives": [
+        "Red Bull's beginner guide says the character you are not playing usually waits near your current safehouse, and switching can double as travel since there is no map warp.",
+        "For raising Health, Stamina or Focus, see the existing site card on permanent stat boosts rather than this guide.",
+        "Red Bull also says Jason fights as a street brawler and Lucia as a technical kickboxer or MMA fighter, and some missions lock or force a character."
+      ],
+      "rewards": "Faster travel between the two characters and shared Focus and stat tracking; nothing is unlocked by the switch itself.",
+      "missable": false,
+      "notes": [
+        "Sources disagree: VICE places the unlock at Coffee Break in Chapter 2 and says Lucia is first played in Discharge Time at the end of Chapter 1 with free roam as her after What's in the Bag?. VGC says the exact unlock is unclear and that Lucia in Day Release returns you to Jason. Pre-launch Beebom pieces said Focus was Jason-only, which Red Bull's post-launch guide contradicts; the post-launch source is used here."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "VICE",
+          "url": "https://www.vice.com/en/article/how-to-switch-characters-in-gta-6/",
+          "date": "2026-11-21",
+          "title": "How to switch characters in GTA 6"
+        },
+        {
+          "publisher": "VGC",
+          "url": "https://www.videogameschronicle.com/guide/how-to-change-characters-in-gta-6/",
+          "date": "2026-11-18",
+          "title": "How to change characters in GTA 6"
+        },
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/int-en/gta-6-jason-lucia-abilities-teamwork",
+          "date": "2026-11-19",
+          "title": "GTA 6: Jason and Lucia abilities and teamwork"
+        },
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/us-en/gta-6-beginners-guide",
+          "date": "2026-11-21",
+          "title": "GTA 6 beginner's guide"
+        },
+        {
+          "publisher": "Push Square",
+          "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+          "date": "2026-11-20",
+          "title": "GTA 6 tips and tricks you need to know"
+        },
+        {
+          "publisher": "GTABase",
+          "url": "https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series",
+          "date": "2026-11-18",
+          "title": "GTA 6 achievements and trophies list (PS5 and Xbox Series)"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "mod-shops-and-vehicle-customization",
+      "cat": "vehicle-customization",
+      "also": [],
+      "slug": "mod-shops-and-vehicle-customization",
+      "title": "Where can I customize my car in GTA 6, and what can I change?",
+      "answer": "Mod shops handle customization: KeenGamer lists 14, each with a specialty, and Push Square says shops marked with a blue wrench icon offer specialist tunings. You can change paint, wraps, liveries, decals, underglow, plates, bodywork, performance, wheels and interior, but a car with a standard tracker only keeps its mods once it is registered.",
+      "summary": "",
+      "aliases": [
+        "mod shop",
+        "mod shops list",
+        "Coastal Auto Care",
+        "Vice Vinyl",
+        "change number plate",
+        "respray",
+        "customize car",
+        "Retro Build"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "First visit is the Just a Scratch mission (mission 4, Coastal Auto Care, with Joey); Pay 'N' Spray registration opens in Chapter 3",
+      "equipment": "Money, A registered vehicle (see below)",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Find a shop. Push Square says to open the map, press right for the index, then Vehicles, then Mod Shops. Generic mods are available everywhere; specialist tunings are only at shops with the blue wrench icon.",
+        "KeenGamer's 14 shops each lean toward one style: Coastal Auto Care for retro, Capri Classic for muscle, Euroform for luxury, Vice Vinyl for wraps and liveries, Whisler for racing, Dirt Merchants for dirt bikes and Ledford Motorcycle Workshop for choppers, with others covered in that guide.",
+        "Open the menu tabs: Pro Builds, Cosmetics (respray, wraps, liveries, decals, underglow, plates), Bodywork, Performance, Wheels and Interior (KeenGamer).",
+        "For the first visit, Beebom says Just a Scratch has you choose the Full Engine repair at Coastal Auto Care and then Cosmetics, Respray. The engine repair price differs inside the article ($100 in the text, free in the table), and Joey offers a tow afterward.",
+        "Change a plate in a mod shop under Cosmetics, Plates, with Standard, School, Sport and Wildlife styles, mounted or framed (Gamerant). Pay 'N' Spray only does colour, repair, register and sell.",
+        "Register the car first if it has a standard tracker: Red Bull says it blocks modifications until registered, and Gamerant says customizations are only saved on a registered vehicle. Moses registers trackerless cars from Chapter 2, and Pay 'N' Spray does it from Chapter 3 after Randy (Gamerant)."
+      ],
+      "mistakes": [
+        "Spending a lot on the starting Ganado: KeenGamer says it is eventually replaced, so the money is lost.",
+        "Going to a shop with a damaged car: KeenGamer says repairs may be needed first, and some builds need a bank account.",
+        "Expecting Rideout Customs or One-Eyed Willie's without the Ultimate Edition: KeenGamer says both are Ultimate Edition only."
+      ],
+      "alternatives": [
+        "Ultimate Edition owners get a free Retro Build for the Ganado (KeenGamer). Standard Retro Build is $1,535 and Advanced is $2,730.",
+        "Removing a livery at Vice Vinyl costs $50 (KeenGamer).",
+        "With GTA+ Boosts on, GTA+ gives 10% off at mod shops (GTABase, Dexerto and Gamerant, covered in the GTA+ guide)."
+      ],
+      "rewards": "Cosmetic and performance changes that are saved on registered vehicles.",
+      "missable": false,
+      "notes": [
+        "Sources disagree: Beebom is internally inconsistent about the Just a Scratch engine repair price ($100 in the text, free in the table). Gamerant puts Moses registration from Chapter 2 and Pay 'N' Spray from Chapter 3 after Randy; VGC's property guide just says to register at either, so the exact chapter gate is from Gamerant alone. KeenGamer's list of 14 shops has been read here for names and specialties only, not for exact map positions."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "KeenGamer",
+          "url": "https://www.keengamer.com/articles/guides/gta-6-all-14-mod-shop-locations-and-vehicle-customization/",
+          "date": "2026-11-24",
+          "title": "GTA 6: all 14 mod shop locations and vehicle customization"
+        },
+        {
+          "publisher": "Beebom",
+          "url": "https://beebom.com/gta-6-just-a-scratch-mission/",
+          "date": "2026-11-18",
+          "title": "GTA 6 Just a Scratch mission"
+        },
+        {
+          "publisher": "Gamerant",
+          "url": "https://gamerant.com/gta-6-how-swap-plates/",
+          "date": "2026-11-24",
+          "title": "How to swap plates in GTA 6"
+        },
+        {
+          "publisher": "Push Square",
+          "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+          "date": "2026-11-20",
+          "title": "GTA 6 tips and tricks you need to know"
+        },
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/us-en/gta-6-beginners-guide",
+          "date": "2026-11-21",
+          "title": "GTA 6 beginner's guide"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    },
+    {
+      "id": "gta6-first-hours-tips",
+      "cat": "beginner-guides",
+      "also": [],
+      "slug": "gta6-first-hours-tips",
+      "title": "What should I know in my first hours of GTA 6 (cash, bank, police, scanning)?",
+      "answer": "Hide cash under the loose floorboards in Jason's bedroom until the Buck Me mission opens a bank account, about one to two hours in. Learn the WAiNK scan (hold up on the D-pad), the six things police track you by, and how to tell enterable doors and rooms apart with the map and Focus.",
+      "summary": "",
+      "aliases": [
+        "beginner tips",
+        "first hours",
+        "how to lose the cops",
+        "WAiNK scan",
+        "where to keep money",
+        "Dolores snake",
+        "police tracking",
+        "hide in a car"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "Chapter 1 onward",
+      "equipment": "Phone (WAiNK app), A spare outfit kept in the trunk (Kotaku)",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Stash cash under the loose floorboards in Jason's bedroom; VGC says there is no bank until the Buck Me mission, and Red Bull says that account arrives about one to two hours in. Dying costs you cash and bags (Red Bull).",
+        "Buy a suppressor at Ammu-Nation after the tutorial (Red Bull).",
+        "Hold up on the D-pad to scan a car with WAiNK: it shows its security, sell value and the cost to register it (Red Bull). Cars with an advanced tracker are best avoided early (Kotaku); a key cloner helps with high-end cars (Red Bull).",
+        "Police track you by six things, according to Red Bull: your appearance, outfit, visible weapon, vehicle, CCTV and your partner. Kotaku says keeping outfits in the trunk and changing clothes helps lose attention. Pure Xbox says you can hide in a stationary car by holding B when the police do not know who you are.",
+        "Read the world: VGC says the minimap shows hidden rooms and stairs near back doors, darker blue on the map means a building you can enter and lighter blue one you cannot, and in Focus Mode white doors are enterable while red doors are alarmed.",
+        "VGC says day and night cycles are longer, some shops close at night, and sleeping at Jason's house skips the night.",
+        "Feed Jason's pet snake Dolores a mouse for an early Focus buff (VGC), and eat or drink for other buffs (Kotaku). After Just A Scratch, you can call a mechanic for a roadside repair (VGC).",
+        "There is no map warp: Red Bull lists RydeMe (with a $100 skip), public transport and character switching as the ways to cross the map.",
+        "Before a robbery, scout the take and security on the map and look for a back door; Red Bull also mentions a snap gun and dye packs."
+      ],
+      "mistakes": [
+        "Carrying large amounts of cash before you have a bank, then dying and losing it (Red Bull).",
+        "Driving a stolen car with an advanced tracker (Kotaku).",
+        "Walking through a red door in Focus Mode: VGC says red doors are alarmed, while white ones are enterable."
+      ],
+      "alternatives": [
+        "Hold down on the D-pad to mark a spot on the map, and note that controller vibration means something is available to scan (Kotaku).",
+        "Push Square lists non-lethal takedowns, quick waypoints, the Scooter Bros app and registering through Pay 'N' Spray as further tips.",
+        "Existing site how-tos already cover turn signals, fast travel, gas pump repairs and difficulty options, so they are not repeated here."
+      ],
+      "rewards": "",
+      "missable": false,
+      "notes": [],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "VGC",
+          "url": "https://www.videogameschronicle.com/guide/gta-6-beginners-guide-6-tips-you-need-to-know-before-starting-gta-6/",
+          "date": "2026-11-18",
+          "title": "GTA 6 beginner's guide: 6 tips you need to know before starting"
+        },
+        {
+          "publisher": "Red Bull",
+          "url": "https://www.redbull.com/us-en/gta-6-beginners-guide",
+          "date": "2026-11-21",
+          "title": "GTA 6 beginner's guide"
+        },
+        {
+          "publisher": "Kotaku",
+          "url": "https://kotaku.com/32-spoiler-free-tips-as-you-hop-into-grand-theft-auto-6-2000758016",
+          "date": "2026-11-18",
+          "title": "32 spoiler-free tips as you hop into Grand Theft Auto 6"
+        },
+        {
+          "publisher": "Push Square",
+          "url": "https://www.pushsquare.com/guides/gta-6-tips-and-tricks-you-need-to-know",
+          "date": "2026-11-20",
+          "title": "GTA 6 tips and tricks you need to know"
+        },
+        {
+          "publisher": "Pure Xbox",
+          "url": "https://www.purexbox.com/features/12-particularly-useful-gta-6-tips-the-game-hardly-tells-you-about",
+          "date": "2026-12-01",
+          "title": "12 particularly useful GTA 6 tips the game hardly tells you about",
+          "origin": "kotaku"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-01",
+      "state": "published",
+      "importedFrom": "2026-12-01-intel-batch.json"
+    }
+  ]
+}

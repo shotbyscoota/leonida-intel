@@ -15,7 +15,12 @@ const dist = join(root, 'dist');
 const args = process.argv.slice(2);
 const external = args.includes('--external');
 const files = args.filter((a) => !a.startsWith('--')).map((f) => resolve(f));
-const pages = files.length ? files : readdirSync(dist).filter((f) => f.endsWith('.html')).map((f) => join(dist, f));
+const allPages = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+  if (entry.name.startsWith('.')) return [];
+  const p = join(dir, entry.name);
+  return entry.isDirectory() ? allPages(p) : entry.name.endsWith('.html') ? [p] : [];
+});
+const pages = files.length ? files : allPages(dist);
 const UA = 'LeonidaIntelLinkCheck/1.0 (+https://gtadropz.netlify.app)';
 
 const ids = new Map();   // page path -> Set of ids
@@ -45,7 +50,8 @@ for (const page of pages) {
     if (/^https?:\/\//i.test(raw)) { if (!outside.has(raw)) outside.set(raw, []); outside.get(raw).push(name); continue; }
     if (raw.startsWith('//')) { problems.push(`${name}: protocol-relative link ${raw}`); continue; }
     const [pathPart, hash = ''] = raw.split('#');
-    const target = pathPart ? resolve(dirname(page), pathPart.split('?')[0]) : page;
+    const cleanPath = pathPart.split('?')[0];
+    const target = pathPart ? (cleanPath.startsWith('/') ? resolve(dist, '.' + cleanPath) : resolve(dirname(page), cleanPath)) : page;
     const file = existsSync(target) && !target.endsWith('\\') && !target.endsWith('/') ? target : join(target, 'index.html');
     if (!existsSync(file)) { problems.push(`${name}: missing file ${raw}`); continue; }
     if (!hash) continue;

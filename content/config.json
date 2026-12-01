@@ -36,9 +36,13 @@
   },
 
   "publish": {
-    "_help": "Scans run every 4 hours (cron in .github/workflows/scan.yml), but each Netlify production deploy can cost credits. New findings are published at most every everyMinutes; a new Official Rockstar item publishes on the next scan. heartbeatHours republishes unchanged findings so last-checked times stay honest.",
+    "_help": "Scans run every 30 minutes (cron in .github/workflows/scan.yml), but each Netlify production deploy can cost credits. New findings are published at most every everyMinutes; a new Official Rockstar item publishes on the next scan. heartbeatHours republishes unchanged findings so last-checked times stay honest.",
     "everyMinutes": 10080,
     "officialNow": true,
     "heartbeatHours": 168
+  },
+  "intelPublish": {
+    "_help": "New verified /intel guides publish in a weekly batch after the quality checks pass. Keep this separate from the discovery scan to protect Netlify credits.",
+    "everyMinutes": 10080
   }
 }

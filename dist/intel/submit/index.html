@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Send a GTA 6 tip or a correction | Leonida Intel</title>
+<meta name="description" content="Found a GTA VI secret, or a guide that no longer works? Send it to Leonida Intel. Every tip is read by a person before it goes live.">
+<meta name="theme-color" content="#0b0a0c">
+<link rel="canonical" href="https://gtadropz.netlify.app/intel/submit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leonida Intel">
+<meta property="og:title" content="Send a GTA 6 tip or a correction | Leonida Intel">
+<meta property="og:description" content="Found a GTA VI secret, or a guide that no longer works? Send it to Leonida Intel. Every tip is read by a person before it goes live.">
+<meta property="og:url" content="https://gtadropz.netlify.app/intel/submit/">
+<meta property="og:image" content="https://gtadropz.netlify.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/intel/intel.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="/intel/intel.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Leonida</b> <i>Intel</i><span class="vh"> home</span></a>
+    <nav aria-label="Site">
+      <a href="/intel/" aria-current="page">All Intel</a><a href="/intel/search/">Search</a><a href="/#patches">Patches</a><a href="/map.html">Map</a><a href="/spots.html">List</a><a href="/howto.html">How to</a><a href="/#characters">Characters</a><a href="/#tv">SX TV</a><a href="/#wire">The Wire</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Leonida Intel</a></li><li><a href="/intel/">All Intel</a></li><li><span aria-current="page">Send a tip or a fix</span></li></ol></nav>
+<section class="hero" aria-labelledby="h1" style="padding-bottom:16px">
+  <h1 id="h1"><span class="s">Seen something?</span><span class="p">Send a tip or a fix</span></h1>
+  <p class="lede">New find, a guide that’s wrong, a screenshot or a clip. A person reads every one before anything goes live, and we credit you if you want.</p>
+</section>
+<form class="form glass" style="padding:clamp(16px,3vw,28px)" name="intel-submit" method="POST" action="/intel/submit/thanks/" data-netlify="true" netlify-honeypot="company" data-submit>
+  <input type="hidden" name="form-name" value="intel-submit">
+  <label>What is it?<select name="kind" required><option value="tip">A new find</option><option value="correction">A guide is wrong or out of date</option><option value="screenshot">A screenshot for a guide</option><option value="video">A video for a guide</option><option value="other">Something else</option></select></label>
+  <label>Which guide? <span class="help">Optional. Paste its link or leave it blank.</span><input name="guide" maxlength="160" inputmode="url"></label>
+  <label>Short title<input name="title" required minlength="4" maxlength="120" placeholder="e.g. Safe code at the Vice Beach motel"></label>
+  <label>What happened, step by step<textarea name="details" required minlength="20" maxlength="2000" placeholder="Where you were, what you did, what you got. Game update and platform help a lot."></textarea></label>
+  <label>Platform<select name="platform"><option value="">Not sure</option><option>PS5</option><option>PS5 Pro</option><option>Xbox Series X</option><option>Xbox Series S</option></select></label>
+  <label>Game update <span class="help">Settings shows it, e.g. 1.003.000</span><input name="version" maxlength="20" pattern="[0-9A-Za-z .\-]{0,20}"></label>
+  <label>Links to proof <span class="help">Video, clip or image links only. One per line. Please don’t upload files here.</span><textarea name="evidence" maxlength="600" style="min-height:90px"></textarea></label>
+  <label>Credit me as <span class="help">Optional. Your handle, shown on the guide if it goes live.</span><input name="credit" maxlength="40" autocomplete="nickname"></label>
+  <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+  <label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:400;font-size:15px;color:var(--bone)"><input type="checkbox" name="consent" value="yes" required style="min-height:auto;width:20px;height:20px">I made this or I’m allowed to share it, and I’m OK with Leonida Intel quoting it with credit.</label>
+  <p class="help" style="margin:0;color:var(--mute);font-size:14px">We never ask for passwords, payment or your account details.</p>
+  <div><button class="btn" type="submit">Send it</button></div>
+</form>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols"><a href="/intel/how-we-verify/">How we verify</a><a href="/intel/submit/">Send a tip or a fix</a><a href="/intel/unconfirmed/">Unconfirmed leads</a><a href="https://www.youtube.com/@SXExclusive" target="_blank" rel="me noopener">YouTube</a><a href="https://www.youtube.com/@SXExclusive/shorts" target="_blank" rel="me noopener">Shorts</a><a href="https://www.twitch.tv/shotbyscoota" target="_blank" rel="me noopener">Twitch</a></div>
+    <p>Leonida Intel is an unofficial fan desk from SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto and GTA VI are their trademarks. Every guide links the outlet or test it comes from, with its status. Latest game update we know of: 1.003.000. If a step no longer works, <a href="/intel/submit/?kind=correction">tell us</a>.</p>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

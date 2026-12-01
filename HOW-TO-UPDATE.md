@@ -1,4 +1,11 @@
-# Leonida Intel: how updates work (post-launch, v5)
+# Leonida Intel: how updates work (1 Dec 2026)
+
+## ALL LEONIDA INTEL (/intel)
+The guide database is built from `content/map/places.json`, `content/intel.json`, `dist/howto.html`, and `content/intel/guides.json`. Per-guide corrections and screenshots go in `content/intel/overrides.json`. `node tools/intel/build.mjs` writes the `/intel` pages, search index, redirects, and sitemap; `--check` validates without writing. Search is client-side in `dist/intel/search.mjs`. The 30-minute scanner runs `tools/intel/pipeline.mjs`; it saves its review queue and agent log as a GitHub Actions artifact. Eligible guides publish in a weekly batch, subject to the build check. The feed has its own weekly throttle and still publishes Official drops at the next scan.
+
+The admin desk runs only on this computer: `node tools/admin/server.mjs`, then open the printed `http://127.0.0.1:4500` address and sign in with the one-time password printed in the same window. It can review leads, edit editorial guides and overrides, mark queue work done, add owned gameplay screenshots, inspect agent logs, and rebuild the pages. Nothing under `tools/admin/` is served by Netlify. The public form accepts tips for moderation; a submission does not become a published guide by itself.
+
+Before publishing: `node --test tools/test-map.mjs tools/test-updater.mjs tools/test-intel.mjs`, `node tools/intel/build.mjs --check`, `node tools/audit-map.mjs`, `node tools/check-links.mjs`. Keep sources and last-verified dates honest. Unverified or disputed guides are labeled and excluded from the sitemap. A source seen only in a search snippet is not Official.
 
 ## Where everything lives
 Everything for this site is in this folder, except the upload package (on the Desktop) and the shared test kit.
@@ -14,7 +21,7 @@ Everything for this site is in this folder, except the upload package (on the De
 | Upload package for Netlify | `leonida-intel-netlify.zip` and folder on the Desktop Windows shows (`%USERPROFILE%\OneDrive\Desktop`), made by `python tools/make-netlify.py` |
 | Browser test kit (shared) | `%USERPROFILE%\tools\site-qa` (see its README.md); Python for the map tools: `%USERPROFILE%\tools\map-venv` |
 | Notes and session history | Obsidian vault, `Projects/Leonida Intel/` (start with "Leonida Intel - start here") |
-| Live site / code | https://gtadropz.netlify.app (Netlify site "gtadropz", drag-and-drop deploys) / https://github.com/shotbyscoota/leonida-intel (public) |
+| Live site / code | https://gtadropz.netlify.app (Netlify site "gtadropz", linked to main) / https://github.com/shotbyscoota/leonida-intel (public) |
 
 ## Rebuild the map and make the upload package
 From this folder, with the map Python (`%USERPROFILE%\tools\map-venv\Scripts\python.exe`, called `py` here):
@@ -24,7 +31,7 @@ From this folder, with the map Python (`%USERPROFILE%\tools\map-venv\Scripts\pyt
 4. `python tools/make-netlify.py`, then drag the zip into Netlify (site gtadropz, Deploys).
 
 ## On its own (no one at the keyboard)
-Every 4 hours (minute 17, UTC) GitHub Actions (`.github/workflows/scan.yml`) runs `tools/update-feed.mjs`, which reads:
+Every 30 minutes (minutes 17 and 47, UTC) GitHub Actions (`.github/workflows/scan.yml`) runs `tools/update-feed.mjs`, which reads:
 - **Rockstar's own pages** (Newswire and Support, via Google News `site:` searches) → **Official**.
 - **Gaming outlets' own RSS**: GameSpot, IGN, Eurogamer, PC Gamer, VGC, Push Square, Pure Xbox → **Reported**.
 - **Topic searches** (patches, cheats, glitches, secrets) on Google News → **Reported** if the publisher is on the trusted list in `content/config.json`, otherwise **Unverified**.
@@ -34,7 +41,7 @@ Every 4 hours (minute 17, UTC) GitHub Actions (`.github/workflows/scan.yml`) run
 
 Every finding is kept in a ledger (`data/scan-state.json`) with its first-seen and last-checked time, publisher, source link, platform and version when the headline says so. The same story is never listed twice (same link, same video, or same headline). A source that fails keeps everything it found before.
 
-**Publishing:** a new Official Rockstar item goes out on the next scan. Other new findings go out at most every 3 hours, plus a 12-hour heartbeat (`content/config.json` › `publish`). Each publish is one commit of `dist/data/feed.js`, and Netlify deploys that commit to https://gtadropz.netlify.app. Fewer deploys = fewer Netlify credits.
+**Publishing:** a new Official Rockstar item goes out on the next scan. Other findings publish weekly (`content/config.json` › `publish`). `/intel` has a separate weekly throttle (`intelPublish`). A publish commits changed files under `dist/`, and Netlify deploys that commit to https://gtadropz.netlify.app.
 
 Reddit is switched off: since November 2026 its RSS needs a login. It can come back only through a Reddit API app (OAuth), never by scraping around the login.
 
@@ -63,7 +70,7 @@ Reddit is switched off: since November 2026 its RSS needs a login. It can come b
 - Publish now: `node tools/update-feed.mjs --force`, or on GitHub: Actions › scan-and-publish › Run workflow › force.
 - Run the tests: `node --test tools/test-map.mjs tools/test-updater.mjs`
 
-Then commit and push to `main` (only with the owner's go-ahead). Netlify is not linked to the repo yet, so the live site changes only when a package from `tools/make-netlify.py` is dragged in.
+Then commit and push to `main` when publishing is authorized. Netlify is linked to the repo and deploys a push that changes `dist/`.
 
 ## The map (map.html)
 Built for years of small edits, with no libraries and no build step for the page itself.

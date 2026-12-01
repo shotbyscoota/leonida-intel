@@ -1,0 +1,2759 @@
+{
+  "_help": "Capture tasks: guides with no real screenshot. Take the shot in game, then add it in the admin (Pictures). Never use a made-up or AI image.",
+  "made": "2026-12-01",
+  "count": 344,
+  "tasks": [
+    {
+      "id": "ascot-paragon-banana-hole",
+      "title": "Ascot Paragon (Banana Hole bar)",
+      "url": "/intel/rare-vehicles/ascot-paragon-banana-hole/",
+      "status": "gameplay",
+      "what": "In game at Shore Drive, Ocean Beach, Vice Beach, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "baller-std-starfish-garage",
+      "title": "Gallivanter Baller ST-D (Starfish Island garage)",
+      "url": "/intel/rare-vehicles/baller-std-starfish-garage/",
+      "status": "gameplay",
+      "what": "In game at Starfish Island, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "belville-jugular",
+      "title": "Ocelot Bloodless Jugular",
+      "url": "/intel/rare-vehicles/belville-jugular/",
+      "status": "gameplay",
+      "what": "In game at Belville, Leonard County, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "bravado-banshee-capri",
+      "title": "Bravado Banshee (Sweetbay Inn)",
+      "url": "/intel/rare-vehicles/bravado-banshee-capri/",
+      "status": "gameplay",
+      "what": "In game at East Buckley Drive, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "carbonizzare-north-capri",
+      "title": "Grotti Carbonizzare (North Capri car parks)",
+      "url": "/intel/rare-vehicles/carbonizzare-north-capri/",
+      "status": "gameplay",
+      "what": "In game at North Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "coquette-d10-waxman-island",
+      "title": "Invetero Coquette D10 (Waxman Island)",
+      "url": "/intel/rare-vehicles/coquette-d10-waxman-island/",
+      "status": "gameplay",
+      "what": "In game at Waxman Island, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "dominator-buggy-ue",
+      "title": "'67 Vapid Dominator buggy (Ultimate Edition)",
+      "url": "/intel/rare-vehicles/dominator-buggy-ue/",
+      "status": "gameplay",
+      "what": "In game at Thrillbilly Mud Club / Paradise garage, Watson Bay, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "dubsta-nine1nine-car-park",
+      "title": "Benefactor Dubsta (NINE1NINE car park)",
+      "url": "/intel/rare-vehicles/dubsta-nine1nine-car-park/",
+      "status": "gameplay",
+      "what": "In game at NE 7th St, Downtown, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "gauntlet-hellfire",
+      "title": "Bravado Gauntlet Hellfire (Randy)",
+      "url": "/intel/rare-vehicles/gauntlet-hellfire/",
+      "status": "gameplay",
+      "what": "In game at Galerina St, Hamlet, South Vice-Dale County, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "grotti-cheetah-95",
+      "title": "'95 Grotti Cheetah (Ultimate Edition)",
+      "url": "/intel/rare-vehicles/grotti-cheetah-95/",
+      "status": "gameplay",
+      "what": "In game at Pegassi Residences, Bayside Dr, Tequesta, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "gta-plus-story-mode-benefits",
+      "title": "What do GTA+ members get in GTA VI story mode, and how do I claim it?",
+      "url": "/intel/gta-plus-rewards/gta-plus-story-mode-benefits/",
+      "status": "official",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 9
+    },
+    {
+      "id": "itali-rsx-nine1nine-car-park",
+      "title": "Grotti Itali RSX (NINE1NINE car park)",
+      "url": "/intel/rare-vehicles/itali-rsx-nine1nine-car-park/",
+      "status": "gameplay",
+      "what": "In game at Downtown, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "itali-rsx-vespucci-garage",
+      "title": "Grotti Itali RSX (Vespucci Island garage)",
+      "url": "/intel/rare-vehicles/itali-rsx-vespucci-garage/",
+      "status": "gameplay",
+      "what": "In game at Vespucci Island, Rialto Islands, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "jubilee-starfish-mansion",
+      "title": "Buckingham Jubilee (Starfish Island mansion)",
+      "url": "/intel/rare-vehicles/jubilee-starfish-mansion/",
+      "status": "gameplay",
+      "what": "In game at North-west Starfish Island, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "leaf-links",
+      "title": "Leaf Links mansion",
+      "url": "/intel/rare-vehicles/leaf-links/",
+      "status": "gameplay",
+      "what": "In game at Vice Beach, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "mamba-gt-randy",
+      "title": "Mamba GT (¡Dale Mamba!)",
+      "url": "/intel/rare-vehicles/mamba-gt-randy/",
+      "status": "gameplay",
+      "what": "In game at Leaf Links, Vice Beach, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "neon-capri-driveway",
+      "title": "Pfister Neon (Capri driveway)",
+      "url": "/intel/rare-vehicles/neon-capri-driveway/",
+      "status": "gameplay",
+      "what": "In game at North Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "patch-1-003-000",
+      "title": "Update 1.003.000: over 100 fixes, from Xbox frame rate and stuck first-person view to weather and the Chapter 3 character switch",
+      "url": "/intel/updates-patches/patch-1-003-000/",
+      "status": "official",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 9
+    },
+    {
+      "id": "peacock-estates",
+      "title": "Piccia Furia at Peacock Estates (Randy)",
+      "url": "/intel/rare-vehicles/peacock-estates/",
+      "status": "gameplay",
+      "what": "In game at Peacock Bay, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "pegassi-infernus",
+      "title": "Pegassi '96 Infernus (Randy)",
+      "url": "/intel/rare-vehicles/pegassi-infernus/",
+      "status": "gameplay",
+      "what": "In game at Crosstown Police Station lockup, Crosstown, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "pegassi-tempesta-raul",
+      "title": "Raul's Pegassi Tempesta (reward)",
+      "url": "/intel/rare-vehicles/pegassi-tempesta-raul/",
+      "status": "gameplay",
+      "what": "In game at Balsero, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "pegassi-toros",
+      "title": "Pegassi Toros (stock)",
+      "url": "/intel/rare-vehicles/pegassi-toros/",
+      "status": "gameplay",
+      "what": "In game at Pegassi Residences, Bayside Dr, Tequesta Retreat, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "pfister-growler-fig-st",
+      "title": "Pfister Growler (Fig St car park)",
+      "url": "/intel/rare-vehicles/pfister-growler-fig-st/",
+      "status": "gameplay",
+      "what": "In game at Fig St multi-storey car park, Ocean Beach, Vice Beach, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "thrax-dalton-island",
+      "title": "Truffade Thrax (Randy finale)",
+      "url": "/intel/rare-vehicles/thrax-dalton-island/",
+      "status": "gameplay",
+      "what": "In game at Dalton Island Club, southeast corner of Leonida, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "ubermacht-cypher",
+      "title": "Ubermacht Cypher (Randy)",
+      "url": "/intel/rare-vehicles/ubermacht-cypher/",
+      "status": "gameplay",
+      "what": "In game at Cirque de Cuisine, Ocean Beach, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "vapid-stainer-55",
+      "title": "'55 Vapid Stainer (pre-order bonus)",
+      "url": "/intel/rare-vehicles/vapid-stainer-55/",
+      "status": "gameplay",
+      "what": "In game at Ocean View Hotel, Vice Beach, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "vault-night-club",
+      "title": "Ocelot Jugular at The Vault",
+      "url": "/intel/rare-vehicles/vault-night-club/",
+      "status": "gameplay",
+      "what": "In game at Downtown, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "waning-sands-villa",
+      "title": "Waning Sands villa",
+      "url": "/intel/rare-vehicles/waning-sands-villa/",
+      "status": "gameplay",
+      "what": "In game at Flamingo Pkwy, Waning Sands, Leonard County, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "windsor-drop-starfish-garage",
+      "title": "Buckingham Windsor Drop (Starfish Island garage)",
+      "url": "/intel/rare-vehicles/windsor-drop-starfish-garage/",
+      "status": "gameplay",
+      "what": "In game at Starfish Island, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "wyman-riata",
+      "title": "'70 Riata (Wyman)",
+      "url": "/intel/rare-vehicles/wyman-riata/",
+      "status": "gameplay",
+      "what": "In game at Key Lento, Southwind and Shoreless Keys, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "wyman-transgressor",
+      "title": "'67 Transgressor (Wyman)",
+      "url": "/intel/rare-vehicles/wyman-transgressor/",
+      "status": "gameplay",
+      "what": "In game at Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "zorrusso-hathaway-apartments",
+      "title": "Granforma Zorrusso (Hathaway Apartments)",
+      "url": "/intel/rare-vehicles/zorrusso-hathaway-apartments/",
+      "status": "gameplay",
+      "what": "In game at Ocean Beach, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "alien-rescue-black-site",
+      "title": "Alien rescue: the place in the orb",
+      "url": "/intel/mysteries/alien-rescue-black-site/",
+      "status": "corroborated",
+      "what": "In game at Pelican Valley swamp, south of Hamlet (per VGC), Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "ambrosia-raceway",
+      "title": "Ambrosia Raceway demolition derby",
+      "url": "/intel/money-making/ambrosia-raceway/",
+      "status": "corroborated",
+      "what": "In game at Ambrosia Raceway Park, Ambrosia, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "andrew-node-thrax",
+      "title": "Andrew Node's Thrax",
+      "url": "/intel/rare-vehicles/andrew-node-thrax/",
+      "status": "corroborated",
+      "what": "In game at Starfish Island, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "arthur-morgan-hat-yard-sale",
+      "title": "Arthur Morgan's hat",
+      "url": "/intel/easter-eggs/arthur-morgan-hat-yard-sale/",
+      "status": "corroborated",
+      "what": "In game at Southern Port Gellhorn, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "assassin-nipper",
+      "title": "Assassin Nipper .38 cache",
+      "url": "/intel/weapons-equipment/assassin-nipper/",
+      "status": "corroborated",
+      "what": "In game at Permit Keys, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "avery-pawn-shop",
+      "title": "Avery Pawn robbery",
+      "url": "/intel/money-making/avery-pawn-shop/",
+      "status": "corroborated",
+      "what": "In game at Crossroad Park Mall, Port Gellhorn, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "bloodbath-phoenix",
+      "title": "Bloodbath Phoenix",
+      "url": "/intel/rare-vehicles/bloodbath-phoenix/",
+      "status": "corroborated",
+      "what": "In game at Salton, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "boone-speedway",
+      "title": "Boone Speedway",
+      "url": "/intel/rare-vehicles/boone-speedway/",
+      "status": "corroborated",
+      "what": "In game at Hamlet, South Vice-Dale County, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "brainwashing-iaa-black-site",
+      "title": "Brainwashing questline (IAA Black Site)",
+      "url": "/intel/mysteries/brainwashing-iaa-black-site/",
+      "status": "corroborated",
+      "what": "In game at IAA Black Site, forest near Big Pine, North Mariana County, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "bret-hunting",
+      "title": "Bret Vogel (Killtelligence hunting)",
+      "url": "/intel/side-missions/bret-hunting/",
+      "status": "corroborated",
+      "what": "In game at Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "brooks-boatworks",
+      "title": "Brooks Boatworks safe",
+      "url": "/intel/money-making/brooks-boatworks/",
+      "status": "corroborated",
+      "what": "In game at Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "burg-facility-1",
+      "title": "BURG Facility #1 (underwater)",
+      "url": "/intel/money-making/burg-facility-1/",
+      "status": "corroborated",
+      "what": "In game at West of Mile Zero, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "capri-garage",
+      "title": "Seaspray Emerus (north-west Capri garage)",
+      "url": "/intel/rare-vehicles/capri-garage/",
+      "status": "corroborated",
+      "what": "In game at Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "charred-toros",
+      "title": "Charred Toros",
+      "url": "/intel/rare-vehicles/charred-toros/",
+      "status": "corroborated",
+      "what": "In game at La Perle trap house, NW 10th Ave, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "chucks-tackle",
+      "title": "Chuck's Tackle & Shot",
+      "url": "/intel/weapons-equipment/chucks-tackle/",
+      "status": "corroborated",
+      "what": "In game at Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "crabshack-vf5",
+      "title": "Crabshack VF5 SMG",
+      "url": "/intel/weapons-equipment/crabshack-vf5/",
+      "status": "corroborated",
+      "what": "In game at Pelican Valley Research Outpost, Grassrivers, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "crosstown-police",
+      "title": "Crosstown Police Station",
+      "url": "/intel/weapons-equipment/crosstown-police/",
+      "status": "corroborated",
+      "what": "In game at Crosstown, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "declasse-vamos",
+      "title": "Declasse Vamos (Moses)",
+      "url": "/intel/rare-vehicles/declasse-vamos/",
+      "status": "corroborated",
+      "what": "In game at Rockledge Rd, Grayson, South West Lummox County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "dexter-trinity-apartments",
+      "title": "Dexter's apartment and kill kit",
+      "url": "/intel/easter-eggs/dexter-trinity-apartments/",
+      "status": "corroborated",
+      "what": "In game at Trinity Apartments, Washington Island, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "dunk-fence",
+      "title": "Dunk's trailer (fence)",
+      "url": "/intel/money-making/dunk-fence/",
+      "status": "corroborated",
+      "what": "In game at Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "easter-egg-nest-radio-tower",
+      "title": "The literal Easter egg nest",
+      "url": "/intel/easter-eggs/easter-egg-nest-radio-tower/",
+      "status": "corroborated",
+      "what": "In game at Bluegrass, southern Vice-Dale County (north of Hamlet), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "exotic-animals-front",
+      "title": "Exotic Animals Front (talking parrot)",
+      "url": "/intel/money-making/exotic-animals-front/",
+      "status": "corroborated",
+      "what": "In game at Behind Three Sheets Liquor, Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "firebug-dominator",
+      "title": "Firebug Dominator",
+      "url": "/intel/rare-vehicles/firebug-dominator/",
+      "status": "corroborated",
+      "what": "In game at La Cascara Motel, Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "gellhorn-bunker",
+      "title": "The Gellhorn bunker",
+      "url": "/intel/hidden-locations/gellhorn-bunker/",
+      "status": "corroborated",
+      "what": "In game at Port Gellhorn, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "ghost-cruiser",
+      "title": "Ghost Cruiser",
+      "url": "/intel/rare-vehicles/ghost-cruiser/",
+      "status": "corroborated",
+      "what": "In game at I-404, southern Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "giant-crab-research-outpost",
+      "title": "Giant crab research outpost",
+      "url": "/intel/mysteries/giant-crab-research-outpost/",
+      "status": "corroborated",
+      "what": "In game at Gullet Marsh / Pelican Valley, Grassrivers, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "grassrivers-trailer",
+      "title": "Trailer south of Grassrivers",
+      "url": "/intel/money-making/grassrivers-trailer/",
+      "status": "corroborated",
+      "what": "In game at Grassrivers, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "gunrunner-kamacho",
+      "title": "Gunrunner Kamacho (Leonida Carrier Warehouse)",
+      "url": "/intel/rare-vehicles/gunrunner-kamacho/",
+      "status": "corroborated",
+      "what": "In game at Balsero, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "hamlet-teddy-bear-warehouse",
+      "title": "Hamlet teddy-bear warehouse (respawning loot exploit)",
+      "url": "/intel/money-making/hamlet-teddy-bear-warehouse/",
+      "status": "corroborated",
+      "what": "In game at Outside Hamlet (Apollo Aggregates), South Vice-Dale County, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "hauners-apc",
+      "title": "Hauners APC",
+      "url": "/intel/rare-vehicles/hauners-apc/",
+      "status": "corroborated",
+      "what": "In game at Mile Zero Air Station, Goose Key, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "hauners-ridgway",
+      "title": "Hauners Ridgway tank (secret bunker)",
+      "url": "/intel/rare-vehicles/hauners-ridgway/",
+      "status": "corroborated",
+      "what": "In game at IAA Black Site, near Big Pine, North Mariana County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "hyde-island-hunt",
+      "title": "Hyde Island manhunt",
+      "url": "/intel/mysteries/hyde-island-hunt/",
+      "status": "corroborated",
+      "what": "In game at Hyde Island (north of Lummox County / Moreau River mouth), Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "iron-building-supply",
+      "title": "Iron Building Supply (Final Chapter hideout)",
+      "url": "/intel/money-making/iron-building-supply/",
+      "status": "corroborated",
+      "what": "In game at Western Ambrosia, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "jasons-house",
+      "title": "Jason's house (safehouse)",
+      "url": "/intel/properties-businesses/jasons-house/",
+      "status": "corroborated",
+      "what": "In game at Peach Palm Dr, Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "jet-ski-dog",
+      "title": "Jet Ski Dog",
+      "url": "/intel/easter-eggs/jet-ski-dog/",
+      "status": "corroborated",
+      "what": "In game at Gambit Bay (open water), Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "key-lento-cards-and-watch",
+      "title": "Key Lento collectible cards and luxury watch",
+      "url": "/intel/money-making/key-lento-cards-and-watch/",
+      "status": "corroborated",
+      "what": "In game at Key Lento, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "key-lento-fences",
+      "title": "Brian's Lockup and Donnie's trailer (fences)",
+      "url": "/intel/money-making/key-lento-fences/",
+      "status": "corroborated",
+      "what": "In game at Key Lento, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "key-lento-stunt-jumps",
+      "title": "Key Lento stunt jumps",
+      "url": "/intel/collectibles/key-lento-stunt-jumps/",
+      "status": "corroborated",
+      "what": "In game at Key Lento, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "kingfishers-manatee-motel",
+      "title": "Kingfishers hideout: Manatee Motel",
+      "url": "/intel/hidden-locations/kingfishers-manatee-motel/",
+      "status": "corroborated",
+      "what": "In game at South of Hamlet / Gullet Marsh edge (Mariana County), Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "kingfishers-sunrise-rv-park",
+      "title": "Kingfishers hideout: Sunrise RV Park",
+      "url": "/intel/hidden-locations/kingfishers-sunrise-rv-park/",
+      "status": "corroborated",
+      "what": "In game at North of Cottonmouth Lake, Grassrivers (Mariana County), Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "kingfishers-w-22",
+      "title": "Kingfishers W-22 rifle",
+      "url": "/intel/hidden-locations/kingfishers-w-22/",
+      "status": "corroborated",
+      "what": "In game at Wetman Bay, Pelican Valley (Mariana County), Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "kingpin-bowling",
+      "title": "Kingpin Bowling Alley robbery",
+      "url": "/intel/money-making/kingpin-bowling/",
+      "status": "corroborated",
+      "what": "In game at Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "kirk-skunk-ape-hunts",
+      "title": "Kirk's Skunk Ape hunts",
+      "url": "/intel/mysteries/kirk-skunk-ape-hunts/",
+      "status": "corroborated",
+      "what": "In game at Pelican River / Pelican Valley, Mariana County, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "kraken-shipwreck",
+      "title": "Kraken shipwreck",
+      "url": "/intel/mysteries/kraken-shipwreck/",
+      "status": "corroborated",
+      "what": "In game at Open water south-east of Gloriana Key, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "la-cascara-motel",
+      "title": "La Cascara Motel",
+      "url": "/intel/weapons-equipment/la-cascara-motel/",
+      "status": "corroborated",
+      "what": "In game at Port Gellhorn, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "lustrous-toros",
+      "title": "Lustrous Toros (gold)",
+      "url": "/intel/rare-vehicles/lustrous-toros/",
+      "status": "corroborated",
+      "what": "In game at Casanova Island, Rialto Islands, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "magma-cliffhanger",
+      "title": "Magma Cliffhanger",
+      "url": "/intel/rare-vehicles/magma-cliffhanger/",
+      "status": "corroborated",
+      "what": "In game at Sweetbay Rd, Watson Bay, Mariana County, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "marbelle-hotel-silent-hill",
+      "title": "Marbelle Hotel (Silent Hill)",
+      "url": "/intel/easter-eggs/marbelle-hotel-silent-hill/",
+      "status": "corroborated",
+      "what": "In game at Crosstown, Vice City (Vice-Dale County), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "maverick-southwind",
+      "title": "Buckingham Maverick (Southwind dock)",
+      "url": "/intel/rare-vehicles/maverick-southwind/",
+      "status": "corroborated",
+      "what": "In game at Southwind, by Sherwin Boatworks and Chicki's Tiki Bar, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "meditation-ascent",
+      "title": "Ascent meditation (Mount Kalaga summit)",
+      "url": "/intel/character-abilities/meditation-ascent/",
+      "status": "corroborated",
+      "what": "In game at Summit of Mount Kalaga, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "meditation-jasons-house",
+      "title": "Meditation introduction at Jason's house",
+      "url": "/intel/character-abilities/meditation-jasons-house/",
+      "status": "corroborated",
+      "what": "In game at Jason's House, Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "meditation-jutting-cliff",
+      "title": "Jutting Cliff meditation",
+      "url": "/intel/character-abilities/meditation-jutting-cliff/",
+      "status": "corroborated",
+      "what": "In game at Mount Kalaga National Park, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "meditation-learn-together-port-gellhorn",
+      "title": "Learn to Meditate Together (hill east of Port Gellhorn)",
+      "url": "/intel/character-abilities/meditation-learn-together-port-gellhorn/",
+      "status": "corroborated",
+      "what": "In game at Hilltop east of Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "meditation-red-rocks",
+      "title": "Red Rocks meditation",
+      "url": "/intel/character-abilities/meditation-red-rocks/",
+      "status": "corroborated",
+      "what": "In game at Manifest Canyon, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "meditation-seaside",
+      "title": "Seaside meditation",
+      "url": "/intel/character-abilities/meditation-seaside/",
+      "status": "corroborated",
+      "what": "In game at Vinewood Beach, Waning Sands, Leonard County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "meditation-smooth-sand",
+      "title": "Smooth Sand meditation",
+      "url": "/intel/character-abilities/meditation-smooth-sand/",
+      "status": "corroborated",
+      "what": "In game at Sandbar off the north tip of Belpoint, west of Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "meditation-swamp",
+      "title": "Swamp meditation",
+      "url": "/intel/character-abilities/meditation-swamp/",
+      "status": "corroborated",
+      "what": "In game at Buckskin Swamp, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "meditation-water-wheel",
+      "title": "Water Wheel meditation",
+      "url": "/intel/character-abilities/meditation-water-wheel/",
+      "status": "corroborated",
+      "what": "In game at Lawton Co. Paper Mill ruins, south Moreau, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "meditation-waterfall",
+      "title": "Waterfall meditation",
+      "url": "/intel/character-abilities/meditation-waterfall/",
+      "status": "corroborated",
+      "what": "In game at Above a waterfall, north-west of Tallaloko, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "meditation-worn-stone",
+      "title": "Worn Stone meditation",
+      "url": "/intel/character-abilities/meditation-worn-stone/",
+      "status": "corroborated",
+      "what": "In game at Camp Moonflower, Emerald River, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "mile-zero-air-station",
+      "title": "Mile Zero Air Station",
+      "url": "/intel/rare-vehicles/mile-zero-air-station/",
+      "status": "corroborated",
+      "what": "In game at Goose Key, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "mount-kalaga-parachute-meteorite",
+      "title": "Mount Kalaga summit parachute + meteorite",
+      "url": "/intel/hidden-locations/mount-kalaga-parachute-meteorite/",
+      "status": "corroborated",
+      "what": "In game at Mount Kalaga National Park, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "ninja-turtles-sewer",
+      "title": "Ninja Turtles and Splinter",
+      "url": "/intel/easter-eggs/ninja-turtles-sewer/",
+      "status": "corroborated",
+      "what": "In game at North of Millport (water treatment / Tallaloko Dam channel), Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "nova-auto-junkyard",
+      "title": "Nova Auto Junkyard",
+      "url": "/intel/money-making/nova-auto-junkyard/",
+      "status": "corroborated",
+      "what": "In game at Hamlet, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "p996-lazer",
+      "title": "Hauners P996-Lazer jet",
+      "url": "/intel/rare-vehicles/p996-lazer/",
+      "status": "corroborated",
+      "what": "In game at Mile Zero Air Station, Goose Key, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "paul-walker-car",
+      "title": "Paul Walker's car",
+      "url": "/intel/rare-vehicles/paul-walker-car/",
+      "status": "corroborated",
+      "what": "In game at Vespucci Island, Rialto Islands, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "pet-cemetery-grayson",
+      "title": "Pet Cemetery and the ghost cat",
+      "url": "/intel/mysteries/pet-cemetery-grayson/",
+      "status": "corroborated",
+      "what": "In game at Southern Grayson, Lummox County (woods by SR-73), Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "phils-ammu-nation",
+      "title": "Phil's Ammu-Nation (Southside)",
+      "url": "/intel/weapons-equipment/phils-ammu-nation/",
+      "status": "corroborated",
+      "what": "In game at Southside, Vice City (south of VCIA), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "port-gellhorn-stash-house",
+      "title": "Port Gellhorn stash house",
+      "url": "/intel/money-making/port-gellhorn-stash-house/",
+      "status": "corroborated",
+      "what": "In game at Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "purple-drank-emerus",
+      "title": "Purple Drank Emerus",
+      "url": "/intel/rare-vehicles/purple-drank-emerus/",
+      "status": "corroborated",
+      "what": "In game at Chatfield Storage & Logistics robbery, Waxman Island, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "randy-car-fence",
+      "title": "Randy (high-end car fence)",
+      "url": "/intel/money-making/randy-car-fence/",
+      "status": "corroborated",
+      "what": "In game at Balsero, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "rhino-tank",
+      "title": "Hauners Rhino tank",
+      "url": "/intel/rare-vehicles/rhino-tank/",
+      "status": "corroborated",
+      "what": "In game at Mile Zero Air Station, Goose Key, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "royal-ruby-emerus",
+      "title": "Royal Ruby Emerus",
+      "url": "/intel/rare-vehicles/royal-ruby-emerus/",
+      "status": "corroborated",
+      "what": "In game at Vespucci Mansion, Vespucci Island, Rialto Islands, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "san-andreas-house-belville",
+      "title": "Self-aware NPC house (San Andreas photo)",
+      "url": "/intel/easter-eggs/san-andreas-house-belville/",
+      "status": "corroborated",
+      "what": "In game at Belville, Leonard County, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "skunk-ape-sighting",
+      "title": "Skunk Ape: swamp encounter",
+      "url": "/intel/mysteries/skunk-ape-sighting/",
+      "status": "corroborated",
+      "what": "In game at Grassrivers swamp, around Cottonmouth Lake / Gullet Marsh (Mariana County), Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "speedy-boomazoom",
+      "title": "Speedy Boomazoom",
+      "url": "/intel/rare-vehicles/speedy-boomazoom/",
+      "status": "corroborated",
+      "what": "In game at Little Cuba, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "stash-bag-dupe",
+      "title": "Stash bag duplication: drop and re-grab a bag while crouched to stack its value",
+      "url": "/intel/glitches-exploits/stash-bag-dupe/",
+      "status": "gameplay",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 8
+    },
+    {
+      "id": "swamp-bait-akulus",
+      "title": "Swamp Bait Akulus revolver",
+      "url": "/intel/weapons-equipment/swamp-bait-akulus/",
+      "status": "corroborated",
+      "what": "In game at Hunter's cabin in the Pelican Valley marsh, south-west of Hamlet, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "tropical-manchez",
+      "title": "Tropical Manchez",
+      "url": "/intel/rare-vehicles/tropical-manchez/",
+      "status": "corroborated",
+      "what": "In game at Krystal Inc. Electronics, off SW 13th St, Southside, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "tyrone-fence",
+      "title": "Tyrone (narcotics fence)",
+      "url": "/intel/money-making/tyrone-fence/",
+      "status": "corroborated",
+      "what": "In game at La Perle, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "ufo-abduction-kelly-county",
+      "title": "UFO abduction",
+      "url": "/intel/mysteries/ufo-abduction-kelly-county/",
+      "status": "corroborated",
+      "what": "In game at Kelly County (near the Starlet Motel, east of Port Gellhorn), Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "vanessas-growler",
+      "title": "Vanessa's Growler (pink)",
+      "url": "/intel/rare-vehicles/vanessas-growler/",
+      "status": "corroborated",
+      "what": "In game at Del Rio Boulevard Garage, La Perle, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "vault-radio-station",
+      "title": "The Vault radio station (poster)",
+      "url": "/intel/unlockables/vault-radio-station/",
+      "status": "corroborated",
+      "what": "In game at Downtown Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "vcia",
+      "title": "Vice City International (VCIA)",
+      "url": "/intel/rare-vehicles/vcia/",
+      "status": "corroborated",
+      "what": "In game at Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "vice-city-retro-portal",
+      "title": "Vice City 1986 portal (Malibu Club)",
+      "url": "/intel/easter-eggs/vice-city-retro-portal/",
+      "status": "corroborated",
+      "what": "In game at Badger R&D Radio Tower (Key Lento), then LPL Turtle Head Power Station, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "wyman-kit-car",
+      "title": "Reynolds Kit Car (Wyman)",
+      "url": "/intel/rare-vehicles/wyman-kit-car/",
+      "status": "corroborated",
+      "what": "In game at Salton, Casanova Island, Wild Hog Point, Watson Bay, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "zenons-pawn-backdoor-hobo",
+      "title": "Backdoor Hobo at Zenon's Pawn Shop",
+      "url": "/intel/weapons-equipment/zenons-pawn-backdoor-hobo/",
+      "status": "corroborated",
+      "what": "In game at La Perle, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "buyable-garages",
+      "title": "Buyable garages (8)",
+      "url": "/intel/properties-businesses/buyable-garages/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1.",
+      "priority": 7
+    },
+    {
+      "id": "can-you-buy-garages-and-safehouses",
+      "title": "Can I buy houses, garages or businesses in GTA 6, and what do they do?",
+      "url": "/intel/properties-businesses/can-you-buy-garages-and-safehouses/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "chapter-1-end-what-you-lose",
+      "title": "What do I lose at the end of Chapter 1 in GTA VI, and what should I do before Tourist Trap?",
+      "url": "/intel/beginner-guides/chapter-1-end-what-you-lose/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "cheat-codes-18-of-61",
+      "title": "Cheats: 18 of 61 have a published D-pad input, including $250,000 and Cycle Weather; the other 43 are still TBA",
+      "url": "/intel/cheat-codes/cheat-codes-18-of-61/",
+      "status": "corroborated",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 7
+    },
+    {
+      "id": "cheats",
+      "title": "How cheats actually work in GTA VI",
+      "url": "/intel/cheat-codes/cheats/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "classic-controls",
+      "title": "Get GTA V's controls back",
+      "url": "/intel/beginner-guides/classic-controls/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1.",
+      "priority": 7
+    },
+    {
+      "id": "collectible-types-and-counts",
+      "title": "What collectibles are in GTA 6, how many are there, and which ones do I need?",
+      "url": "/intel/collectibles/collectible-types-and-counts/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "earbuds",
+      "title": "Listen to the radio on foot",
+      "url": "/intel/beginner-guides/earbuds/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "early-money-chapters-1-2",
+      "title": "What is the fastest way to make money in the early game of GTA VI (Chapters 1 and 2)?",
+      "url": "/intel/money-making/early-money-chapters-1-2/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "flip-car",
+      "title": "Flip your car back over (or shove a boat off the beach)",
+      "url": "/intel/beginner-guides/flip-car/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "gta6-100-percent-checklist",
+      "title": "What do I need to reach 100% completion in GTA VI (the A Long Road checklist)?",
+      "url": "/intel/unlockables/gta6-100-percent-checklist/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "gta6-first-hours-tips",
+      "title": "What should I know in my first hours of GTA 6 (cash, bank, police, scanning)?",
+      "url": "/intel/beginner-guides/gta6-first-hours-tips/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "hidden-controls",
+      "title": "17 hidden controls, on one sheet",
+      "url": "/intel/beginner-guides/hidden-controls/",
+      "status": "corroborated",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 7
+    },
+    {
+      "id": "how-random-encounters-work",
+      "title": "How do random encounters trigger in GTA 6, and what do the known ones do?",
+      "url": "/intel/random-encounters/how-random-encounters-work/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "key-cloner",
+      "title": "Steal keyless cars with the Key Cloner",
+      "url": "/intel/unlockables/key-cloner/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "late-money-chapters-3-5",
+      "title": "What are the best money-making methods in Chapters 3 to 5 of GTA VI?",
+      "url": "/intel/money-making/late-money-chapters-3-5/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "little-sam-cameo",
+      "title": "'Little Sam' (Sam Houser?) cameo",
+      "url": "/intel/hidden-characters/little-sam-cameo/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1.",
+      "priority": 7
+    },
+    {
+      "id": "lucia-topless-glitch",
+      "title": "Lucia topless glitch: a long denim jacket, a bulletproof vest and an explosive leave Lucia topless; GTA BOOM says it still works after update 1.002.002, but some players say a top now comes back",
+      "url": "/intel/glitches-exploits/lucia-topless-glitch/",
+      "status": "corroborated",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 7
+    },
+    {
+      "id": "meet-the-heders-tempesta",
+      "title": "Pegassi Tempesta (Meet the Heders)",
+      "url": "/intel/rare-vehicles/meet-the-heders-tempesta/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "mod-shops-and-vehicle-customization",
+      "title": "Where can I customize my car in GTA 6, and what can I change?",
+      "url": "/intel/vehicle-customization/mod-shops-and-vehicle-customization/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "niko-bellic-cameo",
+      "title": "Niko Bellic cameo",
+      "url": "/intel/hidden-characters/niko-bellic-cameo/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1.",
+      "priority": 7
+    },
+    {
+      "id": "patch-1-002-002-graphics-claims",
+      "title": "Did update 1.002.002 make GTA 6 look worse on PS5? Players disagree, nothing has been measured, and some say a quick HDR and resolution reset brings the launch look back",
+      "url": "/intel/updates-patches/patch-1-002-002-graphics-claims/",
+      "status": "corroborated",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 7
+    },
+    {
+      "id": "pay-n-spray",
+      "title": "Pay 'n' Spray shops",
+      "url": "/intel/vehicle-customization/pay-n-spray/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1.",
+      "priority": 7
+    },
+    {
+      "id": "president-russo-bunkers",
+      "title": "President Russo's bunkers",
+      "url": "/intel/hidden-locations/president-russo-bunkers/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "ps5-crash-ce-108255-1",
+      "title": "PS5 crash with error CE-108255-1 is still reported after update 1.002.002; no fix is confirmed, and a few players got PS Store refunds",
+      "url": "/intel/troubleshooting/ps5-crash-ce-108255-1/",
+      "status": "corroborated",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 7
+    },
+    {
+      "id": "relationship",
+      "title": "Raise Jason and Lucia's relationship",
+      "url": "/intel/character-abilities/relationship/",
+      "status": "corroborated",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 7
+    },
+    {
+      "id": "replay",
+      "title": "Want to replay a mission? Plan your saves",
+      "url": "/intel/beginner-guides/replay/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "save",
+      "title": "Save by hand, and why it sometimes won't let you",
+      "url": "/intel/beginner-guides/save/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "secret-playlists",
+      "title": "Unlock the two secret playlists",
+      "url": "/intel/unlockables/secret-playlists/",
+      "status": "corroborated",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 7
+    },
+    {
+      "id": "steal-atm",
+      "title": "Rip an ATM out of the wall",
+      "url": "/intel/money-making/steal-atm/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "stunt-jumps-all-130",
+      "title": "All 130 stunt jumps",
+      "url": "/intel/collectibles/stunt-jumps-all-130/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "switch-jason-lucia-and-use-focus",
+      "title": "How do I switch between Jason and Lucia, and what does Focus do?",
+      "url": "/intel/character-abilities/switch-jason-lucia-and-use-focus/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "wyman-classic-car-wrecks",
+      "title": "Wyman's classic car wrecks",
+      "url": "/intel/side-missions/wyman-classic-car-wrecks/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "patch-1-002-002",
+      "title": "Update 1.002.002: seven fixes, from crashes and autosave to story phone calls",
+      "url": "/intel/updates-patches/patch-1-002-002/",
+      "status": "official",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 6
+    },
+    {
+      "id": "weather-cache-fix",
+      "title": "Stuck weather after update 1.002.002: PS5 players clear the system cache from Safe Mode and say storms come back; results are mixed",
+      "url": "/intel/troubleshooting/weather-cache-fix/",
+      "status": "patched",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 6
+    },
+    {
+      "id": "akane-anime-wrap-key-lento",
+      "title": "Declasse Akane (anime wrap, Key Lento)",
+      "url": "/intel/rare-vehicles/akane-anime-wrap-key-lento/",
+      "status": "unverified",
+      "what": "In game at Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "ambrosia-mamba",
+      "title": "Xero Gas alley Mamba GT",
+      "url": "/intel/rare-vehicles/ambrosia-mamba/",
+      "status": "unverified",
+      "what": "In game at Ambrosia, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "assman-plate-hamlet-impound",
+      "title": "'ASS MAN' plate (Seinfeld)",
+      "url": "/intel/easter-eggs/assman-plate-hamlet-impound/",
+      "status": "unverified",
+      "what": "In game at Police impound, Hamlet (South Vice-Dale County), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "atlantic-volatus",
+      "title": "Atlantic Volatus",
+      "url": "/intel/rare-vehicles/atlantic-volatus/",
+      "status": "unverified",
+      "what": "In game at Vice City International Airport (VCIA), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "badger-tower",
+      "title": "Badger R&D Tower",
+      "url": "/intel/hidden-locations/badger-tower/",
+      "status": "unverified",
+      "what": "In game at Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "bayside-apartment-safehouse",
+      "title": "Boobie's apartment, Bayside",
+      "url": "/intel/properties-businesses/bayside-apartment-safehouse/",
+      "status": "unverified",
+      "what": "In game at Bayside, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "bf-bandito",
+      "title": "BF Bandito swamp loop",
+      "url": "/intel/rare-vehicles/bf-bandito/",
+      "status": "unverified",
+      "what": "In game at Swamp search area, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "big-cat-furia",
+      "title": "Big Cat Furia",
+      "url": "/intel/rare-vehicles/big-cat-furia/",
+      "status": "unverified",
+      "what": "In game at Starfish Island, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "biker-hideout-bar",
+      "title": "Biker Hideout bar",
+      "url": "/intel/money-making/biker-hideout-bar/",
+      "status": "unverified",
+      "what": "In game at East of Ambrosia, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "black-eagle-warehouse",
+      "title": "Black Eagle warehouse weapons",
+      "url": "/intel/weapons-equipment/black-eagle-warehouse/",
+      "status": "unverified",
+      "what": "In game at Balsero, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "black-moth-kamacho",
+      "title": "Black Moth Kamacho",
+      "url": "/intel/rare-vehicles/black-moth-kamacho/",
+      "status": "unverified",
+      "what": "In game at Watson Bay, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "black-widow-emerus",
+      "title": "Black Widow Emerus",
+      "url": "/intel/rare-vehicles/black-widow-emerus/",
+      "status": "unverified",
+      "what": "In game at Vice City County Dockyard, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "blazing-mallard",
+      "title": "Blazing Mallard",
+      "url": "/intel/rare-vehicles/blazing-mallard/",
+      "status": "unverified",
+      "what": "In game at Bobcat Key, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "bogskimmer-sea-sparrow",
+      "title": "Bogskimmer Sea Sparrow",
+      "url": "/intel/rare-vehicles/bogskimmer-sea-sparrow/",
+      "status": "unverified",
+      "what": "In game at Buckskin Swamp: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "booty-fcr-1000",
+      "title": "Booty FCR 1000",
+      "url": "/intel/rare-vehicles/booty-fcr-1000/",
+      "status": "unverified",
+      "what": "In game at Vice City International Airport (VCIA), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "breaking-bad-pest-control-capri",
+      "title": "Breaking Bad fumigation tent (Leonida Pest Control)",
+      "url": "/intel/easter-eggs/breaking-bad-pest-control-capri/",
+      "status": "unverified",
+      "what": "In game at Eastern Capri (Mariana County): one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "breaking-bad-pizza-roof-ambrosia",
+      "title": "Breaking Bad pizza on the roof",
+      "url": "/intel/easter-eggs/breaking-bad-pizza-roof-ambrosia/",
+      "status": "unverified",
+      "what": "In game at West of the gun store, western Ambrosia, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "bud-ufo",
+      "title": "Bud and the UFO",
+      "url": "/intel/mysteries/bud-ufo/",
+      "status": "unverified",
+      "what": "In game at South Kelly County, Gellhorn woods, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "buzzard-heli",
+      "title": "Botticher Buzzard helicopter",
+      "url": "/intel/rare-vehicles/buzzard-heli/",
+      "status": "unverified",
+      "what": "In game at Mile Zero Air Station, Goose Key, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "caliente-picador",
+      "title": "Caliente Picador",
+      "url": "/intel/rare-vehicles/caliente-picador/",
+      "status": "unverified",
+      "what": "In game at Old rail yard northeast of Grassrivers, North Mariana County, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "capri-warehouse-ritual",
+      "title": "Capri warehouse demon ritual",
+      "url": "/intel/mysteries/capri-warehouse-ritual/",
+      "status": "unverified",
+      "what": "In game at Northern Capri, by Tortoise Lake (Mariana County): one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "carter-mining-boathouse",
+      "title": "Carter Mining Boathouse",
+      "url": "/intel/money-making/carter-mining-boathouse/",
+      "status": "unverified",
+      "what": "In game at Northern Lummox County, northeast of Bonanza, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "casa-guardia",
+      "title": "Casa Guardia",
+      "url": "/intel/money-making/casa-guardia/",
+      "status": "unverified",
+      "what": "In game at Little Cuba, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "chatfield-storage-logistics",
+      "title": "Chatfield Storage & Logistics",
+      "url": "/intel/money-making/chatfield-storage-logistics/",
+      "status": "unverified",
+      "what": "In game at Waxman Island, east of Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "christmas-house",
+      "title": "Christmas House",
+      "url": "/intel/easter-eggs/christmas-house/",
+      "status": "unverified",
+      "what": "In game at Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "cockroach-xtreme-556",
+      "title": "Cockroach Xtreme 556 (Sunrise Motel)",
+      "url": "/intel/weapons-equipment/cockroach-xtreme-556/",
+      "status": "unverified",
+      "what": "In game at Tequesta, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "cold-war-556",
+      "title": "Cold War 556 (bunker)",
+      "url": "/intel/weapons-equipment/cold-war-556/",
+      "status": "unverified",
+      "what": "In game at Big Pine, North Mariana County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "couch-potato-mustang-357",
+      "title": "Couch Potato Mustang .357",
+      "url": "/intel/weapons-equipment/couch-potato-mustang-357/",
+      "status": "unverified",
+      "what": "In game at Tanglewood Ln, Port Gellhorn (Kelly County), Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "cruel-huntsmans-sm-69",
+      "title": "Cruel Huntsman's SM-69 sniper",
+      "url": "/intel/weapons-equipment/cruel-huntsmans-sm-69/",
+      "status": "unverified",
+      "what": "In game at Pelican Valley marsh, Mariana County, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "cuban-hermes",
+      "title": "Cuban Hermes",
+      "url": "/intel/rare-vehicles/cuban-hermes/",
+      "status": "unverified",
+      "what": "In game at Draper Island docks / 'Port Galahad Docks', Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "cultist-nightblade",
+      "title": "Cultist Nightblade",
+      "url": "/intel/rare-vehicles/cultist-nightblade/",
+      "status": "unverified",
+      "what": "In game at Salton, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "dantes-vitello",
+      "title": "Dante's Vitello",
+      "url": "/intel/rare-vehicles/dantes-vitello/",
+      "status": "unverified",
+      "what": "In game at Starfish Island, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "devils-rope-gauntlet",
+      "title": "Devil's Rope Gauntlet",
+      "url": "/intel/rare-vehicles/devils-rope-gauntlet/",
+      "status": "unverified",
+      "what": "In game at Ambrosia, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "dexter-kill-room-key-lento",
+      "title": "Dexter kill room garage",
+      "url": "/intel/easter-eggs/dexter-kill-room-key-lento/",
+      "status": "unverified",
+      "what": "In game at Surfside Drive, south-west Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "dockyard-container",
+      "title": "Dockyard container car",
+      "url": "/intel/rare-vehicles/dockyard-container/",
+      "status": "unverified",
+      "what": "In game at Vice City County Dockyard, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "dodo-southwind",
+      "title": "Mammoth Dodo seaplane (Southwind)",
+      "url": "/intel/rare-vehicles/dodo-southwind/",
+      "status": "unverified",
+      "what": "In game at Southwind, Sherwin Boatworks hangar, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "dolce-vita-rsx",
+      "title": "Dolce Vita Itali RSX",
+      "url": "/intel/rare-vehicles/dolce-vita-rsx/",
+      "status": "unverified",
+      "what": "In game at Rialto Islands, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "dr-sheehans-airboat",
+      "title": "Dr Sheehan's Airboat",
+      "url": "/intel/rare-vehicles/dr-sheehans-airboat/",
+      "status": "unverified",
+      "what": "In game at Pelican Valley, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "dragonfly-volatus",
+      "title": "Dragonfly Volatus",
+      "url": "/intel/rare-vehicles/dragonfly-volatus/",
+      "status": "unverified",
+      "what": "In game at New Quay Plaza, Downtown Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "drifter-elegy",
+      "title": "Drifter Elegy",
+      "url": "/intel/rare-vehicles/drifter-elegy/",
+      "status": "unverified",
+      "what": "In game at Gellhorn International Raceway, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "driveshaft-banshee",
+      "title": "DriveShaft Banshee",
+      "url": "/intel/rare-vehicles/driveshaft-banshee/",
+      "status": "unverified",
+      "what": "In game at Hamlet, South Vice-Dale County, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "driveshaft-gauntlet",
+      "title": "DriveShaft Gauntlet (Dom's Charger)",
+      "url": "/intel/rare-vehicles/driveshaft-gauntlet/",
+      "status": "unverified",
+      "what": "In game at Grayson, Lummox County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "driveshaft-hustler",
+      "title": "DriveShaft Hustler",
+      "url": "/intel/rare-vehicles/driveshaft-hustler/",
+      "status": "unverified",
+      "what": "In game at Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "drug-mule-kz-59",
+      "title": "Drug Mule KZ-59 (underwater)",
+      "url": "/intel/weapons-equipment/drug-mule-kz-59/",
+      "status": "unverified",
+      "what": "In game at Riquezas Keys, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "emilios-lectro",
+      "title": "Emilio's Lectro",
+      "url": "/intel/rare-vehicles/emilios-lectro/",
+      "status": "unverified",
+      "what": "In game at Emilio's Auto Center, Rockridge, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "emperor-sultan-moses",
+      "title": "Emperor Sultan (Moses reward)",
+      "url": "/intel/rare-vehicles/emperor-sultan-moses/",
+      "status": "unverified",
+      "what": "In game at Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "enforcer-coquette",
+      "title": "Enforcer Coquette",
+      "url": "/intel/rare-vehicles/enforcer-coquette/",
+      "status": "unverified",
+      "what": "In game at Police HQ, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "exploding-beached-whale",
+      "title": "Exploding beached whale",
+      "url": "/intel/mysteries/exploding-beached-whale/",
+      "status": "unverified",
+      "what": "In game at Gellhorn Raceway area, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "firebreak-sm-69-rusty-willis",
+      "title": "Firebreak SM-69 at Rusty Willis Jr. Hunting Supplies",
+      "url": "/intel/weapons-equipment/firebreak-sm-69-rusty-willis/",
+      "status": "unverified",
+      "what": "In game at North-west of Kalaga Reservoir, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "first-person-after-patch",
+      "title": "First-person glitch: update 1.003.000 fixes the player being stuck in first-person view after using the phone",
+      "url": "/intel/troubleshooting/first-person-after-patch/",
+      "status": "patched",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 3
+    },
+    {
+      "id": "fountain-of-youth",
+      "title": "Fountain of Youth",
+      "url": "/intel/mysteries/fountain-of-youth/",
+      "status": "unverified",
+      "what": "In game at Capri (a gazebo, per community map data): one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "frampton-islands-bunker",
+      "title": "Frampton Islands bunker",
+      "url": "/intel/hidden-locations/frampton-islands-bunker/",
+      "status": "unverified",
+      "what": "In game at Frampton Islands, East Lummox County (north-east), Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "freddie-doomsday-compound",
+      "title": "Freddie's doomsday compound (hurricanes)",
+      "url": "/intel/side-missions/freddie-doomsday-compound/",
+      "status": "unverified",
+      "what": "In game at North shore of Lake Leonida, North Leonard County, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "ghost-ship-st-lucia-lighthouse",
+      "title": "Haunted lighthouse and ghost ship",
+      "url": "/intel/mysteries/ghost-ship-st-lucia-lighthouse/",
+      "status": "unverified",
+      "what": "In game at St. Lucia lighthouse, Little Hardin Island, Leonard County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "ghostbusters-car-capri",
+      "title": "Ghostbusters car",
+      "url": "/intel/easter-eggs/ghostbusters-car-capri/",
+      "status": "unverified",
+      "what": "In game at South-east Capri (Mariana County): one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "gilded-dubsta",
+      "title": "Gilded Dubsta",
+      "url": "/intel/rare-vehicles/gilded-dubsta/",
+      "status": "unverified",
+      "what": "In game at Starfish Island, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "gils-kalinga-50",
+      "title": "Gil's Kalinga .50 (Safe Word reward)",
+      "url": "/intel/weapons-equipment/gils-kalinga-50/",
+      "status": "unverified",
+      "what": "In game at Raul's compound, Stockyard, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "gold-rope-infernus",
+      "title": "Gold Rope Infernus",
+      "url": "/intel/rare-vehicles/gold-rope-infernus/",
+      "status": "unverified",
+      "what": "In game at Ambrosia, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "gold-rush-tempesta",
+      "title": "Gold Rush Tempesta",
+      "url": "/intel/rare-vehicles/gold-rush-tempesta/",
+      "status": "unverified",
+      "what": "In game at Cirque de Cuisine, Ocean Beach, Vice Beach, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "hauners-h-at-balsero-bunker",
+      "title": "Free H-AT rocket launcher + Conspiracist Type 9",
+      "url": "/intel/hidden-locations/hauners-h-at-balsero-bunker/",
+      "status": "unverified",
+      "what": "In game at Balsero, Vice City (Vice-Dale County), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "heli-hamlet-helipad",
+      "title": "Helicopter at private helipad east of Hamlet",
+      "url": "/intel/rare-vehicles/heli-hamlet-helipad/",
+      "status": "unverified",
+      "what": "In game at East of Hamlet, near Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "heli-southside-hospital",
+      "title": "Helicopter at Southside medical centre",
+      "url": "/intel/rare-vehicles/heli-southside-hospital/",
+      "status": "unverified",
+      "what": "In game at Southside, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "honeycomb-emerus",
+      "title": "Honeycomb Emerus",
+      "url": "/intel/rare-vehicles/honeycomb-emerus/",
+      "status": "unverified",
+      "what": "In game at By Vice City Hospital, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "hung-carbon-rs",
+      "title": "Hung Carbon RS",
+      "url": "/intel/rare-vehicles/hung-carbon-rs/",
+      "status": "unverified",
+      "what": "In game at Belville, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "hunters-laird-350",
+      "title": "Hunter's Laird 350 (hunting-accident event)",
+      "url": "/intel/weapons-equipment/hunters-laird-350/",
+      "status": "unverified",
+      "what": "In game at Grassrivers marsh, south-west of Hamlet, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "immortal-man-key-lento",
+      "title": "Immortal Man",
+      "url": "/intel/mysteries/immortal-man-key-lento/",
+      "status": "unverified",
+      "what": "In game at Southern Key Lento, near Donnie's Caravan, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "janjak-garage-pink-car",
+      "title": "Pink car at Janjak's Garage (robbery)",
+      "url": "/intel/rare-vehicles/janjak-garage-pink-car/",
+      "status": "unverified",
+      "what": "In game at Janjak's Garage, southwest of La Perle, Vice-Dale County, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "jason-safehouse-ue",
+      "title": "Army Dinka Enduro and Crest Kayak (Ultimate Edition)",
+      "url": "/intel/rare-vehicles/jason-safehouse-ue/",
+      "status": "unverified",
+      "what": "In game at Jason's House, Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "kalaga-mine",
+      "title": "Kalaga Reservoir mine",
+      "url": "/intel/side-missions/kalaga-mine/",
+      "status": "unverified",
+      "what": "In game at Mount Kalaga National Park, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "karin-futo-moses",
+      "title": "Karin Futo (Moses)",
+      "url": "/intel/rare-vehicles/karin-futo-moses/",
+      "status": "unverified",
+      "what": "In game at Draper Island, northwest of Port Gellhorn, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "kenton-charter-boat",
+      "title": "Kenton's charter boat",
+      "url": "/intel/rare-vehicles/kenton-charter-boat/",
+      "status": "unverified",
+      "what": "In game at Island Dreams Boat Charters, Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "kentons-wrecks",
+      "title": "Kenton's shipwrecks",
+      "url": "/intel/money-making/kentons-wrecks/",
+      "status": "unverified",
+      "what": "In game at South of Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "killer-prom-book-swap",
+      "title": "Book Swap: Killer Prom (Key Lento)",
+      "url": "/intel/collectibles/killer-prom-book-swap/",
+      "status": "unverified",
+      "what": "In game at Dolphin Dr, Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "kitty-litter-la-perle",
+      "title": "Kitty Litter labs (Tyrone's gold W-10)",
+      "url": "/intel/weapons-equipment/kitty-litter-la-perle/",
+      "status": "unverified",
+      "what": "In game at La Perle, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "kowaachobee-airboat",
+      "title": "Kowaachobee Airboat",
+      "url": "/intel/rare-vehicles/kowaachobee-airboat/",
+      "status": "unverified",
+      "what": "In game at Buckskin Swamp: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "kyles-mallard",
+      "title": "Kyle's Mallard crop duster",
+      "url": "/intel/rare-vehicles/kyles-mallard/",
+      "status": "unverified",
+      "what": "In game at Frogswater: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "la-llorona-ghost-lady",
+      "title": "La Llorona ghost lady",
+      "url": "/intel/mysteries/la-llorona-ghost-lady/",
+      "status": "unverified",
+      "what": "In game at Lummox County, road north of Killtelligence Provisions, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "lake-tallaloko",
+      "title": "Lake Tallaloko houses",
+      "url": "/intel/rare-vehicles/lake-tallaloko/",
+      "status": "unverified",
+      "what": "In game at East Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "lake-tallaloko-volatus",
+      "title": "Large helicopter at Lake Tallaloko",
+      "url": "/intel/rare-vehicles/lake-tallaloko-volatus/",
+      "status": "unverified",
+      "what": "In game at Lake Tallaloko, East Lummox County, north of Millport, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "leaf-links-yachts",
+      "title": "Luxury yachts at Leaf Links Country Club",
+      "url": "/intel/rare-vehicles/leaf-links-yachts/",
+      "status": "unverified",
+      "what": "In game at Leaf Links Country Club, Vice-Dale County, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "looney-tunes-tunnel-mural",
+      "title": "Painted tunnel (Looney Tunes)",
+      "url": "/intel/easter-eggs/looney-tunes-tunnel-mural/",
+      "status": "unverified",
+      "what": "In game at Vice Decor District, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "love-fist-shamal",
+      "title": "Love Fist Shamal",
+      "url": "/intel/rare-vehicles/love-fist-shamal/",
+      "status": "unverified",
+      "what": "In game at Vice City International Airport (VCIA), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "low-point-nipper-lucias-gun",
+      "title": "Low Point Nipper .38 (Lucia's prologue gun)",
+      "url": "/intel/weapons-equipment/low-point-nipper-lucias-gun/",
+      "status": "unverified",
+      "what": "In game at Little Cuba, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "malibu-zombie-bobber",
+      "title": "Malibu Zombie Bobber (Tommy Vercetti's bike)",
+      "url": "/intel/rare-vehicles/malibu-zombie-bobber/",
+      "status": "unverified",
+      "what": "In game at Key Lento radio tower to T.H. Power Station, east of Hamlet, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "mckittrick-farm",
+      "title": "McKittrick Farm",
+      "url": "/intel/side-missions/mckittrick-farm/",
+      "status": "unverified",
+      "what": "In game at Frogswater: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "mercenary-lmg-6",
+      "title": "Mercenary LMG 6 (Port Vice City container)",
+      "url": "/intel/weapons-equipment/mercenary-lmg-6/",
+      "status": "unverified",
+      "what": "In game at Port Vice City cargo yard, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "merman-shoeless-keys",
+      "title": "The Merman",
+      "url": "/intel/mysteries/merman-shoeless-keys/",
+      "status": "unverified",
+      "what": "In game at Shoreless Keys, north-west of Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "michaels-boat-jasons-yard",
+      "title": "Michael's boat from GTA V",
+      "url": "/intel/easter-eggs/michaels-boat-jasons-yard/",
+      "status": "unverified",
+      "what": "In game at Jason's house, Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "midnight-sun-avarus",
+      "title": "Midnight Sun Avarus",
+      "url": "/intel/rare-vehicles/midnight-sun-avarus/",
+      "status": "unverified",
+      "what": "In game at Hamlet, South Vice-Dale County, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "missing-persons-softlock",
+      "title": "Missing Persons can leave you stuck as Lucia from Chapter 3 on, which stops the story",
+      "url": "/intel/troubleshooting/missing-persons-softlock/",
+      "status": "patched",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 3
+    },
+    {
+      "id": "mojito-tempesta",
+      "title": "Mojito Tempesta",
+      "url": "/intel/rare-vehicles/mojito-tempesta/",
+      "status": "unverified",
+      "what": "In game at Tequesta Retreat, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "moses-garage",
+      "title": "Moses (car fence)",
+      "url": "/intel/properties-businesses/moses-garage/",
+      "status": "unverified",
+      "what": "In game at Port Gellhorn, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "mushroom-mind-maze",
+      "title": "Mushroom 'Mind Maze' trip",
+      "url": "/intel/mysteries/mushroom-mind-maze/",
+      "status": "unverified",
+      "what": "In game at Lake Tallaloko, north of Millport (Lummox County), Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "myways-manchez",
+      "title": "MyWays Manchez",
+      "url": "/intel/rare-vehicles/myways-manchez/",
+      "status": "unverified",
+      "what": "In game at Railroad bridge between Moreau and South West Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "paradise-wines",
+      "title": "Paradise Wines Vineyard Bar",
+      "url": "/intel/rare-vehicles/paradise-wines/",
+      "status": "unverified",
+      "what": "In game at North Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "peewees-billboards",
+      "title": "Peewees billboards (4)",
+      "url": "/intel/collectibles/peewees-billboards/",
+      "status": "unverified",
+      "what": "In game at Vice-Dale, Mariana, Leonard and Lummox counties, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "pegassi-safehouse",
+      "title": "Pegassi Towers residence",
+      "url": "/intel/properties-businesses/pegassi-safehouse/",
+      "status": "unverified",
+      "what": "In game at Tequesta Retreat, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "pennywise-haymarket-elevator",
+      "title": "Pennywise balloon elevator",
+      "url": "/intel/easter-eggs/pennywise-haymarket-elevator/",
+      "status": "unverified",
+      "what": "In game at Ocean Beach, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "petes-kz-59",
+      "title": "Pete's KZ-59",
+      "url": "/intel/weapons-equipment/petes-kz-59/",
+      "status": "unverified",
+      "what": "In game at Sundown Private Airfield: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "pharaoh-sanchez",
+      "title": "Pharaoh Sanchez",
+      "url": "/intel/rare-vehicles/pharaoh-sanchez/",
+      "status": "unverified",
+      "what": "In game at Wild Hog Point, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "pixel-elegy",
+      "title": "Annis Pixel Elegy",
+      "url": "/intel/rare-vehicles/pixel-elegy/",
+      "status": "unverified",
+      "what": "In game at Capri Construction Yard, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "police-car-trunks",
+      "title": "Free guns and body armor from police cars",
+      "url": "/intel/weapons-equipment/police-car-trunks/",
+      "status": "unverified",
+      "what": "In game at Police stations, e.g. Port Gellhorn and Vice City, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "psychic-lockbox-key-lento",
+      "title": "Psychic's lockbox message (Key Lento)",
+      "url": "/intel/vaults-safes/psychic-lockbox-key-lento/",
+      "status": "unverified",
+      "what": "In game at Sunbelt Hwy, western Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "red-hot-hustler",
+      "title": "Red Hot Hustler",
+      "url": "/intel/rare-vehicles/red-hot-hustler/",
+      "status": "unverified",
+      "what": "In game at Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "red-hulk-mckittrick-farm",
+      "title": "Kyle McKittrick (red Hulk)",
+      "url": "/intel/side-missions/red-hulk-mckittrick-farm/",
+      "status": "unverified",
+      "what": "In game at McKittrick Farm, Frogswater, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "revenant-gauntlet",
+      "title": "Revenant Gauntlet",
+      "url": "/intel/rare-vehicles/revenant-gauntlet/",
+      "status": "unverified",
+      "what": "In game at Ambrosia, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "royal-sanchez",
+      "title": "Royal Sanchez",
+      "url": "/intel/rare-vehicles/royal-sanchez/",
+      "status": "unverified",
+      "what": "In game at Old rail yard northeast of Grassrivers, North Mariana County, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "saber-shipping-facility",
+      "title": "Saber Shipping Facility",
+      "url": "/intel/money-making/saber-shipping-facility/",
+      "status": "unverified",
+      "what": "In game at Balsero / Rockridge border, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "satan-hell-hole-port-gellhorn",
+      "title": "Satan's party house",
+      "url": "/intel/mysteries/satan-hell-hole-port-gellhorn/",
+      "status": "unverified",
+      "what": "In game at Northern Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "scarface-sunlite-motel",
+      "title": "Scarface motel scene",
+      "url": "/intel/easter-eggs/scarface-sunlite-motel/",
+      "status": "unverified",
+      "what": "In game at Ocean Beach, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "shark-knife",
+      "title": "Shark Knife (underwater)",
+      "url": "/intel/weapons-equipment/shark-knife/",
+      "status": "unverified",
+      "what": "In game at North of the Saint Attaway Islands: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "shitzu-squalo-ue",
+      "title": "Shitzu Squalo (Ultimate Edition)",
+      "url": "/intel/rare-vehicles/shitzu-squalo-ue/",
+      "status": "unverified",
+      "what": "In game at Canal south of Washington Beach, near the Y Hotel, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "shoreless-keys-gas",
+      "title": "Old Fort Rd gas station",
+      "url": "/intel/rare-vehicles/shoreless-keys-gas/",
+      "status": "unverified",
+      "what": "In game at Shoreless Keys, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "silver-bullet-mallard",
+      "title": "Silver Bullet Mallard",
+      "url": "/intel/rare-vehicles/silver-bullet-mallard/",
+      "status": "unverified",
+      "what": "In game at Wild Hog Point, west of Port Gellhorn, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "skunk-ape",
+      "title": "Skunk Ape: first sighting",
+      "url": "/intel/mysteries/skunk-ape/",
+      "status": "unverified",
+      "what": "In game at Gambit Bay, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "sniper-of-la-perle-mixtape",
+      "title": "The Sniper of La Perle mixtape",
+      "url": "/intel/collectibles/sniper-of-la-perle-mixtape/",
+      "status": "unverified",
+      "what": "In game at Crosstown and La Perle, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "spongebob-pineapple-house",
+      "title": "Pineapple house (SpongeBob)",
+      "url": "/intel/easter-eggs/spongebob-pineapple-house/",
+      "status": "unverified",
+      "what": "In game at Cicada Avenue, near Bluegrass, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "starlet-motel-safehouse",
+      "title": "Starlet Motel",
+      "url": "/intel/properties-businesses/starlet-motel-safehouse/",
+      "status": "unverified",
+      "what": "In game at Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "state-prison-mamba",
+      "title": "Wyman's '64 Mamba GT wrecks",
+      "url": "/intel/rare-vehicles/state-prison-mamba/",
+      "status": "unverified",
+      "what": "In game at East Gellhorn, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "status-auto-imports",
+      "title": "Status Auto Imports",
+      "url": "/intel/rare-vehicles/status-auto-imports/",
+      "status": "unverified",
+      "what": "In game at Bayside, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stolen-valor-300h",
+      "title": "Stolen Valor 300-H",
+      "url": "/intel/rare-vehicles/stolen-valor-300h/",
+      "status": "unverified",
+      "what": "In game at Bobcat Key, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stone-hills-tower-shed",
+      "title": "Stone Hills fire tower shed (69185)",
+      "url": "/intel/hidden-locations/stone-hills-tower-shed/",
+      "status": "unverified",
+      "what": "In game at Mount Kalaga National Park, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stranger-andy-cellerica",
+      "title": "Andy (Cellerica)",
+      "url": "/intel/side-missions/stranger-andy-cellerica/",
+      "status": "unverified",
+      "what": "In game at Belville: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stranger-billy-mud-club",
+      "title": "Billy (Thrillbilly Mud Club)",
+      "url": "/intel/side-missions/stranger-billy-mud-club/",
+      "status": "unverified",
+      "what": "In game at Thrillbilly Mud Club, Kelly County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stranger-papa-audacity",
+      "title": "Papa Audacity",
+      "url": "/intel/side-missions/stranger-papa-audacity/",
+      "status": "unverified",
+      "what": "In game at Ocean Beach, Vice City (start), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stranger-pilot-pete",
+      "title": "Pilot Pete",
+      "url": "/intel/side-missions/stranger-pilot-pete/",
+      "status": "unverified",
+      "what": "In game at Sundown Airfield, Leonard County (start): one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stranger-yago-street-races",
+      "title": "Yago (street races)",
+      "url": "/intel/side-missions/stranger-yago-street-races/",
+      "status": "unverified",
+      "what": "In game at Salton, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "street-art-squalo",
+      "title": "Street Art Squalo",
+      "url": "/intel/rare-vehicles/street-art-squalo/",
+      "status": "unverified",
+      "what": "In game at Key Lento, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stunt-jump-7777-ocean-beach",
+      "title": "Stunt jump: 7777 Ocean Beach Parking",
+      "url": "/intel/collectibles/stunt-jump-7777-ocean-beach/",
+      "status": "unverified",
+      "what": "In game at Ocean Beach, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stunt-jump-gellhorn-raceway",
+      "title": "Stunt jump: Gellhorn International Raceway",
+      "url": "/intel/collectibles/stunt-jump-gellhorn-raceway/",
+      "status": "unverified",
+      "what": "In game at Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stunt-jump-go-postal-vcia",
+      "title": "Stunt jump: Go Postal",
+      "url": "/intel/collectibles/stunt-jump-go-postal-vcia/",
+      "status": "unverified",
+      "what": "In game at VCIA (Vice City International Airport), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stunt-jump-kalaga-lookout",
+      "title": "Stunt jump: Mount Kalaga Lookout Point",
+      "url": "/intel/collectibles/stunt-jump-kalaga-lookout/",
+      "status": "unverified",
+      "what": "In game at Mount Kalaga National Park, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stunt-jump-longneck-trail",
+      "title": "Stunt jump: Longneck Trail",
+      "url": "/intel/collectibles/stunt-jump-longneck-trail/",
+      "status": "unverified",
+      "what": "In game at Grassrivers (Mariana County), Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stunt-jump-manifest-canyon",
+      "title": "Stunt jump: Manifest Canyon",
+      "url": "/intel/collectibles/stunt-jump-manifest-canyon/",
+      "status": "unverified",
+      "what": "In game at Manifest Canyon, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stunt-jump-mile-zero-south",
+      "title": "Stunt jump: Mile Zero Air Station South",
+      "url": "/intel/collectibles/stunt-jump-mile-zero-south/",
+      "status": "unverified",
+      "what": "In game at Mile Zero Air Station, Goose Key (Mariana County), Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stunt-jump-north-moreau-bridge",
+      "title": "Stunt jump: North Moreau Broken Bridge",
+      "url": "/intel/collectibles/stunt-jump-north-moreau-bridge/",
+      "status": "unverified",
+      "what": "In game at Moreau, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "stunt-jump-south-ambrosia-bridge",
+      "title": "Stunt jump: South Ambrosia Broken Bridge",
+      "url": "/intel/collectibles/stunt-jump-south-ambrosia-bridge/",
+      "status": "unverified",
+      "what": "In game at South Ambrosia, Kelly County, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "super-mario-block-moreau",
+      "title": "Super Mario block and hats",
+      "url": "/intel/easter-eggs/super-mario-block-moreau/",
+      "status": "unverified",
+      "what": "In game at Moreau, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "taci-ragno",
+      "title": "Taci Ragno",
+      "url": "/intel/rare-vehicles/taci-ragno/",
+      "status": "unverified",
+      "what": "In game at Vinewood Beach, Waning Sands: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "tiki-touchdown-key-lento",
+      "title": "Tiki Touchdown nudist bar (Key Lento)",
+      "url": "/intel/hidden-locations/tiki-touchdown-key-lento/",
+      "status": "unverified",
+      "what": "In game at Key Lento, south-west of Jason's House, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "toretto-vamos-capri",
+      "title": "Dom Toretto's car",
+      "url": "/intel/easter-eggs/toretto-vamos-capri/",
+      "status": "unverified",
+      "what": "In game at Western Capri (Mariana County): one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "tsunami-zorrusso",
+      "title": "Tsunami Zorrusso",
+      "url": "/intel/rare-vehicles/tsunami-zorrusso/",
+      "status": "unverified",
+      "what": "In game at Peacock Estates, Peacock Bay, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "turnt-nipper-38",
+      "title": "Turnt Nipper .38",
+      "url": "/intel/weapons-equipment/turnt-nipper-38/",
+      "status": "unverified",
+      "what": "In game at Bobcat Bight, west of North Mariana County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "turnt-nipper-glider",
+      "title": "Crashed paraglider pistol",
+      "url": "/intel/hidden-locations/turnt-nipper-glider/",
+      "status": "unverified",
+      "what": "In game at Bobcat Bight, west coast of Mariana County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "twins-laird-350",
+      "title": "Twin's Laird 350",
+      "url": "/intel/weapons-equipment/twins-laird-350/",
+      "status": "unverified",
+      "what": "In game at Kalaga Reservoir, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "ufo-house-rooftop",
+      "title": "UFO house rooftop sighting",
+      "url": "/intel/mysteries/ufo-house-rooftop/",
+      "status": "unverified",
+      "what": "In game at West Ambrosia, near the liquor store, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "vapid-32-hustler",
+      "title": "Vapid '32 Hustler (Dubious Provenance)",
+      "url": "/intel/rare-vehicles/vapid-32-hustler/",
+      "status": "unverified",
+      "what": "In game at Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "watson-bay",
+      "title": "Watson Bay garages",
+      "url": "/intel/rare-vehicles/watson-bay/",
+      "status": "unverified",
+      "what": "In game at Watson Bay, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "western-nightblade-moses",
+      "title": "Western Nightblade (Moses)",
+      "url": "/intel/rare-vehicles/western-nightblade-moses/",
+      "status": "unverified",
+      "what": "In game at Birch St, Ambrosia, Kelly County, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "wild-hog-container",
+      "title": "Wild Hog Point coast",
+      "url": "/intel/rare-vehicles/wild-hog-container/",
+      "status": "unverified",
+      "what": "In game at Wild Hog Point, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "willies-service",
+      "title": "Willie's Service Center",
+      "url": "/intel/rare-vehicles/willies-service/",
+      "status": "unverified",
+      "what": "In game at Salton, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "wyman-deviant",
+      "title": "'72 Deviant (Wyman finale)",
+      "url": "/intel/rare-vehicles/wyman-deviant/",
+      "status": "unverified",
+      "what": "In game at Wyman's Auto Salvage, edge of Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "xbox-60fps-quick-resume",
+      "title": "Xbox Series X|S Quick Resume glitch lifts the 30 fps cap, but the game runs sped up and Digital Foundry measured about 36 fps, not 60",
+      "url": "/intel/troubleshooting/xbox-60fps-quick-resume/",
+      "status": "patched",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 3
+    },
+    {
+      "id": "y-hotel-safehouse",
+      "title": "The Y Hotel, Room 701",
+      "url": "/intel/properties-businesses/y-hotel-safehouse/",
+      "status": "unverified",
+      "what": "In game at Ocean Beach, Vice Beach (Vice-Dale County), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "yasmani-fence",
+      "title": "Yasmani (jewelry and bills fence)",
+      "url": "/intel/money-making/yasmani-fence/",
+      "status": "unverified",
+      "what": "In game at Little Cuba, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "advanced-tracker-bypass",
+      "title": "Advanced tracker bypass: let Jason drive the stolen exotic car while Lucia leads in her own car, and the tracker never alerts police",
+      "url": "/intel/glitches-exploits/advanced-tracker-bypass/",
+      "status": "unverified",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 2
+    },
+    {
+      "id": "ammu-nation-stores",
+      "title": "Ammu-Nation gun stores (24)",
+      "url": "/intel/weapons-equipment/ammu-nation-stores/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "auto-drive",
+      "title": "Let the car drive itself (Auto Drive)",
+      "url": "/intel/beginner-guides/auto-drive/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "bank-vault",
+      "title": "Open a bank vault (you can't; the guard can)",
+      "url": "/intel/vaults-safes/bank-vault/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "blue-drake-penumbra",
+      "title": "Blue Drake Penumbra",
+      "url": "/intel/rare-vehicles/blue-drake-penumbra/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "burg-facilities-2-5",
+      "title": "BURG Facilities #2-#5 meteorites",
+      "url": "/intel/money-making/burg-facilities-2-5/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "cheats-unlock-rule",
+      "title": "Cheats only work after you finish the story, and each one must be unlocked by a challenge",
+      "url": "/intel/cheat-codes/cheats-unlock-rule/",
+      "status": "unverified",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 2
+    },
+    {
+      "id": "christine-farmhouse",
+      "title": "Christine (Stephen King car)",
+      "url": "/intel/easter-eggs/christine-farmhouse/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1.",
+      "priority": 2
+    },
+    {
+      "id": "easy-mode",
+      "title": "Make it easier without cheats",
+      "url": "/intel/troubleshooting/easy-mode/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "fast-travel",
+      "title": "Fast travel: skip the drive for $100",
+      "url": "/intel/beginner-guides/fast-travel/",
+      "status": "unverified",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 2
+    },
+    {
+      "id": "get-fit",
+      "title": "Raise your strength and stamina",
+      "url": "/intel/character-abilities/get-fit/",
+      "status": "unverified",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 2
+    },
+    {
+      "id": "hdr",
+      "title": "Game too dark? Fix the HDR settings",
+      "url": "/intel/troubleshooting/hdr/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "jewelry-stores",
+      "title": "Jewelry store robberies (20 stores)",
+      "url": "/intel/money-making/jewelry-stores/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "large-bank-vaults",
+      "title": "Big bank vaults (8)",
+      "url": "/intel/vaults-safes/large-bank-vaults/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "lose-heat",
+      "title": "Shake the heat: respray, mask up, change clothes",
+      "url": "/intel/advanced-strategies/lose-heat/",
+      "status": "unverified",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 2
+    },
+    {
+      "id": "minigun",
+      "title": "Minigun: none found yet",
+      "url": "/intel/weapons-equipment/minigun/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1.",
+      "priority": 2
+    },
+    {
+      "id": "money-basics",
+      "title": "Where your money lives, and how you lose it",
+      "url": "/intel/money-making/money-basics/",
+      "status": "unverified",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 2
+    },
+    {
+      "id": "no-flushers-dr-merle",
+      "title": "#NoFlushers and Dr. Merle",
+      "url": "/intel/side-missions/no-flushers-dr-merle/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "own-cars",
+      "title": "Keep a car for good, and get it back when it's wrecked",
+      "url": "/intel/properties-businesses/own-cars/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "permanent-stat-boosts",
+      "title": "Nine ways to permanently raise Health, Stamina or Focus in GTA 6, from the alien rescue to the Hell mission and the shooting ranges",
+      "url": "/intel/character-abilities/permanent-stat-boosts/",
+      "status": "unverified",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 2
+    },
+    {
+      "id": "pet-animals",
+      "title": "Pet the dogs (and cats)",
+      "url": "/intel/beginner-guides/pet-animals/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "pink-growler",
+      "title": "Find the free pink \"Porsche\" (Vanessa's Growler)",
+      "url": "/intel/rare-vehicles/pink-growler/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "ps5-crash",
+      "title": "PS5 keeps crashing (error CE-108255-1)",
+      "url": "/intel/troubleshooting/ps5-crash/",
+      "status": "unverified",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 2
+    },
+    {
+      "id": "raul-plan-softlock",
+      "title": "Raul never calls in \"Raul's Plan\" (about 72% through the story): the softlock and the workaround players report",
+      "url": "/intel/troubleshooting/raul-plan-softlock/",
+      "status": "unverified",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 2
+    },
+    {
+      "id": "repair-refuel",
+      "title": "Repair your car at the gas pump",
+      "url": "/intel/beginner-guides/repair-refuel/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "skip-time",
+      "title": "Skip to night (or morning)",
+      "url": "/intel/beginner-guides/skip-time/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "tenebrae-lux",
+      "title": "Tenebrae Lux, a black-and-white puzzle game on the console at Jason's house, has 11 notes, a bunker phone code and a secret ending",
+      "url": "/intel/easter-eggs/tenebrae-lux/",
+      "status": "unverified",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 2
+    },
+    {
+      "id": "two-cars",
+      "title": "Make your partner drive a second getaway car",
+      "url": "/intel/beginner-guides/two-cars/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "ultimate-edition",
+      "title": "Ultimate Edition: ride the Chapter 1 extras before they're gone",
+      "url": "/intel/unlockables/ultimate-edition/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "unlimited-nitrous-cheat",
+      "title": "Unlimited Nitrous cheat",
+      "url": "/intel/cheat-codes/unlimited-nitrous-cheat/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "walk-faster",
+      "title": "Make Jason and Lucia walk faster",
+      "url": "/intel/beginner-guides/walk-faster/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "xbox-uploads",
+      "title": "Stop your Xbox uploading your GTA clips",
+      "url": "/intel/troubleshooting/xbox-uploads/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "gta-plus-free-month-and-cancel",
+      "title": "How do I claim the free month of GTA+ that comes with GTA VI, and how do I cancel it?",
+      "url": "/intel/gta-plus-rewards/gta-plus-free-month-and-cancel/",
+      "status": "disputed",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 1
+    },
+    {
+      "id": "gta6-trophy-list-and-platinum",
+      "title": "How many trophies and achievements does GTA VI have, and is anything missable?",
+      "url": "/intel/achievements-trophies/gta6-trophy-list-and-platinum/",
+      "status": "disputed",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 1
+    },
+    {
+      "id": "how-to-open-safes",
+      "title": "How do I open safes in GTA 6, and which ones have fixed codes?",
+      "url": "/intel/vaults-safes/how-to-open-safes/",
+      "status": "disputed",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 1
+    }
+  ]
+}

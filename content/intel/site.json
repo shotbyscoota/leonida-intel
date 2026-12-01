@@ -1,0 +1,20 @@
+{
+  "_help": "Links shown in the /intel footer and on guide pages. Leave a value empty to hide it. The build never posts anywhere; these are plain links.",
+  "socials": {
+    "YouTube": "https://www.youtube.com/@SXExclusive",
+    "Shorts": "https://www.youtube.com/@SXExclusive/shorts",
+    "Twitch": "https://www.twitch.tv/shotbyscoota",
+    "TikTok": "",
+    "Discord": ""
+  },
+  "spoilerCategories": ["main-story", "mysteries", "hidden-characters"],
+  "stuck": [
+    ["Mission won't start", "mission won't start"],
+    ["Stuck in a softlock", "softlock"],
+    ["Game keeps crashing", "crash"],
+    ["Cheats won't work", "why cant i use cheats"],
+    ["Picture looks washed out", "hdr washed out"],
+    ["Lost my car", "impound"],
+    ["How do I save?", "how to save"]
+  ]
+}
