@@ -13,6 +13,19 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# The world file's name is its content hash (leonida.<hash>.js), so a year is safe.
+# A return visit takes it from disk and does not revalidate.
+[[headers]]
+  for = "/data/leonida.*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Self-hosted font files. The filename is the face and the weight; they do not change in place.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/*"
   [headers.values]

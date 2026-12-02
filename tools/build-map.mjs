@@ -6,7 +6,8 @@
 //
 // The map page reads window.LEONIDA_MAP from dist/data/map.js (a classic script, so it also works from file://).
 // Everything here is hand-curated; the rules below are what keep it honest for years of small edits.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clean, safeUrl, STATUSES } from './lib/intel.mjs';
@@ -75,7 +76,7 @@ export function build(data, world) {
   return {
     schema: SCHEMA,
     updated: data.updated || '',
-    // the light outline for the first paint; the full map (data/leonida.js) loads after it
+    // the light outline for the first paint; the full map (data/leonida.<hash>.js) loads after it
     world: { source: world.source, changes: world.changes, q: world.q, bbox: world.bbox, coarse: world.coarse },
     regions: data.regions.map((r) => ({ id: r.id, name: t(r.name, 40), anchor: r.anchor, blurb: t(r.blurb, 200) })),
     areas: (data.areas || []).map((a) => ({ name: t(a.name, 40), pos: a.pos, kind: AREA_KINDS.includes(a.kind) ? a.kind : 'town' })),
@@ -106,18 +107,35 @@ if (/build-map\.mjs$/.test(process.argv[1] || '')) {
   const text = `/* written by tools/build-map.mjs from content/map/; do not edit by hand */\nwindow.LEONIDA_MAP = ${JSON.stringify(build(data, world))};\n`;
   const placed = data.places.filter((p) => p.pos).length;
   // The full map (land, water, roads, buildings) is copied without the first-paint outline; it is only numbers.
+  // The filename carries a content hash so Netlify can cache it for a year (see netlify.toml).
   const { coarse, ...full } = world;
-  const cityOut = join(root, 'dist/data/leonida.js');
   const cityText = `/* written by tools/build-map.mjs from content/map/leonida.json. ${world.source}. ${world.changes} */\nwindow.LEONIDA_WORLD = ${JSON.stringify(full)};\n`;
+  const hash = createHash('sha256').update(cityText).digest('hex').slice(0, 10);
+  const cityName = `leonida.${hash}.js`;
+  const dataDir = join(root, 'dist/data');
+  const cityOut = join(dataDir, cityName);
+  const htmlPath = join(root, 'dist/map.html');
+  const worldName = (f) => /^leonida(?:\.[0-9a-f]+)?\.js$/.test(f);
+  const pointHtml = (html) => html.replace(/data\/leonida(?:\.[0-9a-f]+)?\.js/g, `data/${cityName}`);
   if (process.argv.includes('--check')) {
     const cur = existsSync(out) ? readFileSync(out, 'utf8').replace(/\r\n/g, '\n') : '';
     if (cur !== text) { console.log('ERROR dist/data/map.js is out of date: run node tools/build-map.mjs and commit it'); process.exit(1); }
-    if (!existsSync(cityOut) || readFileSync(cityOut, 'utf8').replace(/\r\n/g, '\n') !== cityText) { console.log('ERROR dist/data/leonida.js is out of date: run node tools/build-map.mjs and commit it'); process.exit(1); }
-    console.log(`map OK: ${data.places.length} places (${placed} placed)`);
+    const city = existsSync(cityOut) ? readFileSync(cityOut, 'utf8').replace(/\r\n/g, '\n') : '';
+    if (city !== cityText) { console.log(`ERROR dist/data/${cityName} is out of date: run node tools/build-map.mjs and commit it`); process.exit(1); }
+    const html = readFileSync(htmlPath, 'utf8');
+    if (!html.includes(`data/${cityName}`) || pointHtml(html) !== html) { console.log(`ERROR dist/map.html does not point at data/${cityName}`); process.exit(1); }
+    const stale = readdirSync(dataDir).filter((f) => worldName(f) && f !== cityName);
+    if (stale.length) { console.log('ERROR stale world file(s): ' + stale.join(', ')); process.exit(1); }
+    console.log(`map OK: ${data.places.length} places (${placed} placed), world ${cityName}`);
   } else {
-    mkdirSync(dirname(out), { recursive: true });
+    mkdirSync(dataDir, { recursive: true });
     writeFileSync(out, text);
     writeFileSync(cityOut, cityText);
-    console.log(`wrote dist/data/map.js: ${data.places.length} places (${placed} placed) and dist/data/leonida.js: ${world.land.length} land shapes, ${world.bld.length + world.blk.length} buildings`);
+    for (const f of readdirSync(dataDir)) if (worldName(f) && f !== cityName) unlinkSync(join(dataDir, f));
+    const html = readFileSync(htmlPath, 'utf8');
+    const next = pointHtml(html);
+    if (!next.includes(`data/${cityName}`)) { console.log('ERROR dist/map.html has no world file URL to update'); process.exit(1); }
+    if (next !== html) writeFileSync(htmlPath, next);
+    console.log(`wrote dist/data/map.js: ${data.places.length} places (${placed} placed) and dist/data/${cityName}: ${world.land.length} land shapes, ${world.bld.length + world.blk.length} buildings`);
   }
 }
