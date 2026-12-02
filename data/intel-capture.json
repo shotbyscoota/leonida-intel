@@ -1,7 +1,7 @@
 {
   "_help": "Capture tasks: guides with no real screenshot. Take the shot in game, then add it in the admin (Pictures). Never use a made-up or AI image.",
-  "made": "2026-12-01",
-  "count": 344,
+  "made": "2026-12-02",
+  "count": 345,
   "tasks": [
     {
       "id": "ascot-paragon-banana-hole",
@@ -81,6 +81,14 @@
       "url": "/intel/rare-vehicles/grotti-cheetah-95/",
       "status": "gameplay",
       "what": "In game at Pegassi Residences, Bayside Dr, Tequesta, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 9
+    },
+    {
+      "id": "gta6-update-1-003-000",
+      "title": "Update 1.003.000 (Title Update 930.087.001): 117 fixes, from stuck story progress and crashes to weather, the Xbox frame rate and first-person view",
+      "url": "/intel/updates-patches/gta6-update-1-003-000/",
+      "status": "official",
+      "what": "One shot of the moment in step 1 and one of the last step.",
       "priority": 9
     },
     {
@@ -1116,14 +1124,6 @@
       "priority": 7
     },
     {
-      "id": "patch-1-003-000",
-      "title": "Update 1.003.000: over 100 fixes, from Xbox frame rate and stuck first-person view to weather and the Chapter 3 character switch",
-      "url": "/intel/updates-patches/patch-1-003-000/",
-      "status": "corroborated",
-      "what": "One shot that shows what the guide describes.",
-      "priority": 7
-    },
-    {
       "id": "pay-n-spray",
       "title": "Pay 'n' Spray shops",
       "url": "/intel/vehicle-customization/pay-n-spray/",
@@ -1210,6 +1210,14 @@
       "status": "corroborated",
       "what": "One shot of the moment in step 1 and one of the last step.",
       "priority": 7
+    },
+    {
+      "id": "patch-1-003-000",
+      "title": "Update 1.003.000 (Title Update 930.087.001): 117 fixes, from stuck story progress and crashes to weather, the Xbox frame rate and first-person view",
+      "url": "/intel/updates-patches/patch-1-003-000/",
+      "status": "official",
+      "what": "One shot that shows what the guide describes.",
+      "priority": 6
     },
     {
       "id": "weather-cache-fix",
