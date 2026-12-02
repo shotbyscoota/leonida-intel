@@ -142,10 +142,13 @@ const drops = (read('content/drops.json', {}).drops || []).sort((a, b) => (b.dat
 
 const patches = (read('content/patches.json', {}).patches || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 const versioned = [
-  ...patches.filter((p) => p.version).map((p) => ({ version: p.version, date: p.date, status: p.status, url: p.url, source: p.source })),
-  ...Object.values(state.items).filter((v) => v.cat === 'patch' && v.status === 'Official' && v.version).map((v) => ({ version: v.version, date: v.date || v.firstSeen, status: 'Official', url: v.url, source: 'Rockstar Games' })),
-].sort((a, b) => I.compareVersions(b.version, a.version) || (b.date || '').localeCompare(a.date || ''));
-const latestPatch = versioned[0] || null;
+  // log: 1 marks the hand-written patch log. On a version-and-day tie it wins, so a desk
+  // timestamp of UTC midnight cannot replace the calendar date the home page shows.
+  ...patches.filter((p) => p.version).map((p) => ({ version: p.version, date: p.date, status: p.status, url: p.url, source: p.source, log: 1 })),
+  ...Object.values(state.items).filter((v) => v.cat === 'patch' && v.status === 'Official' && v.version).map((v) => ({ version: v.version, date: v.date || v.firstSeen, status: 'Official', url: v.url, source: 'Rockstar Games', log: 0 })),
+].sort((a, b) => I.compareVersions(b.version, a.version) || String(b.date || '').slice(0, 10).localeCompare(String(a.date || '').slice(0, 10)) || ((b.log || 0) - (a.log || 0)));
+const top = versioned[0];
+const latestPatch = top ? { version: top.version, date: top.date, status: top.status, url: top.url, source: top.source } : null;
 
 const intel = I.annotate(I.select(state, { perCat: ic.perCategory || 8, leadsPerCat: ic.leadsPerCategory ?? 3, maxAgeDays: ic.maxAgeDays || 30, now: NOW }), latestPatch);
 const sources = [

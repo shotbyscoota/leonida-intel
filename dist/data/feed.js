@@ -1,7 +1,7 @@
 /* written by tools/update-feed.mjs; do not edit by hand */
 window.LEONIDA_FEED = {
- "updated": "2026-11-30T15:41:59.746Z",
- "checked": "2026-11-30T15:41:59.746Z",
+ "updated": "2026-12-02T21:28:00.000Z",
+ "checked": "2026-12-02T21:28:00.000Z",
  "channel": {
   "name": "SX Exclusive",
   "handle": "@SXExclusive",
@@ -296,19 +296,19 @@ window.LEONIDA_FEED = {
    "id": "desk:patch-1-003-000",
    "desk": true,
    "cat": "patch",
-   "status": "Reported",
-   "title": "Update 1.003.000: over 100 fixes, from Xbox frame rate and stuck first-person view to weather and the Chapter 3 character switch",
-   "url": "https://pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here",
-   "publisher": "Push Square + Game Rant (quoting Rockstar Support)",
+   "status": "Official",
+   "title": "Update 1.003.000 (Title Update 930.087.001): 117 fixes, from stuck story progress and crashes to weather, the Xbox frame rate and first-person view",
+   "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+   "publisher": "Rockstar Games Customer Support",
    "via": "desk",
    "kind": "desk",
    "date": "2026-11-30T00:00:00.000Z",
    "platform": "PS5 + Xbox Series X|S",
    "version": "1.003.000",
-   "evidence": "Rockstar's notes as quoted: many crashes; many progress blockers in every chapter; wrong frame rate on Xbox Series X|S after resuming; stuck first-person view after using the phone; weather stuck or changing too fast; no character switch in Chapter 3; BuckMe interest blocked; stunt jumps not counting; Ultimate Edition items missing in stores. 1.178 GB on PS5 (rolled out in waves), 2.34 GB on Xbox.",
-   "note": "Catering Truck: rebooting the game now clears the copy that blocked it. The stash bag duplication glitch is not named; the one stash bag fix is about dye packs. Same list on Game Rant (30 Nov). The desk could not open Rockstar's own page, so this stays Reported.",
+   "evidence": "Rockstar's notes, read 2 Dec 2026: 117 fixes in 10 sections. Crashes; progress blockers in every chapter; ‘Fully Catered’ (also reported as “Catering Truck”) can appear twice until you reboot; wrong Xbox frame rate after resuming; stuck first-person after the phone; weather stuck or too fast; no character switch in Chapter 3 after ‘Missing Tourists’; BuckMe interest blocked; stunt jumps not counting; Ultimate Edition store items missing. Sizes (1.178 GB PS5, 2.34 GB Xbox) are from outlets.",
+   "note": "‘Fully Catered’ (also reported as “Catering Truck”): reboot to clear the duplicate. Rockstar's page uses that name; outlets quoted ‘Catering Truck’. Stash bag dupe is not named (the stash bag line is dye packs). Fix list Official (Rockstar Support, opened 2 Dec 2026); version and sizes are Reported.",
    "firstSeen": "2026-11-30T15:19:47.568Z",
-   "lastChecked": "2026-11-30T15:40:00.000Z"
+   "lastChecked": "2026-12-02T21:28:00.000Z"
   },
   {
    "id": "desk:patch-1-002-002-graphics-claims",
@@ -649,17 +649,17 @@ window.LEONIDA_FEED = {
    "kind": "desk",
    "date": "2026-11-27T17:31:00.000Z",
    "platform": "PS5",
-   "version": "1.002.002",
+   "version": "1.003.000",
    "evidence": "Crouch while holding the stash bag. Open the weapon wheel (L1/LB), press R1/RB for Items and hold Circle/B on the bag to drop it. Without touching the left stick, turn the camera with the right stick until the pick-up prompt shows, then pick it up. Each pick-up adds the bag's value again, about 12 times a bag (ComicBook.com reports a $130,000 cap; VICE got $277,200 in one bag). Then sell it to Tyrone and start a new bag. Steps from Game Rant and ComicBook.com, 27 Nov.",
-   "note": "Desk check 27 Nov: it works for us on PS5, 1.002.002. Single player. Not named in the 1.003.000 notes (its one stash bag fix is about dye packs). Not re-tested on 1.003.000 yet. VICE: BuckMe stops at $2 million and holds the rest until you spend.",
+   "note": "Desk check 27 Nov: works on PS5, 1.002.002. Re-test 2 Dec 2026: Scotty tested it himself on PS5, 1.003.000, and it still works. Single player. Not named in the 1.003.000 notes (the one stash bag fix is dye packs). VICE: BuckMe holds cash above $2 million until you spend.",
    "firstSeen": "2026-11-27T17:31:00.000Z",
-   "lastChecked": "2026-11-30T15:40:00.000Z",
+   "lastChecked": "2026-12-02T21:28:00.000Z",
    "glitch": {
     "reproducesOnLatest": true
    },
    "tested": {
-    "on": "2026-11-27",
-    "version": "1.002.002",
+    "on": "2026-12-02",
+    "version": "1.003.000",
     "platform": "PS5"
    }
   },
@@ -1036,10 +1036,10 @@ window.LEONIDA_FEED = {
    "date": "2026-11-30",
    "platforms": "PS5 + Xbox Series X|S",
    "size": "1.178 GB on PS5; 2.34 GB on Xbox Series X|S (Push Square, Game Rant)",
-   "summary": "Second update, over 100 fixes in 10 sections: many crashes and progress blockers, Xbox frame rate after Quick Resume, stuck first-person view, stuck weather, the Chapter 3 character switch, BuckMe interest and stunt jumps.",
-   "status": "Reported",
-   "source": "Push Square + Game Rant, quoting Rockstar Support",
-   "url": "https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here"
+   "summary": "Second update (Rockstar's name: Title Update 930.087.001). 117 fixes in 10 sections: crashes and progress blockers, Xbox frame rate after resuming, stuck first-person view, stuck weather, the Chapter 3 character switch, ‘Fully Catered’ (also reported as “Catering Truck”), BuckMe interest and stunt jumps.",
+   "status": "Official",
+   "source": "Rockstar Games Customer Support",
+   "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"
   },
   {
    "version": "1.002.002",
@@ -1075,9 +1075,9 @@ window.LEONIDA_FEED = {
  "latestPatch": {
   "version": "1.003.000",
   "date": "2026-11-30",
-  "status": "Reported",
-  "url": "https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here",
-  "source": "Push Square + Game Rant, quoting Rockstar Support"
+  "status": "Official",
+  "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+  "source": "Rockstar Games Customer Support"
  },
  "sources": [
   {
