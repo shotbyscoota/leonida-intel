@@ -2,9 +2,10 @@
 //   node --test tools/test-map.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import { validate, build, SCHEMA, CATS } from './build-map.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -107,6 +108,70 @@ test('the intel board examples point at spots that exist', () => {
   const ids = [...block[1].matchAll(/'([a-z0-9-]+)'/g)].map((m) => m[1]);
   const have = new Set(real.places.map((p) => p.id));
   for (const id of ids) assert.ok(have.has(id), `featured spot ${id} is missing from places.json`);
+});
+
+function loadMapState() {
+  const src = readFileSync(join(root, 'dist/map.js'), 'utf8');
+  const m = src.match(/\/\* map-state start \*\/([\s\S]*?)\/\* map-state end \*\//);
+  assert.ok(m, 'hash parser block in dist/map.js');
+  return vm.runInNewContext(`${m[1]}\n({ parseMapHash, formatMapHash, encodeFound, decodeFound, MAP_CATS })`, {
+    btoa: (s) => Buffer.from(s, 'utf8').toString('base64'),
+    atob: (s) => Buffer.from(s, 'base64').toString('utf8'),
+  });
+}
+
+test('the world file is content-hashed and decoded off the page', () => {
+  const html = readFileSync(join(root, 'dist/map.html'), 'utf8');
+  const m = html.match(/id="world-src" href="(data\/leonida\.[0-9a-f]{10}\.js)"/);
+  assert.ok(m, 'the page names a hashed world file');
+  assert.equal(existsSync(join(root, 'dist', m[1])), true);
+  assert.equal(existsSync(join(root, 'dist/data/leonida.js')), false);
+  assert.match(readFileSync(join(root, 'dist/world-worker.js'), 'utf8'), /TextDecoder/);
+  assert.match(readFileSync(join(root, 'netlify.toml'), 'utf8'), /\/data\/leonida\.\*\.js/);
+  assert.match(html, /new Worker\('world-worker\.js'\)/);
+  assert.match(readFileSync(join(root, 'dist/world-worker.js'), 'utf8'), /priority: 'low'/);
+});
+
+test('a place link still parses, and filters, camera and found-progress round-trip', () => {
+  const { parseMapHash, formatMapHash, encodeFound, decodeFound, MAP_CATS } = loadMapState();
+  const regions = ['vice-city', 'leonida-keys'];
+  assert.equal(parseMapHash('#p=vapid-stainer-55', { regions }).p, 'vapid-stainer-55');
+  assert.equal(parseMapHash('#p=vapid-stainer-55', { regions }).cats, null);
+  assert.equal(parseMapHash('p=vapid-stainer-55', { regions }).p, 'vapid-stainer-55');
+  const parsed = parseMapHash('#p=vapid-stainer-55&cats=weapon,vehicle&region=vice-city&q=tank%20jet&hf=1&v=2d&x=1.5&y=-0.25&z=1.2&yaw=-0.18&pitch=0.92', { regions });
+  assert.equal(parsed.p, 'vapid-stainer-55');
+  // The parser runs in its own context, so copy arrays out before comparing.
+  assert.deepEqual([...parsed.cats], ['weapon', 'vehicle']);
+  assert.equal(parsed.region, 'vice-city');
+  assert.equal(parsed.q, 'tank jet');
+  assert.equal(parsed.hf, true);
+  assert.equal(parsed.v, '2d');
+  assert.equal(parsed.cam.dist, 1.2);
+  assert.equal(parsed.cam.pitch, 0.92);
+  const bad = parseMapHash('#p=Not_A_Place&cats=weapon,nope&region=liberty&z=0&pitch=4', { regions });
+  assert.equal(bad.p, '');
+  assert.deepEqual([...bad.cats], ['weapon']);
+  assert.equal(bad.region, '');
+  assert.equal(bad.cam, null);
+  const hash = formatMapHash({
+    p: 'vapid-stainer-55', cats: new Set(['vehicle', 'weapon']), region: 'vice-city', q: 'tank jet', hf: true, v: '2d',
+    cam: { x: 1.5, y: -0.25, dist: 1.2, yaw: -0.18, pitch: 0.92 },
+  });
+  const again = parseMapHash(hash, { regions });
+  assert.equal(again.p, 'vapid-stainer-55');
+  assert.deepEqual([...again.cats], ['weapon', 'vehicle']);
+  assert.equal(again.q, 'tank jet');
+  assert.ok(Math.abs(again.cam.x - 1.5) < 1e-9);
+  assert.equal(formatMapHash({ p: 'vapid-stainer-55', cats: new Set(MAP_CATS) }).includes('cats='), false);
+  assert.equal(formatMapHash({}).includes('#'), false);
+  const ids = ['skunk-ape', 'vapid-stainer-55', 'bayside-apartment-safehouse'];
+  const code = encodeFound(ids);
+  assert.match(code, /^L1\./);
+  assert.deepEqual([...decodeFound(code)], [...ids].sort());
+  assert.deepEqual([...decodeFound('L1.')], []);
+  assert.equal(decodeFound('nope'), null);
+  assert.equal(decodeFound(''), null);
+  assert.equal(decodeFound('L1.!!!'), null);
 });
 
 test('a label note explains a label, and is plain text', () => {

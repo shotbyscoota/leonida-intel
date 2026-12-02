@@ -3,7 +3,8 @@
    CC BY 4.0) drawn in neon on a plain 2D canvas, in 3D or flat 2D: no libraries, no CDN, no WebGL, so it
    keeps working for years in any browser. Data: window.LEONIDA_MAP (data/map.js, built from content/map/
    by tools/build-map.mjs) and, optionally, window.LEONIDA_FEED (data/feed.js) for the latest patch
-   and fresh leads. Every string from the data is set with textContent, never parsed as HTML.
+   and fresh leads. The full city is decoded in world-worker.js so the page stays responsive.
+   Every string from the data is set with textContent, never parsed as HTML.
    Renders only when something changes (no idle animation loop), so it is light on phones. */
 (() => {
 'use strict';
@@ -26,6 +27,75 @@ const CATS = {
   landmark: { label: 'Landmarks', color: '#fff3e4' },
   service: { label: 'Shops', color: '#7ab8ff' },
 };
+/* map-state start */
+// Hash and found-progress helpers. No DOM, so tools/test-map.mjs runs this block on its own.
+// A shared link is #p=<id>&cats=weapon,vehicle&region=<id>&q=<text>&hf=1&v=2d&x=&y=&z=&yaw=&pitch=
+// #p=<id> on its own still opens that place. The progress code is L1. plus the sorted ids.
+const MAP_CATS = ['weapon', 'vehicle', 'secret', 'meditation', 'money', 'mission', 'landmark', 'service'];
+function decodeSafe(s) { try { return decodeURIComponent(String(s).replace(/\+/g, ' ')); } catch (e) { return ''; } }
+function parseMapHash(hash, opt) {
+  const allowCat = new Set((opt && opt.cats) || MAP_CATS);
+  const allowReg = opt && opt.regions ? new Set(opt.regions) : null;
+  const out = { p: '', cats: null, region: '', q: '', hf: false, v: '', cam: null };
+  const raw = String(hash || '').replace(/^#/, '');
+  if (!raw) return out;
+  const kv = new Map();
+  for (const part of raw.split('&')) {
+    if (!part) continue;
+    const i = part.indexOf('=');
+    kv.set(decodeSafe(i < 0 ? part : part.slice(0, i)), decodeSafe(i < 0 ? '' : part.slice(i + 1)));
+  }
+  const p = kv.get('p') || '';
+  if (/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p)) out.p = p;
+  if (kv.has('cats')) out.cats = [...new Set(kv.get('cats').split(',').filter((id) => allowCat.has(id)))];
+  const region = kv.get('region') || '';
+  if (region && (!allowReg || allowReg.has(region))) out.region = region;
+  out.q = (kv.get('q') || '').slice(0, 80);
+  out.hf = kv.get('hf') === '1';
+  if (kv.get('v') === '2d' || kv.get('v') === '3d') out.v = kv.get('v');
+  const num = (k) => { const n = Number(kv.get(k)); return Number.isFinite(n) ? n : null; };
+  const x = num('x'), y = num('y'), z = num('z'), yaw = num('yaw'), pitch = num('pitch');
+  if (x != null && y != null && z != null && yaw != null && pitch != null && z >= 0.06 && z <= 70 && pitch >= 0 && pitch <= 1.2 && Math.abs(x) < 40 && Math.abs(y) < 40 && Math.abs(yaw) < 80) {
+    out.cam = { x, y, dist: z, yaw, pitch };
+  }
+  return out;
+}
+function formatMapHash(s) {
+  const parts = [];
+  if (s.p) parts.push('p=' + s.p);
+  if (s.cats) {
+    const all = s.allCats || MAP_CATS;
+    const has = typeof s.cats.has === 'function' ? (id) => s.cats.has(id) : (id) => s.cats.includes(id);
+    const on = all.filter(has);
+    if (on.length !== all.length) parts.push('cats=' + on.join(','));
+  }
+  if (s.region) parts.push('region=' + encodeURIComponent(s.region));
+  if (s.q) parts.push('q=' + encodeURIComponent(s.q));
+  if (s.hf) parts.push('hf=1');
+  if (s.v === '2d' || s.v === '3d') parts.push('v=' + s.v);
+  if (s.cam) {
+    const c = s.cam, r = (n) => String(Math.round(n * 10000) / 10000);
+    parts.push('x=' + r(c.x), 'y=' + r(c.y), 'z=' + r(c.dist), 'yaw=' + r(c.yaw), 'pitch=' + r(c.pitch));
+  }
+  return parts.length ? '#' + parts.join('&') : '';
+}
+function encodeFound(ids) {
+  const body = [...ids].filter((id) => typeof id === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)).sort().join(',');
+  return 'L1.' + btoa(body).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function decodeFound(code) {
+  const m = String(code || '').trim().match(/^L1\.([A-Za-z0-9_-]*)$/);
+  if (!m) return null;
+  let s = m[1].replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  let body = '';
+  try { body = atob(s); } catch (e) { return null; }
+  if (body && !/^[a-z0-9,-]*$/.test(body)) return null;
+  const ids = body ? body.split(',').filter(Boolean) : [];
+  if (ids.some((id) => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id))) return null;
+  return ids;
+}
+/* map-state end */
 const REG = Object.fromEntries(MAP.regions.map((r) => [r.id, r]));
 // Bigger places win when names would collide.
 const KIND_RANK = { county: 0, town: 1, key: 2, lake: 3, park: 4, island: 5, district: 6 };
@@ -58,6 +128,19 @@ const [mbx0, mby0, mbx1, mby1] = MAP.world.bbox;
 const bx0 = (mbx0 - MX0) * U, bx1 = (mbx1 - MX0) * U, by0 = (MY0 - mby1) * U, by1 = (MY0 - mby0) * U;
 const places = MAP.places.map((p) => ({ ...p, w: p.pos ? W(p.pos) : null, mw: (p.more || []).map((m) => ({ label: m.label, w: W(m.pos) })) }));
 const placed = places.filter((p) => p.w);
+const byId = new Map(places.map((p) => [p.id, p]));
+const FOUND_KEY = 'leonida-found-v1';
+function loadFound() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FOUND_KEY) || '[]');
+    if (!Array.isArray(raw)) return new Set();
+    return new Set(raw.filter((id) => typeof id === 'string' && byId.has(id)));
+  } catch (e) { return new Set(); }
+}
+function saveFound() {
+  try { localStorage.setItem(FOUND_KEY, JSON.stringify([...found].sort())); } catch (e) { /* storage blocked: the ticks last for this visit only */ }
+}
+let found = loadFound();
 const EXACT = { spot: 1, mapped: 1 };
 
 /* ---------- the full map: land, water, roads, rails and buildings, loaded after first paint ---------- */
@@ -81,11 +164,65 @@ function decodeWorld(c) {
     urban: decodePolys(c.urban), paved: decodePolys(c.paved), hw: L(R.highway), main: L(R.main), st: L(R.street), minor: L(R.minor),
     rail: L(c.rail), road: decodePolys(c.road), bld };
 }
-function loadWorld() {
+function unpackLines(pack) {
+  const out = new Array(pack.off.length);
+  let p = 0;
+  for (let i = 0; i < pack.off.length; i++) {
+    const n = pack.off[i], a = pack.pts.subarray(p, p + n);
+    a.bb = [pack.bb[i * 4], pack.bb[i * 4 + 1], pack.bb[i * 4 + 2], pack.bb[i * 4 + 3]];
+    out[i] = a; p += n;
+  }
+  return out;
+}
+function unpackPolys(pack) {
+  const out = new Array(pack.rings.length);
+  let p = 0, ri = 0;
+  for (let i = 0; i < pack.rings.length; i++) {
+    const nr = pack.rings[i], rings = new Array(nr);
+    for (let k = 0; k < nr; k++) {
+      const n = pack.off[ri], a = pack.pts.subarray(p, p + n);
+      a.bb = [pack.bb[ri * 4], pack.bb[ri * 4 + 1], pack.bb[ri * 4 + 2], pack.bb[ri * 4 + 3]];
+      rings[k] = a; p += n; ri++;
+    }
+    rings.bb = rings[0].bb;
+    out[i] = rings;
+  }
+  return out;
+}
+function unpackWorld(msg) {
+  const world = { bld: new Array(msg.bld.off.length) };
+  let p = 0;
+  for (let i = 0; i < msg.bld.off.length; i++) {
+    const n = msg.bld.off[i], pts = msg.bld.pts.subarray(p, p + n);
+    pts.bb = [msg.bld.bb[i * 4], msg.bld.bb[i * 4 + 1], msg.bld.bb[i * 4 + 2], msg.bld.bb[i * 4 + 3]];
+    world.bld[i] = { h: msg.bld.h[i], pts, n: n >> 1, cx: msg.bld.cx[i], cy: msg.bld.cy[i], r: msg.bld.r[i], cls: msg.bld.cls[i], dep: 0 };
+    p += n;
+  }
+  for (const k of ['land', 'shallow', 'park', 'sand', 'urban', 'paved', 'road']) world[k] = unpackPolys(msg.polys[k]);
+  for (const k of ['hw', 'main', 'st', 'minor', 'rail']) world[k] = unpackLines(msg.lines[k]);
+  return world;
+}
+let worldAsked = false;
+function showWorld() { cityT0 = performance.now(); cityFade = RM ? 1 : 0; draw(); }
+function loadWorldFallback() {
+  if (worldAsked || WORLD) return;
+  worldAsked = true;
+  const href = document.getElementById('world-src')?.getAttribute('href') || 'data/leonida.js';
   const s = document.createElement('script');
-  s.src = 'data/leonida.js'; s.async = true;
-  s.onload = () => { if (window.LEONIDA_WORLD) { WORLD = decodeWorld(window.LEONIDA_WORLD); window.LEONIDA_WORLD = null; cityT0 = performance.now(); cityFade = RM ? 1 : 0; draw(); } };
+  s.src = href; s.async = true;
+  s.onload = () => { if (window.LEONIDA_WORLD && !WORLD) { WORLD = decodeWorld(window.LEONIDA_WORLD); window.LEONIDA_WORLD = null; showWorld(); } };
   document.body.append(s);
+}
+function applyPacked(msg) {
+  if (!msg || !msg.ok || WORLD) { if (!WORLD) loadWorldFallback(); return; }
+  try { WORLD = unpackWorld(msg); } catch (e) { WORLD = null; loadWorldFallback(); return; }
+  showWorld();
+}
+function loadWorld() {
+  const pending = window.__leonidaWorld;
+  if (!pending || !pending.then) { loadWorldFallback(); return; }
+  const beat = new Promise((r) => setTimeout(r, 60));
+  Promise.all([pending, beat]).then(([msg]) => applyPacked(msg)).catch(() => loadWorldFallback());
 }
 
 /* ---------- camera ---------- */
@@ -200,7 +337,7 @@ let busyUntil = 0, settleT = 0;
 function busy() { busyUntil = performance.now() + 160; clearTimeout(settleT); settleT = setTimeout(draw, 200); }
 function fly(to, animate = true) {
   zoomTo = null;
-  if (!animate || RM) { Object.assign(cam, to); anim = null; draw(); return; }
+  if (!animate || RM) { Object.assign(cam, to); anim = null; if (hashWrite) noteView(); draw(); return; }
   const from = { ...cam }, dest = { ...cam, ...to };
   anim = { from, to: dest, t0: performance.now(), dur: Math.min(1200, 600 + 70 * Math.abs(Math.log2(dest.dist / from.dist))) };
   loop();
@@ -226,12 +363,12 @@ function frame(t) {
     cam.dist = logz ? A.dist * Math.pow(r, e) : A.dist + (B.dist - A.dist) * e;
     const pe = logz ? (cam.dist - A.dist) / (B.dist - A.dist) : e;
     cam.x = A.x + (B.x - A.x) * pe; cam.y = A.y + (B.y - A.y) * pe;
-    if (k >= 1) { anim = null; Object.assign(cam, { x: B.x, y: B.y, dist: B.dist, yaw: B.yaw, pitch: B.pitch }); }
+    if (k >= 1) { anim = null; Object.assign(cam, { x: B.x, y: B.y, dist: B.dist, yaw: B.yaw, pitch: B.pitch }); noteView(); }
     dirty = true;
   }
   if (zoomTo) {
     const left = Math.log(zoomTo.dist / cam.dist);
-    if (Math.abs(left) < 0.004) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; }
+    if (Math.abs(left) < 0.004) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; noteView(); }
     else zoomAt(zoomTo.at, Math.exp(left * (1 - Math.exp(-dt / 70))));
     dirty = true;
   }
@@ -243,9 +380,11 @@ function frame(t) {
 function draw() { dirty = true; loop(); }
 
 /* ---------- filters ---------- */
-const state = { cats: new Set(Object.keys(CATS)), region: '', q: '' };
+const state = { cats: new Set(Object.keys(CATS)), region: '', q: '', hideFound: false };
+let shareCam = false, hashWrite = false, pendingDest = null;
 const visible = (p) => state.cats.has(p.cat) && (!state.region || p.region === state.region) &&
-  (!state.q || (p.name + ' ' + p.area + ' ' + p.summary + ' ' + (p.reward || '') + ' ' + (REG[p.region]?.name || '')).toLowerCase().includes(state.q));
+  (!state.q || (p.name + ' ' + p.area + ' ' + p.summary + ' ' + (p.reward || '') + ' ' + (REG[p.region]?.name || '')).toLowerCase().includes(state.q)) &&
+  (!state.hideFound || !found.has(p.id));
 
 /* ---------- render ---------- */
 let selected = null, hover = null, hitList = [];
@@ -298,19 +437,31 @@ function pinSprites() {
   const diamond = (c2, r) => { c2.beginPath(); c2.moveTo(20, 20 - r); c2.lineTo(20 + r, 20); c2.lineTo(20, 20 + r); c2.lineTo(20 - r, 20); c2.closePath(); };
   for (const [id, c] of Object.entries(CATS)) {
     const [head, h2] = cv(40, 40); h2.fillStyle = c.color;
-    h2.globalAlpha = 0.08 / 0.95; h2.beginPath(); h2.arc(20, 20, 17.6, 0, Math.PI * 2); h2.fill();
+    // Two halo rings and a bright core, drawn once per category. No blur on the live frame.
+    h2.globalAlpha = 0.12; h2.beginPath(); h2.arc(20, 20, 19.2, 0, Math.PI * 2); h2.fill();
+    h2.globalAlpha = 0.25; h2.beginPath(); h2.arc(20, 20, 12.4, 0, Math.PI * 2); h2.fill();
     h2.globalAlpha = 1; diamond(h2, 8); h2.fill();
+    h2.fillStyle = '#fff6ee'; h2.globalAlpha = 0.92; diamond(h2, 3.1); h2.fill();
     const [hollow, o2] = cv(40, 40); o2.fillStyle = c.color; o2.strokeStyle = c.color;
-    o2.globalAlpha = 0.06; o2.beginPath(); o2.arc(20, 20, 17.6, 0, Math.PI * 2); o2.fill();
+    o2.globalAlpha = 0.1; o2.beginPath(); o2.arc(20, 20, 19.2, 0, Math.PI * 2); o2.fill();
+    o2.globalAlpha = 0.22; o2.beginPath(); o2.arc(20, 20, 12.4, 0, Math.PI * 2); o2.fill();
     o2.globalAlpha = 1; o2.lineWidth = 2.2; diamond(o2, 7); o2.stroke();
+    o2.strokeStyle = '#fff6ee'; o2.globalAlpha = 0.85; o2.lineWidth = 1.3; diamond(o2, 3.1); o2.stroke();
     const [beam, b2] = cv(16, 4); b2.fillStyle = c.color;
-    for (const [w, a] of [[12, 0.1], [6, 0.22], [1.3, 0.9]]) { b2.globalAlpha = a; b2.fillRect(8 - w / 2, 0, w, 4); }
+    for (const [w, a] of [[14, 0.12], [7, 0.28], [1.6, 0.95]]) { b2.globalAlpha = a; b2.fillRect(8 - w / 2, 0, w, 4); }
     const [dot, d2] = cv(12, 12);
     d2.fillStyle = 'rgba(11,10,12,0.85)'; d2.beginPath(); d2.arc(6, 6, 5.6, 0, Math.PI * 2); d2.fill();
     d2.fillStyle = '#fff3e4'; d2.beginPath(); d2.arc(6, 6, 4.4, 0, Math.PI * 2); d2.fill();
     d2.fillStyle = c.color; d2.beginPath(); d2.arc(6, 6, 2.8, 0, Math.PI * 2); d2.fill();
     pinSpr[id] = { head, hollow, beam, dot };
   }
+  // One tick for every found pin. Stamped, so a collected spot costs the same as any other.
+  const [tick, t2] = cv(16, 16);
+  t2.fillStyle = '#4dff88'; t2.beginPath(); t2.arc(8, 8, 7, 0, Math.PI * 2); t2.fill();
+  t2.strokeStyle = '#0b0a0c'; t2.lineWidth = 1.2; t2.stroke();
+  t2.strokeStyle = '#fff6ee'; t2.lineWidth = 1.8; t2.lineCap = 'round'; t2.lineJoin = 'round';
+  t2.beginPath(); t2.moveTo(4.3, 8.3); t2.lineTo(7, 11); t2.lineTo(11.7, 5.1); t2.stroke();
+  pinSpr.tick = tick;
   return pinSpr;
 }
 const RING = Array.from({ length: 29 }, (_, i) => [Math.cos(i / 28 * Math.PI * 2), Math.sin(i / 28 * Math.PI * 2)]);
@@ -354,10 +505,15 @@ function nearView(pts) {
     a * ((a >= 0 ? b[2] : b[0]) - cam.x) + c * ((c >= 0 ? b[3] : b[1]) - cam.y) + k < 0);
 
 }
-function strokeLines(list, color, w, a, test = true) {
+function strokeLines(list, color, w, a, test = true, soft = 0) {
   if (a <= 0.01) return; ctx.beginPath(); let any = false;
   for (const pts of list) { if (test && !nearView(pts)) continue; if (line(pts, 0, false, 1)) any = true; }
-  if (any) { ctx.globalAlpha = a; ctx.lineWidth = w; ctx.strokeStyle = color; ctx.stroke(); ctx.globalAlpha = 1; }
+  if (any) {
+    ctx.strokeStyle = color;
+    // A wide faint stroke under a thin bright one. Same path, so the extra pass does not re-project.
+    if (soft > w) { ctx.globalAlpha = a * 0.4; ctx.lineWidth = soft; ctx.stroke(); }
+    ctx.globalAlpha = a; ctx.lineWidth = w; ctx.stroke(); ctx.globalAlpha = 1;
+  }
 }
 // Highways: the whole state, cheap, drawn live on every frame so they stay sharp while the map moves.
 function drawRoadsLive() {
@@ -365,7 +521,7 @@ function drawRoadsLive() {
   const d = cam.dist, A = cityFade, zk = Math.min(3, Math.max(0.7, 2.4 / d));
   ctx.lineJoin = 'bevel'; ctx.lineCap = 'butt'; ctx.globalCompositeOperation = 'lighter';
   ctx.beginPath(); let anyH = false; for (const pts of WORLD.hw) { if (!nearView(pts)) continue; if (line(pts, 0, false, 1)) anyH = true; }
-  if (anyH) glow('#ffb547', [[Math.max(3, zk * 4), 0.08 * A], [Math.max(1, zk * 1.3), 0.7 * A]]);
+  if (anyH) glow('#ffb547', [[Math.max(5, zk * 6), 0.07 * A], [Math.max(1.25, zk * 1.35), 0.92 * A]]);
   ctx.globalAlpha = 1; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
 }
 // The detailed map, drawn into the hidden picture as separate steps (one layer or a few dozen shapes
@@ -405,15 +561,15 @@ function worldSteps(S) {
   if (d < COAST_FAR) {
     let any = false, anyH = false;
     S.push(heavy(2, () => { setup('lighter'); ctx.beginPath(); any = addPolys(WORLD.land, 1, 'outer'); }));
-    for (const [w, a] of [[6, 0.07], [3, 0.16], [1.3, 0.85]]) S.push(heavy(2, () => { if (any) { setup('lighter'); glow('#ff2e7e', [[w, a]]); } }));
-    S.push(heavy(2, () => { setup('lighter'); ctx.beginPath(); anyH = addPolys(WORLD.land, 1, 'holes'); if (anyH) glow('#19e3d0', [[3, 0.06]]); }));
-    S.push(heavy(2, () => { if (anyH) { setup('lighter'); glow('#19e3d0', [[1, 0.45]]); } }));
+    for (const [w, a] of [[8, 0.055], [3.6, 0.16], [1.45, 0.95]]) S.push(heavy(2, () => { if (any) { setup('lighter'); glow('#ff2e7e', [[w, a]]); } }));
+    S.push(heavy(2, () => { setup('lighter'); ctx.beginPath(); anyH = addPolys(WORLD.land, 1, 'holes'); if (anyH) glow('#19e3d0', [[4.5, 0.07]]); }));
+    S.push(heavy(2, () => { if (anyH) { setup('lighter'); glow('#19e3d0', [[1.25, 0.62]]); } }));
   }
   S.push(() => { setup('lighter'); strokeLines(WORLD.rail, '#19e3d0', Math.max(0.8, zk * 0.6), 0.3 * clamp01((16 - d) / 8)); });
-  S.push(heavy(2, () => { setup('lighter'); strokeLines(WORLD.main, '#fff3e4', Math.max(0.9, zk * 0.9), 0.38 * clamp01((24 - d) / 10)); }));
-  S.push(heavy(2, () => { setup('lighter'); strokeLines(WORLD.st, '#fff3e4', Math.max(0.7, zk * 0.6), 0.24 * clamp01((12 - d) / 6)); }));
+  S.push(heavy(2, () => { setup('lighter'); const w = Math.max(1.05, zk * 1.05); strokeLines(WORLD.main, '#fff3e4', w, 0.5 * clamp01((24 - d) / 10), true, Math.max(3.2, w * 3)); }));
+  S.push(heavy(2, () => { setup('lighter'); const w = Math.max(0.85, zk * 0.75); strokeLines(WORLD.st, '#fff3e4', w, 0.34 * clamp01((12 - d) / 6), true, Math.max(2.4, w * 2.8)); }));
   const minor = WORLD.minor;
-  for (let i = 0; i < minor.length; i += 1300) S.push(heavy(2, () => { setup('lighter'); strokeLines(minor.slice(i, i + 1300), '#fff3e4', Math.max(0.6, zk * 0.45), 0.15 * clamp01((6 - d) / 3)); }));
+  for (let i = 0; i < minor.length; i += 1300) S.push(heavy(2, () => { setup('lighter'); const w = Math.max(0.7, zk * 0.5); strokeLines(minor.slice(i, i + 1300), '#fff3e4', w, 0.22 * clamp01((6 - d) / 3), true, Math.max(1.8, w * 2.6)); }));
   S.push(() => { ctx.globalAlpha = 1; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.globalCompositeOperation = 'source-over'; });
 }
 
@@ -627,7 +783,9 @@ function planBuildings(J) {
       ctx.beginPath();
       for (const b of part) line(b.pts, b.h * EXH, true);
       ctx.globalAlpha = fade; ctx.fillStyle = ROOF_SMALL; ctx.fill();
-      ctx.globalAlpha = fade * (k ? 0.9 : 0.45); ctx.lineWidth = k ? 1.1 : 0.7; ctx.strokeStyle = EDGE[k]; ctx.stroke();
+      ctx.strokeStyle = EDGE[k];
+      ctx.globalAlpha = fade * (k ? 0.28 : 0.18); ctx.lineWidth = k ? 2.8 : 2.4; ctx.stroke();
+      ctx.globalAlpha = fade * (k ? 0.95 : 0.72); ctx.lineWidth = k ? 1.35 : 1.2; ctx.stroke();
       ctx.globalAlpha = 1; ctx.lineJoin = 'round';
     });
     // near: lit walls and a roof, far to near, in batches from the far end
@@ -702,14 +860,16 @@ function drawBlocks(list, fade, quick = false) {
             ctx.lineTo(BX[j] + (RX[j] - BX[j]) * tt, BY[j] + (RY[j] - BY[j]) * tt);
           }
           ctx.lineWidth = 1;
-          ctx.strokeStyle = WIN[b.cls] + (on * 0.8 * fade).toFixed(3) + ')'; ctx.stroke();
+          ctx.strokeStyle = WIN[b.cls] + (on * fade).toFixed(3) + ')'; ctx.stroke();
           ctx.globalAlpha = 0.96 * fade;
         }
       }
     }
     ctx.beginPath(); ctx.moveTo(RX[0], RY[0]); for (let i = 1; i < n; i++) ctx.lineTo(RX[i], RY[i]); ctx.closePath();
     ctx.globalAlpha = fade; ctx.fillStyle = ROOF; ctx.fill();
-    ctx.globalAlpha = fade * (b.cls ? 0.95 : 0.45); ctx.lineWidth = b.cls ? 1.3 : 0.8; ctx.strokeStyle = EDGE[b.cls]; ctx.stroke();
+    ctx.strokeStyle = EDGE[b.cls];
+    ctx.globalAlpha = fade * (b.cls ? 0.32 : 0.2); ctx.lineWidth = b.cls ? 3.2 : 2.6; ctx.stroke();
+    ctx.globalAlpha = fade * (b.cls ? 1 : 0.75); ctx.lineWidth = b.cls ? 1.6 : 1.2; ctx.stroke();
   }
   ctx.globalAlpha = 1; ctx.lineJoin = 'round';
 }
@@ -814,13 +974,13 @@ function render(t) {
   } else job = null;
   setViewRadius();
   // far out: the light outline's coast glows live (the picture has none at that distance)
-  if (far) {
+    if (far) {
     ctx.globalCompositeOperation = 'lighter';
     ctx.beginPath();
-    if (addPolys(coarse, 1, 'outer')) glow('#ff2e7e', [[6, 0.07], [3, 0.16], [1.3, 0.85]]);
+    if (addPolys(coarse, 1, 'outer')) glow('#ff2e7e', [[8, 0.055], [3.6, 0.16], [1.45, 0.95]]);
     // lakes, rivers and canals: a quieter water line, so the coast reads first
     ctx.beginPath();
-    if (addPolys(coarse, 2, 'holes')) glow('#19e3d0', [[3, 0.06], [1, 0.45]]);
+    if (addPolys(coarse, 2, 'holes')) glow('#19e3d0', [[4.5, 0.07], [1.25, 0.62]]);
   }
   drawRoadsLive();
 
@@ -851,25 +1011,27 @@ function render(t) {
     // far pins (towards the horizon when tilted) shrink and fade, so they do not pile into a glare
     const fog = Math.round(4 * Math.min(1, Math.max(0.25, 1.6 - it.base[2] / (cam.dist * 2.6)))) / 4;
     it.pk = Math.min(1, Math.max(0.45, cam.dist * 1.15 / it.base[2]));
-    const key = it.p.cat + fog;
-    let B = batches.get(key); if (!B) batches.set(key, B = { cat: it.p.cat, col: CATS[it.p.cat].color, fog, list: [] });
+    const got = found.has(it.p.id);
+    const key = it.p.cat + fog + (got ? 'F' : '');
+    let B = batches.get(key); if (!B) batches.set(key, B = { cat: it.p.cat, col: CATS[it.p.cat].color, fog, got, list: [] });
     B.list.push(it);
   }
   const PS = pinSprites(), dotK = Math.min(1.15, Math.max(0.7, zoomK * 0.8));
   ctx.globalCompositeOperation = 'source-over';
-  for (const { cat, col, fog, list } of batches.values()) {
+  for (const { cat, col, fog, got, list } of batches.values()) {
+    const dim = got ? 0.7 : 1;
     // certainty rings on the ground, faint, left out while the map moves
     if (cam.dist < 20 && !live) {
       for (const dashed of [false, true]) {
         ctx.beginPath(); let any = false;
         for (const { p, base } of list) if ((p.precision === 'region') === dashed && ringRad(p) && ringFits(p, base) && pinRing(p)) any = true;
-        if (any) { ctx.setLineDash(dashed ? [4, 5] : []); ctx.strokeStyle = col; ctx.globalAlpha = 0.28 * fog; ctx.lineWidth = 1.2; ctx.stroke(); }
+        if (any) { ctx.setLineDash(dashed ? [4, 5] : []); ctx.strokeStyle = col; ctx.globalAlpha = 0.28 * fog * dim; ctx.lineWidth = 1.2; ctx.stroke(); }
       }
       ctx.setLineDash([]);
     }
     const S = PS[cat], bw = 12 * Math.max(0.45, fog);
     // stem: the glow strip stretched from the ground to the head
-    ctx.globalAlpha = fog;
+    ctx.globalAlpha = fog * dim;
     for (const { base, top } of list) {
       const vx = top[0] - base[0], vy = top[1] - base[1], len = Math.hypot(vx, vy) || 1, ux = vx / len, uy = vy / len, nx = -uy * bw / 16, ny = ux * bw / 16;
       ctx.setTransform(dpr * nx, dpr * ny, dpr * ux * len / 4, dpr * uy * len / 4, dpr * (base[0] - nx * 8), dpr * (base[1] - ny * 8));
@@ -877,11 +1039,15 @@ function render(t) {
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // the ground dot on the exact spot
-    ctx.globalAlpha = 0.5 + 0.5 * fog;
+    ctx.globalAlpha = (0.5 + 0.5 * fog) * dim;
     for (const { base, exact } of list) if (exact) { const z = dotK * Math.max(0.6, fog); ctx.drawImage(S.dot, base[0] - 6 * z, base[1] - 6 * z, 12 * z, 12 * z); }
     // head: solid when the spot is known, hollow when it is approximate
-    ctx.globalAlpha = 0.4 + 0.6 * fog;
+    ctx.globalAlpha = (0.4 + 0.6 * fog) * dim;
     for (const { top, pk: k, exact } of list) { const z = 4.5 * k * zoomK / 8; ctx.drawImage(exact ? S.head : S.hollow, top[0] - 20 * z, top[1] - 20 * z, 40 * z, 40 * z); }
+    if (got) {
+      ctx.globalAlpha = 0.95;
+      for (const { top, pk: k } of list) { const z = 4.5 * k * zoomK / 8; ctx.drawImage(PS.tick, top[0] + 5 * z, top[1] + 5 * z, 14 * z, 14 * z); }
+    }
     ctx.globalAlpha = 1;
   }
   // the selected and hovered pins, full size and bright, on top; the selected one gets a crosshair on its spot
@@ -891,7 +1057,7 @@ function render(t) {
     ctx.beginPath();
     if (ringRad(p) && pinRing(p)) { ctx.setLineDash(p.precision === 'region' ? [4, 5] : []); ctx.strokeStyle = col; ctx.globalAlpha = isSel ? 0.6 : 0.3; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]); }
     ctx.beginPath(); ctx.moveTo(base[0], base[1]); ctx.lineTo(top[0], top[1]);
-    glow(col, isSel ? [[10, 0.12], [5, 0.3], [2, 1]] : [[6, 0.1], [3, 0.22], [1.3, 0.9]]);
+    glow(col, isSel ? [[14, 0.1], [6, 0.28], [2, 1]] : [[8, 0.08], [3.2, 0.24], [1.45, 0.95]]);
     if (isSel) {
       const r0 = 7 + (exact ? pulse * 5 : 0);
       ctx.beginPath(); ctx.arc(base[0], base[1], r0, 0, Math.PI * 2); ctx.strokeStyle = '#fff3e4'; ctx.globalAlpha = 0.9; ctx.lineWidth = 1.5; ctx.stroke();
@@ -902,7 +1068,11 @@ function render(t) {
     const r = (isSel ? 7 + pulse * 3 : 7) * zoomK;
     ctx.beginPath(); ctx.moveTo(top[0], top[1] - r); ctx.lineTo(top[0] + r, top[1]); ctx.lineTo(top[0], top[1] + r); ctx.lineTo(top[0] - r, top[1]); ctx.closePath();
     if (exact) { ctx.fillStyle = col; ctx.globalAlpha = 0.95; ctx.fill(); } else { ctx.strokeStyle = col; ctx.globalAlpha = 0.95; ctx.lineWidth = 2.4; ctx.stroke(); }
-    ctx.beginPath(); ctx.arc(top[0], top[1], r * 2.2, 0, Math.PI * 2); ctx.fillStyle = col; ctx.globalAlpha = isSel ? 0.22 : 0.08; ctx.fill(); ctx.globalAlpha = 1;
+    const core = r * 0.38;
+    ctx.beginPath(); ctx.moveTo(top[0], top[1] - core); ctx.lineTo(top[0] + core, top[1]); ctx.lineTo(top[0], top[1] + core); ctx.lineTo(top[0] - core, top[1]); ctx.closePath();
+    ctx.globalAlpha = 0.9; if (exact) { ctx.fillStyle = '#fff6ee'; ctx.fill(); } else { ctx.strokeStyle = '#fff6ee'; ctx.lineWidth = 1.3; ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(top[0], top[1], r * 2.2, 0, Math.PI * 2); ctx.fillStyle = col; ctx.globalAlpha = isSel ? 0.28 : 0.16; ctx.fill(); ctx.globalAlpha = 1;
+    if (found.has(p.id)) { ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(PS.tick, top[0] + r * 0.3, top[1] + r * 0.3, r * 0.9, r * 0.9); ctx.globalCompositeOperation = 'lighter'; }
     if (exact) { ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(PS[p.cat].dot, base[0] - 7, base[1] - 7, 14, 14); ctx.globalCompositeOperation = 'lighter'; }
   }
   // the other spots of the selected entry (wrecks, labs, parts): numbered dots on their exact points
@@ -1033,6 +1203,7 @@ function endPointer(e) {
   if (pointers.size) return;
   canvas.classList.remove('dragging');
   if (drag && moved < 6 && e.type === 'pointerup') { const p = pick(...local(e)); select(p, true); }
+  else if (moved >= 6) noteView();
   drag = null;
 }
 canvas.addEventListener('pointerup', endPointer);
@@ -1066,7 +1237,7 @@ canvas.addEventListener('keydown', (e) => {
   else if (k === '[') cam.yaw -= 0.15; else if (k === ']') cam.yaw += 0.15;
   else if (k === 'Escape') { select(null); return; }
   else return;
-  e.preventDefault(); draw();
+  e.preventDefault(); noteView(); draw();
 });
 
 /* ---------- tooltip ---------- */
@@ -1092,9 +1263,10 @@ function setView(v, animate = true) {
   try { localStorage.setItem('leonida-map-view', v); } catch (e) { /* storage blocked: the switch still works */ }
   // Seen from far out, the flat view covers less ground than the tilted one: fit the state again.
   // Closer in, keep the same spot in the middle of the screen.
+  pendingDest = null;
   if (cam.dist > 12 && !selected) fitAll(placed.filter(visible), animate, v === '2d' ? 0 : PITCH3D);
   else fly(v === '2d' ? { pitch: 0, yaw: 0 } : { pitch: PITCH3D }, animate);
-  draw();
+  shareCam = true; syncHash(); draw();
 }
 for (const b of document.querySelectorAll('#view button')) b.addEventListener('click', () => { if (view !== b.dataset.v) setView(b.dataset.v); });
 canvas.addEventListener('keydown', (e) => { if (e.key === 'v' || e.key === 'V') setView(view === '3d' ? '2d' : '3d'); });
@@ -1112,11 +1284,48 @@ const PREC = {
   area: () => 'Position: approximate. Only the town or district is known, so the pin sits in its middle (the ring).',
   region: () => 'Position: rough. Only the region is known (dashed ring).',
 };
+function currentCam() { return { x: cam.x, y: cam.y, dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch }; }
+function syncHash(override) {
+  if (override) { shareCam = true; pendingDest = override; }
+  if (!hashWrite) return;
+  const sharing = !!(selected || shareCam || state.region || state.q || state.hideFound || state.cats.size !== MAP_CATS.length);
+  const camOut = override || (shareCam ? (pendingDest || currentCam()) : null);
+  const next = formatMapHash({
+    p: selected ? selected.id : '', cats: state.cats, region: state.region, q: state.q, hf: state.hideFound,
+    v: sharing ? view : '', cam: camOut,
+  });
+  if ((location.hash || '') === next) return;
+  history.replaceState(null, '', next || location.pathname + location.search);
+}
+function noteView() { shareCam = true; pendingDest = null; syncHash(); }
+function setFoundButton(p) {
+  const b = el('card-found');
+  const on = !!(p && found.has(p.id));
+  b.setAttribute('aria-pressed', String(on));
+  b.textContent = on ? 'Found' : 'Mark found';
+}
+function paintFound() {
+  const totals = {}, got = {};
+  for (const id of MAP_CATS) { totals[id] = 0; got[id] = 0; }
+  for (const p of places) { totals[p.cat]++; if (found.has(p.id)) got[p.cat]++; }
+  for (const [id, b] of chipBtns) {
+    b.lastChild.textContent = `${CATS[id].label} ${got[id]}/${totals[id]}`;
+    b.setAttribute('aria-label', `${CATS[id].label}, ${got[id]} of ${totals[id]} found`);
+  }
+  for (const b of document.querySelectorAll('#plist button[data-id], #ulist button[data-id]')) {
+    const on = found.has(b.dataset.id);
+    const tick = b.querySelector('.tick');
+    if (on && !tick) b.querySelector('b').append(h('span', { class: 'tick', text: ' \u2713' }));
+    else if (!on && tick) tick.remove();
+  }
+  if (selected) setFoundButton(selected);
+}
 function select(p, fromMap = false, focus = false) {
   selected = p || null;
   showTip(null);
   el('main').querySelector('.stage').classList.toggle('card-open', !!p);
-  if (!p) { card.hidden = true; measureFree(); history.replaceState(null, '', location.pathname + location.search); draw(); return; }
+  pendingDest = null;
+  if (!p) { card.hidden = true; measureFree(); syncHash(); draw(); return; }
   const cat = CATS[p.cat];
   el('card-status').className = 'lab ' + p.status; el('card-status').textContent = p.status;
   el('card-cat').textContent = cat.label.replace(/s$/, ''); el('card-cat').style.setProperty('--c', cat.color);
@@ -1138,16 +1347,19 @@ function select(p, fromMap = false, focus = false) {
   el('card-warn').textContent = [p.statusNote ? 'Why ' + p.status + ': ' + p.statusNote : '', warn].filter(Boolean).join(' ');
   el('card-out').textContent = '';
   el('card-street').hidden = !p.w;
+  setFoundButton(p);
   card.hidden = false;
-  history.replaceState(null, '', '#p=' + p.id);
   measureFree();
   if (p.w && !fromMap) {
     // close enough to see the spot among the streets; wide enough to show every numbered spot of the entry
     let x0 = p.w[0], x1 = p.w[0], y0 = p.w[1], y1 = p.w[1];
     for (const m of p.mw) { x0 = Math.min(x0, m.w[0]); x1 = Math.max(x1, m.w[0]); y0 = Math.min(y0, m.w[1]); y1 = Math.max(y1, m.w[1]); }
     const span = Math.max(x1 - x0, y1 - y0), near = p.precision === 'region' ? 8 : p.precision === 'area' ? 2.4 : 0.9;
-    fly({ x: span ? (x0 + x1) / 2 : p.w[0], y: span ? (y0 + y1) / 2 : p.w[1], dist: Math.max(near, span * 1.7), pitch: view === '2d' ? 0 : PITCH3D, yaw: view === '2d' ? 0 : cam.yaw });
+    pendingDest = { x: span ? (x0 + x1) / 2 : p.w[0], y: span ? (y0 + y1) / 2 : p.w[1], dist: Math.max(near, span * 1.7), pitch: view === '2d' ? 0 : PITCH3D, yaw: view === '2d' ? 0 : cam.yaw };
+    fly(pendingDest);
   } else draw();
+  shareCam = true;
+  syncHash(pendingDest);
   if (focus) card.focus();
 }
 el('card-x').addEventListener('click', () => { select(null); canvas.focus(); });
@@ -1163,37 +1375,87 @@ el('card-big').addEventListener('click', () => {
   measureFree(); draw();
 });
 el('card-share').addEventListener('click', async () => {
+  shareCam = true; syncHash(pendingDest);
   const url = location.href;
   try { await navigator.clipboard.writeText(url); el('card-out').textContent = 'Link copied.'; } catch (e) { el('card-out').textContent = url; }
 });
+el('card-found').addEventListener('click', () => {
+  if (!selected) return;
+  if (found.has(selected.id)) found.delete(selected.id); else found.add(selected.id);
+  saveFound();
+  refresh();
+});
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden && document.activeElement !== canvas) { select(null); canvas.focus(); } });
 
-/* ---------- HUD: categories, region, search ---------- */
+/* ---------- HUD: categories, region, search, found ---------- */
+const boot = parseMapHash(location.hash, { regions: MAP.regions.map((r) => r.id) });
+if (boot.cats) state.cats = new Set(boot.cats);
+state.region = boot.region;
+state.q = boot.q.trim().toLowerCase();
+state.hideFound = boot.hf;
+if (boot.v) view = boot.v;
 const catsBox = el('cats');
+const chipBtns = new Map();
 for (const [id, c] of Object.entries(CATS)) {
   const n = places.filter((p) => p.cat === id).length;
   if (!n) continue;
-  const b = h('button', { class: 'chip', type: 'button', 'aria-pressed': 'true', style: `--c:${c.color}` }, h('i', { 'aria-hidden': 'true' }), `${c.label} ${n}`);
+  const b = h('button', { class: 'chip', type: 'button', 'aria-pressed': String(state.cats.has(id)), style: `--c:${c.color}` }, h('i', { 'aria-hidden': 'true' }), `${c.label} 0/${n}`);
   b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); on ? state.cats.add(id) : state.cats.delete(id); refresh(); });
+  chipBtns.set(id, b);
   catsBox.append(b);
 }
 const regSel = el('region');
 for (const r of MAP.regions) regSel.append(h('option', { value: r.id, text: r.name }));
+if (state.region) regSel.value = state.region;
 regSel.addEventListener('change', () => { state.region = regSel.value; refresh(); const list = placed.filter(visible); if (list.length) fitAll(list); });
 let qt = 0;
+el('q').value = boot.q;
 el('q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); refresh(); const list = placed.filter(visible); if (state.q && list.length) fitAll(list); }, 160); });
+el('hide-found').setAttribute('aria-pressed', String(state.hideFound));
+el('hide-found').addEventListener('click', () => {
+  state.hideFound = !state.hideFound;
+  el('hide-found').setAttribute('aria-pressed', String(state.hideFound));
+  refresh();
+});
+function sayProgress(text) { const out = el('prog-out'); out.hidden = false; out.textContent = text; }
+el('export-found').addEventListener('click', async () => {
+  const code = encodeFound(found);
+  el('import-box').hidden = false;
+  el('import-found').setAttribute('aria-expanded', 'true');
+  el('import-code').value = code;
+  try { await navigator.clipboard.writeText(code); sayProgress(`Copied ${found.size} found.`); }
+  catch (e) { sayProgress('Select the code and copy it.'); el('import-code').focus(); el('import-code').select(); }
+});
+el('import-found').addEventListener('click', () => {
+  const box = el('import-box');
+  const open = box.hidden;
+  box.hidden = !open;
+  el('import-found').setAttribute('aria-expanded', String(open));
+  if (open) el('import-code').focus();
+});
+el('import-go').addEventListener('click', () => {
+  const ids = decodeFound(el('import-code').value);
+  if (!ids) { sayProgress('That is not a progress code.'); return; }
+  const keep = ids.filter((id) => byId.has(id));
+  found = new Set(keep);
+  saveFound();
+  refresh();
+  sayProgress(`Imported ${keep.length} found place${keep.length === 1 ? '' : 's'}.`);
+});
 const hud = el('hud'), tog = el('hud-toggle');
 tog.addEventListener('click', () => { const o = hud.classList.toggle('open'); tog.setAttribute('aria-expanded', String(o)); measureFree(); draw(); });
 function refresh() {
   const n = placed.filter(visible).length;
-  el('count').textContent = `${n} of ${placed.length} spots on the map · updated ${dateFmt.format(D(MAP.updated))}`;
+  el('count').textContent = `${n} of ${placed.length} spots on the map · ${found.size} found · updated ${dateFmt.format(D(MAP.updated))}`;
   if (selected && !visible(selected)) select(null);
+  paintFound();
+  syncHash();
   draw();
 }
 
 /* ---------- lists below the map ---------- */
 function row(p) {
-  const b = h('button', { type: 'button', style: `--c:${CATS[p.cat].color}` }, h('i', { 'aria-hidden': 'true' }), h('span', {}, h('b', { text: p.name }), h('small', { text: `${CATS[p.cat].label.replace(/s$/, '')} · ${p.area}` })), h('span', { class: 'lab ' + p.status, text: p.status }));
+  const b = h('button', { type: 'button', 'data-id': p.id, style: `--c:${CATS[p.cat].color}` }, h('i', { 'aria-hidden': 'true' }), h('span', {}, h('b', { text: p.name }), h('small', { text: `${CATS[p.cat].label.replace(/s$/, '')} · ${p.area}` })), h('span', { class: 'lab ' + p.status, text: p.status }));
   b.addEventListener('click', () => { el('main').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); select(p, false, true); });
   return h('li', {}, b);
 }
@@ -1211,15 +1473,45 @@ if (!fresh.length) el('fresh').hidden = true;
 /* ---------- start ---------- */
 resize();
 refresh();
-const fromHash = (location.hash.match(/^#p=([a-z0-9-]+)$/) || [])[1];
-const start = fromHash && places.find((p) => p.id === fromHash);
+const startPlace = boot.p ? places.find((p) => p.id === boot.p) : null;
 // First view: downtown Vice City, tilted, close enough that the blocks stand up (or straight down in 2D).
-// A shared link to a spot starts from the whole state instead, so the flight shows where that spot is.
+// A shared link to a spot, with no camera of its own, starts from the whole state so the flight shows where it is.
 const VC = W([496, 506]);
 for (const b of document.querySelectorAll('#view button')) b.setAttribute('aria-pressed', String(b.dataset.v === view));
-if (start) fitAll(placed, false, view === '2d' ? 0 : PITCH3D); else Object.assign(cam, { x: VC[0], y: VC[1], dist: cw > 860 ? 3.2 : 2.6, yaw: view === '2d' ? 0 : -0.18, pitch: view === '2d' ? 0 : PITCH3D });
-if (start) select(start);
-addEventListener('hashchange', () => { const id = (location.hash.match(/^#p=([a-z0-9-]+)$/) || [])[1]; const p = id && places.find((x) => x.id === id); if (p && p !== selected) select(p); });
+if (boot.cam) { shareCam = true; Object.assign(cam, boot.cam); }
+else if (startPlace) fitAll(placed, false, view === '2d' ? 0 : PITCH3D);
+else if ((boot.region || boot.q || (boot.cats && boot.cats.length !== MAP_CATS.length)) && placed.filter(visible).length) fitAll(placed.filter(visible), false, view === '2d' ? 0 : PITCH3D);
+else Object.assign(cam, { x: VC[0], y: VC[1], dist: cw > 860 ? 3.2 : 2.6, yaw: view === '2d' ? 0 : -0.18, pitch: view === '2d' ? 0 : PITCH3D });
+if (startPlace) select(startPlace, !!boot.cam);
+hashWrite = true;
+if (location.hash) syncHash(pendingDest || (shareCam ? currentCam() : null));
+addEventListener('hashchange', () => {
+  const s = parseMapHash(location.hash, { regions: MAP.regions.map((r) => r.id) });
+  state.cats = new Set(s.cats || MAP_CATS);
+  state.region = s.region;
+  state.q = (s.q || '').trim().toLowerCase();
+  state.hideFound = s.hf;
+  for (const [id, b] of chipBtns) b.setAttribute('aria-pressed', String(state.cats.has(id)));
+  regSel.value = state.region || '';
+  el('q').value = s.q || '';
+  el('hide-found').setAttribute('aria-pressed', String(state.hideFound));
+  if (s.v && s.v !== view) {
+    view = s.v;
+    for (const b of document.querySelectorAll('#view button')) b.setAttribute('aria-pressed', String(b.dataset.v === view));
+  }
+  if (s.cam) { shareCam = true; pendingDest = null; Object.assign(cam, s.cam); anim = null; zoomTo = null; }
+  const p = s.p ? places.find((x) => x.id === s.p) || null : null;
+  if (p !== selected) {
+    const write = hashWrite; hashWrite = false; select(p, !!s.cam || !p); hashWrite = write;
+  } else if (!s.cam && (s.region || s.q)) {
+    const list = placed.filter(visible);
+    if (list.length) fitAll(list);
+  }
+  const n = placed.filter(visible).length;
+  el('count').textContent = `${n} of ${placed.length} spots on the map · ${found.size} found · updated ${dateFmt.format(D(MAP.updated))}`;
+  paintFound();
+  draw();
+});
 if (document.fonts?.ready) document.fonts.ready.then(() => { sprites.clear(); TAGM = null; draw(); });
-setTimeout(loadWorld, 60);
+loadWorld();
 })();
