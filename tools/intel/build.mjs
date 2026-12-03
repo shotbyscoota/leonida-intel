@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds ALL LEONIDA INTEL (/intel) from the site's sources of truth.
-//   node tools/intel/build.mjs           write dist/intel/**, dist/data/intel-index.json, dist/sitemap.xml, dist/_redirects
+//   node tools/intel/build.mjs           write dist/intel/**, dist/about|privacy|contact|affiliate-disclosure, dist/data/intel-index.json, dist/sitemap.xml, dist/robots.txt, dist/_redirects
 //   node tools/intel/build.mjs --check   build in memory, run the checks, write nothing (CI)
 // Output is deterministic (no build timestamps), so a rebuild with no content change changes no file.
 import fs from 'node:fs';
@@ -11,6 +11,8 @@ const CHECK = process.argv.includes('--check');
 const src = loadSources();
 const M = buildModel(src);
 const site = readJSON(P('content/intel/site.json'), { socials: {}, spoilerCategories: [], stuck: [] });
+const contactEmail = String(readJSON(P('content/config.json')).contactEmail || 'TODO').trim();
+const contactReady = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail);
 const out = new Map(); // dist-relative path -> content
 const problems = [];
 
@@ -29,9 +31,10 @@ const howtoUrl = new Map(M.guides.filter((g) => g.kind === 'howto' && g.state ==
 function rewrite(html) {
   return String(html || '')
     .replace(/<div class="acts">[\s\S]*?<\/div>/g, '')
-    .replace(/href="#([\w-]+)"/g, (m, id) => `href="${howtoUrl.get(id) || `/howto.html#${id}`}"`)
+    .replace(/href="#([\w-]+)"/g, (m, id) => `href="${howtoUrl.get(id) || `/howto#${id}`}"`)
     .replace(/href="\.\/(#[^"]*)?"/g, (m, h) => `href="/${h || ''}"`)
-    .replace(/href="(map|spots|howto|index)\.html/g, 'href="/$1.html')
+    .replace(/href="(map|spots|howto)\.html/g, 'href="/$1')
+    .replace(/href="index\.html/g, 'href="/')
     .replace(/(src|href)="img\//g, '$1="/img/');
 }
 
@@ -81,8 +84,10 @@ function listItem(g, extra = '') {
 }
 
 // ---------- page shell ----------
-function page({ url, title, desc, noindex = false, body, ld = [], og = 'website', main = 'main' }) {
+function page({ url, title, desc, noindex = false, body, ld = [], og = 'website', main = 'main', here = '/intel/' }) {
   const socials = Object.entries(site.socials || {}).filter(([, u]) => u);
+  const cur = (href) => href === here ? ' aria-current="page"' : '';
+  const desk = '<a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="/affiliate-disclosure/">Affiliate disclosure</a>';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -99,6 +104,8 @@ ${noindex ? '<meta name="robots" content="noindex,follow">\n' : ''}<meta name="t
 <meta property="og:url" content="${SITE}${url}">
 <meta property="og:image" content="${SITE}/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="${SITE}${url}">
+<meta name="twitter:image" content="${SITE}/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/intel/intel.css">
@@ -112,7 +119,7 @@ ${ld.map(jsonld).join('\n')}
   <div class="wrap">
     <a class="brand" href="/"><b>Leonida</b> <i>Intel</i><span class="vh"> home</span></a>
     <nav aria-label="Site">
-      <a href="/intel/" aria-current="page">All Intel</a><a href="/intel/search/">Search</a><a href="/#patches">Patches</a><a href="/map.html">Map</a><a href="/spots.html">List</a><a href="/howto.html">How to</a><a href="/#characters">Characters</a><a href="/#tv">SX TV</a><a href="/#wire">The Wire</a>
+      <a href="/intel/"${cur('/intel/')}>All Intel</a><a href="/intel/search/"${cur('/intel/search/')}>Search</a><a href="/#patches">Patches</a><a href="/map"${cur('/map')}>Map</a><a href="/spots"${cur('/spots')}>List</a><a href="/howto"${cur('/howto')}>How to</a><a href="/#characters">Characters</a><a href="/#tv">SX TV</a><a href="/#wire">The Wire</a>
     </nav>
   </div>
 </header>
@@ -121,7 +128,7 @@ ${body}
 </main>
 <footer>
   <div class="wrap">
-    <div class="cols"><a href="/intel/how-we-verify/">How we verify</a><a href="/intel/submit/">Send a tip or a fix</a><a href="/intel/unconfirmed/">Unconfirmed leads</a>${socials.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="me noopener">${esc(n)}</a>`).join('')}</div>
+    <div class="cols">${desk}<a href="/intel/how-we-verify/">How we verify</a><a href="/intel/submit/">Send a tip or a fix</a><a href="/intel/unconfirmed/">Unconfirmed leads</a>${socials.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="me noopener">${esc(n)}</a>`).join('')}</div>
     <p>Leonida Intel is an unofficial fan desk from SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto and GTA VI are their trademarks. Every guide links the outlet or test it comes from, with its status. Latest game update we know of: ${esc(M.latest)}. If a step no longer works, <a href="/intel/submit/?kind=correction">tell us</a>.</p>
   </div>
 </footer>
@@ -396,6 +403,116 @@ ${crumbs([HOME, HUB, ['Unconfirmed leads', '/intel/unconfirmed/']])}
   return page({ url: '/intel/unconfirmed/', title: 'Unconfirmed GTA 6 leads | Leonida Intel', desc: 'GTA VI tips we have not been able to confirm yet, kept apart from the checked guides.', noindex: true, body });
 }
 
+// ---------- desk pages (about, privacy, contact, affiliate disclosure) ----------
+function deskPage({ url, title, desc, script, poster, prose, noindex = false }) {
+  const body = `<div class="wrap">
+${crumbs([HOME, [poster, url]])}
+<section class="hero" aria-labelledby="h1" style="padding-bottom:8px"><h1 id="h1"><span class="s">${esc(script)}</span><span class="p">${esc(poster)}</span></h1></section>
+<div class="prose">
+${prose}
+</div></div>`;
+  return page({ url, title, desc, noindex, here: url, body, ld: [crumbsLd([HOME, [poster, url]])] });
+}
+
+function legalPages() {
+  if (!contactReady) {
+    console.error(`\n*** LAUNCH BLOCKER: content/config.json contactEmail is still "${contactEmail}". Put the real desk email there and rebuild before merge. /contact/ stays noindex and out of the sitemap until then. ***\n`);
+  }
+  const emailBlock = contactReady
+    ? `<p>Email the desk: <a href="mailto:${esc(contactEmail)}">${esc(contactEmail)}</a></p>`
+    : `<!-- LAUNCH BLOCKER: contactEmail in content/config.json is TODO. Do not merge until this is a real address. -->
+<p class="callout"><b>TODO for Scotty, before merge.</b> The desk email is not set. The word below is a placeholder, not an address. Open <code>content/config.json</code>, replace <code>contactEmail</code>, and rebuild. Do not merge while this box is on the page.</p>
+<p>Email: <strong class="placeholder">TODO</strong></p>`;
+  const about = deskPage({
+    url: '/about/',
+    title: 'About GTADROPZ | Leonida Intel',
+    desc: 'GTADROPZ is Scotty’s unofficial GTA VI fan desk: patches, the map, and guides with a source on every card.',
+    script: 'The desk',
+    poster: 'About',
+    prose: `<p>GTADROPZ is this site. Leonida Intel is the desk on it. Same place, run by Scotty. On stream he is SCOOTA tha SHOOTA.</p>
+<ul>
+<li>Twitch: <a href="https://www.twitch.tv/shotbyscoota">twitch.tv/shotbyscoota</a></li>
+<li>TikTok: <a href="https://www.tiktok.com/@shotbyscoota">@shotbyscoota</a></li>
+<li>YouTube: <a href="https://www.youtube.com/@SXExclusive">SX Exclusive</a>, the channel the SX TV strip on the home page pulls from</li>
+</ul>
+<h2>What the desk is for</h2>
+<p>Patches, cheats, the Leonida map, and the things GTA VI never bothers to explain. Every card says where it came from and how sure we are. Official means Rockstar said it. Reported means a named outlet did. Unverified means one source so far, so treat it as a lead, not a fact.</p>
+<h2>What it is not</h2>
+<p>Not Rockstar. Not Take-Two. Not an official guide, and not a shop for accounts or modded money. Grand Theft Auto and GTA VI are their trademarks. We don't speak for them. If they want something taken down, it comes down.</p>
+<h2>The pictures and the map</h2>
+<p>The night photos on the home page are stand-ins, not shots from the game. The map is drawn from open fan data, and the credit line on the map page names it.</p>`,
+  });
+  const privacy = deskPage({
+    url: '/privacy/',
+    title: 'Privacy | Leonida Intel',
+    desc: 'What GTADROPZ stores on your device, what it sends, and what it does not collect. No ads and no analytics today.',
+    script: 'Your data',
+    poster: 'Privacy',
+    prose: `<p>This is the honest list for GTADROPZ as of 3 December 2026. Checked against the code that ships the site, not a generic policy.</p>
+<h2>What stays on your device</h2>
+<p>The site writes a few notes in your browser’s localStorage so the page can remember you. Nothing in that list is sent to us:</p>
+<ul>
+<li><code>leonida-found-v1</code> — map spots you tick as found</li>
+<li><code>leonida-map-view</code> — whether the map is in 3D or 2D</li>
+<li><code>li-kit2</code> — which boxes you ticked on the stay-patched checklist</li>
+<li><code>li-platform</code> — PS5 or Xbox, so the checklist opens on the right console</li>
+<li><code>intel:saved</code> — guides you saved</li>
+<li><code>intel:done</code> — guides you marked done</li>
+<li><code>intel:steps:…</code> — which steps you ticked on a guide</li>
+<li><code>intel:recent</code> — your recent searches on this device</li>
+</ul>
+<p>One note lives in sessionStorage, and it lasts only until you close the tab: <code>intel:miss</code>, the searches already sent this visit, so the same dead search is not sent twice.</p>
+<p>Clear it the usual way: your browser’s site data for gtadropz.com. We have no account to log out of, and no copy of those ticks on a server.</p>
+<h2>What we actually receive</h2>
+<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. We do not add our own analytics on top of that. There is no Google Analytics, no Plausible, no pixel, and no ad tag on the site today.</p>
+<p>Two forms go to Netlify, because that is how the desk reads them:</p>
+<ul>
+<li><b>Send a tip or a fix</b> (<a href="/intel/submit/">the form</a>). It stores the kind of tip, an optional guide link, a title, what happened, platform, game update, proof links, the credit name you type, and a yes that we may quote you. It does not ask for your email, a password, or payment.</li>
+<li><b>A search that finds nothing.</b> The words you typed, and any filters, so we can see the gaps. No name is attached.</li>
+</ul>
+<h2>Other sites the page calls</h2>
+<p>Fonts and photos are files on this site. Pressing play on a clip loads it from YouTube’s privacy-enhanced player (youtube-nocookie.com). Until you press play, the player is not there. Thumbnail pictures for those clips are requested from i.ytimg.com when the home page draws the SX TV strip, so YouTube’s servers see that image request. Links out to Twitch, TikTok, YouTube and the outlets are ordinary links. They only see you if you follow them.</p>
+<h2>Ads, later</h2>
+<p class="callout"><b>Not live.</b> The site does not run ads today, and it sets no ad cookie. When that changes, the partners, what they store, and how to refuse them get named in this section before anything ships. Until a partner is named here, assume there is no ad cookie.</p>
+<h2>Affiliate cookies, later</h2>
+<p class="callout"><b>Not live.</b> The site does not use affiliate links or affiliate cookies today. An affiliate cookie is how a shop knows a visit came from here, so a commission can be paid if you buy. It is not required to read the guides. Partners and cookie names will be listed here before they go live. The <a href="/affiliate-disclosure/">affiliate disclosure</a> is the plain-language version of the same promise.</p>
+<h2>Kids</h2>
+<p>The desk is written for people who play GTA VI. We don't knowingly collect anything from children. The tip form is optional and asks for a credit name only if you want one.</p>`,
+  });
+  const contact = deskPage({
+    url: '/contact/',
+    title: 'Contact | Leonida Intel',
+    desc: 'How to reach the GTADROPZ desk. The public email is not set yet.',
+    script: 'Write in',
+    poster: 'Contact',
+    noindex: !contactReady,
+    prose: `${emailBlock}
+<p>For a wrong guide, a new find, or a screenshot, the faster path is <a href="/intel/submit/">the tip form</a>. A person reads it before anything goes on a card.</p>
+<p>Scotty is also on <a href="https://www.twitch.tv/shotbyscoota">Twitch</a> and <a href="https://www.tiktok.com/@shotbyscoota">TikTok</a>. There is no postal address and no phone number on this page, on purpose.</p>`,
+  });
+  const disclosure = deskPage({
+    url: '/affiliate-disclosure/',
+    title: 'Affiliate disclosure | Leonida Intel',
+    desc: 'GTADROPZ does not run affiliate links or ads today. This is the disclosure for when it does.',
+    script: 'The money',
+    poster: 'Disclosure',
+    prose: `<p class="callout"><b>Not live.</b> Right now the guides do not carry affiliate links, and the site does not run ads. Nothing you click today pays this desk a commission.</p>
+<h2>When a link is an affiliate link</h2>
+<p>Some links may later go to a shop. If you buy through one, the desk may earn a commission. The price you pay is the shop’s price either way. A commission does not decide what gets a card, what the label says, or whether a guide stays up. If a link is an affiliate link, the page will say so near it, not in a footnote three screens down.</p>
+<h2>When an ad shows up</h2>
+<p>Ads, if they come, are ads. They are not guides and they are not from Rockstar. An ad does not get a verification label. We don't sell the verdict on a card.</p>
+<h2>Still not Rockstar</h2>
+<p>GTADROPZ is an unofficial fan desk run by Scotty. It is not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto and GTA VI are their trademarks.</p>
+<p>The cookie side of the same promise is on the <a href="/privacy/">privacy page</a>, including the marked sections for ads and affiliate cookies that are empty until a partner is named.</p>`,
+  });
+  return [
+    ['about/index.html', about],
+    ['privacy/index.html', privacy],
+    ['contact/index.html', contact],
+    ['affiliate-disclosure/index.html', disclosure],
+  ];
+}
+
 // ---------- build everything ----------
 const indexDocs = M.live.map((g) => searchDoc(g, catOf(g.cat)));
 const indexJson = JSON.stringify({ v: 1, latest: M.latest, cats: liveCats.map(({ id, name, short, color, aliases }) => ({ id, name, short, color, aliases })), docs: indexDocs });
@@ -408,17 +525,23 @@ out.set('intel/submit/index.html', submitPage());
 out.set('intel/submit/thanks/index.html', thanksPage());
 out.set('intel/how-we-verify/index.html', rulesPage());
 out.set('intel/unconfirmed/index.html', unconfPage());
+for (const [k, v] of legalPages()) out.set(k, v);
 
-// sitemap: keep the hand-made entries, replace the /intel ones
+// sitemap: keep the hand-made entries, replace the /intel ones, and point every loc at siteUrl
 const smPath = P('dist/sitemap.xml');
 const oldSm = fs.readFileSync(smPath, 'utf8');
-const keep = [...oldSm.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]).filter((u) => !u.includes('/intel/'));
+const publicHost = /https:\/\/gtadropz\.(?:netlify\.app|com)/g;
+const cleanLoc = (block) => block.replace(publicHost, SITE).replace(/\/(map|howto|spots)\.html/g, '/$1');
+const keep = [...oldSm.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => cleanLoc(m[0])).filter((u) => !u.includes('/intel/') && !/\/(about|privacy|contact|affiliate-disclosure)\//.test(u));
 const smUrl = (u, lastmod, freq) => `<url><loc>${SITE}${u}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<changefreq>${freq}</changefreq></url>`;
+const staticUrls = [['/about/', 'monthly'], ['/privacy/', 'monthly'], ['/affiliate-disclosure/', 'yearly']];
+if (contactReady) staticUrls.push(['/contact/', 'yearly']);
 const newest = M.live.map((g) => g.lastVerified).filter(Boolean).sort().pop() || '';
 const intelUrls = [smUrl('/intel/', newest, 'daily'), smUrl('/intel/how-we-verify/', '', 'monthly'),
   ...liveCats.filter((c) => inCat(c).some((g) => g.index)).map((c) => smUrl(`/intel/${c.id}/`, inCat(c).map((g) => g.lastVerified).filter(Boolean).sort().pop(), 'daily')),
   ...M.live.filter((g) => g.index).sort((a, b) => a.url.localeCompare(b.url)).map((g) => smUrl(g.url, g.lastVerified, 'weekly'))];
-out.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...keep, ...intelUrls].join('\n')}\n</urlset>\n`);
+out.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...keep, ...staticUrls.map(([u, freq]) => smUrl(u, '', freq)), ...intelUrls].join('\n')}\n</urlset>\n`);
+out.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 // redirects: every URL a guide ever had keeps working
 const paths = { ...src.paths };
@@ -445,7 +568,7 @@ for (const k of pages) {
   if (!/<title>[^<]{5,}<\/title>/.test(h)) problems.push(`${k}: no title`);
   if (!/<meta name="description" content="[^"]{20,}">/.test(h)) problems.push(`${k}: short description`);
   for (const m of h.matchAll(/href="(\/intel\/[^"]*)"/g)) if (!exists(m[1])) problems.push(`${k}: broken link ${m[1]}`);
-  for (const m of h.matchAll(/href="\/map\.html#p=([^"]+)"/g)) if (!placeIds.has(decodeURIComponent(m[1]))) problems.push(`${k}: unknown map pin ${m[1]}`);
+  for (const m of h.matchAll(/href="\/map(?:\.html)?#p=([^"]+)"/g)) if (!placeIds.has(decodeURIComponent(m[1]))) problems.push(`${k}: unknown map pin ${m[1]}`);
   for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { problems.push(`${k}: bad JSON-LD`); } }
   for (const m of h.matchAll(/<img [^>]*src="(\/[^"]+)"/g)) if (!fs.existsSync(P('dist', m[1]))) problems.push(`${k}: missing image ${m[1]}`);
   if (/<img (?![^>]*alt=")/.test(h)) problems.push(`${k}: image without alt`);
@@ -466,6 +589,12 @@ const walk = (d) => { if (!fs.existsSync(d)) return; for (const e of fs.readdirS
 walk(P('dist/intel'));
 const stale = existing.filter((f) => !want.has(path.normalize(f)) && !(path.dirname(f) === 'intel' && KEEP.has(path.basename(f))));
 for (const [k, v] of out) { const f = P('dist', k); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== v) { changed++; if (!CHECK) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, v); } } }
+// Hand pages keep their own markup. The origin in their canonical, Open Graph and Twitter tags follows siteUrl.
+for (const name of ['index.html', 'map.html', 'howto.html', 'spots.html']) {
+  const cur = fs.readFileSync(P('dist', name), 'utf8');
+  const next = cur.replace(/https:\/\/gtadropz\.(?:netlify\.app|com)/g, SITE);
+  if (next !== cur) { changed++; if (!CHECK) fs.writeFileSync(P('dist', name), next); }
+}
 if (!CHECK) {
   for (const f of stale) fs.rmSync(P('dist', f));
   // remove now-empty folders

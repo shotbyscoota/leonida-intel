@@ -21,7 +21,7 @@ Everything for this site is in this folder, except the upload package (on the De
 | Upload package for Netlify | `leonida-intel-netlify.zip` and folder on the Desktop Windows shows (`%USERPROFILE%\OneDrive\Desktop`), made by `python tools/make-netlify.py` |
 | Browser test kit (shared) | `%USERPROFILE%\tools\site-qa` (see its README.md); Python for the map tools: `%USERPROFILE%\tools\map-venv` |
 | Notes and session history | Obsidian vault, `Projects/Leonida Intel/` (start with "Leonida Intel - start here") |
-| Live site / code | https://gtadropz.netlify.app (Netlify site "gtadropz", linked to main) / https://github.com/shotbyscoota/leonida-intel (public) |
+| Live site / code | Canonical origin is `siteUrl` in `content/config.json` (https://gtadropz.com). Netlify project is still "gtadropz" (https://gtadropz.netlify.app until the custom domain is primary). Repo: https://github.com/shotbyscoota/leonida-intel |
 
 ## Rebuild the map and make the upload package
 From this folder, with the map Python (`%USERPROFILE%\tools\map-venv\Scripts\python.exe`, called `py` here):
@@ -41,7 +41,7 @@ Every 30 minutes (minutes 17 and 47, UTC) GitHub Actions (`.github/workflows/sca
 
 Every finding is kept in a ledger (`data/scan-state.json`) with its first-seen and last-checked time, publisher, source link, platform and version when the headline says so. The same story is never listed twice (same link, same video, or same headline). A source that fails keeps everything it found before.
 
-**Publishing:** a new Official Rockstar item goes out on the next scan. Other findings publish weekly (`content/config.json` › `publish`). `/intel` has a separate weekly throttle (`intelPublish`). A publish commits changed files under `dist/`, and Netlify deploys that commit to https://gtadropz.netlify.app.
+**Publishing:** a new Official Rockstar item goes out on the next scan. Other findings publish weekly (`content/config.json` › `publish`). `/intel` has a separate weekly throttle (`intelPublish`). A publish commits changed files under `dist/`, and Netlify deploys that commit to the gtadropz site. Canonical URLs use `siteUrl`.
 
 Reddit is switched off: since November 2026 its RSS needs a login. It can come back only through a Reddit API app (OAuth), never by scraping around the login.
 
@@ -101,3 +101,7 @@ See `creator/README.md` (the weekly batch loop) and `creator/queue-*.md` (this w
 
 ## Settings
 `content/config.json`: channels and title filters, research sources, trusted publishers, how many findings per category, publish throttle.
+
+`siteUrl` in that file is the only public origin. Change it, then `node tools/intel/build.mjs`. The build writes canonicals, Open Graph, Twitter, `dist/sitemap.xml` and `dist/robots.txt` from it, and stamps the home, map, how-to and list pages.
+
+`contactEmail` is the address on /contact/. It ships as `TODO`. While it is not a real email, /contact/ is `noindex` and left out of the sitemap. Replace it and rebuild before merge.

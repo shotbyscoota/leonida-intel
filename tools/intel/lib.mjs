@@ -10,13 +10,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const SITE = 'https://gtadropz.netlify.app';
 export const P = (...a) => path.join(ROOT, ...a);
 
 export const readJSON = (f, fallback) => {
   try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); }
   catch (e) { if (fallback !== undefined && e.code === 'ENOENT') return fallback; throw new Error(`${path.relative(ROOT, f)}: ${e.message}`); }
 };
+
+const _siteCfg = readJSON(P('content/config.json'));
+export const SITE = String(_siteCfg.siteUrl || '').replace(/\/+$/, '');
+if (!/^https:\/\/[a-z0-9.-]+$/i.test(SITE)) throw new Error('content/config.json siteUrl must be an https origin with no path');
 
 // ---------- the six verification statuses ----------
 export const STATUSES = {
@@ -255,7 +258,7 @@ export function buildModel(src = loadSources(), { today = new Date().toISOString
       progress: p.needs || '', rewards: p.reward || '',
       platforms: p.checked?.platform ? [p.checked.platform] : [], version: p.checked?.version || '',
       location: { region: p.region, regionName: region?.name || '', area: p.area || '', pos: p.pos, precision: p.precision, more: p.more || [], placeCat: p.cat },
-      mapLink: `/map.html#p=${encodeURIComponent(p.id)}`,
+      mapLink: `/map#p=${encodeURIComponent(p.id)}`,
       steps: (p.how || []).map(esc), stepsHtml: true,
       sources: srcs, tested: p.checked || null,
       lastVerified: maxDate(p.checked?.on, srcs.map((s) => s.date)),
@@ -303,7 +306,7 @@ export function buildModel(src = loadSources(), { today = new Date().toISOString
     const raw = g.rawStatus === 'Official' && !official ? 'Reported' : (g.rawStatus || (official ? 'Official' : g.tested ? 'Tested' : 'Reported'));
     const v = verify({ raw, origins, official, disputed: !!g.disputed });
     let location = null, mapLink = '';
-    if (g.placeId) { const p = places.places.find((x) => x.id === g.placeId); if (p) { location = { region: p.region, regionName: regionById[p.region]?.name || '', area: p.area || '', pos: p.pos, precision: p.precision, more: [] }; mapLink = `/map.html#p=${encodeURIComponent(p.id)}`; } }
+    if (g.placeId) { const p = places.places.find((x) => x.id === g.placeId); if (p) { location = { region: p.region, regionName: regionById[p.region]?.name || '', area: p.area || '', pos: p.pos, precision: p.precision, more: [] }; mapLink = `/map#p=${encodeURIComponent(p.id)}`; } }
     guides.push(baseGuide({
       ...g, kind: 'editorial', also: g.also || [], slug: g.slug || slugify(g.title), status: v.status, statusNote: g.statusNote || v.note, origins,
       answer: g.answer || firstSentences(g.summary, 230), summary: g.summary || g.answer || '',

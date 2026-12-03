@@ -1,4 +1,8 @@
 {
+  "siteUrl": "https://gtadropz.com",
+  "_siteUrl": "The one public origin. No trailing slash. tools/intel/build.mjs writes canonicals, Open Graph, Twitter, dist/sitemap.xml and dist/robots.txt from this, and stamps the same origin into the home, map, how-to and list pages.",
+  "contactEmail": "TODO",
+  "_contactEmail": "LAUNCH BLOCKER. Not a real address. Replace TODO with the desk email and run node tools/intel/build.mjs before merge. While this is not an email, /contact/ is noindex and left out of the sitemap.",
   "_help": "Edit this file to change what the site pulls in automatically. The scanner (tools/update-feed.mjs) runs every 30 minutes on GitHub Actions, or by hand with: node tools/update-feed.mjs --force",
   "yourChannel": {
     "name": "SX Exclusive", "handle": "@SXExclusive", "channelId": "UCv7Oux0E9RDu2hLLTxG1QFg",

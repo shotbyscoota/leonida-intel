@@ -7,7 +7,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { verify, countOrigins, originKey, buildModel, contentScore, readJSON, P } from './intel/lib.mjs';
+import { verify, countOrigins, originKey, buildModel, contentScore, readJSON, P, SITE } from './intel/lib.mjs';
 import { createIndex, search, lev } from '../dist/intel/search.mjs';
 
 const node = (...a) => spawnSync(process.execPath, a, { cwd: P(), encoding: 'utf8', timeout: 120000 });
@@ -58,6 +58,42 @@ test('search: typos, no-answer, and a real hit', () => {
   const vault = search(idx, 'bank vault', { limit: 5 });
   assert.ok(vault.confident && /vault/.test(vault.results[0].doc.i));
   assert.equal(lev('tank', 'tnak'), 2);
+});
+
+test('the public origin is one config value', () => {
+  const cfg = readJSON(P('content/config.json'));
+  assert.equal(cfg.siteUrl, 'https://gtadropz.com');
+  assert.equal(SITE, cfg.siteUrl);
+  assert.equal(cfg.contactEmail, 'TODO');
+  const home = fs.readFileSync(P('dist/index.html'), 'utf8');
+  for (const bit of [
+    `<link rel="canonical" href="${SITE}/">`,
+    `<meta property="og:url" content="${SITE}/">`,
+    `<meta name="twitter:url" content="${SITE}/">`,
+    `<meta property="og:image" content="${SITE}/og.jpg">`,
+    'img/hero-phone.avif',
+    'img/hero.avif',
+  ]) assert.ok(home.includes(bit), bit);
+  assert.equal(fs.readFileSync(P('dist/robots.txt'), 'utf8').includes(`Sitemap: ${SITE}/sitemap.xml`), true);
+  const sm = fs.readFileSync(P('dist/sitemap.xml'), 'utf8');
+  assert.equal(sm.includes('gtadropz.netlify.app'), false);
+  assert.equal(sm.includes('/map.html'), false);
+  assert.ok(sm.includes(`<loc>${SITE}/map</loc>`));
+  assert.ok(sm.includes(`<loc>${SITE}/about/</loc>`));
+  assert.ok(sm.includes(`<loc>${SITE}/privacy/</loc>`));
+  assert.ok(sm.includes(`<loc>${SITE}/affiliate-disclosure/</loc>`));
+  assert.equal(sm.includes('/contact/'), false, 'contact stays out of the sitemap while the email is TODO');
+  const contact = fs.readFileSync(P('dist/contact/index.html'), 'utf8');
+  assert.match(contact, /noindex/);
+  assert.match(contact, />TODO</);
+  assert.doesNotMatch(contact, /mailto:/);
+  const map = fs.readFileSync(P('dist/map.html'), 'utf8');
+  assert.ok(map.includes(`href="${SITE}/map"`));
+  const guide = fs.readFileSync(P('dist/intel/index.html'), 'utf8');
+  assert.ok(guide.includes(`${SITE}/intel/`));
+  assert.ok(guide.includes('https://www.tiktok.com/@shotbyscoota'));
+  assert.equal(guide.includes('gtadropz.netlify.app'), false);
+  assert.ok(guide.includes('href="/about/"'));
 });
 
 test('the build check passes', () => {

@@ -31,3 +31,78 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Domain redirect. Matches ONLY the production host gtadropz.netlify.app.
+# Deploy previews (deploy-preview-N--gtadropz.netlify.app) and branch deploys
+# (branch--gtadropz.netlify.app) are different hosts, so they stay put and Scotty
+# can review a preview before DNS exists.
+#
+# This rule is live as soon as the deploy that contains it is published to
+# production. It does not wait until gtadropz.com is the primary domain. Until
+# the domain resolves, a visit to https://gtadropz.netlify.app answers 301 to
+# https://gtadropz.com and the browser stops there. Do not merge this to
+# production until gtadropz.com is attached in Netlify and DNS at Porkbun
+# answers, or the current public URL will 301 into a name that does not load.
+#
+# After gtadropz.com is set as the primary domain, Netlify also redirects the
+# netlify.app host to it on its own. Both land on the same URL. A request that
+# already arrived on gtadropz.com does not match this host, so it does not loop.
+# force is on because the files exist; without it Netlify would serve the file
+# and skip the redirect.
+[[redirects]]
+  from = "https://gtadropz.netlify.app/*"
+  to = "https://gtadropz.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://gtadropz.netlify.app"
+  to = "https://gtadropz.com/"
+  status = 301
+  force = true
+
+# Clean URLs for the hand-written pages that exist as both a .html file and a
+# path without the extension. /map is a 200 rewrite to /map.html (the browser
+# URL stays /map, and Netlify does not run redirect rules again on a rewrite,
+# so the pair does not loop). /map.html is a forced 301 to /map because the
+# file exists and an unforced rule would be ignored. Same for /howto and /spots.
+# /index.html goes to /. 404.html is left as a file. The hash (#p= on the map)
+# stays in the browser across the 301.
+[[redirects]]
+  from = "/map.html"
+  to = "/map"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/map"
+  to = "/map.html"
+  status = 200
+
+[[redirects]]
+  from = "/howto.html"
+  to = "/howto"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/howto"
+  to = "/howto.html"
+  status = 200
+
+[[redirects]]
+  from = "/spots.html"
+  to = "/spots"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/spots"
+  to = "/spots.html"
+  status = 200
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true

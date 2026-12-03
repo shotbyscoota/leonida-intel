@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gtadropz.netlify.app/sitemap.xml
+Sitemap: https://gtadropz.com/sitemap.xml

@@ -6,9 +6,10 @@
 // dist/data/map.js; outside links answer below 400 (redirects followed, one slower retry).
 // Exit code 1 when anything is broken. Uses an honest user agent; a site that refuses robots is
 // reported as "blocked" so a person can check it in a browser, never worked around.
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITE } from './intel/lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -21,7 +22,16 @@ const allPages = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((ent
   return entry.isDirectory() ? allPages(p) : entry.name.endsWith('.html') ? [p] : [];
 });
 const pages = files.length ? files : allPages(dist);
-const UA = 'LeonidaIntelLinkCheck/1.0 (+https://gtadropz.netlify.app)';
+const UA = `LeonidaIntelLinkCheck/1.0 (+${SITE})`;
+const OWN_HOSTS = new Set(['gtadropz.com', 'gtadropz.netlify.app', new URL(SITE).host]);
+// /map is served from map.html (see netlify.toml). /about/ is about/index.html.
+const fileFor = (absPath) => {
+  if (existsSync(absPath) && statSync(absPath).isFile()) return absPath;
+  const index = join(absPath, 'index.html');
+  if (existsSync(index)) return index;
+  if (!absPath.endsWith('.html') && existsSync(`${absPath}.html`) && statSync(`${absPath}.html`).isFile()) return `${absPath}.html`;
+  return null;
+};
 
 const ids = new Map();   // page path -> Set of ids
 const idsOf = (p) => {
@@ -45,15 +55,18 @@ for (const page of pages) {
     const raw = m[2].replace(/&amp;/g, '&');
     if (!raw || /^(data:|mailto:|tel:|javascript:)/i.test(raw)) continue;
     // our own site's address (canonical, og:image, sitemap) means the file in dist/: it only goes live on deploy
-    const own = raw.match(/^https:\/\/gtadropz\.netlify\.app(\/[^#?]*)?/);
-    if (own) { const f = join(dist, (own[1] || '/').replace(/\/$/, '/index.html')); if (!existsSync(f)) problems.push(`${name}: own-site link has no file in dist ${raw}`); continue; }
-    if (/^https?:\/\//i.test(raw)) { if (!outside.has(raw)) outside.set(raw, []); outside.get(raw).push(name); continue; }
-    if (raw.startsWith('//')) { problems.push(`${name}: protocol-relative link ${raw}`); continue; }
-    const [pathPart, hash = ''] = raw.split('#');
+    let local = raw;
+    const absUrl = raw.match(/^https?:\/\/([^/#?]+)([^#?]*)?/i);
+    if (absUrl) {
+      const host = absUrl[1].replace(/^www\./, '').toLowerCase();
+      if (!OWN_HOSTS.has(host)) { if (!outside.has(raw)) outside.set(raw, []); outside.get(raw).push(name); continue; }
+      local = absUrl[2] || '/';
+    } else if (raw.startsWith('//')) { problems.push(`${name}: protocol-relative link ${raw}`); continue; }
+    const [pathPart, hash = ''] = local.split('#');
     const cleanPath = pathPart.split('?')[0];
     const target = pathPart ? (cleanPath.startsWith('/') ? resolve(dist, '.' + cleanPath) : resolve(dirname(page), cleanPath)) : page;
-    const file = existsSync(target) && !target.endsWith('\\') && !target.endsWith('/') ? target : join(target, 'index.html');
-    if (!existsSync(file)) { problems.push(`${name}: missing file ${raw}`); continue; }
+    const file = fileFor(target);
+    if (!file) { problems.push(`${name}: missing file ${raw}`); continue; }
     if (!hash) continue;
     if (/^p=/.test(hash)) { if (!pinIds().has(hash.slice(2))) problems.push(`${name}: map pin not found ${raw}`); continue; }
     if (file.endsWith('.html') && !idsOf(file).has(decodeURIComponent(hash))) problems.push(`${name}: anchor not found ${raw}`);
