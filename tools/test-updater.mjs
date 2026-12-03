@@ -211,6 +211,44 @@ test('publishing is throttled, official news goes out at once', () => {
   assert.match(beat.out, /PUBLISHED \(heartbeat\)/);
 });
 
+test('--no-publish scans without writing the feed or moving the publish clock', () => {
+  const s = site();
+  run(s);
+  const t1 = feed(s).updated;
+  const published = ledger(s).lastPublish;
+  writeFileSync(join(s.fx, 'search.xml'), rss([{ t: 'New GTA 6 secret found - PC Gamer', l: 'https://news.google.com/rss/articles/NEW2', s: 'PC Gamer', su: 'https://pcgamer.com' }]));
+  const held = run(s, { now: '2026-11-26T12:00:00Z', args: ['--no-publish'] });
+  assert.match(held.out, /held/);
+  assert.equal(feed(s).updated, t1, 'a scan-only run does not rewrite the feed');
+  assert.equal(ledger(s).lastPublish, published, 'lastPublish stays put so the scheduled run can still publish this window');
+  const due = run(s, { now: '2026-11-26T12:05:00Z' });
+  assert.match(due.out, /PUBLISHED \(new findings\)/);
+});
+
+test('officialNow off holds a new Official item until the publish window', () => {
+  const s = site({ publish: { everyMinutes: 4320, officialNow: false, heartbeatHours: 168 } });
+  run(s);
+  const t1 = feed(s).updated;
+  writeFileSync(join(s.fx, 'off.xml'), rss([{ t: 'Grand Theft Auto VI Title Update 1.004.000 Notes - Rockstar Games', l: 'https://news.google.com/rss/articles/OFF9', s: 'Rockstar Games', su: 'https://support.rockstargames.com' }]));
+  const held = run(s, { now: '2026-11-25T18:00:00Z' });
+  assert.match(held.out, /held/);
+  assert.equal(feed(s).updated, t1);
+});
+
+test('the live throttle leaves room for hand deploys on the 300 credit plan', () => {
+  const cfg = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../content/config.json'), 'utf8'));
+  assert.equal(cfg.publish.everyMinutes, 4320, 'feed at most every 3 days');
+  assert.equal(cfg.publish.officialNow, false, 'an Official item cannot publish between windows');
+  assert.equal(cfg.publish.heartbeatHours, 168);
+  assert.equal(cfg.intelPublish.everyMinutes, 10080, 'intel at most weekly');
+  const perDeploy = 15, plan = 300, days = 30;
+  const feedDeploys = Math.ceil(days / (cfg.publish.everyMinutes / 1440));
+  const intelDeploys = Math.floor(days / (cfg.intelPublish.everyMinutes / 1440));
+  const automatic = (feedDeploys + intelDeploys) * perDeploy;
+  const manualDeploys = Math.floor((plan - automatic) / perDeploy);
+  assert.ok(manualDeploys >= 6 && manualDeploys <= 10, `expected about 6 to 10 hand deploys left, got ${manualDeploys} (${automatic} automatic credits)`);
+});
+
 test('canonical URLs and ids', () => {
   assert.equal(I.canonicalUrl('http://www.Example.com/a/?utm_source=x&id=2#top'), 'https://example.com/a?id=2');
   assert.equal(I.keyOf({ url: 'https://youtube.com/shorts/GTASHORT001' }), 'yt:GTASHORT001');

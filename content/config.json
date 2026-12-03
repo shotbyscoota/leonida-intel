@@ -36,13 +36,13 @@
   },
 
   "publish": {
-    "_help": "Scans run every 30 minutes (cron in .github/workflows/scan.yml), but each Netlify production deploy can cost credits. New findings are published at most every everyMinutes; a new Official Rockstar item publishes on the next scan. heartbeatHours republishes unchanged findings so last-checked times stay honest.",
-    "everyMinutes": 10080,
-    "officialNow": true,
+    "_help": "Scans run every 30 minutes (cron in .github/workflows/scan.yml) and the ledger stays in the Actions cache. A publish commits dist/ and Netlify charges about 15 of 300 monthly credits. Once a day would be about 30 deploys (450 credits) and would leave no room for hand updates, so new findings, including a new Official Rockstar item, publish at most every everyMinutes (3 days: about 10 deploys, 150 credits). officialNow is off so an Official item cannot add a deploy between windows; Actions, scan-and-publish, force still publishes now. heartbeatHours refreshes last-checked times on a quiet week and does not add a deploy in a week that already published. A push that only changes content/ or tools/ does not publish.",
+    "everyMinutes": 4320,
+    "officialNow": false,
     "heartbeatHours": 168
   },
   "intelPublish": {
-    "_help": "New verified /intel guides publish in a weekly batch after the quality checks pass, and ride along free whenever the news feed publishes. Keep this separate from the discovery scan to protect Netlify credits: each deploy costs about 15 of the 300 monthly credits.",
+    "_help": "Verified /intel guides commit at most once a week, after the quality checks pass. When the feed is publishing in that same run they share one commit. A week with no feed publish is one extra deploy (about 4 a month, 60 credits). Feed plus intel is about 150 to 210 credits, leaving about 90 to 150 (6 to 10 production deploys) for hand updates.",
     "everyMinutes": 10080
   }
 }
