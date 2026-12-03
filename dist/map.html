@@ -137,6 +137,10 @@ canvas#map.over{cursor:pointer}
 .lab.Patched{background:#d91c1c;border-color:#d91c1c;color:#fff}
 .lab.Unverified{border-style:dashed;color:var(--yellow)}
 .cat{font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.card .shot{margin:10px 0 4px;background:#100e16;border:2px dashed #3a3358;min-height:88px;display:grid;place-items:center}
+.card .shot[hidden]{display:none}
+.card .shot img{width:100%;max-height:200px;object-fit:cover;display:block}
+.card .shot .soon{margin:0;padding:22px 12px;text-align:center;font:700 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#c4b6ff}
 .card h2{margin:12px 0 4px;font:400 34px/.95 var(--poster);text-transform:uppercase}
 .card .where{margin:0 0 10px;font-size:14px;color:var(--mute)}
 .card .prec{margin:0 0 12px;font-size:13px;color:var(--yellow)}
@@ -218,7 +222,7 @@ footer a:hover{color:var(--bone)}
   <div class="wrap">
     <a class="brand" href="./"><b>Leonida</b> <i>Intel</i><span class="vh"> home</span></a>
     <nav aria-label="Site">
-      <a href="intel/">All Intel</a><a href="./#intel">Intel</a><a href="./#patches">Patches</a><a href="map.html" aria-current="page">Map</a><a href="spots.html">List</a><a href="howto.html">How to</a><a href="index.html#characters">Characters</a><a href="./#tv">SX TV</a><a href="./#wire">The Wire</a>
+      <a href="intel/">All Intel</a><a href="./#intel">Intel</a><a href="./#patches">Patches</a><a href="map.html" aria-current="page">Map</a><a href="spots.html">List</a><a href="challenges.html">Challenges</a><a href="howto.html">How to</a><a href="index.html#characters">Characters</a><a href="./#tv">SX TV</a><a href="./#wire">The Wire</a>
     </nav>
   </div>
 </header>
@@ -267,6 +271,7 @@ footer a:hover{color:var(--bone)}
   <aside class="card" id="card" hidden aria-labelledby="card-name" tabindex="-1">
     <button class="x" type="button" id="card-x" aria-label="Close">×</button>
     <div class="tags"><span class="lab" id="card-status"></span><span class="cat" id="card-cat"></span></div>
+    <div class="shot" id="card-shot" hidden></div>
     <h2 id="card-name"></h2>
     <p class="where" id="card-where"></p>
     <p class="prec" id="card-prec"></p>
@@ -330,6 +335,7 @@ footer a:hover{color:var(--bone)}
 
 <script src="data/map.js"></script>
 <script src="data/feed.js"></script>
+<script src="data/challenges.js"></script>
 <script src="map.js"></script>
 <script>document.querySelector('.top nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });</script>
 </body>
