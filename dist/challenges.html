@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Challenges · Leonida Intel</title>
+<meta name="description" content="GTA VI Exploration challenges for Leonida: what each one asks, the best way to finish it, and a map pin for every location a guide and the community map both name.">
+<meta name="theme-color" content="#0b0a0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GTA VI Exploration challenges, pinned on the Leonida map">
+<meta property="og:description" content="Ten Exploration challenges, with the route and every verified location. Unofficial fan guide.">
+<meta property="og:image" content="https://gtadropz.netlify.app/og.jpg">
+<link rel="canonical" href="https://gtadropz.netlify.app/challenges.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Dafoe;src:url(fonts/mr-dafoe-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --ink:#0b0a0c; --ink-2:#151318; --line:#2a2630;
+  --bone:#fff3e4; --mute:#b7aeb9;
+  --pink:#ff2e7e; --orange:#ff8a1f; --yellow:#ffd23f; --teal:#19e3d0; --green:#4dff88;
+  --indigo:#6c5ce7;
+  --sunset:linear-gradient(100deg,#ff2e7e 0%,#ff5a4e 45%,#ff8a1f 100%);
+  --side:max(16px,3.5vw); --max:1100px; --ease:cubic-bezier(.2,.75,.2,1);
+  --poster:Anton,"Impact","Arial Narrow Bold",sans-serif; --script:Dafoe,"Brush Script MT",cursive; --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --top:64px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--top) + 16px)}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 16px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--yellow);color:var(--ink);padding:10px 14px;z-index:99;font-weight:700}
+.skip:focus{left:8px}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--side)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,10,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--top)}
+.brand{display:flex;align-items:baseline;gap:6px;text-decoration:none;white-space:nowrap}
+.brand b{font:400 24px/1 var(--poster);text-transform:uppercase}
+.brand i{font:400 32px/.6 var(--script);color:var(--pink);font-style:normal;text-shadow:0 0 14px rgba(255,46,126,.7)}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:12px 10px;white-space:nowrap}
+.top nav a:hover{color:var(--pink)}
+.top nav a[aria-current="page"]{color:var(--ink);background:var(--yellow)}
+.hero{padding:clamp(36px,6vw,72px) 0 28px;background:radial-gradient(ellipse at 90% 0%,rgba(108,92,231,.35),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(255,46,126,.16),transparent 50%)}
+.hero h1{margin:0;line-height:1}
+.hero h1 .s{display:block;font:400 clamp(32px,4vw,46px)/1.1 var(--script);color:var(--pink);text-shadow:0 0 12px rgba(255,46,126,.75);transform:rotate(-3deg);transform-origin:left bottom;margin:0 0 10px 4px}
+.hero h1 .p{display:block;font:400 clamp(3rem,8vw,6.2rem)/.88 var(--poster);text-transform:uppercase;background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:68ch;color:var(--mute);margin:14px 0}
+.stamp{font:700 12px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{text-decoration:none;border:2px solid var(--line);padding:8px 12px;font:700 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.jump a:hover{border-color:var(--indigo);color:#fff}
+.group{padding:28px 0 8px}
+.poster{margin:0 0 16px;font:400 clamp(32px,5vw,52px)/.95 var(--poster);text-transform:uppercase}
+.poster small{display:block;margin-top:4px;font:700 12px/1.3 var(--body);letter-spacing:.14em;color:var(--mute)}
+.card{border:2px solid var(--line);background:var(--ink-2);padding:18px 18px 16px;margin:0 0 16px}
+.card h3{margin:0;font:400 28px/1 var(--poster);text-transform:uppercase}
+.kicker{display:inline-block;margin:0 0 8px;font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--indigo);padding:5px 8px}
+.card p{margin:10px 0}
+.card h4{margin:16px 0 0;font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.card ol,.card ul{margin:8px 0 0;padding-left:20px}
+.card li{margin:0 0 6px}
+.places{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.places a{display:flex;justify-content:space-between;gap:12px;text-decoration:none;border-bottom:1px solid var(--line);padding:8px 0}
+.places a:hover{color:var(--pink)}
+.places small{color:var(--mute);white-space:nowrap}
+.gaps{border:2px dashed var(--line);padding:10px 12px;color:var(--mute);font-size:14px}
+.shot{margin:12px 0;background:#100e16;border:2px dashed #3a3358;min-height:96px;display:grid;place-items:center}
+.shot img{width:100%;height:auto;max-height:280px;object-fit:cover;display:block}
+.shot p{margin:0;padding:22px 12px;text-align:center;font:700 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#c4b6ff}
+.src{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.src a{text-decoration-color:var(--pink);text-underline-offset:3px}
+.later{padding:8px 0 36px;color:var(--mute)}
+footer{background:#000;padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--mute)}
+footer a:hover{color:var(--bone)}
+@media (max-width:860px){
+  .top nav{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the challenges</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><b>Leonida</b> <i>Intel</i><span class="vh"> home</span></a>
+    <nav aria-label="Site">
+      <a href="intel/">All Intel</a><a href="./#intel">Intel</a><a href="./#patches">Patches</a><a href="map.html">Map</a><a href="spots.html">List</a><a href="challenges.html" aria-current="page">Challenges</a><a href="howto.html">How to</a><a href="index.html#characters">Characters</a><a href="./#tv">SX TV</a><a href="./#wire">The Wire</a>
+    </nav>
+  </div>
+</header>
+<main id="list">
+  <section class="hero">
+    <div class="wrap">
+      <p class="stamp">Exploration · 10 challenges · 37 verified pins</p>
+      <h1><span class="s">Leonida</span><span class="p">Challenges</span></h1>
+      <p class="lede">The ten Exploration challenges, the way to finish each one, and a pin for every location a written guide names and the community map places. Other challenge categories are not on this page yet. Screenshots are left blank for shots from our own game.</p>
+      <div class="jump"><a href="#vice-city">Vice City</a><a href="#leonida-keys">Leonida Keys</a><a href="#all">All of Leonida</a><a href="map.html">Pins on the map</a></div>
+    </div>
+  </section>
+  <div class="wrap"><section class="group" id="vice-city" aria-labelledby="h-vice-city">
+      <h2 class="poster" id="h-vice-city">Vice City<small>2 exploration</small></h2>
+      <div class="stack"><article class="card" id="helipad-flyovers">
+    <p class="kicker">Exploration</p>
+    <div class="shot"><p>Screenshot coming soon</p></div>
+    <h3>Helipad Flyovers</h3>
+    <p>Perform a 100 foot or lower flyover of all 41 Vice City and Vice Beach helipads in under 10 minutes.</p>
+    <h4>How to finish it</h4>
+    <ol><li>Take a helicopter. Pads outside Vice City and Vice Beach do not count, even if you fly them low.</li><li>Stay at 100 feet or lower as you pass each pad. The limit is ten minutes for all 41, so fly a loop you have already practised instead of searching on the clock.</li><li>The Open GTA 6 Map file has 53 helipad records across Leonida and does not mark which 41 are the Vice City and Vice Beach set. One map site's split of that city (35 plus 8) adds to 43, which is not 41. Those pads are not pinned.</li></ol>
+    <h4>Locations</h4>
+    <p>No verified pin yet.</p>
+    <p class="gaps">None of the 41 helipads are pinned. The published lists do not identify the same 41 pads.</p>
+    <h4>Sources</h4>
+    <ul class="src"><li><a href="https://www.powerpyx.com/gta-6-all-challenges-guide/" target="_blank" rel="noopener">PowerPyx</a> <small>· read 2026-12-03</small></li><li><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/" target="_blank" rel="noopener">GamesRadar+</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.wiki/w/Challenges" target="_blank" rel="noopener">GTA 6 Wiki</a> <small>· read 2026-12-03</small></li></ul>
+  </article>
+<article class="card" id="skyscrapers">
+    <p class="kicker">Exploration</p>
+    <div class="shot"><p>Screenshot coming soon</p></div>
+    <h3>Skyscrapers</h3>
+    <p>Climb to the highest point of the 5 tallest skyscrapers in Vice-Dale County.</p>
+    <h4>How to finish it</h4>
+    <ol><li>Stay in Vice-Dale County. Vice City and Vice Beach are in that county. Towers outside it do not count.</li><li>Reach the highest point of a tower, then open Progress, Challenges, Exploration, and read the Skyscrapers tile before you fly to the next one.</li><li>PowerPyx, GamesRadar+ and the GTA 6 Wiki state the requirement and do not name the five buildings. Do not treat a skyline guess as the list.</li></ol>
+    <h4>Locations</h4>
+    <p>No verified pin yet.</p>
+    <p class="gaps">No rooftop is pinned. No reliable guide we checked names the five towers.</p>
+    <h4>Sources</h4>
+    <ul class="src"><li><a href="https://www.powerpyx.com/gta-6-all-challenges-guide/" target="_blank" rel="noopener">PowerPyx</a> <small>· read 2026-12-03</small></li><li><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/" target="_blank" rel="noopener">GamesRadar+</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.wiki/w/Challenges" target="_blank" rel="noopener">GTA 6 Wiki</a> <small>· read 2026-12-03</small></li></ul>
+  </article></div>
+    </section>
+<section class="group" id="leonida-keys" aria-labelledby="h-leonida-keys">
+      <h2 class="poster" id="h-leonida-keys">Leonida Keys<small>2 exploration</small></h2>
+      <div class="stack"><article class="card" id="underwater-discoveries">
+    <p class="kicker">Exploration</p>
+    <div class="shot"><p>Screenshot coming soon</p></div>
+    <h3>Underwater Discoveries</h3>
+    <p>Locate and explore any 25 unusual sights on the ocean floor. The in-game tracker counts out of 33.</p>
+    <h4>How to finish it</h4>
+    <ol><li>Diving opens in the Chapter 1 mission Island Dreams, when Jason meets Kenton at his shop in Key Lento. Kenton has scuba gear, an Arras Bullhead and a metal detector delivered to the boat outside Jason's house.</li><li>Put the gear on at the back of the boat. Hold R1 to dive and L3 to swim faster. An oxygen meter limits the dive. Lung Capacity makes it longer.</li><li>You need any 25 of 33 sights. The 25 named below are the ones the GTA 6 Wiki lists from Open GTA 6 Map. The other eight are not in that list.</li><li>Urca de Cinco Torres and Nuestra Señora Lujuriosa are close enough to dive on one trip. Sharks patrol some reefs. The Bullhead on the boat carries little ammunition, so keep it for them.</li></ol>
+    <h4>Locations</h4>
+    <ul class="places"><li><a href="map.html#c=uw-underwater-007">Bobcat Key Carcass<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-016">Capri Sound Carcass<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-022">Coral Farm<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-006">Downed Private Jet<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-012">Kraken Sculpture<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-009">Leonida Bay Carcass<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-023">Nuestra Señora de la Ética Laxa<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-011">Nuestra Señora de la Noche<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-004">Nuestra Señora del Ocio<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-015">Nuestra Señora Lujuriosa<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-021">Old Shipwreck<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-001">Sailboat Wreck<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-019">Selfie Circle<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-005">Submerged Fishing Boat<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-020">Sunken Fighter Plane<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-018">Sunken Fishing Vessel<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-017">Sunken Helicopter<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-025">Sunken Passenger Jet<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-024">Sunken Yacht<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-013">Trolley Car Reefs<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-010">Underwater Hotel<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-002">Urca de Cinco Torres<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-008">Urca de Santa Sierra<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-003">Wrecked Galleon<small>Leonida</small></a></li><li><a href="map.html#c=uw-underwater-014">Wrecked Sailing Ship<small>Leonida</small></a></li></ul>
+    <p class="gaps">Eight of the 33 sights are not pinned. The wiki's location table stops at the 25 Open GTA 6 Map records and does not name the other eight.</p>
+    <h4>Sources</h4>
+    <ul class="src"><li><a href="https://www.powerpyx.com/gta-6-all-challenges-guide/" target="_blank" rel="noopener">PowerPyx</a> <small>· read 2026-12-03</small></li><li><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/" target="_blank" rel="noopener">GamesRadar+</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.wiki/w/Challenges" target="_blank" rel="noopener">GTA 6 Wiki</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.wiki/w/Underwater_Discoveries" target="_blank" rel="noopener">GTA 6 Wiki</a> <small>· read 2026-12-03</small></li><li><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a> <small>· read 2026-12-03</small></li></ul>
+  </article>
+<article class="card" id="underwater-treasures">
+    <p class="kicker">Exploration</p>
+    <div class="shot"><p>Screenshot coming soon</p></div>
+    <h3>Underwater Treasures</h3>
+    <p>Find 85 underwater treasures.</p>
+    <h4>How to finish it</h4>
+    <ol><li>Use the same scuba setup as Underwater Discoveries. The two challenges are different counters: exploring a wreck is not the same as collecting the treasure on it.</li><li>Kenton marks dive sites with purple chest icons, three at a time, through Search the Dive Sites, Check in with Kenton, and Maritime Dispute. He is away after Chapter 1 and returns in Chapters 2 and 3.</li><li>At a site, select the metal detector on the weapon wheel and aim it. The light flashes green and the pings speed up near the treasure, and a Search prompt appears on top of it. Kenton pays for each find and adds a bonus for a full set. Five of his seven sets are a separate 100% item, not this challenge.</li><li>The six Key Lento wrecks below are the ones the wiki lists with a treasure count. Those counts add to 40 items. Do Cinco Torres and Lujuriosa on one trip. The other finds toward 85 are not pinned.</li></ol>
+    <h4>Locations</h4>
+    <ul class="places"><li><a href="map.html#c=treasure-shipwreck-001">Nuestra Señora de la Ética Laxa<small>South of Key Lento · Leonida Keys</small></a></li><li><a href="map.html#c=treasure-shipwreck-002">Nuestra Señora de la Noche<small>South of Key Lento · Leonida Keys</small></a></li><li><a href="map.html#c=treasure-underwater-004">Nuestra Señora del Ocio<small>South of Key Lento · Leonida Keys</small></a></li><li><a href="map.html#c=treasure-shipwreck-005">Nuestra Señora Lujuriosa<small>South of Key Lento · Leonida Keys</small></a></li><li><a href="map.html#c=treasure-shipwreck-004">Urca de Cinco Torres<small>South of Key Lento · Leonida Keys</small></a></li><li><a href="map.html#c=treasure-shipwreck-006">Urca de Santa Sierra<small>South of Key Lento · Leonida Keys</small></a></li></ul>
+    <p class="gaps">Only the six Key Lento wrecks from the wiki table are pinned. The challenge wants 85 individual treasures. The other item positions are not in that table or in a matching community-map list we could tie to this challenge.</p>
+    <h4>Sources</h4>
+    <ul class="src"><li><a href="https://www.powerpyx.com/gta-6-all-challenges-guide/" target="_blank" rel="noopener">PowerPyx</a> <small>· read 2026-12-03</small></li><li><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/" target="_blank" rel="noopener">GamesRadar+</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.wiki/w/Challenges" target="_blank" rel="noopener">GTA 6 Wiki</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.wiki/w/Underwater_Discoveries" target="_blank" rel="noopener">GTA 6 Wiki</a> <small>· read 2026-12-03</small></li><li><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a> <small>· read 2026-12-03</small></li></ul>
+  </article></div>
+    </section>
+<section class="group" id="all" aria-labelledby="h-all">
+      <h2 class="poster" id="h-all">All of Leonida<small>6 exploration</small></h2>
+      <div class="stack"><article class="card" id="black-hole-wrecks">
+    <p class="kicker">Exploration</p>
+    <div class="shot"><p>Screenshot coming soon</p></div>
+    <h3>Black Hole Wrecks</h3>
+    <p>Find all 11 ocean black hole wrecks.</p>
+    <h4>How to finish it</h4>
+    <ol><li>Open Progress, Challenges, Exploration, Black Hole Wrecks. It is a separate set from the 33 underwater discoveries. Exploring a normal wreck does not tick this one.</li><li>All 11 are required. There is no spare.</li><li>PowerPyx, GamesRadar+ and the GTA 6 Wiki state that requirement and do not name or place the eleven wrecks. The Open GTA 6 Map location file we checked on 3 Dec 2026 has no record whose name or description says black hole.</li></ol>
+    <h4>Locations</h4>
+    <p>No verified pin yet.</p>
+    <p class="gaps">All 11 wrecks are unpinned. No verified name or coordinate.</p>
+    <h4>Sources</h4>
+    <ul class="src"><li><a href="https://www.powerpyx.com/gta-6-all-challenges-guide/" target="_blank" rel="noopener">PowerPyx</a> <small>· read 2026-12-03</small></li><li><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/" target="_blank" rel="noopener">GamesRadar+</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.wiki/w/Challenges" target="_blank" rel="noopener">GTA 6 Wiki</a> <small>· read 2026-12-03</small></li></ul>
+  </article>
+<article class="card" id="collectible-cards">
+    <p class="kicker">Exploration</p>
+    <div class="shot"><p>Screenshot coming soon</p></div>
+    <h3>Collectible Cards</h3>
+    <p>Find 3 collectible cards in all 5 counties.</p>
+    <h4>How to finish it</h4>
+    <ol><li>The five counties are Vice-Dale, Mariana, Leonard, Kelly and Lummox. Three cards in one county do not finish that county's share.</li><li>Cards come from the collectible card sets. Pick up cards while you move between counties, and check the Collectible Cards tile after each county so a stack of fifteen in Vice City does not look done.</li><li>Open Progress, Challenges, Exploration to see which counties still need a card.</li></ol>
+    <h4>Locations</h4>
+    <p>No verified pin yet.</p>
+    <p class="gaps">No individual card is pinned. The guides state the three-per-county rule and do not publish a verified set of fifteen spots for this challenge.</p>
+    <h4>Sources</h4>
+    <ul class="src"><li><a href="https://www.powerpyx.com/gta-6-all-challenges-guide/" target="_blank" rel="noopener">PowerPyx</a> <small>· read 2026-12-03</small></li><li><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/" target="_blank" rel="noopener">GamesRadar+</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.wiki/w/Challenges" target="_blank" rel="noopener">GTA 6 Wiki</a> <small>· read 2026-12-03</small></li><li><a href="https://www.theclick.gg/gta-6-exploration-challenges/" target="_blank" rel="noopener">The Click</a> <small>· read 2026-12-03</small></li></ul>
+  </article>
+<article class="card" id="encyclopedia">
+    <p class="kicker">Exploration</p>
+    <div class="shot"><p>Screenshot coming soon</p></div>
+    <h3>Encyclopedia</h3>
+    <p>Discover 100 animals, vehicles, and weapons.</p>
+    <h4>How to finish it</h4>
+    <ol><li>This is a counter, not a place. Animals, vehicles and weapons share the 100.</li><li>Study an animal by zooming in with binoculars and holding R1 (RB on Xbox). Scan a vehicle by holding Up to open WAiNK and pressing R1 or RB. Boats, aircraft and separate dog or cat breeds add their own entries.</li><li>A busy road is the fast vehicle route: sit beside traffic and scan what passes. Check the Encyclopedia tile so you stop at 100.</li></ol>
+    <h4>Locations</h4>
+    <p>No verified pin yet.</p>
+    <p class="gaps">No point is pinned. The challenge has no fixed locations.</p>
+    <h4>Sources</h4>
+    <ul class="src"><li><a href="https://www.powerpyx.com/gta-6-all-challenges-guide/" target="_blank" rel="noopener">PowerPyx</a> <small>· read 2026-12-03</small></li><li><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/" target="_blank" rel="noopener">GamesRadar+</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.wiki/w/Challenges" target="_blank" rel="noopener">GTA 6 Wiki</a> <small>· read 2026-12-03</small></li><li><a href="https://game-checklists.com/gta6/challenges-checklist/" target="_blank" rel="noopener">Game Checklists</a> <small>· read 2026-12-03</small></li></ul>
+  </article>
+<article class="card" id="rail-tour">
+    <p class="kicker">Exploration</p>
+    <div class="shot"><p>Screenshot coming soon</p></div>
+    <h3>Rail Tour</h3>
+    <p>Take a 1 mile train ride in each of the 5 counties in a day without skipping.</p>
+    <h4>How to finish it</h4>
+    <ol><li>Start early in the in-game day. Open Progress, Challenges, Exploration, Rail Tour before you board.</li><li>Board through an open door when the train stops. Ride the mile in real time. Leave Skip Journey unused, even if the prompt shows when you sit.</li><li>A short ride that crosses a county line can leave both counties short of a mile. Stay aboard until the mile is inside the county you are counting, then note it and move on.</li><li>The counties are Vice-Dale, Mariana, Leonard, Kelly and Lummox. Pinned stops, where the community map does not call the position estimated: Vice City Arts Center (Vice-Dale), Amloco Railway (Mariana), Port Gellhorn and Draper Island (Kelly).</li><li>For Leonard, the same guides name Waning Sands. For Lummox they name Grayson or Millport. Those platform coordinates are not verified, so they are not pinned. Use the in-game Train Stations filter when you get there.</li></ol>
+    <h4>Locations</h4>
+    <ul class="places"><li><a href="map.html#c=rail-public-transport-035">Amloco Railway<small>Leonida Keys · Leonida Keys</small></a></li><li><a href="map.html#c=rail-public-transport-032">Draper Island Train Station<small>Draper Island · Port Gellhorn</small></a></li><li><a href="map.html#c=rail-public-transport-002">Port Gellhorn Train Station<small>Port Gellhorn · Port Gellhorn</small></a></li><li><a href="map.html#c=rail-public-transport-001">Vice City Arts Center Metro Station<small>Vice City · Vice City</small></a></li></ul>
+    <p class="gaps">Not pinned, because the community map says the position is estimated or the record disagrees with the guides: Capri Train Station, Ambrosia Station, Waning Sands Train Station, Millport Train Station (all marked estimated), and Grayson Station (guides put it in Lummox County; the map record's region field says keys).</p>
+    <h4>Sources</h4>
+    <ul class="src"><li><a href="https://www.powerpyx.com/gta-6-all-challenges-guide/" target="_blank" rel="noopener">PowerPyx</a> <small>· read 2026-12-03</small></li><li><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/" target="_blank" rel="noopener">GamesRadar+</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.wiki/w/Challenges" target="_blank" rel="noopener">GTA 6 Wiki</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.guide/gta-6/guides/ride-the-train" target="_blank" rel="noopener">gta.guide</a> <small>· read 2026-12-03</small></li><li><a href="https://www.magicgameworld.com/gta-6-train-stations-guide-how-to-ride-trains-and-complete-rail-tour/" target="_blank" rel="noopener">Magic Game World</a> <small>· read 2026-12-03</small></li><li><a href="https://getvicekeys.com/guides/gta-6-rail-tour-challenge" target="_blank" rel="noopener">Vice Keys</a> <small>· read 2026-12-03</small></li><li><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a> <small>· read 2026-12-03</small></li></ul>
+  </article>
+<article class="card" id="road-trip">
+    <p class="kicker">Exploration</p>
+    <div class="shot"><p>Screenshot coming soon</p></div>
+    <h3>Road Trip</h3>
+    <p>Drive to every city and town in Leonida in a day without exiting your vehicle except to refuel.</p>
+    <h4>How to finish it</h4>
+    <ol><li>Start in the morning with a full tank. The only time you may leave the vehicle is to refuel.</li><li>Stop beside a pump and choose Refuel. A low-fuel warning comes before the car stops. If the pump will not sell, you are too far from it or short of cash.</li><li>Do not get out for food, a store, or a shortcut. Check the Road Trip tile before the in-game day ends.</li><li>Published town lists do not agree, including whether Ambrosia sits in Kelly County or Leonard County. Follow the in-game town markers rather than a fan list.</li></ol>
+    <h4>Locations</h4>
+    <p>No verified pin yet.</p>
+    <p class="gaps">No town is pinned as a required stop. The community map has 15 City / Town records, and guide town lists disagree about which places the challenge counts.</p>
+    <h4>Sources</h4>
+    <ul class="src"><li><a href="https://www.powerpyx.com/gta-6-all-challenges-guide/" target="_blank" rel="noopener">PowerPyx</a> <small>· read 2026-12-03</small></li><li><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/" target="_blank" rel="noopener">GamesRadar+</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.wiki/w/Challenges" target="_blank" rel="noopener">GTA 6 Wiki</a> <small>· read 2026-12-03</small></li><li><a href="https://www.theclick.gg/gta-6-exploration-challenges/" target="_blank" rel="noopener">The Click</a> <small>· read 2026-12-03</small></li></ul>
+  </article>
+<article class="card" id="waink-locations">
+    <p class="kicker">Exploration</p>
+    <div class="shot"><p>Screenshot coming soon</p></div>
+    <h3>WAiNK Locations</h3>
+    <p>Scan any 4 landmarks, curiosities, or sculptures with WAiNK.</p>
+    <h4>How to finish it</h4>
+    <ol><li>Open Progress, then Challenges, then Exploration, and highlight WAiNK Locations. The Completed mark is in the bottom-right of the tile.</li><li>You only need any four. Landmarks, curiosities and sculptures all count. You do not need every WAiNK point in Leonida.</li><li>Go on foot. When a scannable spot is close, the game notifies you. Hold Up on the D-pad to open WAiNK and scan the starburst mark.</li><li>Two sculptures a short ride apart on Key Lento are pinned below: The Wonder Whale, then the Fatal Incursion Plaque. Scan two more of the same kind anywhere else.</li></ol>
+    <h4>Locations</h4>
+    <ul class="places"><li><a href="map.html#c=waink-waink-sculpture-023">Fatal Incursion Plaque<small>Key Lento · Leonida Keys</small></a></li><li><a href="map.html#c=waink-waink-sculpture-022">The Wonder Whale<small>Key Lento · Leonida Keys</small></a></li></ul>
+    <p class="gaps">The rest of the landmark, curiosity and sculpture catalog is not pinned. Guides that counted them do not agree with the community map (about 31 landmarks and 35 curiosities in written counts, against 32 and 72 records in the map data). No Flusher tags are a different menu category and are not part of this wording.</p>
+    <h4>Sources</h4>
+    <ul class="src"><li><a href="https://www.powerpyx.com/gta-6-all-challenges-guide/" target="_blank" rel="noopener">PowerPyx</a> <small>· read 2026-12-03</small></li><li><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/" target="_blank" rel="noopener">GamesRadar+</a> <small>· read 2026-12-03</small></li><li><a href="https://gta.wiki/w/Challenges" target="_blank" rel="noopener">GTA 6 Wiki</a> <small>· read 2026-12-03</small></li><li><a href="https://www.theclick.gg/gta-6-exploration-challenges/" target="_blank" rel="noopener">The Click</a> <small>· read 2026-12-03</small></li><li><a href="https://game-checklists.com/gta6/challenges-checklist/" target="_blank" rel="noopener">Game Checklists</a> <small>· read 2026-12-03</small></li><li><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a> <small>· read 2026-12-03</small></li></ul>
+  </article></div>
+    </section>
+    <p class="later">Room for the other seven categories, ten challenges each: Combat, Criminal, Fitness, Shopping, Sports, Survival and Vehicle. Add a JSON file beside content/challenges/exploration.json and run the challenges build. Nothing here is copied from another site's screenshots.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Leonida Intel is an unofficial fan desk from SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto and GTA VI are their trademarks. Challenge text: the guides linked on each card, read 3 Dec 2026. Pins: Open GTA 6 Map (fbritoferreira), CC BY 4.0, only where a guide names the same place.</p>
+  </div>
+</footer>
+<script>document.querySelector('.top nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });</script>
+</body>
+</html>

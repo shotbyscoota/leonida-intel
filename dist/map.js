@@ -26,6 +26,8 @@ const CATS = {
   mission: { label: 'Missions', color: '#ff8a1f' },
   landmark: { label: 'Landmarks', color: '#fff3e4' },
   service: { label: 'Shops', color: '#7ab8ff' },
+  // Exploration challenges. Electric indigo, and a circle, so it is not the purple meditation diamond or the sky shop pin.
+  challenge: { label: 'Challenges', color: '#6c5ce7' },
 };
 /* map-state start */
 // Hash and found-progress helpers. No DOM, so tools/test-map.mjs runs this block on its own.
@@ -36,7 +38,7 @@ function decodeSafe(s) { try { return decodeURIComponent(String(s).replace(/\+/g
 function parseMapHash(hash, opt) {
   const allowCat = new Set((opt && opt.cats) || MAP_CATS);
   const allowReg = opt && opt.regions ? new Set(opt.regions) : null;
-  const out = { p: '', cats: null, region: '', q: '', hf: false, v: '', cam: null };
+  const out = { p: '', c: '', cats: null, region: '', q: '', hf: false, v: '', cam: null, cl: true };
   const raw = String(hash || '').replace(/^#/, '');
   if (!raw) return out;
   const kv = new Map();
@@ -47,6 +49,9 @@ function parseMapHash(hash, opt) {
   }
   const p = kv.get('p') || '';
   if (/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p)) out.p = p;
+  const c = kv.get('c') || '';
+  if (/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c)) out.c = c;
+  if (kv.get('cl') === '0') out.cl = false;
   if (kv.has('cats')) out.cats = [...new Set(kv.get('cats').split(',').filter((id) => allowCat.has(id)))];
   const region = kv.get('region') || '';
   if (region && (!allowReg || allowReg.has(region))) out.region = region;
@@ -63,6 +68,8 @@ function parseMapHash(hash, opt) {
 function formatMapHash(s) {
   const parts = [];
   if (s.p) parts.push('p=' + s.p);
+  if (s.c) parts.push('c=' + s.c);
+  if (s.cl === false) parts.push('cl=0');
   if (s.cats) {
     const all = s.allCats || MAP_CATS;
     const has = typeof s.cats.has === 'function' ? (id) => s.cats.has(id) : (id) => s.cats.includes(id);
@@ -142,6 +149,21 @@ function saveFound() {
 }
 let found = loadFound();
 const EXACT = { spot: 1, mapped: 1 };
+// Exploration pins from content/challenges/, built by tools/build-challenges.mjs. Missing data just means no layer.
+const CHAL = window.LEONIDA_CHALLENGES || { challenges: [] };
+const challengePins = [];
+for (const ch of CHAL.challenges || []) {
+  for (const loc of ch.locations || []) {
+    if (!loc.pos) continue;
+    challengePins.push({
+      id: loc.id, name: loc.name, layer: 'challenge', cat: 'challenge', region: loc.region || null, area: loc.area || '',
+      w: W(loc.pos), precision: loc.precision || 'mapped', status: 'Reported', summary: loc.note || ch.description,
+      how: ch.how || [], reward: '', needs: '', sources: loc.sources?.length ? loc.sources : (ch.sources || []),
+      mapRef: loc.mapRef || null, mw: [], image: loc.image || ch.image || '', challengeName: ch.name,
+    });
+  }
+}
+const challengeById = new Map(challengePins.map((p) => [p.id, p]));
 
 /* ---------- the full map: land, water, roads, rails and buildings, loaded after first paint ---------- */
 // data/leonida.js is about 2 MB, so the light outline draws first and the full map fades in.
@@ -380,7 +402,10 @@ function frame(t) {
 function draw() { dirty = true; loop(); }
 
 /* ---------- filters ---------- */
-const state = { cats: new Set(Object.keys(CATS)), region: '', q: '', hideFound: false };
+const state = { cats: new Set(MAP_CATS), region: '', q: '', hideFound: false, showChallenges: true };
+const challengeOn = (p) => state.showChallenges && (!state.region || p.region === state.region) &&
+  (!state.q || (p.name + ' ' + (p.area || '') + ' ' + (p.summary || '') + ' ' + (p.challengeName || '')).toLowerCase().includes(state.q));
+const shown = (p) => p.layer === 'challenge' ? challengeOn(p) : visible(p);
 let shareCam = false, hashWrite = false, pendingDest = null;
 const visible = (p) => state.cats.has(p.cat) && (!state.region || p.region === state.region) &&
   (!state.q || (p.name + ' ' + p.area + ' ' + p.summary + ' ' + (p.reward || '') + ' ' + (REG[p.region]?.name || '')).toLowerCase().includes(state.q)) &&
@@ -438,15 +463,17 @@ function pinSprites() {
   for (const [id, c] of Object.entries(CATS)) {
     const [head, h2] = cv(40, 40); h2.fillStyle = c.color;
     // Two halo rings and a bright core, drawn once per category. No blur on the live frame.
+    // Challenge pins are circles. Every other category stays a diamond.
+    const mark = (g, r, fill) => { g.beginPath(); if (id === 'challenge') g.arc(20, 20, r, 0, Math.PI * 2); else diamond(g, r); if (fill) g.fill(); else g.stroke(); };
     h2.globalAlpha = 0.12; h2.beginPath(); h2.arc(20, 20, 19.2, 0, Math.PI * 2); h2.fill();
     h2.globalAlpha = 0.25; h2.beginPath(); h2.arc(20, 20, 12.4, 0, Math.PI * 2); h2.fill();
-    h2.globalAlpha = 1; diamond(h2, 8); h2.fill();
-    h2.fillStyle = '#fff6ee'; h2.globalAlpha = 0.92; diamond(h2, 3.1); h2.fill();
+    h2.globalAlpha = 1; mark(h2, 8, true);
+    h2.fillStyle = '#fff6ee'; h2.globalAlpha = 0.92; mark(h2, 3.1, true);
     const [hollow, o2] = cv(40, 40); o2.fillStyle = c.color; o2.strokeStyle = c.color;
     o2.globalAlpha = 0.1; o2.beginPath(); o2.arc(20, 20, 19.2, 0, Math.PI * 2); o2.fill();
     o2.globalAlpha = 0.22; o2.beginPath(); o2.arc(20, 20, 12.4, 0, Math.PI * 2); o2.fill();
-    o2.globalAlpha = 1; o2.lineWidth = 2.2; diamond(o2, 7); o2.stroke();
-    o2.strokeStyle = '#fff6ee'; o2.globalAlpha = 0.85; o2.lineWidth = 1.3; diamond(o2, 3.1); o2.stroke();
+    o2.globalAlpha = 1; o2.lineWidth = 2.2; mark(o2, 7, false);
+    o2.strokeStyle = '#fff6ee'; o2.globalAlpha = 0.85; o2.lineWidth = 1.3; mark(o2, 3.1, false);
     const [beam, b2] = cv(16, 4); b2.fillStyle = c.color;
     for (const [w, a] of [[14, 0.12], [7, 0.28], [1.6, 0.95]]) { b2.globalAlpha = a; b2.fillRect(8 - w / 2, 0, w, 4); }
     const [dot, d2] = cv(12, 12);
@@ -991,8 +1018,8 @@ function render(t) {
   const pulse = selected && !RM ? (Math.sin((t || 0) / 260) + 1) / 2 : 0;
   const up = clamp01(cam.pitch / 0.5), beam = cam.dist * 0.075, NEEDLE = 24;
   const items = [];
-  for (const p of placed) {
-    if (!visible(p)) continue;
+  for (const p of placed.concat(challengePins)) {
+    if (!shown(p)) continue;
     const base = proj(p.w[0], p.w[1], 0);
     if (!base) continue;
     const t3 = up > 0 ? proj(p.w[0], p.w[1], beam) : null;
@@ -1066,10 +1093,14 @@ function render(t) {
       ctx.stroke(); ctx.globalAlpha = 1;
     }
     const r = (isSel ? 7 + pulse * 3 : 7) * zoomK;
-    ctx.beginPath(); ctx.moveTo(top[0], top[1] - r); ctx.lineTo(top[0] + r, top[1]); ctx.lineTo(top[0], top[1] + r); ctx.lineTo(top[0] - r, top[1]); ctx.closePath();
+    ctx.beginPath();
+    if (p.cat === 'challenge') ctx.arc(top[0], top[1], r, 0, Math.PI * 2);
+    else { ctx.moveTo(top[0], top[1] - r); ctx.lineTo(top[0] + r, top[1]); ctx.lineTo(top[0], top[1] + r); ctx.lineTo(top[0] - r, top[1]); ctx.closePath(); }
     if (exact) { ctx.fillStyle = col; ctx.globalAlpha = 0.95; ctx.fill(); } else { ctx.strokeStyle = col; ctx.globalAlpha = 0.95; ctx.lineWidth = 2.4; ctx.stroke(); }
     const core = r * 0.38;
-    ctx.beginPath(); ctx.moveTo(top[0], top[1] - core); ctx.lineTo(top[0] + core, top[1]); ctx.lineTo(top[0], top[1] + core); ctx.lineTo(top[0] - core, top[1]); ctx.closePath();
+    ctx.beginPath();
+    if (p.cat === 'challenge') ctx.arc(top[0], top[1], core, 0, Math.PI * 2);
+    else { ctx.moveTo(top[0], top[1] - core); ctx.lineTo(top[0] + core, top[1]); ctx.lineTo(top[0], top[1] + core); ctx.lineTo(top[0] - core, top[1]); ctx.closePath(); }
     ctx.globalAlpha = 0.9; if (exact) { ctx.fillStyle = '#fff6ee'; ctx.fill(); } else { ctx.strokeStyle = '#fff6ee'; ctx.lineWidth = 1.3; ctx.stroke(); }
     ctx.beginPath(); ctx.arc(top[0], top[1], r * 2.2, 0, Math.PI * 2); ctx.fillStyle = col; ctx.globalAlpha = isSel ? 0.28 : 0.16; ctx.fill(); ctx.globalAlpha = 1;
     if (found.has(p.id)) { ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(PS.tick, top[0] + r * 0.3, top[1] + r * 0.3, r * 0.9, r * 0.9); ctx.globalCompositeOperation = 'lighter'; }
@@ -1288,10 +1319,12 @@ function currentCam() { return { x: cam.x, y: cam.y, dist: cam.dist, yaw: cam.ya
 function syncHash(override) {
   if (override) { shareCam = true; pendingDest = override; }
   if (!hashWrite) return;
-  const sharing = !!(selected || shareCam || state.region || state.q || state.hideFound || state.cats.size !== MAP_CATS.length);
+  const challenge = selected && selected.layer === 'challenge';
+  const sharing = !!(selected || shareCam || state.region || state.q || state.hideFound || state.cats.size !== MAP_CATS.length || !state.showChallenges);
   const camOut = override || (shareCam ? (pendingDest || currentCam()) : null);
   const next = formatMapHash({
-    p: selected ? selected.id : '', cats: state.cats, region: state.region, q: state.q, hf: state.hideFound,
+    p: challenge ? '' : (selected ? selected.id : ''), c: challenge ? selected.id : '', cl: state.showChallenges,
+    cats: state.cats, region: state.region, q: state.q, hf: state.hideFound,
     v: sharing ? view : '', cam: camOut,
   });
   if ((location.hash || '') === next) return;
@@ -1325,12 +1358,22 @@ function select(p, fromMap = false, focus = false) {
   showTip(null);
   el('main').querySelector('.stage').classList.toggle('card-open', !!p);
   pendingDest = null;
-  if (!p) { card.hidden = true; measureFree(); syncHash(); draw(); return; }
+  if (!p) { card.hidden = true; el('card-found').hidden = false; const shot = el('card-shot'); if (shot) { shot.hidden = true; shot.replaceChildren(); } measureFree(); syncHash(); draw(); return; }
   const cat = CATS[p.cat];
   el('card-status').className = 'lab ' + p.status; el('card-status').textContent = p.status;
   el('card-cat').textContent = cat.label.replace(/s$/, ''); el('card-cat').style.setProperty('--c', cat.color);
-  el('card-name').textContent = p.name;
+  el('card-name').textContent = p.layer === 'challenge' ? p.challengeName + ': ' + p.name : p.name;
   el('card-where').textContent = [p.area, REG[p.region]?.name || (p.region === null ? 'region not confirmed' : '')].filter(Boolean).join(' · ');
+  const shot = el('card-shot');
+  if (shot) {
+    shot.replaceChildren();
+    if (p.layer === 'challenge') {
+      shot.hidden = false;
+      if (p.image) shot.append(h('img', { src: p.image, alt: p.name + ', in-game screenshot', loading: 'lazy', decoding: 'async' }));
+      else shot.append(h('p', { class: 'soon', text: 'Screenshot coming soon' }));
+    } else shot.hidden = true;
+  }
+  el('card-found').hidden = p.layer === 'challenge';
   el('card-prec').textContent = p.w ? PREC[p.precision](p) + (p.mw.length ? ` It has ${p.mw.length + 1} spots: numbered on the map while this card is open.` : '') : 'Not on the map yet: no source says exactly where.';
   el('card-summary').textContent = p.summary;
   const how = el('card-how'); how.replaceChildren();
@@ -1393,6 +1436,7 @@ if (boot.cats) state.cats = new Set(boot.cats);
 state.region = boot.region;
 state.q = boot.q.trim().toLowerCase();
 state.hideFound = boot.hf;
+state.showChallenges = boot.c ? true : boot.cl;
 if (boot.v) view = boot.v;
 const catsBox = el('cats');
 const chipBtns = new Map();
@@ -1404,6 +1448,13 @@ for (const [id, c] of Object.entries(CATS)) {
   chipBtns.set(id, b);
   catsBox.append(b);
 }
+const challengeChip = h('button', { class: 'chip', type: 'button', 'aria-pressed': String(state.showChallenges), style: '--c:#6c5ce7' }, h('i', { 'aria-hidden': 'true' }), 'Exploration');
+challengeChip.addEventListener('click', () => {
+  state.showChallenges = challengeChip.getAttribute('aria-pressed') !== 'true';
+  challengeChip.setAttribute('aria-pressed', String(state.showChallenges));
+  refresh();
+});
+catsBox.prepend(challengeChip);
 const regSel = el('region');
 for (const r of MAP.regions) regSel.append(h('option', { value: r.id, text: r.name }));
 if (state.region) regSel.value = state.region;
@@ -1446,8 +1497,14 @@ const hud = el('hud'), tog = el('hud-toggle');
 tog.addEventListener('click', () => { const o = hud.classList.toggle('open'); tog.setAttribute('aria-expanded', String(o)); measureFree(); draw(); });
 function refresh() {
   const n = placed.filter(visible).length;
-  el('count').textContent = `${n} of ${placed.length} spots on the map · ${found.size} found · updated ${dateFmt.format(D(MAP.updated))}`;
-  if (selected && !visible(selected)) select(null);
+  const cn = challengePins.filter(challengeOn).length;
+  el('count').textContent = `${n} of ${placed.length} spots on the map · ${cn} exploration pin${cn === 1 ? '' : 's'} · ${found.size} found · updated ${dateFmt.format(D(MAP.updated))}`;
+  if (challengeChip) {
+    challengeChip.lastChild.textContent = `Exploration ${cn}`;
+    challengeChip.setAttribute('aria-pressed', String(state.showChallenges));
+    challengeChip.setAttribute('aria-label', `Exploration challenges, ${cn} pins`);
+  }
+  if (selected && !shown(selected)) select(null);
   paintFound();
   syncHash();
   draw();
@@ -1473,7 +1530,7 @@ if (!fresh.length) el('fresh').hidden = true;
 /* ---------- start ---------- */
 resize();
 refresh();
-const startPlace = boot.p ? places.find((p) => p.id === boot.p) : null;
+const startPlace = boot.p ? places.find((p) => p.id === boot.p) : (boot.c ? challengeById.get(boot.c) || null : null);
 // First view: downtown Vice City, tilted, close enough that the blocks stand up (or straight down in 2D).
 // A shared link to a spot, with no camera of its own, starts from the whole state so the flight shows where it is.
 const VC = W([496, 506]);
@@ -1491,6 +1548,7 @@ addEventListener('hashchange', () => {
   state.region = s.region;
   state.q = (s.q || '').trim().toLowerCase();
   state.hideFound = s.hf;
+  state.showChallenges = s.c ? true : s.cl;
   for (const [id, b] of chipBtns) b.setAttribute('aria-pressed', String(state.cats.has(id)));
   regSel.value = state.region || '';
   el('q').value = s.q || '';
@@ -1500,17 +1558,14 @@ addEventListener('hashchange', () => {
     for (const b of document.querySelectorAll('#view button')) b.setAttribute('aria-pressed', String(b.dataset.v === view));
   }
   if (s.cam) { shareCam = true; pendingDest = null; Object.assign(cam, s.cam); anim = null; zoomTo = null; }
-  const p = s.p ? places.find((x) => x.id === s.p) || null : null;
+  const p = s.p ? places.find((x) => x.id === s.p) || null : (s.c ? challengeById.get(s.c) || null : null);
   if (p !== selected) {
     const write = hashWrite; hashWrite = false; select(p, !!s.cam || !p); hashWrite = write;
   } else if (!s.cam && (s.region || s.q)) {
     const list = placed.filter(visible);
     if (list.length) fitAll(list);
   }
-  const n = placed.filter(visible).length;
-  el('count').textContent = `${n} of ${placed.length} spots on the map · ${found.size} found · updated ${dateFmt.format(D(MAP.updated))}`;
-  paintFound();
-  draw();
+  refresh();
 });
 if (document.fonts?.ready) document.fonts.ready.then(() => { sprites.clear(); TAGM = null; draw(); });
 loadWorld();
