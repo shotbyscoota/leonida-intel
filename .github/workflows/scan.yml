@@ -1,14 +1,18 @@
 # Leonida Intel research scan (runs from main, the default branch).
 # Every 30 minutes (minutes 17 and 47, UTC): read Rockstar, the gaming outlets, the topic searches and the two YouTube
-# channels, update the research ledger, and commit dist/data/feed.js when a publish is due
-# (content/config.json "publish": how often a new feed may go live).
-# Netlify (site "gtadropz") is linked to this repo and deploys on those commits; there is no
-# GitHub Pages deploy any more, so there is exactly one public site.
+# channels, and update the research ledger in the Actions cache. The scan itself does not deploy.
+# A publish commit (files under dist/) happens on the schedule, or when someone runs this workflow with force.
+# Feed: content/config.json "publish".everyMinutes is 3 days (4320), including Official items (officialNow is off).
+# Heartbeat: heartbeatHours is 7 days, and only when nothing has published in that week.
+# Intel: "intelPublish".everyMinutes is 7 days. When the feed is publishing in the same run, they share one commit.
+# A push to content/**, tools/** or this file runs the scan with --no-publish and does not commit dist/.
+# Netlify (site "gtadropz") deploys a commit that changes dist/ or netlify.toml. The ignore command in
+# netlify.toml skips every other commit (exit 0 = skip, exit 1 = build). There is no GitHub Pages deploy.
+# Each production deploy costs about 15 of 300 monthly credits. Budget: about 10 feed deploys (150 credits)
+# plus up to 4 intel-only deploys (60) = 150 to 210, leaving about 6 to 10 hand deploys. Once a day would be
+# 30 x 15 = 450 credits, over the plan. Actions minutes on this public repo are free (about 1-2 minutes a run).
 # After the scan, the eight ALL LEONIDA INTEL agents run (tools/intel/pipeline.mjs: discovery, verification,
 # editorial, visual, seo, qc, publishing, maintenance; one log line each in data/intel-log.jsonl).
-# /intel goes live at most every content/config.json "intelPublish".everyMinutes (weekly), and rides along
-# free whenever the feed publishes. Each Netlify deploy costs about 15 of the 300 monthly credits.
-# The public repo's Actions runs the scan (about 1-2 minutes a run, free on a public repo).
 name: scan-and-publish
 on:
   schedule:
@@ -19,6 +23,8 @@ on:
         description: "Publish now, even if the throttle says wait"
         type: boolean
         default: false
+  # Refresh the ledger cache when the desk edits content or tools. This trigger must not
+  # commit dist/ by itself: that would be a second production deploy on top of the push.
   push:
     branches: [main]
     paths: ["content/**", "tools/**", ".github/workflows/scan.yml"]
@@ -57,7 +63,7 @@ jobs:
       - name: Start from the newer ledger (cache or repo)
         run: node tools/pick-ledger.mjs .ledger-cache/scan-state.json
       - name: Scan sources
-        run: node tools/update-feed.mjs ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
+        run: node tools/update-feed.mjs ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }} ${{ github.event_name == 'push' && '--no-publish' || '' }}
       # The intel agents' memory (leads, review queue, log, capture list) is committed only with a publish
       # and cached in between. pipeline.mjs --cache starts from whichever copy was saved last, so a queue
       # decision made at the local desk and pushed is never overwritten by an older cache.
@@ -97,14 +103,15 @@ jobs:
             data/intel-briefs.md
             data/intel-capture.json
           retention-days: 7
+      # Push runs are scan-only. Publishing here would commit dist/ and spend a production deploy
+      # on top of whatever content/ or tools/ change just landed.
       - name: Build, commit and publish when due
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && github.event_name != 'push' }}
         run: |
           FEED="$(git status --porcelain dist/data/feed.js)"
           INTEL=no
+          # Intel commits at most weekly. If this run is also publishing the feed, both land in the one commit.
           if [ "${{ steps.intel.outputs.intel_due }}" = "true" ]; then INTEL=yes; fi
-          # a feed publish deploys anyway, so checked intel rides along for free
-          if [ -n "$FEED" ] && [ "${{ steps.intel.outcome }}" = "success" ]; then INTEL=yes; fi
           if [ -z "$FEED" ] && [ "$INTEL" = no ]; then echo "No publish this run (throttled or nothing new)."; exit 0; fi
           if [ "$INTEL" = yes ]; then
             node tools/intel/build.mjs

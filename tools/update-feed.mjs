@@ -3,6 +3,7 @@
 //
 //   node tools/update-feed.mjs           scan every source, publish if a change is due (see content/config.json "publish")
 //   node tools/update-feed.mjs --force   scan and publish now
+//   node tools/update-feed.mjs --no-publish   scan and update the ledger, but do not write dist/data/feed.js
 //   node tools/update-feed.mjs --check   validate content/*.json only (no network); exit 1 on problems
 //
 // Reads:  content/config.json, content/clips.json, content/drops.json, content/intel.json, content/patches.json
@@ -171,7 +172,10 @@ const sinceMin = state.lastPublish ? (new Date(NOW) - new Date(state.lastPublish
 const newOfficial = officialIds.some((id) => !(state.officialIds || []).includes(id));
 const changed = hash !== state.publishedHash;
 let why = '';
-if (args.has('--force')) why = 'forced';
+// --no-publish wins over --force: a content/tools push must not write the feed or move lastPublish,
+// or the next scheduled run would think this window was already shipped.
+if (args.has('--no-publish')) why = '';
+else if (args.has('--force')) why = 'forced';
 else if (!state.lastPublish || !existsSync(OUT)) why = 'first publish';
 else if (changed && pub.officialNow !== false && newOfficial) why = 'new official item';
 else if (changed && sinceMin >= (pub.everyMinutes ?? 180)) why = 'new findings';
@@ -185,7 +189,9 @@ if (why) {
   console.log(`PUBLISHED (${why}): ${clips.length} SX clips, ${body.official.length} official videos, ${headlines.length} headlines, ${intel.length} findings, latest patch ${latestPatch?.version || 'n/a'}`);
 } else {
   state.pending = changed;
-  console.log(changed ? `held: new findings wait for the next publish window (${Math.round(sinceMin)} of ${pub.everyMinutes ?? 180} min)` : 'no change to publish');
+  const windowMin = pub.everyMinutes ?? 180;
+  const heldFor = args.has('--no-publish') ? 'a scan that does not publish' : `the next publish window (${Math.round(sinceMin)} of ${windowMin} min)`;
+  console.log(changed ? `held: new findings wait for ${heldFor}` : 'no change to publish');
 }
 state.lastScan = NOW;
 mkdirSync(dirname(STATE), { recursive: true });
