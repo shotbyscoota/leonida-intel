@@ -4,7 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { P, readJSON, buildModel } from '../intel/lib.mjs';
+import { P, SITE, readJSON, buildModel } from '../intel/lib.mjs';
 
 const HOST = '127.0.0.1', PORT = Number(process.env.INTEL_ADMIN_PORT || 4500);
 const password = crypto.randomBytes(18).toString('base64url');
@@ -43,6 +43,7 @@ const state = () => {
   return {
     guides: model.guides.map((g) => ({ id: g.id, title: g.title, cat: g.cat, status: g.status, state: g.state, confidence: g.confidence, origins: g.origins, url: g.url, lastVerified: g.lastVerified, needsVisual: g.needsVisual, stale: g.stale, problem: g.problem, source: g.source })),
     queue: queue.items.filter((x) => x.state === 'open'), capture: capture.tasks.slice(0, 100), pipeline, logs,
+    siteUrl: SITE,
     counts: { guides: model.live.length, verified: model.live.filter((g) => g.index).length, pending: queue.items.filter((x) => x.state === 'open').length, screenshots: capture.tasks.length },
   };
 };

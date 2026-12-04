@@ -131,7 +131,7 @@ const FEATURED = {
   if (!all.length) panel.append(h('p', { class: 'none', text: 'The map list did not load.' }));
   else {
     panel.append(h('div', { class: 'row' }, h('p', { text: `All ${all.length} spots on the Leonida map, each with its steps and sources. Pick a category for the full list, or open the 3D map.` }),
-      h('a', { class: 'btn', href: 'spots.html', text: 'Open the full list' }), h('a', { class: 'btn ghost', href: 'map.html', text: 'Open the 3D map' })));
+      h('a', { class: 'btn', href: '/spots', text: 'Open the full list' }), h('a', { class: 'btn ghost', href: '/map', text: 'Open the 3D map' })));
     for (const [id, label, color] of SPOT_CATS) {
       const list = all.filter((p) => p.cat === id);
       if (!list.length) continue;
@@ -139,7 +139,7 @@ const FEATURED = {
       const picks = (FEATURED[id] || []).map((x) => list.find((p) => p.id === x)).filter(Boolean);
       const rest = [...list].filter((p) => !picks.includes(p)).sort((a, b) => RANKS[a.status] - RANKS[b.status] || b.sources.length - a.sources.length);
       const top = [...picks, ...rest].slice(0, 3);
-      panel.append(h('a', { class: 'tile', href: 'spots.html#cat=' + id, style: `--c:${color}` },
+      panel.append(h('a', { class: 'tile', href: '/spots#cat=' + id, style: `--c:${color}` },
         h('h3', {}, label, h('b', { text: String(list.length) })),
         h('ul', {}, ...top.map((p) => h('li', { text: p.name }))),
         h('span', { class: 'go', text: `See all ${list.length} ${label.toLowerCase()} →` })));

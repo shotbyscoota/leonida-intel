@@ -26,6 +26,13 @@ const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const IMAGE = /^img\/challenges\/[a-z0-9-]+\.(webp|avif|jpe?g|png)$/;
 
 const inBox = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite) && p[0] >= BOX.x0 && p[0] <= BOX.x1 && p[1] >= BOX.y0 && p[1] <= BOX.y1;
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const siteOrigin = () => {
+  const cfg = JSON.parse(readFileSync(join(ROOT, 'content/config.json'), 'utf8'));
+  const site = String(cfg.siteUrl || '').replace(/\/+$/, '');
+  if (!/^https:\/\/[a-z0-9.-]+$/i.test(site)) throw new Error('content/config.json siteUrl must be an https origin');
+  return site;
+};
 
 export function loadChallenges(root) {
   const dir = join(root, 'content/challenges');
@@ -143,6 +150,7 @@ export function page(data) {
     </section>`;
   }).join('\n');
   const nLoc = data.challenges.reduce((n, ch) => n + ch.locations.length, 0);
+  const site = siteOrigin();
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -154,14 +162,15 @@ export function page(data) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="GTA VI Exploration challenges, pinned on the Leonida map">
 <meta property="og:description" content="Ten Exploration challenges, with the route and every verified location. Unofficial fan guide.">
-<meta property="og:url" content="https://gtadropz.netlify.app/challenges.html">
-<meta property="og:image" content="https://gtadropz.netlify.app/og.jpg">
+<meta property="og:url" content="${site}/challenges">
+<meta property="og:image" content="${site}/og.jpg">
 <meta property="og:site_name" content="Leonida Intel">
-<link rel="canonical" href="https://gtadropz.netlify.app/challenges.html">
+<link rel="canonical" href="${site}/challenges">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GTA VI Exploration challenges, pinned on the Leonida map">
 <meta name="twitter:description" content="Ten Exploration challenges, with the route and every verified location. Unofficial fan guide.">
-<meta name="twitter:image" content="https://gtadropz.netlify.app/og.jpg">
+<meta name="twitter:url" content="${site}/challenges">
+<meta name="twitter:image" content="${site}/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -243,7 +252,7 @@ footer a:hover{color:var(--bone)}
   <div class="wrap">
     <a class="brand" href="./"><b>Leonida</b> <i>Intel</i><span class="vh"> home</span></a>
     <nav aria-label="Site">
-      <a href="intel/">All Intel</a><a href="./#intel">Intel</a><a href="./#patches">Patches</a><a href="map.html">Map</a><a href="spots.html">List</a><a href="challenges.html" aria-current="page">Challenges</a><a href="howto.html">How to</a><a href="index.html#characters">Characters</a><a href="./#tv">SX TV</a><a href="./#wire">The Wire</a>
+      <a href="intel/">All Intel</a><a href="./#intel">Intel</a><a href="./#patches">Patches</a><a href="/map">Map</a><a href="/spots">List</a><a href="/challenges" aria-current="page">Challenges</a><a href="/howto">How to</a><a href="/#characters">Characters</a><a href="./#tv">SX TV</a><a href="./#wire">The Wire</a>
     </nav>
   </div>
 </header>
@@ -253,7 +262,7 @@ footer a:hover{color:var(--bone)}
       <p class="stamp">Exploration · ${data.challenges.length} challenges · ${nLoc} verified pins</p>
       <h1><span class="s">Leonida</span><span class="p">Challenges</span></h1>
       <p class="lede">The ten Exploration challenges, the way to finish each one, and a pin for every location a written guide names and the community map places. Other challenge categories are not on this page yet. Screenshots are left blank for shots from our own game.</p>
-      <div class="jump">${REGIONS.filter((id) => byRegion.get(id).length).map((id) => `<a href="#${esc(id)}">${esc(REGION_NAME[id])}</a>`).join('')}<a href="map.html">Pins on the map</a></div>
+      <div class="jump">${REGIONS.filter((id) => byRegion.get(id).length).map((id) => `<a href="#${esc(id)}">${esc(REGION_NAME[id])}</a>`).join('')}<a href="/map">Pins on the map</a></div>
     </div>
   </section>
   <div class="wrap">${sections}
@@ -262,6 +271,7 @@ footer a:hover{color:var(--bone)}
 </main>
 <footer>
   <div class="wrap">
+    <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/affiliate-disclosure/">Affiliate disclosure</a></p>
     <p>Leonida Intel is an unofficial fan desk from SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto and GTA VI are their trademarks. Challenge text: the guides linked on each card, read 3 Dec 2026. Pins: Open GTA 6 Map (fbritoferreira), CC BY 4.0, only where a guide names the same place.</p>
   </div>
 </footer>
@@ -278,7 +288,7 @@ function shot(image, alt) {
 function card(ch) {
   const cat = 'Exploration';
   const locs = ch.locations.length
-    ? `<ul class="places">${ch.locations.slice().sort((a, b) => a.name.localeCompare(b.name)).map((loc) => `<li><a href="map.html#c=${esc(loc.id)}">${esc(loc.name)}<small>${esc([loc.area, REGION_NAME[loc.region]].filter(Boolean).join(' · ') || 'On the map')}</small></a></li>`).join('')}</ul>`
+    ? `<ul class="places">${ch.locations.slice().sort((a, b) => a.name.localeCompare(b.name)).map((loc) => `<li><a href="/map#c=${esc(loc.id)}">${esc(loc.name)}<small>${esc([loc.area, REGION_NAME[loc.region]].filter(Boolean).join(' · ') || 'On the map')}</small></a></li>`).join('')}</ul>`
     : `<p>No verified pin yet.</p>`;
   const sources = [...ch.sources, ...ch.locations.flatMap((loc) => loc.sources)];
   const seen = new Set();

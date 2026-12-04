@@ -57,7 +57,7 @@ function body(p) {
   if (p.statusNote) right.append(h('p', { class: 'warn', text: 'Why ' + p.status + ': ' + p.statusNote }));
   if (warn) right.append(h('p', { class: 'warn', text: warn }));
   const acts = h('div', { class: 'acts' });
-  if (p.pos) acts.append(h('a', { class: 'btn', href: 'map.html#p=' + p.id, text: 'Show on the map' }));
+  if (p.pos) acts.append(h('a', { class: 'btn', href: '/map#p=' + p.id, text: 'Show on the map' }));
   const share = h('button', { class: 'btn ghost', type: 'button', text: 'Copy link' });
   share.addEventListener('click', async () => { const url = location.origin + location.pathname + '#p=' + p.id; try { await navigator.clipboard.writeText(url); share.textContent = 'Link copied'; } catch (e) { share.textContent = 'Copy failed'; } setTimeout(() => { share.textContent = 'Copy link'; }, 2000); });
   acts.append(share);

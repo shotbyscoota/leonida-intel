@@ -27,7 +27,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { P, readJSON, buildModel, contentScore, STATUSES, splitPublisherLine, normPublisher, slugify } from './lib.mjs';
+import { P, SITE, readJSON, buildModel, contentScore, STATUSES, splitPublisherLine, normPublisher, slugify } from './lib.mjs';
 import { createIndex, search, tokens } from '../../dist/intel/search.mjs';
 
 const argv = process.argv.slice(2);
@@ -230,7 +230,7 @@ const agents = {
         .filter((u) => daysSince(state.links[u]?.at) > 14).slice(0, LINKS);
       for (const u of urls) {
         let code = 0;
-        try { code = (await fetch(u, { method: 'HEAD', redirect: 'follow', headers: { 'User-Agent': 'LeonidaIntel-linkcheck/1.0 (+https://gtadropz.netlify.app)' }, signal: AbortSignal.timeout(10000) })).status; } catch { code = 0; }
+        try { code = (await fetch(u, { method: 'HEAD', redirect: 'follow', headers: { 'User-Agent': `LeonidaIntel-linkcheck/1.0 (+${SITE})` }, signal: AbortSignal.timeout(10000) })).status; } catch { code = 0; }
         state.links[u] = { code, at: NOW }; linksChecked++;
         if (code === 404 || code === 410) { const ids = L.filter((g) => g.sources.some((s) => s.url === u)).map((g) => g.id); upsert(`dead:${u}`, { type: 'dead-link', title: `Source link gone (${code})`, url: u, ids }); dead++; }
         await new Promise((r) => setTimeout(r, 1200));

@@ -11,18 +11,20 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="GTA VI intel, labelled and sourced">
 <meta property="og:description" content="Patches, cheats, glitches and secrets for GTA VI, each with its source and a clear label. Unofficial fan desk.">
-<meta property="og:url" content="https://gtadropz.netlify.app/">
-<meta property="og:image" content="https://gtadropz.netlify.app/og.jpg">
+<meta property="og:url" content="https://gtadropz.com/">
+<meta property="og:image" content="https://gtadropz.com/og.jpg">
 <meta property="og:site_name" content="Leonida Intel">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GTA VI intel, labelled and sourced">
 <meta name="twitter:description" content="Patches, cheats, glitches and secrets for GTA VI, each with its source and a clear label. Unofficial fan desk.">
-<meta name="twitter:image" content="https://gtadropz.netlify.app/og.jpg">
-<link rel="canonical" href="https://gtadropz.netlify.app/">
+<meta name="twitter:url" content="https://gtadropz.com/">
+<meta name="twitter:image" content="https://gtadropz.com/og.jpg">
+<link rel="canonical" href="https://gtadropz.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/mr-dafoe-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero.webp" as="image" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-phone.avif" type="image/avif" media="(max-width: 700px) and (max-aspect-ratio: 5/8)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero.avif" type="image/avif" media="(min-width: 701px), (min-aspect-ratio: 5/8)" fetchpriority="high">
 <style>
 @font-face{font-family:Anton;src:url(fonts/anton-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Dafoe;src:url(fonts/mr-dafoe-400.woff2) format("woff2");font-display:swap}
@@ -109,6 +111,7 @@ h2.poster{font-size:clamp(3.2rem,8.4vw,9rem)}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero-bg picture{display:block;width:100%;height:100%}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 55%;transform:scale(1.08);animation:push 18s var(--ease) forwards}
 @keyframes push{to{transform:scale(1)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;
@@ -429,6 +432,12 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
 
 @media (max-width:640px){
   .hero-bg img{object-position:30% 50%}
+}
+/* Tall phones load a 1:1 crop of the same photo (hero-phone.*), already framed on this focal point. */
+@media (max-width:700px) and (max-aspect-ratio: 5/8){
+  .hero-bg img{object-position:42% 50%}
+}
+@media (max-width:640px){
   .hero-in>div:first-child{display:contents}
   .hero-in{display:flex;flex-direction:column;align-items:stretch}
   .hero .script.neon{order:1}.hero h1{order:2}.hero .facts{order:3}.clock{order:4;width:100%}.hero .acts{order:5}
@@ -570,7 +579,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
   <div class="wrap">
     <a class="brand" href="#hero"><b>Leonida</b> <i>Intel</i><span class="sr">, back to top</span></a>
     <nav id="nav" aria-label="Sections">
-      <a href="intel/">All Intel</a><a href="#intel">Intel</a><a href="#patches">Patches</a><a href="map.html">Map</a><a href="spots.html">List</a><a href="challenges.html">Challenges</a><a href="howto.html">How to</a><a href="#characters">Characters</a><a href="#tv">SX TV</a><a href="#wire">The Wire</a><a href="#facts">Rap sheet</a><a href="#prep">Kit</a>
+      <a href="intel/">All Intel</a><a href="#intel">Intel</a><a href="#patches">Patches</a><a href="/map">Map</a><a href="/spots">List</a><a href="/challenges">Challenges</a><a href="/howto">How to</a><a href="#characters">Characters</a><a href="#tv">SX TV</a><a href="#wire">The Wire</a><a href="#facts">Rap sheet</a><a href="#prep">Kit</a>
     </nav>
     <div class="heat" title="Heat = new checked intel in the last 24 hours">
       <small>Heat</small>
@@ -583,7 +592,12 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
 <main id="main">
 <section class="hero" id="hero" aria-labelledby="h1" data-enter>
   <svg class="tag-mark" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#ff2e7e" stroke-linecap="round" stroke-linejoin="round"><path d="M128 52c-14-12-52-14-60 6-10 24 62 22 58 54-4 28-52 30-70 10" stroke-width="15"/><path d="M98 26v148" stroke-width="11"/><path d="M84 30v140" stroke-width="6" opacity=".7"/><path d="M60 120c-2 18 2 34 1 46" stroke-width="5"/><path d="M128 112c1 14-1 22 0 30" stroke-width="4"/></g><g fill="#ff2e7e"><circle cx="61" cy="170" r="5"/><circle cx="128" cy="145" r="4"/><circle cx="98" cy="186" r="5"/></g><g fill="#ff2e7e" opacity=".35"><circle cx="150" cy="40" r="3"/><circle cx="160" cy="62" r="2"/><circle cx="40" cy="140" r="2.5"/><circle cx="34" cy="96" r="2"/></g></svg>
-  <div class="hero-bg"><img src="img/hero.webp" alt="Art deco hotels lit pink and blue on a beach boulevard at night, palm trees overhead" width="1880" height="1253" fetchpriority="high" data-source="stand-in" data-subject="Vice City setting"></div>
+  <div class="hero-bg"><picture>
+    <source media="(max-width: 700px) and (max-aspect-ratio: 5/8)" type="image/avif" srcset="img/hero-phone.avif">
+    <source media="(max-width: 700px) and (max-aspect-ratio: 5/8)" type="image/webp" srcset="img/hero-phone.webp">
+    <source type="image/avif" srcset="img/hero.avif">
+    <img src="img/hero.webp" alt="Art deco hotels lit pink and blue on a beach boulevard at night, palm trees overhead" width="1880" height="1253" fetchpriority="high" data-source="stand-in" data-subject="Vice City setting">
+  </picture></div>
   <div class="wrap hero-in">
     <div>
       <span class="script neon flicker" aria-hidden="true">Welcome to Leonida</span>
@@ -594,7 +608,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
       <p class="facts in" style="--d:.6s"><span>Out since Thu 19 Nov 2026</span><span>PS5 + Xbox Series X|S</span><span>Latest update <b id="hero-patch">1.003.000</b></span></p>
       <div class="acts in" style="--d:.75s">
         <button class="btn hot" type="button" data-play="launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch the launch trailer</button>
-        <a class="btn" href="map.html">Open the map</a>
+        <a class="btn" href="/map">Open the map</a>
       </div>
     </div>
     <div class="clock in" id="clock" style="--d:.9s">
@@ -880,13 +894,18 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
         <h3>The desk</h3>
         <ul>
           <li><a href="https://www.youtube.com/@SXExclusive" target="_blank" rel="noopener">SX Exclusive on YouTube</a></li>
-          <li><a href="howto.html">How to: hidden controls, saves, money</a></li>
-          <li><a href="challenges.html">Exploration challenges</a></li>
+          <li><a href="https://www.tiktok.com/@shotbyscoota" target="_blank" rel="noopener">TikTok @shotbyscoota</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li>
+          <li><a href="/howto">How to: hidden controls, saves, money</a></li>
+          <li><a href="/challenges">Exploration challenges</a></li>
           <li><a href="#characters">Characters</a></li>
           <li><a href="#tv">SX TV</a></li>
           <li><a href="#wire">The Wire</a></li>
           <li><a href="#intel">Intel board</a></li>
-          <li><a href="map.html">The Leonida map</a></li>
+          <li><a href="/map">The Leonida map</a></li>
           <li><a href="#patches">Patch log</a></li>
           <li><a href="#prep">Stay-patched kit</a></li>
         </ul>
