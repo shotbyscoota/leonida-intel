@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leonida Intel · GTA VI patches, cheats, glitches and secrets</title>
-<meta name="description" content="Unofficial GTA VI desk: Rockstar updates, patch notes, cheats, glitches and secrets, each labelled with its source. Rescanned every 4 hours.">
+<meta name="description" content="Unofficial GTA VI desk: Rockstar updates, patch notes, cheats, glitches and secrets, each labelled with its source. Scanned every half hour.">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="gaming">
 <meta name="theme-color" content="#0b0a0c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GTA VI intel, labelled and sourced">
 <meta property="og:description" content="Patches, cheats, glitches and secrets for GTA VI, each with its source and a clear label. Unofficial fan desk.">
+<meta property="og:url" content="https://gtadropz.netlify.app/">
 <meta property="og:image" content="https://gtadropz.netlify.app/og.jpg">
+<meta property="og:site_name" content="Leonida Intel">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GTA VI intel, labelled and sourced">
+<meta name="twitter:description" content="Patches, cheats, glitches and secrets for GTA VI, each with its source and a clear label. Unofficial fan desk.">
+<meta name="twitter:image" content="https://gtadropz.netlify.app/og.jpg">
 <link rel="canonical" href="https://gtadropz.netlify.app/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -150,10 +155,10 @@ h2.poster{font-size:clamp(3.2rem,8.4vw,9rem)}
 .tape .pause svg{width:16px;height:16px}
 
 /* hero entrance */
-.in{opacity:0;transform:translateY(40px) scale(1.04);filter:blur(8px);animation:slam .9s var(--ease) forwards;animation-delay:var(--d,0s)}
-@keyframes slam{to{opacity:1;transform:none;filter:none}}
-.flicker{animation:flick 1.6s linear .5s both}
-@keyframes flick{0%,8%,12%,22%,26%{opacity:.08}10%,24%,40%,100%{opacity:1}}
+.in{animation:slam .7s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes slam{from{transform:translateY(14px)}to{transform:none}}
+.flicker{animation:flick 1.2s linear .6s}
+@keyframes flick{0%,18%,28%{opacity:.7}12%,40%,100%{opacity:1}}
 
 /* ---------- sections ---------- */
 main>section{position:relative;min-height:100svh;padding-block:clamp(90px,10vw,140px)}
@@ -171,7 +176,7 @@ main>section{position:relative;min-height:100svh;padding-block:clamp(90px,10vw,1
 .screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);mix-blend-mode:multiply}
 .screen .bug{position:absolute;top:16px;left:16px;z-index:2;display:flex;gap:8px;pointer-events:none}
 .screen .bug span{background:var(--ink);font:700 12px/1 var(--body);letter-spacing:.14em;padding:8px 10px;text-transform:uppercase}
-.screen .bug .live{background:var(--pink);color:#fff}
+.screen .bug .live{background:var(--pink);color:#1a0a10}
 .screen .play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--pink);display:grid;place-items:center;z-index:2;box-shadow:0 0 0 10px rgba(255,46,126,.25),0 0 40px rgba(255,46,126,.6);transition:transform .2s var(--ease)}
 .screen button:hover .play{transform:scale(1.08)}
 .screen .play svg{width:34px;height:34px;fill:#fff;margin-left:6px}
@@ -219,7 +224,7 @@ main>section{position:relative;min-height:100svh;padding-block:clamp(90px,10vw,1
 .mast .meta .fresh i{width:8px;height:8px;border-radius:50%;background:#4dff88;animation:blink 1.4s steps(2) infinite}
 .paper{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border-bottom:2px solid var(--ink)}
 .lead{padding:28px 32px 32px 0;border-right:2px solid var(--ink)}
-.lead .stamp{display:inline-block;background:var(--pink);color:#fff;font:700 12px/1 var(--body);letter-spacing:.16em;padding:8px 10px;text-transform:uppercase;transform:rotate(-2deg)}
+.lead .stamp{display:inline-block;background:var(--pink);color:#1a0a10;font:700 12px/1 var(--body);letter-spacing:.16em;padding:8px 10px;text-transform:uppercase;transform:rotate(-2deg)}
 .lead h3{font:400 clamp(2.4rem,4.6vw,4.8rem)/.92 var(--poster);text-transform:uppercase;margin:16px 0 14px}
 .lead h3 a{text-decoration:none;background:linear-gradient(var(--yellow),var(--yellow)) 0 88%/0 .32em no-repeat;transition:background-size .35s var(--ease)}
 .lead h3 a:hover{background-size:100% .32em}
@@ -241,7 +246,7 @@ main>section{position:relative;min-height:100svh;padding-block:clamp(90px,10vw,1
 .drop b{display:block;font:400 26px/1 var(--poster);text-transform:uppercase;margin:10px 0 8px}
 .drop p{margin:0 0 8px;font-size:15px}
 .lab{display:inline-block;font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:6px 8px;border:2px solid currentColor}
-.lab.Official{background:var(--pink);border-color:var(--pink);color:#fff}
+.lab.Official{background:var(--pink);border-color:var(--pink);color:#1a0a10}
 .lab.Reported{background:var(--orange);border-color:var(--orange);color:var(--ink)}
 .lab.Expected{background:var(--teal);border-color:var(--teal);color:var(--ink)}
 .lab.Crew{background:var(--ink);border-color:var(--ink);color:var(--yellow)}
@@ -376,7 +381,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
   clip-path:polygon(0 8%,4% 0,12% 6%,22% 0,34% 5%,47% 0,60% 6%,72% 1%,85% 6%,96% 0,100% 10%,98% 52%,100% 92%,90% 100%,78% 95%,64% 100%,50% 94%,36% 100%,22% 95%,10% 100%,2% 94%,0 55%);
   transform:rotate(-2deg)}
 .head .tear,.mug .tear{margin-bottom:18px}
-.tear.pink{background:var(--pink);color:#fff}.tear.teal{background:var(--teal)}
+.tear.pink{background:var(--pink);color:#1a0a10}.tear.teal{background:var(--teal)}
 .tag-mark{position:absolute;pointer-events:none;width:clamp(120px,14vw,220px);opacity:.92;filter:drop-shadow(0 0 10px rgba(255,46,126,.55));z-index:1}
 .hero .tag-mark{right:calc(var(--side) + 480px);top:16%;transform:rotate(-12deg)}
 @media (max-width:980px){.hero .tag-mark{right:var(--side);top:84px;width:110px}}
@@ -535,7 +540,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .in{opacity:1;transform:none;filter:none}
+  .in{transform:none}
   .hero-bg img{transform:none}
   .tape .run,.film .belt{animation:none}
   .film .belt{overflow-x:auto;width:auto}
@@ -593,7 +598,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
       </div>
     </div>
     <div class="clock in" id="clock" style="--d:.9s">
-      <p class="where">The desk · <b id="desk-scan">rescans every 4 hours</b></p>
+      <p class="where">The desk · <b id="desk-scan">rescans every half hour</b></p>
       <div class="cd" aria-label="Findings on the intel board by label">
         <div><b id="n-official">00</b><small>Official</small></div>
         <div><b id="n-tested">00</b><small>Tested</small></div>
@@ -615,7 +620,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="tear teal">Scanner · every 4 hours</span>
+        <span class="tear teal">Scanner · every half hour</span>
         <h2 class="poster" id="intel-h">The intel <span class="neon">board</span></h2>
       </div>
       <p class="lede">Rockstar's own word first, then what named outlets report, then street leads nobody has checked. Every card says who said it, when we first saw it and when we last checked.</p>
@@ -667,7 +672,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
         <span class="tear teal">Channel 06 · on air</span>
         <h2 class="poster" id="tv-h">SX <span class="neon">TV</span></h2>
       </div>
-      <p class="lede">SX Exclusive's GTA VI Shorts next to every official drop from Rockstar. Only GTA VI uploads show here, picked up by the scan every 4 hours.</p>
+      <p class="lede">SX Exclusive's GTA VI Shorts next to every official drop from Rockstar. Only GTA VI uploads show here, picked up by the scan every half hour.</p>
     </div>
     <div class="tv-grid">
       <div>
@@ -693,14 +698,14 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
 
 <section class="film" aria-label="Leonida after dark, photo strip">
   <div class="belt" id="belt">
-    <figure><img src="img/cypress-s.webp" alt="" loading="lazy" width="800" height="533"><span class="word">Swamp hours</span></figure>
-    <figure><img src="img/car-blue-s.webp" alt="" loading="lazy" width="800" height="533"><span class="word">Night run</span></figure>
-    <figure><img src="img/tower-s.webp" alt="" loading="lazy" width="533" height="800"><span class="word">Beach day</span></figure>
-    <figure><img src="img/hotel-s.webp" alt="" loading="lazy" width="533" height="800"><span class="word">No vacancy</span></figure>
-    <figure><img src="img/boat-s.webp" alt="" loading="lazy" width="800" height="532"><span class="word">Go fast</span></figure>
-    <figure><img src="img/cash-s.webp" alt="" loading="lazy" width="800" height="533"><span class="word">The score</span></figure>
-    <figure><img src="img/bridge-s.webp" alt="" loading="lazy" width="800" height="533"><span class="word">Skyline</span></figure>
-    <figure><img src="img/car-red-s.webp" alt="" loading="lazy" width="800" height="533"><span class="word">Car meet</span></figure>
+    <figure><img src="img/cypress-s.webp" alt="Cypress knees standing in dark swamp water" loading="lazy" width="800" height="533"><span class="word">Swamp hours</span></figure>
+    <figure><img src="img/car-blue-s.webp" alt="A blue car on a wet street at night" loading="lazy" width="800" height="533"><span class="word">Night run</span></figure>
+    <figure><img src="img/tower-s.webp" alt="A pale tower against a bright beach sky" loading="lazy" width="533" height="800"><span class="word">Beach day</span></figure>
+    <figure><img src="img/hotel-s.webp" alt="A hotel facade with a neon sign" loading="lazy" width="533" height="800"><span class="word">No vacancy</span></figure>
+    <figure><img src="img/boat-s.webp" alt="A speedboat cutting across open water" loading="lazy" width="800" height="532"><span class="word">Go fast</span></figure>
+    <figure><img src="img/cash-s.webp" alt="Stacks of banded cash" loading="lazy" width="800" height="533"><span class="word">The score</span></figure>
+    <figure><img src="img/bridge-s.webp" alt="A lit bridge and a city skyline" loading="lazy" width="800" height="533"><span class="word">Skyline</span></figure>
+    <figure><img src="img/car-red-s.webp" alt="A red car at a night meet" loading="lazy" width="800" height="533"><span class="word">Car meet</span></figure>
   </div>
 </section>
 
@@ -738,7 +743,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
   <div class="wrap">
     <div class="mast">
       <h2 class="poster" id="wire-h">The Wire<span class="script">daily</span></h2>
-      <div class="meta"><div>Leonida Intel · post-launch edition</div><div class="fresh"><i aria-hidden="true"></i><span id="fresh">Scans every 4 hours</span></div></div>
+      <div class="meta"><div>Leonida Intel · post-launch edition</div><div class="fresh"><i aria-hidden="true"></i><span id="fresh">Scans every half hour</span></div></div>
     </div>
     <div class="paper">
       <article class="lead" id="lead">
@@ -761,12 +766,12 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
       <p class="lede">Rockstar named six regions of Leonida. Next to each one: the real place fans think it is based on. Secrets and tips found in each region show up on the intel board.</p>
     </div>
     <div class="regions">
-      <a class="region r1" href="#wire"><img src="img/strip.webp" alt="" loading="lazy" width="1400" height="933"><span class="no">01</span><span class="fan">Fan reading: Miami</span><span class="txt"><h3><span class="script">The city of</span>Vice City</h3><p>Neon, nightlife and money. The heart of the map.</p></span></a>
-      <a class="region r2" href="#wire"><img src="img/keys.webp" alt="" loading="lazy" width="1400" height="932"><span class="no">02</span><span class="fan">Fan reading: Florida Keys</span><span class="txt"><h3>Leonida Keys</h3><p>Island chain and long bridges over clear water.</p></span></a>
-      <a class="region r3" href="#wire"><img src="img/gator.webp" alt="" loading="lazy" width="1400" height="933"><span class="no">03</span><span class="fan">Fan reading: Everglades</span><span class="txt"><h3>Grassrivers</h3><p>Swamp, airboats and things with teeth.</p></span></a>
-      <a class="region r4" href="#wire"><img src="img/motor.webp" alt="" loading="lazy" width="867" height="1300" style="object-position:50% 30%"><span class="no">04</span><span class="fan">Fan reading: the Panhandle</span><span class="txt"><h3>Port Gellhorn</h3><p>Faded beach town, motels with the lights still on.</p></span></a>
-      <a class="region r5" href="#wire"><img src="img/refinery.webp" alt="" loading="lazy" width="1400" height="894"><span class="no">05</span><span class="fan">Fan reading: sugar country</span><span class="txt"><h3>Ambrosia</h3><p>Industry, smoke stacks and long nights.</p></span></a>
-      <a class="region r6" href="#wire"><img src="img/kalaga.webp" alt="" loading="lazy" width="1400" height="932"><span class="no">06</span><span class="fan">Fan reading: North Florida</span><span class="txt"><h3>Mount Kalaga</h3><p>Forest, rivers and trails far from the city.</p></span></a>
+      <a class="region r1" href="#wire"><img src="img/strip.webp" alt="A neon boulevard at night, the Vice City stand-in" loading="lazy" width="1400" height="933"><span class="no">01</span><span class="fan">Fan reading: Miami</span><span class="txt"><h3><span class="script">The city of</span>Vice City</h3><p>Neon, nightlife and money. The heart of the map.</p></span></a>
+      <a class="region r2" href="#wire"><img src="img/keys.webp" alt="A long bridge over clear water, the Leonida Keys stand-in" loading="lazy" width="1400" height="932"><span class="no">02</span><span class="fan">Fan reading: Florida Keys</span><span class="txt"><h3>Leonida Keys</h3><p>Island chain and long bridges over clear water.</p></span></a>
+      <a class="region r3" href="#wire"><img src="img/gator.webp" alt="An alligator in swamp grass, the Grassrivers stand-in" loading="lazy" width="1400" height="933"><span class="no">03</span><span class="fan">Fan reading: Everglades</span><span class="txt"><h3>Grassrivers</h3><p>Swamp, airboats and things with teeth.</p></span></a>
+      <a class="region r4" href="#wire"><img src="img/motor.webp" alt="A motel row and a motorcycle, the Port Gellhorn stand-in" loading="lazy" width="867" height="1300" style="object-position:50% 30%"><span class="no">04</span><span class="fan">Fan reading: the Panhandle</span><span class="txt"><h3>Port Gellhorn</h3><p>Faded beach town, motels with the lights still on.</p></span></a>
+      <a class="region r5" href="#wire"><img src="img/refinery.webp" alt="Smoke stacks at dusk, the Ambrosia stand-in" loading="lazy" width="1400" height="894"><span class="no">05</span><span class="fan">Fan reading: sugar country</span><span class="txt"><h3>Ambrosia</h3><p>Industry, smoke stacks and long nights.</p></span></a>
+      <a class="region r6" href="#wire"><img src="img/kalaga.webp" alt="Forest and a river, the Mount Kalaga stand-in" loading="lazy" width="1400" height="932"><span class="no">06</span><span class="fan">Fan reading: North Florida</span><span class="txt"><h3>Mount Kalaga</h3><p>Forest, rivers and trails far from the city.</p></span></a>
     </div>
   </div>
 </section>
@@ -781,7 +786,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
       <div class="wanted" style="margin-top:34px">
         <p class="w">Wanted</p>
         <div class="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></div>
-        <div class="ph"><img src="img/street.webp" alt="" loading="lazy" width="1400" height="933"></div>
+        <div class="ph"><img src="img/street.webp" alt="A night street in a Vice City stand-in photo" loading="lazy" width="1400" height="933"></div>
         <dl><dt>Known as</dt><dd>GTA VI</dd><dt>Last seen</dt><dd>Vice City, Leonida</dd><dt>Out since</dt><dd>Thu 19 Nov 2026</dd></dl>
         <p class="reward">Seven facts. All sourced.</p>
       </div>
@@ -799,7 +804,7 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
 </section>
 
 <section id="prep" aria-labelledby="prep-h">
-  <div class="bg"><img src="img/car-blue.webp" alt="" loading="lazy" width="1400" height="933"></div>
+  <div class="bg"><img src="img/car-blue.webp" alt="A blue car parked under street lights" loading="lazy" width="1400" height="933"></div>
   <div class="wrap job">
     <div>
       <div class="scanner" aria-hidden="true"><i></i><span>Dispatch · all units</span><span class="wave"><span></span><span></span><span></span><span></span><span></span></span><span>Stay patched · 10-4</span></div>
@@ -841,11 +846,11 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
 
 
 <section class="close" aria-labelledby="close-h">
-  <img src="img/palms.webp" alt="" loading="lazy" width="1400" height="933">
+  <img src="img/palms.webp" alt="Palm fronds against a night sky" loading="lazy" width="1400" height="933">
   <div class="wrap">
     <span class="script neon" aria-hidden="true">see you in</span>
     <h2 class="poster fill-sunset" id="close-h">Leonida</h2>
-    <p>Check back after every update. The scanner reads Rockstar and the outlets every 4 hours. New Rockstar posts go up at once; outlet finds go up in a weekly roundup, and desk checks go up when we test something.</p>
+    <p>Check back after every update. The scanner reads Rockstar and the outlets every half hour. New posts, Rockstar's included, go up every few days, and desk checks go up when we test something.</p>
     <button class="btn hot" type="button" data-play="launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Play the launch trailer</button>
   </div>
 </section>
@@ -896,8 +901,8 @@ dialog.vid .x{min-width:48px;min-height:48px;border:0;background:var(--pink);col
   <div class="bar"><b id="vid-title"></b><button class="x" type="button" id="vid-x">Close</button></div>
 </dialog>
 
-<script src="data/feed.js"></script>
-<script src="data/map.js"></script>
-<script src="site.js"></script>
+<script src="data/feed.js" defer></script>
+<script src="data/map.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>

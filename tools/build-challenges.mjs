@@ -154,9 +154,14 @@ export function page(data) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="GTA VI Exploration challenges, pinned on the Leonida map">
 <meta property="og:description" content="Ten Exploration challenges, with the route and every verified location. Unofficial fan guide.">
+<meta property="og:url" content="https://gtadropz.netlify.app/challenges.html">
 <meta property="og:image" content="https://gtadropz.netlify.app/og.jpg">
+<meta property="og:site_name" content="Leonida Intel">
 <link rel="canonical" href="https://gtadropz.netlify.app/challenges.html">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GTA VI Exploration challenges, pinned on the Leonida map">
+<meta name="twitter:description" content="Ten Exploration challenges, with the route and every verified location. Unofficial fan guide.">
+<meta name="twitter:image" content="https://gtadropz.netlify.app/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -208,7 +213,7 @@ a{color:inherit}
 .poster small{display:block;margin-top:4px;font:700 12px/1.3 var(--body);letter-spacing:.14em;color:var(--mute)}
 .card{border:2px solid var(--line);background:var(--ink-2);padding:18px 18px 16px;margin:0 0 16px}
 .card h3{margin:0;font:400 28px/1 var(--poster);text-transform:uppercase}
-.kicker{display:inline-block;margin:0 0 8px;font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--indigo);padding:5px 8px}
+.kicker{display:inline-block;margin:0 0 8px;font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#3a2d96;padding:5px 8px}
 .card p{margin:10px 0}
 .card h4{margin:16px 0 0;font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .card ol,.card ul{margin:8px 0 0;padding-left:20px}
