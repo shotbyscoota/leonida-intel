@@ -184,8 +184,15 @@ if trace:
         try: g = Polygon(dec(rings[0], tq), [dec(r, tq) for r in rings[1:]]).buffer(0)
         except Exception: continue
         for q in polys(g): bld += [b for b in no_holes(q) if b.area >= 0.02]
+    # The building colour also catches boats, wave pixels and bridge crumbs. A speck that is
+    # small and sits in open water is not a building. Shoreline blocks, even ones the simplified
+    # coast clips, stay.
+    if bld and not land_u.is_empty:
+        kept = [b for b in bld if not (b.area < 0.08 and land_u.distance(b.centroid) > 0.5)]
+        print('dropped water specks', len(bld) - len(kept))
+        bld = kept
     out['source'] += '; buildings and street surfaces: ' + trace['source']
-    out['changes'] += ' Buildings and street surfaces: ' + trace['changes'] + ' Courtyards cut through; illustrative heights.'
+    out['changes'] += ' Buildings and street surfaces: ' + trace['changes'] + ' Courtyards cut through; illustrative heights. Small outlines left in open water (under about 80 square metres and more than 16 m offshore) are dropped.'
 else:
     bld = [b for b in surf.get('building', []) if b.area >= 0.02]
 tower_names = ('tower', 'residences', 'financial center', 'celtica', 'clarissa', 'vice regal', 'akio')

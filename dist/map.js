@@ -810,10 +810,10 @@ function planBuildings(J) {
       ctx.beginPath();
       for (const b of part) line(b.pts, b.h * EXH, true);
       ctx.globalAlpha = fade; ctx.fillStyle = ROOF_SMALL; ctx.fill();
-      ctx.strokeStyle = EDGE[k];
-      ctx.globalAlpha = fade * (k ? 0.28 : 0.18); ctx.lineWidth = k ? 2.8 : 2.4; ctx.stroke();
-      ctx.globalAlpha = fade * (k ? 0.95 : 0.72); ctx.lineWidth = k ? 1.35 : 1.2; ctx.stroke();
-      ctx.globalAlpha = 1; ctx.lineJoin = 'round';
+      // One hairline on the real edge. A wider glow here is bigger than the roof and reads as a second building.
+      ctx.strokeStyle = EDGE[k]; ctx.miterLimit = 2;
+      ctx.globalAlpha = fade * (k ? 0.9 : 0.7); ctx.lineWidth = 1; ctx.stroke();
+      ctx.globalAlpha = 1; ctx.lineJoin = 'round'; ctx.miterLimit = 10;
     });
     // near: lit walls and a roof, far to near, in batches from the far end
     const per = 80;   // a bigger batch is more GPU work in one frame (measured: more dropped frames)
@@ -894,9 +894,13 @@ function drawBlocks(list, fade, quick = false) {
     }
     ctx.beginPath(); ctx.moveTo(RX[0], RY[0]); for (let i = 1; i < n; i++) ctx.lineTo(RX[i], RY[i]); ctx.closePath();
     ctx.globalAlpha = fade; ctx.fillStyle = ROOF; ctx.fill();
-    ctx.strokeStyle = EDGE[b.cls];
-    ctx.globalAlpha = fade * (b.cls ? 0.32 : 0.2); ctx.lineWidth = b.cls ? 3.2 : 2.6; ctx.stroke();
-    ctx.globalAlpha = fade * (b.cls ? 1 : 0.75); ctx.lineWidth = b.cls ? 1.6 : 1.2; ctx.stroke();
+    // The outline stays a fraction of the roof, at every zoom, so a fixed pixel glow cannot drift off the footprint.
+    let span = 0;
+    for (let i = 0; i < n; i++) { const j = i + 1 === n ? 0 : i + 1; span = Math.max(span, Math.hypot(RX[j] - RX[i], RY[j] - RY[i])); }
+    const core = Math.max(0.8, Math.min(b.cls ? 1.5 : 1.15, span * 0.045));
+    ctx.strokeStyle = EDGE[b.cls]; ctx.miterLimit = 2;
+    ctx.globalAlpha = fade * (b.cls ? 1 : 0.8); ctx.lineWidth = core; ctx.stroke();
+    ctx.miterLimit = 10;
   }
   ctx.globalAlpha = 1; ctx.lineJoin = 'round';
 }
@@ -1403,7 +1407,7 @@ function select(p, fromMap = false, focus = false) {
   } else draw();
   shareCam = true;
   syncHash(pendingDest);
-  if (focus) card.focus();
+  if (focus) card.focus({ preventScroll: true });
 }
 el('card-x').addEventListener('click', () => { select(null); canvas.focus(); });
 // Street level: fly right down onto the pin, tilted, so the blocks around it stand up.
@@ -1506,8 +1510,20 @@ function refresh() {
   }
   if (selected && !shown(selected)) select(null);
   paintFound();
+  applyList();
   syncHash();
   draw();
+}
+/** The list under the map follows the same search, category and region as the pins. */
+function applyList() {
+  const match = (p) => p.w ? visible(p) : (!state.q || (p.name + ' ' + p.area + ' ' + p.summary).toLowerCase().includes(state.q));
+  for (const b of document.querySelectorAll('#plist button[data-id], #ulist button[data-id]')) {
+    const p = byId.get(b.dataset.id);
+    b.parentElement.hidden = !(p && match(p));
+  }
+  for (const g of document.querySelectorAll('#plist .reg, #ulist .reg')) {
+    g.hidden = ![...g.querySelectorAll('li')].some((li) => !li.hidden);
+  }
 }
 
 /* ---------- lists below the map ---------- */

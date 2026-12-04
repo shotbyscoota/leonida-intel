@@ -1,5 +1,5 @@
 /* Leonida Intel v5: post-launch desk, same Vice City after dark look.
-   Reads window.LEONIDA_FEED (data/feed.js), written by tools/update-feed.mjs after each scan (every 4 hours; it publishes weekly, or at once for Rockstar posts).
+   Reads window.LEONIDA_FEED (data/feed.js), written by tools/update-feed.mjs. The scan runs every half hour. A publish of new posts, including Rockstar's, goes out every few days.
    Every string from the feed is set with textContent; nothing from a source is ever parsed as HTML. */
 (() => {
 'use strict';
@@ -178,8 +178,9 @@ function cue(v, play = false) {
   const img = h('img', { src: thumb(v.id, 'maxresdefault'), alt: '', loading: 'lazy', width: '1280', height: '720' });
   img.addEventListener('load', () => { if (img.naturalWidth < 200) img.src = thumb(v.id); }, { once: true });
   img.addEventListener('error', () => { img.src = thumb(v.id); }, { once: true });
-  const b = h('button', { class: 'poster-btn', type: 'button', 'aria-label': 'Play ' + (v.title || 'video') }, img,
-    h('span', { class: 'play', 'aria-hidden': 'true' }), h('span', { class: 'bug', 'aria-hidden': 'true' }, h('span', { class: 'live', text: v.from === 'rockstar' ? 'Official' : 'SX Exclusive' }), h('span', { text: 'CH 06' })));
+  const b = h('button', { class: 'poster-btn', type: 'button' }, img,
+    h('span', { class: 'sr', text: 'Play ' + (v.title || 'video') + '. ' }),
+    h('span', { class: 'play', 'aria-hidden': 'true' }), h('span', { class: 'bug' }, h('span', { class: 'live', text: v.from === 'rockstar' ? 'Official' : 'SX Exclusive' }), h('span', { text: 'CH 06' })));
   b.querySelector('.play').innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
   b.addEventListener('click', () => cue(v, true));
   screen.append(b);
@@ -236,7 +237,7 @@ for (const d of (FEED.drops || []).slice(0, 3)) {
 }
 if (FEED.updated) {
   const t = new Date(FEED.updated), old = Date.now() - t > 8 * 24 * 3600e3;   // publishes weekly, so only older than 8 days is stale
-  el('fresh').textContent = 'Published ' + new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(t) + ' · ' + ago(FEED.updated) + ' · scans every 4 hours';
+  el('fresh').textContent = 'Published ' + new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(t) + ' · ' + ago(FEED.updated) + ' · scans every half hour';
   el('fresh').parentElement.classList.toggle('stale', old);
 }
 

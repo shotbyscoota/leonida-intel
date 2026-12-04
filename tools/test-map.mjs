@@ -184,7 +184,7 @@ test('exploration challenges are sourced, on the map, and carry no scraped shots
   assert.ok(challenges.every((c) => c.category === 'exploration'));
   assert.ok(challenges.every((c) => c.image === ''));
   const locs = challenges.flatMap((c) => c.locations);
-  assert.equal(locs.length, 37);
+  assert.equal(locs.length, 123);
   assert.ok(locs.every((l) => l.image === '' && l.mapRef.id && l.sources.length));
   const ids = new Set(locs.map((l) => l.id));
   assert.equal(ids.size, locs.length);
