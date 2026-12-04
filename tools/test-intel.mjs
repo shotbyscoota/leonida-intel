@@ -64,7 +64,7 @@ test('the public origin is one config value', () => {
   const cfg = readJSON(P('content/config.json'));
   assert.equal(cfg.siteUrl, 'https://gtadropz.com');
   assert.equal(SITE, cfg.siteUrl);
-  assert.equal(cfg.contactEmail, 'TODO');
+  assert.equal(cfg.contactEmail, 'shotbyscoota@gmail.com');
   const home = fs.readFileSync(P('dist/index.html'), 'utf8');
   for (const bit of [
     `<link rel="canonical" href="${SITE}/">`,
@@ -82,11 +82,12 @@ test('the public origin is one config value', () => {
   assert.ok(sm.includes(`<loc>${SITE}/about/</loc>`));
   assert.ok(sm.includes(`<loc>${SITE}/privacy/</loc>`));
   assert.ok(sm.includes(`<loc>${SITE}/affiliate-disclosure/</loc>`));
-  assert.equal(sm.includes('/contact/'), false, 'contact stays out of the sitemap while the email is TODO');
+  assert.ok(sm.includes(`<loc>${SITE}/contact/</loc>`));
+  assert.ok(sm.includes(`<loc>${SITE}/challenges</loc>`));
   const contact = fs.readFileSync(P('dist/contact/index.html'), 'utf8');
-  assert.match(contact, /noindex/);
-  assert.match(contact, />TODO</);
-  assert.doesNotMatch(contact, /mailto:/);
+  assert.doesNotMatch(contact, /noindex/);
+  assert.doesNotMatch(contact, />TODO</);
+  assert.match(contact, /mailto:shotbyscoota@gmail.com/);
   const map = fs.readFileSync(P('dist/map.html'), 'utf8');
   assert.ok(map.includes(`href="${SITE}/map"`));
   const guide = fs.readFileSync(P('dist/intel/index.html'), 'utf8');

@@ -20,12 +20,17 @@ How to make one original GTA VI Short a day without filming every day: record 7 
 
 ## Where clips go on the site
 
-The site scans the SX Exclusive channel every 4 hours. A video shows on **SX TV** when its title has **GTA 6**, **GTA VI** or **#GTA6** in it (`content/config.json` › `yourChannel.onlyIfTitleHas`). Private videos never show; they appear once they are public.
+The site scans the SX Exclusive channel every 30 minutes. The ledger stays in the GitHub Actions cache, and the public page updates when the feed publishes, at most every 3 days. A video shows on **SX TV** when its title has **GTA 6**, **GTA VI** or **#GTA6** in it (`content/config.json` › `yourChannel.onlyIfTitleHas`). Private videos never show; they appear once they are public and the next feed publish lands.
 
-The site republishes new videos within about 3 hours. To put one up front right away, pin it:
+To put one up front on the next scheduled publish, pin it and push. That push does not deploy by itself:
 ```
 node tools/add-clip.mjs https://youtube.com/shorts/VIDEOID "Title" --pin
 git add content/clips.json && git commit -m "Pin SX clip" && git push
+```
+To put it up right away, publish the feed and commit `dist/` (one of the hand deploys, about 15 credits):
+```
+node tools/update-feed.mjs --force
+git add content/clips.json dist/data/feed.js data/scan-state.json && git commit -m "Pin SX clip" && git push
 ```
 
 If a clip proves a cheat or glitch, add it to `content/intel.json` as **Tested**, with the `tested` block (date, version, platform), the `cheat` block (exact input, unlock condition, whether it blocked saves and trophies) or the `glitch` block (`reproducesOnLatest` true/false), and the video link as `url`. Run `node tools/update-feed.mjs --check`: it refuses Tested without the proof.

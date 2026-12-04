@@ -7,6 +7,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { validate, build, SCHEMA, CATS } from './build-map.mjs';
+import { loadChallenges, validate as validateChallenges } from './build-challenges.mjs';
+import { spawnSync } from 'node:child_process';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const real = JSON.parse(readFileSync(join(root, 'content/map/places.json'), 'utf8'));
@@ -172,6 +174,31 @@ test('a place link still parses, and filters, camera and found-progress round-tr
   assert.equal(decodeFound('nope'), null);
   assert.equal(decodeFound(''), null);
   assert.equal(decodeFound('L1.!!!'), null);
+});
+
+test('exploration challenges are sourced, on the map, and carry no scraped shots', () => {
+  const files = loadChallenges(root);
+  assert.deepEqual(validateChallenges(files, root), []);
+  const challenges = files.flatMap((d) => d.challenges);
+  assert.equal(challenges.length, 10);
+  assert.ok(challenges.every((c) => c.category === 'exploration'));
+  assert.ok(challenges.every((c) => c.image === ''));
+  const locs = challenges.flatMap((c) => c.locations);
+  assert.equal(locs.length, 123);
+  assert.ok(locs.every((l) => l.image === '' && l.mapRef.id && l.sources.length));
+  const ids = new Set(locs.map((l) => l.id));
+  assert.equal(ids.size, locs.length);
+  const { parseMapHash, formatMapHash, MAP_CATS } = loadMapState();
+  assert.equal(parseMapHash('#c=uw-underwater-001').c, 'uw-underwater-001');
+  assert.equal(parseMapHash('#c=uw-underwater-001').cl, true);
+  assert.equal(parseMapHash('#cl=0').cl, false);
+  assert.equal(parseMapHash('#p=vapid-stainer-55').c, '');
+  const hash = formatMapHash({ c: 'uw-underwater-001', cl: false });
+  assert.match(hash, /c=uw-underwater-001/);
+  assert.match(hash, /cl=0/);
+  assert.equal(formatMapHash({ p: 'vapid-stainer-55', cats: new Set(MAP_CATS) }).includes('cl='), false);
+  const built = spawnSync(process.execPath, ['tools/build-challenges.mjs', '--check'], { cwd: root, encoding: 'utf8' });
+  assert.equal(built.status, 0, built.stdout + built.stderr);
 });
 
 test('a label note explains a label, and is plain text', () => {

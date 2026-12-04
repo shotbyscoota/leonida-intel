@@ -3,7 +3,8 @@
 //   node tools/check-links.mjs --external      also open every outside link
 //   node tools/check-links.mjs dist/howto.html --external
 // Checks: local files exist; "#id" targets exist on their page; map.html#p=<id> pins exist in
-// dist/data/map.js; outside links answer below 400 (redirects followed, one slower retry).
+// dist/data/map.js; map.html#c=<id> pins exist in dist/data/challenges.js; outside links answer
+// below 400 (redirects followed, one slower retry).
 // Exit code 1 when anything is broken. Uses an honest user agent; a site that refuses robots is
 // reported as "blocked" so a person can check it in a browser, never worked around.
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
@@ -46,6 +47,14 @@ const pinIds = () => {
   }
   return pins;
 };
+let challengePins = null;
+const challengeIds = () => {
+  if (!challengePins) {
+    const t = readFileSync(join(dist, 'data/challenges.js'), 'utf8');
+    challengePins = new Set([...t.matchAll(/"id"\s*:\s*"([a-z0-9-]+)"/g)].map((m) => m[1]));
+  }
+  return challengePins;
+};
 
 const problems = [], outside = new Map();   // url -> [pages]
 for (const page of pages) {
@@ -68,7 +77,9 @@ for (const page of pages) {
     const file = fileFor(target);
     if (!file) { problems.push(`${name}: missing file ${raw}`); continue; }
     if (!hash) continue;
-    if (/^p=/.test(hash)) { if (!pinIds().has(hash.slice(2))) problems.push(`${name}: map pin not found ${raw}`); continue; }
+    if (/^p=/.test(hash)) { if (!pinIds().has(hash.slice(2).split('&')[0])) problems.push(`${name}: map pin not found ${raw}`); continue; }
+    if (/^c=/.test(hash)) { if (!challengeIds().has(decodeURIComponent(hash.slice(2).split('&')[0]))) problems.push(`${name}: challenge pin not found ${raw}`); continue; }
+    if (/^cl=/.test(hash)) continue;
     if (file.endsWith('.html') && !idsOf(file).has(decodeURIComponent(hash))) problems.push(`${name}: anchor not found ${raw}`);
   }
 }

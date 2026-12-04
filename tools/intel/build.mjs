@@ -33,7 +33,7 @@ function rewrite(html) {
     .replace(/<div class="acts">[\s\S]*?<\/div>/g, '')
     .replace(/href="#([\w-]+)"/g, (m, id) => `href="${howtoUrl.get(id) || `/howto#${id}`}"`)
     .replace(/href="\.\/(#[^"]*)?"/g, (m, h) => `href="/${h || ''}"`)
-    .replace(/href="(map|spots|howto)\.html/g, 'href="/$1')
+    .replace(/href="(map|spots|howto|challenges)\.html/g, 'href="/$1')
     .replace(/href="index\.html/g, 'href="/')
     .replace(/(src|href)="img\//g, '$1="/img/');
 }
@@ -119,7 +119,7 @@ ${ld.map(jsonld).join('\n')}
   <div class="wrap">
     <a class="brand" href="/"><b>Leonida</b> <i>Intel</i><span class="vh"> home</span></a>
     <nav aria-label="Site">
-      <a href="/intel/"${cur('/intel/')}>All Intel</a><a href="/intel/search/"${cur('/intel/search/')}>Search</a><a href="/#patches">Patches</a><a href="/map"${cur('/map')}>Map</a><a href="/spots"${cur('/spots')}>List</a><a href="/howto"${cur('/howto')}>How to</a><a href="/#characters">Characters</a><a href="/#tv">SX TV</a><a href="/#wire">The Wire</a>
+      <a href="/intel/"${cur('/intel/')}>All Intel</a><a href="/intel/search/"${cur('/intel/search/')}>Search</a><a href="/#patches">Patches</a><a href="/map"${cur('/map')}>Map</a><a href="/spots"${cur('/spots')}>List</a><a href="/challenges"${cur('/challenges')}>Challenges</a><a href="/howto"${cur('/howto')}>How to</a><a href="/#characters">Characters</a><a href="/#tv">SX TV</a><a href="/#wire">The Wire</a>
     </nav>
   </div>
 </header>
@@ -531,7 +531,7 @@ for (const [k, v] of legalPages()) out.set(k, v);
 const smPath = P('dist/sitemap.xml');
 const oldSm = fs.readFileSync(smPath, 'utf8');
 const publicHost = /https:\/\/gtadropz\.(?:netlify\.app|com)/g;
-const cleanLoc = (block) => block.replace(publicHost, SITE).replace(/\/(map|howto|spots)\.html/g, '/$1');
+const cleanLoc = (block) => block.replace(publicHost, SITE).replace(/\/(map|howto|spots|challenges)\.html/g, '/$1');
 const keep = [...oldSm.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => cleanLoc(m[0])).filter((u) => !u.includes('/intel/') && !/\/(about|privacy|contact|affiliate-disclosure)\//.test(u));
 const smUrl = (u, lastmod, freq) => `<url><loc>${SITE}${u}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<changefreq>${freq}</changefreq></url>`;
 const staticUrls = [['/about/', 'monthly'], ['/privacy/', 'monthly'], ['/affiliate-disclosure/', 'yearly']];
@@ -590,7 +590,7 @@ walk(P('dist/intel'));
 const stale = existing.filter((f) => !want.has(path.normalize(f)) && !(path.dirname(f) === 'intel' && KEEP.has(path.basename(f))));
 for (const [k, v] of out) { const f = P('dist', k); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== v) { changed++; if (!CHECK) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, v); } } }
 // Hand pages keep their own markup. The origin in their canonical, Open Graph and Twitter tags follows siteUrl.
-for (const name of ['index.html', 'map.html', 'howto.html', 'spots.html']) {
+for (const name of ['index.html', 'map.html', 'howto.html', 'spots.html', 'challenges.html']) {
   const cur = fs.readFileSync(P('dist', name), 'utf8');
   const next = cur.replace(/https:\/\/gtadropz\.(?:netlify\.app|com)/g, SITE);
   if (next !== cur) { changed++; if (!CHECK) fs.writeFileSync(P('dist', name), next); }

@@ -1,0 +1,4322 @@
+{
+ "schema": 1,
+ "updated": "2026-12-04",
+ "note": "Exploration challenges only. Names and requirements are from PowerPyx, GamesRadar+ and the GTA 6 Wiki, read 3 Dec 2026. A pin exists only when one of those guides (or another guide cited on the location) names the place and Open GTA 6 Map locations.json has that same record. Coordinates are that record's x,y (0 to 1024, y grows south, 1 unit = 32 m), the units content/map/places.json already uses. image is empty until an owned in-game screenshot is added. See README.md.",
+ "categories": [
+  {
+   "id": "exploration",
+   "name": "Exploration",
+   "blurb": "Ten challenges under Progress, Challenges, Exploration. Any 50 of the 80 challenges in the game unlock One Last Thing. Any 70 count toward 100%."
+  }
+ ],
+ "later": [
+  "combat",
+  "criminal",
+  "fitness",
+  "shopping",
+  "sports",
+  "survival",
+  "vehicle"
+ ],
+ "challenges": [
+  {
+   "id": "waink-locations",
+   "category": "exploration",
+   "name": "WAiNK Locations",
+   "description": "Scan any 4 landmarks, curiosities, or sculptures with WAiNK.",
+   "how": [
+    "Open Progress, then Challenges, then Exploration, and highlight WAiNK Locations. The Completed mark is in the bottom-right of the tile.",
+    "You only need any four. Landmarks, curiosities and sculptures all count. You do not need every WAiNK point in Leonida.",
+    "Go on foot. When a scannable spot is close, the game notifies you. Hold Up on the D-pad to open WAiNK and scan the starburst mark.",
+    "The pins are the landmark, curiosity and sculpture scans PowerPyx names that match an Open GTA 6 Map record of the same name. You still only need any four. Two easy ones on Key Lento are The Wonder Whale and the Fatal Incursion Plaque."
+   ],
+   "region": "all",
+   "image": "",
+   "gaps": "Not pinned: Grassrivers Visitor Center Statue. PowerPyx uses that name and the only close map record is Grassrivers Visitor Center Status, so the names do not agree. No Flusher tags and Peewee billboards are separate collections, not this wording. The other eight Exploration challenges are unchanged: their guides still do not name a set the map can pin one for one.",
+   "sources": [
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+     "read": "2026-12-03",
+     "title": "GTA 6 All Challenges Guide"
+    },
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Challenges – all 80 challenges to complete"
+    },
+    {
+     "publisher": "GTA 6 Wiki",
+     "url": "https://gta.wiki/w/Challenges",
+     "read": "2026-12-03",
+     "title": "Challenges"
+    },
+    {
+     "publisher": "The Click",
+     "url": "https://www.theclick.gg/gta-6-exploration-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Exploration Challenges: All 10 Requirements and Rewards"
+    },
+    {
+     "publisher": "Game Checklists",
+     "url": "https://game-checklists.com/gta6/challenges-checklist/",
+     "read": "2026-12-03",
+     "title": "All Challenges and Bret's Target Decks Checklist"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+     "read": "2026-12-04",
+     "title": "GTA 6 All Landmark Scan Locations"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+     "read": "2026-12-04",
+     "title": "GTA 6 All Sculptures Scan Locations"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+     "read": "2026-12-04",
+     "title": "GTA 6 All Curiosities Scan Locations"
+    }
+   ],
+   "locations": [
+    {
+     "id": "waink-waink-sculpture-022",
+     "name": "The Wonder Whale",
+     "region": "leonida-keys",
+     "area": "Key Lento",
+     "pos": [
+      420.2,
+      713
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-022",
+      "name": "The Wonder Whale"
+     },
+     "image": "",
+     "note": "A WAiNK sculpture on Key Lento. Game Checklists names it as an easy scan for this challenge, beside Sunbelt Hwy south of The Wonder Whale store. You only need any four scans.",
+     "sources": [
+      {
+       "publisher": "Game Checklists",
+       "url": "https://game-checklists.com/gta6/challenges-checklist/",
+       "read": "2026-12-03",
+       "title": "All Challenges and Bret's Target Decks Checklist"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-023",
+     "name": "Fatal Incursion Plaque",
+     "region": "leonida-keys",
+     "area": "Key Lento",
+     "pos": [
+      406,
+      726.2
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-023",
+      "name": "Fatal Incursion Plaque"
+     },
+     "image": "",
+     "note": "A WAiNK sculpture at the south-western tip of Key Lento, west of Barnacle Beauties, named by Game Checklists as the other easy Key Lento scan.",
+     "sources": [
+      {
+       "publisher": "Game Checklists",
+       "url": "https://game-checklists.com/gta6/challenges-checklist/",
+       "read": "2026-12-03",
+       "title": "All Challenges and Bret's Target Decks Checklist"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-011",
+     "name": "Old Goliath",
+     "region": "ambrosia",
+     "area": "Kelly County, Ambrosia",
+     "pos": [
+      407,
+      379.4
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-011",
+      "name": "Old Goliath"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Kelly County, Ambrosia. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-022",
+     "name": "Vice City Sign",
+     "region": "vice-city",
+     "area": "West Vice-Dale County, Three Toe Lake",
+     "pos": [
+      394.4,
+      526.4
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-022",
+      "name": "Vice City Sign"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in West Vice-Dale County, Three Toe Lake. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-002",
+     "name": "Bonanza Giant",
+     "region": "leonida-keys",
+     "area": "Lummox County, Bonanza",
+     "pos": [
+      382.9,
+      257.6
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-002",
+      "name": "Bonanza Giant"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Lummox County, Bonanza. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-026",
+     "name": "Bobcat Key Experimental Home",
+     "region": null,
+     "area": "Mariana County, Bobcat Key",
+     "pos": [
+      307.4,
+      587
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-026",
+      "name": "Bobcat Key Experimental Home"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Mariana County, Bobcat Key. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-003",
+     "name": "Lawton Co. Paper Mill",
+     "region": "leonida-keys",
+     "area": "Lummox County, Moreau",
+     "pos": [
+      384.7,
+      281
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-003",
+      "name": "Lawton Co. Paper Mill"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Lummox County, Moreau. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-010",
+     "name": "Farmer Scrumpy's Apple Orchard",
+     "region": "port-gellhorn",
+     "area": "Kelly County, Manifest Canyon",
+     "pos": [
+      329.8,
+      347.3
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-010",
+      "name": "Farmer Scrumpy's Apple Orchard"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Kelly County, Manifest Canyon. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-020",
+     "name": "IAA's Friends of Freedom",
+     "region": "vice-city",
+     "area": "Vice City, Downtown",
+     "pos": [
+      500.9,
+      514.4
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-020",
+      "name": "IAA's Friends of Freedom"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Vice City, Downtown. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-009",
+     "name": "Unidentified Building",
+     "region": "vice-city",
+     "area": "Leonard County, Little Hardin Island",
+     "pos": [
+      516.2,
+      346.4
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-009",
+      "name": "Unidentified Building"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Leonard County, Little Hardin Island. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-031",
+     "name": "Thicc Herbie",
+     "region": "leonida-keys",
+     "area": "Mariana County, Abismo Key",
+     "pos": [
+      358.4,
+      736.1
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-031",
+      "name": "Thicc Herbie"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Mariana County, Abismo Key. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-030",
+     "name": "Riquezas Keys Radome",
+     "region": "leonida-keys",
+     "area": "Mariana County, Riquezas Keys",
+     "pos": [
+      259.3,
+      724.7
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-030",
+      "name": "Riquezas Keys Radome"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Mariana County, Riquezas Keys. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-014",
+     "name": "Gellhorn Fun Fair",
+     "region": "port-gellhorn",
+     "area": "Kelly County, Port Gellhorn",
+     "pos": [
+      307.9,
+      410.9
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-014",
+      "name": "Gellhorn Fun Fair"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Kelly County, Port Gellhorn. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-021",
+     "name": "Downtown Periscope",
+     "region": "vice-city",
+     "area": "Vice City, Downtown",
+     "pos": [
+      501.8,
+      522.2
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-021",
+      "name": "Downtown Periscope"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Vice City, Downtown. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-007",
+     "name": "St. Lucia Lighthouse",
+     "region": "vice-city",
+     "area": "Leonard County, Little Hardin Island",
+     "pos": [
+      533,
+      314.1
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-007",
+      "name": "St. Lucia Lighthouse"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Leonard County, Little Hardin Island. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-016",
+     "name": "Sky Ride",
+     "region": "leonida-keys",
+     "area": "South Kelly County, Emerald Springs",
+     "pos": [
+      381.3,
+      429.8
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-016",
+      "name": "Sky Ride"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in South Kelly County, Emerald Springs. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-027",
+     "name": "Pelican valley Observation Tower",
+     "region": null,
+     "area": "Mariana County, Grassrivers",
+     "pos": [
+      394.9,
+      596.8
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-027",
+      "name": "Pelican valley Observation Tower"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Mariana County, Grassrivers. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-001",
+     "name": "Outlaw's Cabin",
+     "region": "vice-city",
+     "area": "Lummox County, Moreau",
+     "pos": [
+      401,
+      257.2
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-001",
+      "name": "Outlaw's Cabin"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Lummox County, Moreau. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-023",
+     "name": "Belpoint Lighthouse",
+     "region": null,
+     "area": "Mariana County, Belpoint",
+     "pos": [
+      262.6,
+      527.6
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-023",
+      "name": "Belpoint Lighthouse"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Mariana County, Belpoint. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-005",
+     "name": "Kalaga Lookout",
+     "region": "mount-kalaga",
+     "area": "Lummox County, Mount Kalaga National Park",
+     "pos": [
+      383.8,
+      311.2
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-005",
+      "name": "Kalaga Lookout"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Lummox County, Mount Kalaga National Park. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-006",
+     "name": "Grayson Cairns",
+     "region": "leonida-keys",
+     "area": "Lummox County, Mount Kalaga National Park",
+     "pos": [
+      379,
+      313.7
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-006",
+      "name": "Grayson Cairns"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Lummox County, Mount Kalaga National Park. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-008",
+     "name": "Hoffman Observatory",
+     "region": "leonida-keys",
+     "area": "Lummox County, North Kelly County",
+     "pos": [
+      373.7,
+      344.5
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-008",
+      "name": "Hoffman Observatory"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Lummox County, North Kelly County. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-019",
+     "name": "Dock Ring",
+     "region": "vice-city",
+     "area": "Vice City, Downtown",
+     "pos": [
+      512.9,
+      508
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-019",
+      "name": "Dock Ring"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Vice City, Downtown. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-007",
+     "name": "Grayson Assembly",
+     "region": null,
+     "area": "Lummox County, Grayson",
+     "pos": [
+      340,
+      297.1
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-007",
+      "name": "Grayson Assembly"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Lummox County, Grayson. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-013",
+     "name": "Wild Hog Point Radar Base",
+     "region": "port-gellhorn",
+     "area": "Port Gellhorn, Wild Hog Point",
+     "pos": [
+      277.1,
+      410.7
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-013",
+      "name": "Wild Hog Point Radar Base"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Port Gellhorn, Wild Hog Point. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-012",
+     "name": "Howe Dairy Farm's Big Udder",
+     "region": "leonida-keys",
+     "area": "Kelly County, Emerald Springs",
+     "pos": [
+      354.3,
+      406.2
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-012",
+      "name": "Howe Dairy Farm's Big Udder"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Kelly County, Emerald Springs. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-028",
+     "name": "Badger R&D Tower",
+     "region": "leonida-keys",
+     "area": "Mariana County, Key Lento",
+     "pos": [
+      429.3,
+      700.6
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-028",
+      "name": "Badger R&D Tower"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Mariana County, Key Lento. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-024",
+     "name": "Aqua Stadium",
+     "region": null,
+     "area": "Vice-Dale County, Gloriana Key",
+     "pos": [
+      530.8,
+      569.7
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-024",
+      "name": "Aqua Stadium"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Vice-Dale County, Gloriana Key. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-015",
+     "name": "Tucker's Citrus Farms Water Tower",
+     "region": "leonida-keys",
+     "area": "South Kelly County, Emerald Springs",
+     "pos": [
+      389.8,
+      419.3
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-015",
+      "name": "Tucker's Citrus Farms Water Tower"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in South Kelly County, Emerald Springs. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-018",
+     "name": "Sahara Arena",
+     "region": "vice-city",
+     "area": "Vice City, Downtown",
+     "pos": [
+      500.7,
+      497.1
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-018",
+      "name": "Sahara Arena"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Vice City, Downtown. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-017",
+     "name": "Fleeca Field",
+     "region": "vice-city",
+     "area": "Vice City, Rock Rudge",
+     "pos": [
+      461.9,
+      479.3
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-017",
+      "name": "Fleeca Field"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Vice City, Rock Rudge. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-004",
+     "name": "Tallaloko Amphitheater",
+     "region": "vice-city",
+     "area": "East Lummox County, Lake Tallaloko",
+     "pos": [
+      434.5,
+      291.6
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-004",
+      "name": "Tallaloko Amphitheater"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in East Lummox County, Lake Tallaloko. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-025",
+     "name": "Courtland Park Stadium",
+     "region": "vice-city",
+     "area": "Vice-Dale County, Catalan Key",
+     "pos": [
+      504,
+      571.9
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-025",
+      "name": "Courtland Park Stadium"
+     },
+     "image": "",
+     "note": "PowerPyx lists this landmark scan in Vice-Dale County, Catalan Key. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Landmark Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-017",
+     "name": "Leonida Snow",
+     "region": "vice-city",
+     "area": "Vice City, Downtown",
+     "pos": [
+      500.3,
+      524.1
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-017",
+      "name": "Leonida Snow"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Vice City, Downtown. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-008",
+     "name": "Gimme All Your Oil",
+     "region": "vice-city",
+     "area": "Vice City, Decor District",
+     "pos": [
+      508.7,
+      448.8
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-008",
+      "name": "Gimme All Your Oil"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Vice City, Decor District. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-014",
+     "name": "Flam Gummies",
+     "region": "vice-city",
+     "area": "Vice City, Panos Plaza",
+     "pos": [
+      509.2,
+      490.5
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-014",
+      "name": "Flam Gummies"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Vice City, Panos Plaza. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-001",
+     "name": "Junkyard T-Rex",
+     "region": "vice-city",
+     "area": "Lummox County, Tallaloko",
+     "pos": [
+      429.1,
+      276.3
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-001",
+      "name": "Junkyard T-Rex"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Lummox County, Tallaloko. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-020",
+     "name": "Triangler Sculpture",
+     "region": "leonida-keys",
+     "area": "Mariana County, Corsair Key",
+     "pos": [
+      466.4,
+      658.6
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-020",
+      "name": "Triangler Sculpture"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Mariana County, Corsair Key. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-002",
+     "name": "Chariot to Valhalla",
+     "region": "leonida-keys",
+     "area": "Lummox County, South West Lummox County",
+     "pos": [
+      360.6,
+      291.3
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-002",
+      "name": "Chariot to Valhalla"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Lummox County, South West Lummox County. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-006",
+     "name": "Monument of Leonida",
+     "region": "port-gellhorn",
+     "area": "Kelly County, Port Gellhorn",
+     "pos": [
+      326.8,
+      399.8
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-006",
+      "name": "Monument of Leonida"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Kelly County, Port Gellhorn. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-003",
+     "name": "Mother Rushwood",
+     "region": "vice-city",
+     "area": "Lummox County, Millport",
+     "pos": [
+      482.5,
+      297.9
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-003",
+      "name": "Mother Rushwood"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Lummox County, Millport. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-016",
+     "name": "Large Lure",
+     "region": "vice-city",
+     "area": "Vice Beach, Ocean Beach",
+     "pos": [
+      561.2,
+      522
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-016",
+      "name": "Large Lure"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Vice Beach, Ocean Beach. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-010",
+     "name": "Catalan Blvd Garden",
+     "region": "vice-city",
+     "area": "Vice City, Bayside",
+     "pos": [
+      504.1,
+      466.3
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-010",
+      "name": "Catalan Blvd Garden"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Vice City, Bayside. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-019",
+     "name": "Colossus",
+     "region": "vice-city",
+     "area": "Vice City, Peacock Bay",
+     "pos": [
+      475.8,
+      572
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-019",
+      "name": "Colossus"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Vice City, Peacock Bay. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-013",
+     "name": "Blanco Memorial",
+     "region": "vice-city",
+     "area": "Vice Beach, Salton Memorial Island",
+     "pos": [
+      537.1,
+      482.9
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-013",
+      "name": "Blanco Memorial"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Vice Beach, Salton Memorial Island. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-012",
+     "name": "Buckskin Swamp Totem",
+     "region": "grassrivers",
+     "area": "South Kelly County, Buckskin Swamp",
+     "pos": [
+      382.6,
+      475.7
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-012",
+      "name": "Buckskin Swamp Totem"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in South Kelly County, Buckskin Swamp. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-018",
+     "name": "Pixel Fountain",
+     "region": "vice-city",
+     "area": "Vice City, Tequesta",
+     "pos": [
+      488.6,
+      539.2
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-018",
+      "name": "Pixel Fountain"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Vice City, Tequesta. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-005",
+     "name": "Thrillbilly Mascot",
+     "region": "leonida-keys",
+     "area": "Kelly County, Frogswater",
+     "pos": [
+      360.8,
+      376
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-005",
+      "name": "Thrillbilly Mascot"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Kelly County, Frogswater. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-015",
+     "name": "The Grand Turkey of Capri",
+     "region": null,
+     "area": "Mariana County, Capri",
+     "pos": [
+      304.7,
+      499.7
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-015",
+      "name": "The Grand Turkey of Capri"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Mariana County, Capri. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-007",
+     "name": "Neptune Rises",
+     "region": "vice-city",
+     "area": "Vice Beach, Washington Beach",
+     "pos": [
+      552.4,
+      426.1
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-007",
+      "name": "Neptune Rises"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Vice Beach, Washington Beach. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-011",
+     "name": "Vice Museum of Art Sculpture",
+     "region": "vice-city",
+     "area": "Vice Beach, Washington Beach",
+     "pos": [
+      569.5,
+      466.8
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-011",
+      "name": "Vice Museum of Art Sculpture"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Vice Beach, Washington Beach. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-009",
+     "name": "Princess Robot Bubblegum Statue",
+     "region": "vice-city",
+     "area": "Vice Beach, Washington Beach",
+     "pos": [
+      574.2,
+      463.2
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-009",
+      "name": "Princess Robot Bubblegum Statue"
+     },
+     "image": "",
+     "note": "PowerPyx spells this one Princes. The map record spells it Princess, and it is the only Robot Bubblegum statue in the data. PowerPyx lists this sculpture scan in Vice Beach, Washington Beach. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-sculpture-004",
+     "name": "Monument of Leonidan Supremacy",
+     "region": null,
+     "area": "Kelly County, Manifest Canyon",
+     "pos": [
+      328.5,
+      338.5
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-sculpture-004",
+      "name": "Monument of Leonidan Supremacy"
+     },
+     "image": "",
+     "note": "PowerPyx lists this sculpture scan in Kelly County, Manifest Canyon. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Sculptures Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-019",
+     "name": "Hovercraft Crash",
+     "region": null,
+     "area": "Kelly County, Sandbars",
+     "pos": [
+      227,
+      455.9
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-019",
+      "name": "Hovercraft Crash"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Kelly County, Sandbars. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-001",
+     "name": "Wreck of the Meerwunder",
+     "region": "leonida-keys",
+     "area": "Lummox County, Featherstone Islands",
+     "pos": [
+      347.2,
+      257.7
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-001",
+      "name": "Wreck of the Meerwunder"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Lummox County, Featherstone Islands. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-014",
+     "name": "Anti Sugar Residence",
+     "region": "ambrosia",
+     "area": "Kelly County, Ambrosia",
+     "pos": [
+      412.3,
+      394.9
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-014",
+      "name": "Anti Sugar Residence"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Kelly County, Ambrosia. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-landmark-029",
+     "name": "Derelict Spy Vessel",
+     "region": null,
+     "area": "Mariana County, Permit Keys",
+     "pos": [
+      338.4,
+      722
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-landmark-029",
+      "name": "Derelict Spy Vessel"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Permit Keys. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-018",
+     "name": "Camp Moonflower",
+     "region": "leonida-keys",
+     "area": "South Kelly County, Emerald River",
+     "pos": [
+      383.5,
+      453.3
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-018",
+      "name": "Camp Moonflower"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in South Kelly County, Emerald River. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-027",
+     "name": "Dead Sharks",
+     "region": "leonida-keys",
+     "area": "Mariana County, Wetman Bay",
+     "pos": [
+      383,
+      663.5
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-027",
+      "name": "Dead Sharks"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Wetman Bay. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-005",
+     "name": "Fossilized Prints",
+     "region": "leonida-keys",
+     "area": "Lummox County, Moreau",
+     "pos": [
+      374.8,
+      281.4
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-005",
+      "name": "Fossilized Prints"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Lummox County, Moreau. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-032",
+     "name": "Beach Party Site",
+     "region": null,
+     "area": "Mariana County, Permit Keys",
+     "pos": [
+      327.8,
+      704.9
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-032",
+      "name": "Beach Party Site"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Permit Keys. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-009",
+     "name": "Fairy Lane",
+     "region": "leonida-keys",
+     "area": "Lummox County, South West Lummox County",
+     "pos": [
+      341.9,
+      306.1
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-009",
+      "name": "Fairy Lane"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Lummox County, South West Lummox County. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-023",
+     "name": "Mermaid Display",
+     "region": null,
+     "area": "Vice-Dale County, Catalan Key",
+     "pos": [
+      518,
+      563.3
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-023",
+      "name": "Mermaid Display"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Vice-Dale County, Catalan Key. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-010",
+     "name": "Imperial Spanish Ruins",
+     "region": "leonida-keys",
+     "area": "Lummox County, Moreau",
+     "pos": [
+      368.6,
+      318.3
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-010",
+      "name": "Imperial Spanish Ruins"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Lummox County, Moreau. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-006",
+     "name": "Intriguing Substance",
+     "region": "vice-city",
+     "area": "East Lummox County, Lake Tallaloko",
+     "pos": [
+      471.5,
+      295.5
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-006",
+      "name": "Intriguing Substance"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in East Lummox County, Lake Tallaloko. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-021",
+     "name": "Halloween House",
+     "region": null,
+     "area": "Mariana County, Capri",
+     "pos": [
+      304.3,
+      510.6
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-021",
+      "name": "Halloween House"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Capri. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-031",
+     "name": "Christmas House",
+     "region": "leonida-keys",
+     "area": "Mariana County, Key Lento",
+     "pos": [
+      425.3,
+      704.1
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-031",
+      "name": "Christmas House"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Key Lento. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-013",
+     "name": "Dino Golf",
+     "region": "ambrosia",
+     "area": "Kelly County, Frogswater",
+     "pos": [
+      371,
+      392.3
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-013",
+      "name": "Dino Golf"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Kelly County, Frogswater. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-025",
+     "name": "NoFlusher Homestead",
+     "region": "leonida-keys",
+     "area": "Mariana County, Wetman Bay",
+     "pos": [
+      361.5,
+      644.7
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-025",
+      "name": "NoFlusher Homestead"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Wetman Bay. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-017",
+     "name": "Deserted Home",
+     "region": "leonida-keys",
+     "area": "South Kelly County, Emerald River",
+     "pos": [
+      384.6,
+      448.4
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-017",
+      "name": "Deserted Home"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in South Kelly County, Emerald River. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-011",
+     "name": "Lovers Lookout",
+     "region": "leonida-keys",
+     "area": "Lummox County, Mount Kalaga National Park",
+     "pos": [
+      355.9,
+      325.6
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-011",
+      "name": "Lovers Lookout"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Lummox County, Mount Kalaga National Park. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-008",
+     "name": "Pet Cemetery",
+     "region": null,
+     "area": "Lummox County, Grayson",
+     "pos": [
+      336.6,
+      305
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-008",
+      "name": "Pet Cemetery"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Lummox County, Grayson. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-029",
+     "name": "Desert Island Piano",
+     "region": "leonida-keys",
+     "area": "Mariana County, Shoeless Keys",
+     "pos": [
+      391.2,
+      684.7
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-029",
+      "name": "Desert Island Piano"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Shoeless Keys. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-020",
+     "name": "Promotional Sand Vehicles",
+     "region": "vice-city",
+     "area": "Vice Beach, Ocean Beach",
+     "pos": [
+      575.5,
+      501.8
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-020",
+      "name": "Promotional Sand Vehicles"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Vice Beach, Ocean Beach. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-016",
+     "name": "Belville Topiary",
+     "region": "vice-city",
+     "area": "South Leonard County, Belville",
+     "pos": [
+      477.5,
+      429.7
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-016",
+      "name": "Belville Topiary"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in South Leonard County, Belville. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-035",
+     "name": "Abismo Key Carcass",
+     "region": "leonida-keys",
+     "area": "Mariana County, Abismo Key",
+     "pos": [
+      372.3,
+      744.5
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-035",
+      "name": "Abismo Key Carcass"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Abismo Key. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-026",
+     "name": "Wetman Bay Carcass",
+     "region": "leonida-keys",
+     "area": "Mariana County, Wetman Bay",
+     "pos": [
+      370,
+      656
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-026",
+      "name": "Wetman Bay Carcass"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Wetman Bay. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-030",
+     "name": "Goose Key Carcass",
+     "region": "leonida-keys",
+     "area": "Mariana County, Mile Zero Air Station",
+     "pos": [
+      305.2,
+      693.4
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-030",
+      "name": "Goose Key Carcass"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Mile Zero Air Station. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-003",
+     "name": "C0-B8 Engine",
+     "region": "leonida-keys",
+     "area": "Lummox County, Mac Alister Gold Mine",
+     "pos": [
+      380,
+      267.8
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-003",
+      "name": "C0-B8 Engine"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Lummox County, Mac Alister Gold Mine. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-004",
+     "name": "C0-B8 Debris",
+     "region": null,
+     "area": "Lummox County, Featherstone Islands",
+     "pos": [
+      326.7,
+      272.7
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-004",
+      "name": "C0-B8 Debris"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Lummox County, Featherstone Islands. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-002",
+     "name": "C0-B8 Fairing",
+     "region": "leonida-keys",
+     "area": "Lummox County, Featherstone Islands",
+     "pos": [
+      342.9,
+      265.5
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-002",
+      "name": "C0-B8 Fairing"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Lummox County, Featherstone Islands. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-022",
+     "name": "Big Entrance",
+     "region": null,
+     "area": "Vice Beach, Dalton Island",
+     "pos": [
+      570.4,
+      554.3
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-022",
+      "name": "Big Entrance"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Vice Beach, Dalton Island. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-033",
+     "name": "Fingerpost",
+     "region": null,
+     "area": "Mariana County, Permit Keys",
+     "pos": [
+      325.6,
+      707.2
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-033",
+      "name": "Fingerpost"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Permit Keys. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-012",
+     "name": "Spaceship House",
+     "region": "ambrosia",
+     "area": "Kelly County, Ambrosia",
+     "pos": [
+      412.2,
+      384.7
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-012",
+      "name": "Spaceship House"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Kelly County, Ambrosia. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-028",
+     "name": "Vibrant Pond",
+     "region": "vice-city",
+     "area": "Mariana County, Cottonmouth Lake",
+     "pos": [
+      406,
+      674.1
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-028",
+      "name": "Vibrant Pond"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Cottonmouth Lake. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-024",
+     "name": "Unidentified Animal Pen (UAP)",
+     "region": null,
+     "area": "Mariana County, Watson Bay",
+     "pos": [
+      358.8,
+      602.1
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-024",
+      "name": "Unidentified Animal Pen (UAP)"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Watson Bay. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-015",
+     "name": "Selkie Hole",
+     "region": "leonida-keys",
+     "area": "South Kelly County, Emerald Springs",
+     "pos": [
+      370.5,
+      427.9
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-015",
+      "name": "Selkie Hole"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in South Kelly County, Emerald Springs. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    },
+    {
+     "id": "waink-waink-curiosity-034",
+     "name": "Plunge Masters Deep Sea Chalet",
+     "region": "leonida-keys",
+     "area": "Mariana County, Key Lento",
+     "pos": [
+      420.8,
+      709
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "waink-curiosity-034",
+      "name": "Plunge Masters Deep Sea Chalet"
+     },
+     "image": "",
+     "note": "PowerPyx lists this curiosity scan in Mariana County, Key Lento. The pin is the Open GTA 6 Map record of the same name.",
+     "sources": [
+      {
+       "publisher": "PowerPyx",
+       "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/",
+       "read": "2026-12-04",
+       "title": "GTA 6 All Curiosities Scan Locations"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-04",
+       "title": "locations.json at commit 90e1acf, CC BY 4.0. Coordinates are that record's x,y."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skyscrapers",
+   "category": "exploration",
+   "name": "Skyscrapers",
+   "description": "Climb to the highest point of the 5 tallest skyscrapers in Vice-Dale County.",
+   "how": [
+    "Stay in Vice-Dale County. Vice City and Vice Beach are in that county. Towers outside it do not count.",
+    "Reach the highest point of a tower, then open Progress, Challenges, Exploration, and read the Skyscrapers tile before you fly to the next one.",
+    "PowerPyx, GamesRadar+ and the GTA 6 Wiki state the requirement and do not name the five buildings. Do not treat a skyline guess as the list."
+   ],
+   "region": "vice-city",
+   "image": "",
+   "gaps": "No rooftop is pinned. No reliable guide we checked names the five towers.",
+   "sources": [
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+     "read": "2026-12-03",
+     "title": "GTA 6 All Challenges Guide"
+    },
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Challenges – all 80 challenges to complete"
+    },
+    {
+     "publisher": "GTA 6 Wiki",
+     "url": "https://gta.wiki/w/Challenges",
+     "read": "2026-12-03",
+     "title": "Challenges"
+    }
+   ],
+   "locations": []
+  },
+  {
+   "id": "collectible-cards",
+   "category": "exploration",
+   "name": "Collectible Cards",
+   "description": "Find 3 collectible cards in all 5 counties.",
+   "how": [
+    "The five counties are Vice-Dale, Mariana, Leonard, Kelly and Lummox. Three cards in one county do not finish that county's share.",
+    "Cards come from the collectible card sets. Pick up cards while you move between counties, and check the Collectible Cards tile after each county so a stack of fifteen in Vice City does not look done.",
+    "Open Progress, Challenges, Exploration to see which counties still need a card."
+   ],
+   "region": "all",
+   "image": "",
+   "gaps": "No individual card is pinned. The guides state the three-per-county rule and do not publish a verified set of fifteen spots for this challenge.",
+   "sources": [
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+     "read": "2026-12-03",
+     "title": "GTA 6 All Challenges Guide"
+    },
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Challenges – all 80 challenges to complete"
+    },
+    {
+     "publisher": "GTA 6 Wiki",
+     "url": "https://gta.wiki/w/Challenges",
+     "read": "2026-12-03",
+     "title": "Challenges"
+    },
+    {
+     "publisher": "The Click",
+     "url": "https://www.theclick.gg/gta-6-exploration-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Exploration Challenges: All 10 Requirements and Rewards"
+    }
+   ],
+   "locations": []
+  },
+  {
+   "id": "encyclopedia",
+   "category": "exploration",
+   "name": "Encyclopedia",
+   "description": "Discover 100 animals, vehicles, and weapons.",
+   "how": [
+    "This is a counter, not a place. Animals, vehicles and weapons share the 100.",
+    "Study an animal by zooming in with binoculars and holding R1 (RB on Xbox). Scan a vehicle by holding Up to open WAiNK and pressing R1 or RB. Boats, aircraft and separate dog or cat breeds add their own entries.",
+    "A busy road is the fast vehicle route: sit beside traffic and scan what passes. Check the Encyclopedia tile so you stop at 100."
+   ],
+   "region": "all",
+   "image": "",
+   "gaps": "No point is pinned. The challenge has no fixed locations.",
+   "sources": [
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+     "read": "2026-12-03",
+     "title": "GTA 6 All Challenges Guide"
+    },
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Challenges – all 80 challenges to complete"
+    },
+    {
+     "publisher": "GTA 6 Wiki",
+     "url": "https://gta.wiki/w/Challenges",
+     "read": "2026-12-03",
+     "title": "Challenges"
+    },
+    {
+     "publisher": "Game Checklists",
+     "url": "https://game-checklists.com/gta6/challenges-checklist/",
+     "read": "2026-12-03",
+     "title": "All Challenges and Bret's Target Decks Checklist"
+    }
+   ],
+   "locations": []
+  },
+  {
+   "id": "underwater-discoveries",
+   "category": "exploration",
+   "name": "Underwater Discoveries",
+   "description": "Locate and explore any 25 unusual sights on the ocean floor. The in-game tracker counts out of 33.",
+   "how": [
+    "Diving opens in the Chapter 1 mission Island Dreams, when Jason meets Kenton at his shop in Key Lento. Kenton has scuba gear, an Arras Bullhead and a metal detector delivered to the boat outside Jason's house.",
+    "Put the gear on at the back of the boat. Hold R1 to dive and L3 to swim faster. An oxygen meter limits the dive. Lung Capacity makes it longer.",
+    "You need any 25 of 33 sights. The 25 named below are the ones the GTA 6 Wiki lists from Open GTA 6 Map. The other eight are not in that list.",
+    "Urca de Cinco Torres and Nuestra Señora Lujuriosa are close enough to dive on one trip. Sharks patrol some reefs. The Bullhead on the boat carries little ammunition, so keep it for them."
+   ],
+   "region": "leonida-keys",
+   "image": "",
+   "gaps": "Eight of the 33 sights are not pinned. The wiki's location table stops at the 25 Open GTA 6 Map records and does not name the other eight.",
+   "sources": [
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+     "read": "2026-12-03",
+     "title": "GTA 6 All Challenges Guide"
+    },
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Challenges – all 80 challenges to complete"
+    },
+    {
+     "publisher": "GTA 6 Wiki",
+     "url": "https://gta.wiki/w/Challenges",
+     "read": "2026-12-03",
+     "title": "Challenges"
+    },
+    {
+     "publisher": "GTA 6 Wiki",
+     "url": "https://gta.wiki/w/Underwater_Discoveries",
+     "read": "2026-12-03",
+     "title": "Underwater Discoveries"
+    }
+   ],
+   "locations": [
+    {
+     "id": "uw-underwater-001",
+     "name": "Sailboat Wreck",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      493.71875,
+      682.40625
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-001",
+      "name": "Sailboat Wreck"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-002",
+     "name": "Urca de Cinco Torres",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      431.28125,
+      724.875
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-002",
+      "name": "Urca de Cinco Torres"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-003",
+     "name": "Wrecked Galleon",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      375.40625,
+      765.65625
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-003",
+      "name": "Wrecked Galleon"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-004",
+     "name": "Nuestra Señora del Ocio",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      496.75,
+      677.6875
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-004",
+      "name": "Nuestra Señora del Ocio"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-005",
+     "name": "Submerged Fishing Boat",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      483.8125,
+      706.6875
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-005",
+      "name": "Submerged Fishing Boat"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-006",
+     "name": "Downed Private Jet",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      408.65625,
+      761.3125
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-006",
+      "name": "Downed Private Jet"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-007",
+     "name": "Bobcat Key Carcass",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      332.65625,
+      604.875
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-007",
+      "name": "Bobcat Key Carcass"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-008",
+     "name": "Urca de Santa Sierra",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      453.46875,
+      732.21875
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-008",
+      "name": "Urca de Santa Sierra"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-009",
+     "name": "Leonida Bay Carcass",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      328.4375,
+      629.4375
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-009",
+      "name": "Leonida Bay Carcass"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-010",
+     "name": "Underwater Hotel",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      418.375,
+      708.625
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-010",
+      "name": "Underwater Hotel"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-011",
+     "name": "Nuestra Señora de la Noche",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      429.9375,
+      735.71875
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-011",
+      "name": "Nuestra Señora de la Noche"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-012",
+     "name": "Kraken Sculpture",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      588.34375,
+      566.6875
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-012",
+      "name": "Kraken Sculpture"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-013",
+     "name": "Trolley Car Reefs",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      377.9375,
+      694.28125
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-013",
+      "name": "Trolley Car Reefs"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-014",
+     "name": "Wrecked Sailing Ship",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      480.46875,
+      691.3125
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-014",
+      "name": "Wrecked Sailing Ship"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-015",
+     "name": "Nuestra Señora Lujuriosa",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      424.71875,
+      728.0625
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-015",
+      "name": "Nuestra Señora Lujuriosa"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-016",
+     "name": "Capri Sound Carcass",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      269.125,
+      528.25
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-016",
+      "name": "Capri Sound Carcass"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-017",
+     "name": "Sunken Helicopter",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      466.28125,
+      699.0625
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-017",
+      "name": "Sunken Helicopter"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-018",
+     "name": "Sunken Fishing Vessel",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      436.21875,
+      732.0625
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-018",
+      "name": "Sunken Fishing Vessel"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-019",
+     "name": "Selfie Circle",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      261.90625,
+      451.25
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-019",
+      "name": "Selfie Circle"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-020",
+     "name": "Sunken Fighter Plane",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      477.71875,
+      682.96875
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-020",
+      "name": "Sunken Fighter Plane"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-021",
+     "name": "Old Shipwreck",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      487,
+      710.46875
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-021",
+      "name": "Old Shipwreck"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-022",
+     "name": "Coral Farm",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      390.71875,
+      748.90625
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-022",
+      "name": "Coral Farm"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-023",
+     "name": "Nuestra Señora de la Ética Laxa",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      411.0625,
+      746.5625
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-023",
+      "name": "Nuestra Señora de la Ética Laxa"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-024",
+     "name": "Sunken Yacht",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      468.21875,
+      689.15625
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-024",
+      "name": "Sunken Yacht"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "uw-underwater-025",
+     "name": "Sunken Passenger Jet",
+     "region": null,
+     "area": "Leonida",
+     "pos": [
+      488.25,
+      718.28125
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-025",
+      "name": "Sunken Passenger Jet"
+     },
+     "image": "",
+     "note": "Named on the GTA 6 Wiki's Underwater Discoveries table, which says these 25 points are the ones recorded on Open GTA 6 Map. The challenge needs any 25 of 33.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rail-tour",
+   "category": "exploration",
+   "name": "Rail Tour",
+   "description": "Take a 1 mile train ride in each of the 5 counties in a day without skipping.",
+   "how": [
+    "Start early in the in-game day. Open Progress, Challenges, Exploration, Rail Tour before you board.",
+    "Board through an open door when the train stops. Ride the mile in real time. Leave Skip Journey unused, even if the prompt shows when you sit.",
+    "A short ride that crosses a county line can leave both counties short of a mile. Stay aboard until the mile is inside the county you are counting, then note it and move on.",
+    "The counties are Vice-Dale, Mariana, Leonard, Kelly and Lummox. Pinned stops, where the community map does not call the position estimated: Vice City Arts Center (Vice-Dale), Amloco Railway (Mariana), Port Gellhorn and Draper Island (Kelly).",
+    "For Leonard, the same guides name Waning Sands. For Lummox they name Grayson or Millport. Those platform coordinates are not verified, so they are not pinned. Use the in-game Train Stations filter when you get there."
+   ],
+   "region": "all",
+   "image": "",
+   "gaps": "Not pinned, because the community map says the position is estimated or the record disagrees with the guides: Capri Train Station, Ambrosia Station, Waning Sands Train Station, Millport Train Station (all marked estimated), and Grayson Station (guides put it in Lummox County; the map record's region field says keys).",
+   "sources": [
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+     "read": "2026-12-03",
+     "title": "GTA 6 All Challenges Guide"
+    },
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Challenges – all 80 challenges to complete"
+    },
+    {
+     "publisher": "GTA 6 Wiki",
+     "url": "https://gta.wiki/w/Challenges",
+     "read": "2026-12-03",
+     "title": "Challenges"
+    },
+    {
+     "publisher": "gta.guide",
+     "url": "https://gta.guide/gta-6/guides/ride-the-train",
+     "read": "2026-12-03",
+     "title": "How to ride the train in GTA 6"
+    },
+    {
+     "publisher": "Magic Game World",
+     "url": "https://www.magicgameworld.com/gta-6-train-stations-guide-how-to-ride-trains-and-complete-rail-tour/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Train Stations Guide"
+    },
+    {
+     "publisher": "Vice Keys",
+     "url": "https://getvicekeys.com/guides/gta-6-rail-tour-challenge",
+     "read": "2026-12-03",
+     "title": "GTA 6 Rail Tour Challenge and Five-County Train Checklist"
+    }
+   ],
+   "locations": [
+    {
+     "id": "rail-public-transport-001",
+     "name": "Vice City Arts Center Metro Station",
+     "region": "vice-city",
+     "area": "Vice City",
+     "pos": [
+      494.5,
+      488.1
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "public-transport-001",
+      "name": "Vice City Arts Center Metro Station"
+     },
+     "image": "",
+     "note": "Vice-Dale boarding point. gta.guide, Magic Game World and Vice Keys all name a Vice City or Downtown stop, and Vice Keys names Vice City Arts Center. This community-map record does not say the position is estimated.",
+     "sources": [
+      {
+       "publisher": "gta.guide",
+       "url": "https://gta.guide/gta-6/guides/ride-the-train",
+       "read": "2026-12-03",
+       "title": "How to ride the train in GTA 6"
+      },
+      {
+       "publisher": "Magic Game World",
+       "url": "https://www.magicgameworld.com/gta-6-train-stations-guide-how-to-ride-trains-and-complete-rail-tour/",
+       "read": "2026-12-03",
+       "title": "GTA 6 Train Stations Guide"
+      },
+      {
+       "publisher": "Vice Keys",
+       "url": "https://getvicekeys.com/guides/gta-6-rail-tour-challenge",
+       "read": "2026-12-03",
+       "title": "GTA 6 Rail Tour Challenge and Five-County Train Checklist"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "rail-public-transport-035",
+     "name": "Amloco Railway",
+     "region": "leonida-keys",
+     "area": "Leonida Keys",
+     "pos": [
+      375.4,
+      571.1
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "public-transport-035",
+      "name": "Amloco Railway"
+     },
+     "image": "",
+     "note": "Mariana boarding point. The same three guides name Amloco Railway (Vice Keys says the platform sign reads SND Data Center). The community map files the record under the Keys and does not flag the position as estimated.",
+     "sources": [
+      {
+       "publisher": "gta.guide",
+       "url": "https://gta.guide/gta-6/guides/ride-the-train",
+       "read": "2026-12-03",
+       "title": "How to ride the train in GTA 6"
+      },
+      {
+       "publisher": "Magic Game World",
+       "url": "https://www.magicgameworld.com/gta-6-train-stations-guide-how-to-ride-trains-and-complete-rail-tour/",
+       "read": "2026-12-03",
+       "title": "GTA 6 Train Stations Guide"
+      },
+      {
+       "publisher": "Vice Keys",
+       "url": "https://getvicekeys.com/guides/gta-6-rail-tour-challenge",
+       "read": "2026-12-03",
+       "title": "GTA 6 Rail Tour Challenge and Five-County Train Checklist"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "rail-public-transport-002",
+     "name": "Port Gellhorn Train Station",
+     "region": "port-gellhorn",
+     "area": "Port Gellhorn",
+     "pos": [
+      305.9,
+      399.5
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "public-transport-002",
+      "name": "Port Gellhorn Train Station"
+     },
+     "image": "",
+     "note": "Kelly County boarding point. The same three guides name Port Gellhorn. This community-map record does not say the position is estimated.",
+     "sources": [
+      {
+       "publisher": "gta.guide",
+       "url": "https://gta.guide/gta-6/guides/ride-the-train",
+       "read": "2026-12-03",
+       "title": "How to ride the train in GTA 6"
+      },
+      {
+       "publisher": "Magic Game World",
+       "url": "https://www.magicgameworld.com/gta-6-train-stations-guide-how-to-ride-trains-and-complete-rail-tour/",
+       "read": "2026-12-03",
+       "title": "GTA 6 Train Stations Guide"
+      },
+      {
+       "publisher": "Vice Keys",
+       "url": "https://getvicekeys.com/guides/gta-6-rail-tour-challenge",
+       "read": "2026-12-03",
+       "title": "GTA 6 Rail Tour Challenge and Five-County Train Checklist"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "rail-public-transport-032",
+     "name": "Draper Island Train Station",
+     "region": "port-gellhorn",
+     "area": "Draper Island",
+     "pos": [
+      281.4,
+      352.2
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "public-transport-032",
+      "name": "Draper Island Train Station"
+     },
+     "image": "",
+     "note": "Another Kelly County stop the same three guides name. This community-map record does not say the position is estimated. The record's area field says Port Gellhorn.",
+     "sources": [
+      {
+       "publisher": "gta.guide",
+       "url": "https://gta.guide/gta-6/guides/ride-the-train",
+       "read": "2026-12-03",
+       "title": "How to ride the train in GTA 6"
+      },
+      {
+       "publisher": "Magic Game World",
+       "url": "https://www.magicgameworld.com/gta-6-train-stations-guide-how-to-ride-trains-and-complete-rail-tour/",
+       "read": "2026-12-03",
+       "title": "GTA 6 Train Stations Guide"
+      },
+      {
+       "publisher": "Vice Keys",
+       "url": "https://getvicekeys.com/guides/gta-6-rail-tour-challenge",
+       "read": "2026-12-03",
+       "title": "GTA 6 Rail Tour Challenge and Five-County Train Checklist"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "underwater-treasures",
+   "category": "exploration",
+   "name": "Underwater Treasures",
+   "description": "Find 85 underwater treasures.",
+   "how": [
+    "Use the same scuba setup as Underwater Discoveries. The two challenges are different counters: exploring a wreck is not the same as collecting the treasure on it.",
+    "Kenton marks dive sites with purple chest icons, three at a time, through Search the Dive Sites, Check in with Kenton, and Maritime Dispute. He is away after Chapter 1 and returns in Chapters 2 and 3.",
+    "At a site, select the metal detector on the weapon wheel and aim it. The light flashes green and the pings speed up near the treasure, and a Search prompt appears on top of it. Kenton pays for each find and adds a bonus for a full set. Five of his seven sets are a separate 100% item, not this challenge.",
+    "The six Key Lento wrecks below are the ones the wiki lists with a treasure count. Those counts add to 40 items. Do Cinco Torres and Lujuriosa on one trip. The other finds toward 85 are not pinned."
+   ],
+   "region": "leonida-keys",
+   "image": "",
+   "gaps": "Only the six Key Lento wrecks from the wiki table are pinned. The challenge wants 85 individual treasures. The other item positions are not in that table or in a matching community-map list we could tie to this challenge.",
+   "sources": [
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+     "read": "2026-12-03",
+     "title": "GTA 6 All Challenges Guide"
+    },
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Challenges – all 80 challenges to complete"
+    },
+    {
+     "publisher": "GTA 6 Wiki",
+     "url": "https://gta.wiki/w/Challenges",
+     "read": "2026-12-03",
+     "title": "Challenges"
+    },
+    {
+     "publisher": "GTA 6 Wiki",
+     "url": "https://gta.wiki/w/Underwater_Discoveries",
+     "read": "2026-12-03",
+     "title": "Underwater Discoveries"
+    }
+   ],
+   "locations": [
+    {
+     "id": "treasure-shipwreck-004",
+     "name": "Urca de Cinco Torres",
+     "region": "leonida-keys",
+     "area": "South of Key Lento",
+     "pos": [
+      431.5625,
+      724.78125
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "shipwreck-004",
+      "name": "Urca de Cinco Torres"
+     },
+     "image": "",
+     "note": "One of the six Key Lento wrecks on the GTA 6 Wiki treasure table. 6 artifacts. The wiki says this wreck and Nuestra Señora Lujuriosa are close enough to dive on one trip. The 85-treasure challenge counts individual finds; this pin is the wreck, not each item.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "treasure-shipwreck-005",
+     "name": "Nuestra Señora Lujuriosa",
+     "region": "leonida-keys",
+     "area": "South of Key Lento",
+     "pos": [
+      424.59375,
+      728.46875
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "shipwreck-005",
+      "name": "Nuestra Señora Lujuriosa"
+     },
+     "image": "",
+     "note": "One of the six Key Lento wrecks on the GTA 6 Wiki treasure table. 6 artifacts. Close to Urca de Cinco Torres. The 85-treasure challenge counts individual finds; this pin is the wreck, not each item.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "treasure-shipwreck-002",
+     "name": "Nuestra Señora de la Noche",
+     "region": "leonida-keys",
+     "area": "South of Key Lento",
+     "pos": [
+      430.3125,
+      735.78125
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "shipwreck-002",
+      "name": "Nuestra Señora de la Noche"
+     },
+     "image": "",
+     "note": "One of the six Key Lento wrecks on the GTA 6 Wiki treasure table. 7 artifacts. The 85-treasure challenge counts individual finds; this pin is the wreck, not each item.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "treasure-shipwreck-001",
+     "name": "Nuestra Señora de la Ética Laxa",
+     "region": "leonida-keys",
+     "area": "South of Key Lento",
+     "pos": [
+      410.96875,
+      745.90625
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "shipwreck-001",
+      "name": "Nuestra Señora de la Ética Laxa"
+     },
+     "image": "",
+     "note": "One of the six Key Lento wrecks on the GTA 6 Wiki treasure table. 5 artifacts. The 85-treasure challenge counts individual finds; this pin is the wreck, not each item.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "treasure-shipwreck-006",
+     "name": "Urca de Santa Sierra",
+     "region": "leonida-keys",
+     "area": "South of Key Lento",
+     "pos": [
+      453.9375,
+      731.78125
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "shipwreck-006",
+      "name": "Urca de Santa Sierra"
+     },
+     "image": "",
+     "note": "One of the six Key Lento wrecks on the GTA 6 Wiki treasure table. 6 artifacts. The 85-treasure challenge counts individual finds; this pin is the wreck, not each item.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    },
+    {
+     "id": "treasure-underwater-004",
+     "name": "Nuestra Señora del Ocio",
+     "region": "leonida-keys",
+     "area": "South of Key Lento",
+     "pos": [
+      496.75,
+      677.6875
+     ],
+     "precision": "mapped",
+     "mapRef": {
+      "id": "underwater-004",
+      "name": "Nuestra Señora del Ocio"
+     },
+     "image": "",
+     "note": "One of the six Key Lento wrecks on the GTA 6 Wiki treasure table. 10 doubloons. The community map records this wreck as an underwater discovery, not as a separate shipwreck pin. The pin is that wreck. The 85-treasure challenge counts individual finds; this pin is the wreck, not each item.",
+     "sources": [
+      {
+       "publisher": "GTA 6 Wiki",
+       "url": "https://gta.wiki/w/Underwater_Discoveries",
+       "read": "2026-12-03",
+       "title": "Underwater Discoveries"
+      },
+      {
+       "publisher": "Open GTA 6 Map (fbritoferreira)",
+       "url": "https://github.com/fbritoferreira/gta6",
+       "read": "2026-12-03",
+       "title": "locations.json, CC BY 4.0. Coordinates are that record's x,y in the same units this map uses."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "black-hole-wrecks",
+   "category": "exploration",
+   "name": "Black Hole Wrecks",
+   "description": "Find all 11 ocean black hole wrecks.",
+   "how": [
+    "Open Progress, Challenges, Exploration, Black Hole Wrecks. It is a separate set from the 33 underwater discoveries. Exploring a normal wreck does not tick this one.",
+    "All 11 are required. There is no spare.",
+    "PowerPyx, GamesRadar+ and the GTA 6 Wiki state that requirement and do not name or place the eleven wrecks. The Open GTA 6 Map location file we checked on 3 Dec 2026 has no record whose name or description says black hole."
+   ],
+   "region": "all",
+   "image": "",
+   "gaps": "All 11 wrecks are unpinned. No verified name or coordinate.",
+   "sources": [
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+     "read": "2026-12-03",
+     "title": "GTA 6 All Challenges Guide"
+    },
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Challenges – all 80 challenges to complete"
+    },
+    {
+     "publisher": "GTA 6 Wiki",
+     "url": "https://gta.wiki/w/Challenges",
+     "read": "2026-12-03",
+     "title": "Challenges"
+    }
+   ],
+   "locations": []
+  },
+  {
+   "id": "road-trip",
+   "category": "exploration",
+   "name": "Road Trip",
+   "description": "Drive to every city and town in Leonida in a day without exiting your vehicle except to refuel.",
+   "how": [
+    "Start in the morning with a full tank. The only time you may leave the vehicle is to refuel.",
+    "Stop beside a pump and choose Refuel. A low-fuel warning comes before the car stops. If the pump will not sell, you are too far from it or short of cash.",
+    "Do not get out for food, a store, or a shortcut. Check the Road Trip tile before the in-game day ends.",
+    "Published town lists do not agree, including whether Ambrosia sits in Kelly County or Leonard County. Follow the in-game town markers rather than a fan list."
+   ],
+   "region": "all",
+   "image": "",
+   "gaps": "No town is pinned as a required stop. The community map has 15 City / Town records, and guide town lists disagree about which places the challenge counts.",
+   "sources": [
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+     "read": "2026-12-03",
+     "title": "GTA 6 All Challenges Guide"
+    },
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Challenges – all 80 challenges to complete"
+    },
+    {
+     "publisher": "GTA 6 Wiki",
+     "url": "https://gta.wiki/w/Challenges",
+     "read": "2026-12-03",
+     "title": "Challenges"
+    },
+    {
+     "publisher": "The Click",
+     "url": "https://www.theclick.gg/gta-6-exploration-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Exploration Challenges: All 10 Requirements and Rewards"
+    }
+   ],
+   "locations": []
+  },
+  {
+   "id": "helipad-flyovers",
+   "category": "exploration",
+   "name": "Helipad Flyovers",
+   "description": "Perform a 100 foot or lower flyover of all 41 Vice City and Vice Beach helipads in under 10 minutes.",
+   "how": [
+    "Take a helicopter. Pads outside Vice City and Vice Beach do not count, even if you fly them low.",
+    "Stay at 100 feet or lower as you pass each pad. The limit is ten minutes for all 41, so fly a loop you have already practised instead of searching on the clock.",
+    "The Open GTA 6 Map file has 53 helipad records across Leonida and does not mark which 41 are the Vice City and Vice Beach set. One map site's split of that city (35 plus 8) adds to 43, which is not 41. Those pads are not pinned."
+   ],
+   "region": "vice-city",
+   "image": "",
+   "gaps": "None of the 41 helipads are pinned. The published lists do not identify the same 41 pads.",
+   "sources": [
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-challenges-guide/",
+     "read": "2026-12-03",
+     "title": "GTA 6 All Challenges Guide"
+    },
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/",
+     "read": "2026-12-03",
+     "title": "GTA 6 Challenges – all 80 challenges to complete"
+    },
+    {
+     "publisher": "GTA 6 Wiki",
+     "url": "https://gta.wiki/w/Challenges",
+     "read": "2026-12-03",
+     "title": "Challenges"
+    }
+   ],
+   "locations": []
+  }
+ ]
+}
