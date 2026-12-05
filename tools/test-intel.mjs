@@ -102,6 +102,43 @@ test('the build check passes', () => {
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
 
+test('how-to clips sit in the matching step and leave the step text alone', () => {
+  const lis = (html) => {
+    const ol = (html.match(/<ol class="steps"[^>]*>([\s\S]*?)<\/ol>/) || [])[1] || '';
+    const items = []; let depth = 0, start = -1;
+    const re = /<(\/?)(li|ol|ul)\b[^>]*>/g; let m;
+    while ((m = re.exec(ol))) {
+      const close = m[1] === '/', tag = m[2];
+      if (tag === 'li' && !close && depth === 0) start = re.lastIndex;
+      if (tag === 'li' && close && depth === 0 && start >= 0) { items.push(ol.slice(start, m.index)); start = -1; }
+      if (tag !== 'li') depth += close ? -1 : 1;
+    }
+    return items;
+  };
+  const bunker = fs.readFileSync(P('dist/intel/hidden-locations/president-russo-bunkers/index.html'), 'utf8');
+  const site = fs.readFileSync(P('dist/intel/mysteries/brainwashing-iaa-black-site/index.html'), 'utf8');
+  const b = lis(bunker), s = lis(site);
+  assert.match(b[2], /Sharktooth Island door: 010317\. Use the desk phone, then safe code 2975\./);
+  assert.match(b[2], /bunker-01-door-keypad\.mp4/);
+  assert.match(b[2], /bunker-02-safe-code\.mp4/);
+  assert.match(b[2], /bunker-03-russo-1922-pistol\.mp4/);
+  assert.match(b[3], /Hatch \(keypad on a tree\) south of the North Mariana Ammu-Nation: 085355\. Turn on power at the far left\./);
+  assert.match(b[3], /bunker-04-hatch-keypad\.mp4/);
+  assert.match(b[3], /bunker-05-hatch-down\.mp4/);
+  assert.equal(b[2].includes('bunker-04-hatch-keypad'), false);
+  assert.match(s[1], /chair facing a TV that is on/);
+  assert.match(s[1], /blacksite-01-sit-in-chair\.mp4/);
+  assert.match(s[2], /Answer the ringing red phones/);
+  assert.match(s[2], /blacksite-02-red-phone\.mp4/);
+  assert.match(s[3], /Reception keypad: 090607\. Computer login: President, Russo, 0612, then Find the Source/);
+  assert.match(s[3], /blacksite-03-door-keypad\.mp4/);
+  assert.match(s[3], /blacksite-04-terminal-find-the-source\.mp4/);
+  assert.match(s[4], /The Brainwasher 1922 is beside the TV/);
+  assert.match(s[4], /blacksite-05-brainwasher-pistol\.mp4/);
+  assert.match(s[4], /spiral light/);
+  assert.equal(/preload="none"/.test(s[4]) && /poster="\/img\/intel\/howto\/blacksite-05-brainwasher-pistol\.jpg"/.test(s[4]), true);
+});
+
 test('the importer re-decides the status and never counts unread sources', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'intel-test-'));
   const f = path.join(dir, 'batch.json');
