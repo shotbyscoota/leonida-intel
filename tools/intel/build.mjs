@@ -9,6 +9,7 @@ import { P, SITE, STATUSES, STATUS_ORDER, esc, stripTags, clip, niceDate, buildM
 
 const CHECK = process.argv.includes('--check');
 const src = loadSources();
+const STEP_CLIPS = readJSON(P('content/intel/howto-clips.json'), { guides: {} }).guides || {};
 const M = buildModel(src);
 const site = readJSON(P('content/intel/site.json'), { socials: {}, spoilerCategories: [], stuck: [] });
 const contactEmail = String(readJSON(P('content/config.json')).contactEmail || 'TODO').trim();
@@ -36,6 +37,17 @@ function rewrite(html) {
     .replace(/href="(map|spots|howto|challenges)\.html/g, 'href="/$1')
     .replace(/href="index\.html/g, 'href="/')
     .replace(/(src|href)="img\//g, '$1="/img/');
+}
+
+
+function clipFigure(c) {
+  const cap = esc(c.caption || '');
+  const w = +c.w || 1280, h = +c.h || 720;
+  return `<figure class="clip"><video src="${esc(c.src)}" poster="${esc(c.poster)}" width="${w}" height="${h}" muted loop playsinline controls preload="none"${cap ? ` aria-label="${cap}"` : ''}></video>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+}
+function clipsForStep(id, i) {
+  const list = STEP_CLIPS[id]?.[String(i + 1)] || [];
+  return list.map(clipFigure).join('');
 }
 
 // ---------- small parts ----------
@@ -170,7 +182,7 @@ function guidePage(g) {
   sec('pictures', 'Pictures', shots ? `<div class="shots">${shots}</div>` : `<p class="nosh"><b>No screenshot yet.</b> We only show real captures from the game, never made-up images. Took one? <a href="/intel/submit/?kind=screenshot&amp;guide=${encodeURIComponent(g.id)}">Send it in</a> and we will mark it up.</p>`);
 
   // steps
-  if (g.steps.length) sec('steps', 'Step by step', `<ol class="steps" data-steps="${esc(g.id)}">${g.steps.map((s, i) => `<li>${rewrite(s)}<button class="tick" type="button" aria-pressed="false" aria-label="Mark step ${i + 1} done"></button></li>`).join('')}</ol>`);
+  if (g.steps.length) sec('steps', 'Step by step', `<ol class="steps" data-steps="${esc(g.id)}">${g.steps.map((s, i) => `<li>${rewrite(s)}${clipsForStep(g.id, i)}<button class="tick" type="button" aria-pressed="false" aria-label="Mark step ${i + 1} done"></button></li>`).join('')}</ol>`);
 
   // details: full text, notes, extra how-to blocks
   const bodyText = g.kind === 'place' ? (stripTags(g.summary).length > stripTags(g.answer).length + 20 ? g.summary : '') : g.body;
@@ -579,6 +591,21 @@ for (const g of M.live) {
 }
 const hidden = M.guides.filter((g) => g.problem);
 for (const g of hidden) problems.push(`${g.id}: ${g.problem}`);
+
+const onDisk = (u) => fs.existsSync(P('dist', String(u || '').replace(/^\//, '')));
+for (const [id, steps] of Object.entries(STEP_CLIPS)) {
+  const g = byId.get(id);
+  if (!g) { problems.push(`howto-clips: unknown guide ${id}`); continue; }
+  for (const [n, clips] of Object.entries(steps || {})) {
+    if (!/^\d+$/.test(n) || +n < 1 || +n > g.steps.length) problems.push(`howto-clips: ${id} step ${n} is out of range`);
+    for (const c of clips || []) {
+      if (!onDisk(c.src)) problems.push(`howto-clips: ${id} step ${n} missing video ${c.src}`);
+      if (!onDisk(c.poster)) problems.push(`howto-clips: ${id} step ${n} missing poster ${c.poster}`);
+      if (!String(c.caption || '').trim()) problems.push(`howto-clips: ${id} step ${n} needs a caption`);
+    }
+  }
+}
+
 
 // ---------- write ----------
 const KEEP = new Set(['intel.css', 'intel.js', 'search.mjs', 'leonida-mini.webp']);

@@ -4,6 +4,7 @@
 //   dist/howto.html           the hand-written How to guides
 //   content/intel/guides.json new editorial guides (full schema, review states)
 //   content/intel/overrides.json per-guide extras (category, media, difficulty...)
+//   content/intel/howto-clips.json muted step clips (rendered by the intel build)
 // No dependencies. Used by build.mjs, pipeline.mjs, the admin server and the tests.
 import fs from 'node:fs';
 import path from 'node:path';

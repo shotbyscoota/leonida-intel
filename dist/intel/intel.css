@@ -208,6 +208,9 @@ mark{background:rgba(255,210,63,.25);color:inherit;padding:0 1px}
 .steps .tick{position:absolute;right:10px;top:10px;width:26px;height:26px;border:2px solid var(--line);background:none;cursor:pointer;border-radius:3px}
 .steps>li.on .tick{border-color:var(--green);background:var(--green)}
 .steps>li{padding-right:46px}
+.steps .clip{margin:12px 0 0;max-width:100%}
+.steps .clip video{display:block;width:100%;height:auto;max-width:100%;background:#000;border:1px solid var(--line);aspect-ratio:16/9;object-fit:contain}
+.steps .clip figcaption{font-size:13px;color:var(--mute);padding:6px 2px}
 .notes{margin:0;padding-left:20px}.notes li{margin:0 0 7px}.notes li::marker{color:var(--c,var(--pink))}
 .mist li::marker{content:"✕  ";color:var(--red)}
 .alts li::marker{content:"↳  ";color:var(--teal)}

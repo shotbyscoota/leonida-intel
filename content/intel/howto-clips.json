@@ -1,0 +1,91 @@
+{
+  "_help": "Muted gameplay how-to clips shown next to a guide step. Keys are guide ids; each step number lists clips with src, poster and a caption that only describes what the footage shows. Files live in dist/img/intel/howto/. The intel build leaves dist/img alone.",
+  "guides": {
+    "president-russo-bunkers": {
+      "3": [
+        {
+          "src": "/img/intel/howto/bunker-01-door-keypad.mp4",
+          "poster": "/img/intel/howto/bunker-01-door-keypad.jpg",
+          "caption": "Walk up to the bunker door and enter 010317.",
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "src": "/img/intel/howto/bunker-02-safe-code.mp4",
+          "poster": "/img/intel/howto/bunker-02-safe-code.jpg",
+          "caption": "The safe keypad, with the cursor landing on 2, 9, 7, then 5.",
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "src": "/img/intel/howto/bunker-03-russo-1922-pistol.mp4",
+          "poster": "/img/intel/howto/bunker-03-russo-1922-pistol.jpg",
+          "caption": "Russo's 1922 pickup notice, then the weapon wheel.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "4": [
+        {
+          "src": "/img/intel/howto/bunker-04-hatch-keypad.mp4",
+          "poster": "/img/intel/howto/bunker-04-hatch-keypad.jpg",
+          "caption": "The keypad on a post by a tree, entering 085355.",
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "src": "/img/intel/howto/bunker-05-hatch-down.mp4",
+          "poster": "/img/intel/howto/bunker-05-hatch-down.jpg",
+          "caption": "Climbing down the hatch. The banner reads IAA Black Site.",
+          "w": 1280,
+          "h": 720
+        }
+      ]
+    },
+    "brainwashing-iaa-black-site": {
+      "2": [
+        {
+          "src": "/img/intel/howto/blacksite-01-sit-in-chair.mp4",
+          "poster": "/img/intel/howto/blacksite-01-sit-in-chair.jpg",
+          "caption": "Sitting in the chair facing the spiral screen.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "3": [
+        {
+          "src": "/img/intel/howto/blacksite-02-red-phone.mp4",
+          "poster": "/img/intel/howto/blacksite-02-red-phone.jpg",
+          "caption": "Picking up the red phone.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "4": [
+        {
+          "src": "/img/intel/howto/blacksite-03-door-keypad.mp4",
+          "poster": "/img/intel/howto/blacksite-03-door-keypad.jpg",
+          "caption": "The wall keypad, entering 090607.",
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "src": "/img/intel/howto/blacksite-04-terminal-find-the-source.mp4",
+          "poster": "/img/intel/howto/blacksite-04-terminal-find-the-source.jpg",
+          "caption": "The password is hidden on screen. Then FIND THE SOURCE, then LAB DOOR UNLOCKED.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "5": [
+        {
+          "src": "/img/intel/howto/blacksite-05-brainwasher-pistol.mp4",
+          "poster": "/img/intel/howto/blacksite-05-brainwasher-pistol.jpg",
+          "caption": "Walking up to the spiral light: Max Focus Increased, and the Brainwasher 1922 pistol.",
+          "w": 1280,
+          "h": 720
+        }
+      ]
+    }
+  }
+}

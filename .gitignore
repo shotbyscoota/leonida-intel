@@ -5,6 +5,7 @@ node_modules/
 footage/
 *.mp4
 *.mov
+!dist/img/intel/**/*.mp4
 .netlify/
 .env
 
