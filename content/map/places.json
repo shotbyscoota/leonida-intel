@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-11-30",
+ "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
+ "updated": "2026-12-07",
  "regions": [
   {
    "id": "vice-city",
@@ -12206,6 +12206,1553 @@
      "read": "2026-11-29"
     }
    ]
+  },
+  {
+   "id": "watch-key-lento-alcazar-party-house",
+   "name": "Watch: Novak Laurent Alc\u00e1zar (Dolphin Dr party house)",
+   "region": "leonida-keys",
+   "area": "Dolphin Dr, Key Lento, Mariana County",
+   "cat": "watch",
+   "pos": [
+    447.3,
+    689.6
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Novak Laurent Alc\u00e1zar (Steel and Opaline Salmon) in a bedroom of the party house on Dolphin Dr. Where: North-east Key Lento, a two-storey house with a green walrus statue out front.",
+   "how": [
+    "Go to the party house on Dolphin Dr in north-east Key Lento. GameSpot spots it by the green walrus statue.",
+    "Take the outside stairs and go in through the upstairs door.",
+    "The watch is in the first bedroom on the left, next to a magazine. IGN says it sits on the dresser."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Open after Chapter 1 (GTABase).",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-038",
+    "name": "Luxury Watch (party house)"
+   }
+  },
+  {
+   "id": "watch-key-lento-vr-gamer-safe",
+   "name": "Watch: Quantum in the Dolphin Dr VR house safe",
+   "region": "leonida-keys",
+   "area": "Dolphin Dr, Key Lento, Mariana County",
+   "cat": "watch",
+   "pos": [
+    451.4,
+    682.0
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A B&G Ark Royal Quantum in a safe that only shows up when the VR gamer is home. Where: A house on Dolphin Dr in Key Lento.",
+   "how": [
+    "Go to the house on Dolphin Dr. If the VR gamer is in the living room, the safe is in the part joining the two bedrooms.",
+    "If you find a nude couple instead, the gamer is not there and neither is the safe. Leave the area and come back (GameSpot, GTABase).",
+    "No source gives the safe code, so we have none."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Needs the VR gamer to spawn; it can take a few tries.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-007",
+    "name": "Luxury Watch (VR Gamer house safe)"
+   }
+  },
+  {
+   "id": "watch-capri-clovis-way-argonaut",
+   "name": "Watch: Novak Laurent Argonaut (Clovis Way, Capri)",
+   "region": null,
+   "area": "Clovis Way, north Capri, Mariana County",
+   "cat": "watch",
+   "pos": [
+    290.6,
+    498.0
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Novak Laurent Argonaut (Steel) on the bed in a master bedroom. Where: A one-storey house at a corner on Clovis Way in north-west Capri.",
+   "how": [
+    "Head to Clovis Way in the north of Capri and find the one-storey house at the intersection (GameSpot).",
+    "Go to the master bedroom. The watch is on the bed next to some shopping bags (GameSpot, IGN).",
+    "There is a collectible card in the garage too (GameSpot)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "None known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-009",
+    "name": "Luxury Watch: Novak Laurent Argonaut"
+   }
+  },
+  {
+   "id": "watch-capri-coconut-cove-tv-stand",
+   "name": "Watch: Crowex Ambassador (Coconut Cove Ct, Capri)",
+   "region": null,
+   "area": "Coconut Cove Ct, west Capri, Mariana County",
+   "cat": "watch",
+   "pos": [
+    279.7,
+    498.2
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Crowex Ambassador on a TV stand in an upstairs bedroom. Where: A waterfront house on the Coconut Cove Ct cul-de-sac in west Capri.",
+   "how": [
+    "Go to the end of Coconut Cove Ct. GameSpot says it is the last house on the right, before the construction site.",
+    "Go upstairs to the bedroom. The watch is on the TV stand across from the bed (IGN); GTABase says a jewelry stash is in the same room."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "None known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-027",
+    "name": "Luxury Watch: Crowex Ambassador"
+   }
+  },
+  {
+   "id": "watch-capri-bedroom-side-table",
+   "name": "Watch: Second-floor bedroom side table (Capri)",
+   "region": null,
+   "area": "West Capri, Mariana County",
+   "cat": "watch",
+   "pos": [
+    282.6,
+    502.7
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "A watch on the right-hand side table in a second-floor bedroom. Where: West Capri, close to the Coconut Cove Ct houses. The map pin has no model name and no street.",
+   "how": [
+    "Go upstairs to the second-floor bedroom and check the right-hand side table (GTABase)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "No street or house name from any source.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-002",
+    "name": "Luxury Watch"
+   },
+   "statusNote": "Only GTABase places this pin. IGN and GameSpot list a Coconut Cove Ct house with a bedside-table watch (IGN calls it 'Croc-O-Dial'), which may be this one, but no source ties them together."
+  },
+  {
+   "id": "watch-capri-upstairs-argonaut",
+   "name": "Watch: Novak Argonaut (upstairs bedroom, Capri)",
+   "region": null,
+   "area": "West Capri, Mariana County",
+   "cat": "watch",
+   "pos": [
+    279.2,
+    500.8
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "A Novak Argonaut on the table in an upstairs bedroom. Where: West Capri, a few steps from the Coconut Cove Ct pins. GTABase says many players could not get inside.",
+   "how": [
+    "Go upstairs to the bedroom and check the table (GTABase).",
+    "GTABase says many members could not enter this house, because only the garage opens."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Players report the house may be locked.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-044",
+    "name": "Luxury Watch: Novak Argonaut"
+   },
+   "statusNote": "Only GTABase places this pin, and IGN and GameSpot list just one Argonaut in Capri (the Clovis Way one). This may be a duplicate or a wrong label."
+  },
+  {
+   "id": "watch-capri-upstairs-bedroom-ashore",
+   "name": "Watch: B&G Ark Royal Ashore (upstairs bedroom, south Capri)",
+   "region": null,
+   "area": "South Capri, Mariana County",
+   "cat": "watch",
+   "pos": [
+    304.1,
+    519.7
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "A B&G Ark Royal Ashore in an upstairs bedroom. Where: The south end of Capri. GTABase gives no street.",
+   "how": [
+    "Go to the upstairs bedroom (GTABase)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "No street or house name from GTABase.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-016",
+    "name": "Luxury Watch: B&G Ark Royal Ashore"
+   },
+   "statusNote": "Only GTABase places this pin. IGN and GameSpot list a Chronograph watch in a Ravella Dr villa in south Capri, which may be this one, but no source ties them together."
+  },
+  {
+   "id": "watch-capri-vr-gamer-safe",
+   "name": "Watch: Capri VR house safe (Quantum)",
+   "region": null,
+   "area": "Capri, Mariana County",
+   "cat": "watch",
+   "pos": [
+    301.3,
+    511.1
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "A B&G Ark Royal Quantum in a safe between two bedrooms in a VR gamer's house. Where: Capri. GTABase gives no street.",
+   "how": [
+    "Find the VR gamer's house and go to the safe between the two bedrooms (GTABase).",
+    "GameSpot says the VR gamer only appears in some houses at random, so he may not be home."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "The VR gamer must be home. No safe code known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-014",
+    "name": "Luxury Watch: B&G Ark Royal Quantum"
+   },
+   "statusNote": "Only GTABase places this one in Capri. GameSpot has the VR gamer's safe watch in Key Lento and IGN has one in Ambrosia, so these may be the same watch in different random houses."
+  },
+  {
+   "id": "watch-belpoint-capsized-yacht-safe",
+   "name": "Watch: B&G Ark Royal Ashore (capsized yacht safe, Belpoint)",
+   "region": null,
+   "area": "Belpoint, west of Capri",
+   "cat": "watch",
+   "pos": [
+    251.3,
+    522.2
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A B&G Ark Royal Ashore (Navy) in a floor safe inside a capsized yacht. Where: The tip of the peninsula at the bay entrance on the south side of Belpoint, west of Capri.",
+   "how": [
+    "Get to the capsized yacht off Belpoint and go in from the back (GameSpot).",
+    "Shine your flashlight at the safe. The code is partly covered by a painting; GTABase says it is 731997, on the left wall.",
+    "GameSpot adds that the code may be randomised, so read it yourself."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Safe code 731997 (may differ per player).",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-036",
+    "name": "Luxury Watch (sunken yacht safe)"
+   }
+  },
+  {
+   "id": "watch-watson-bay-safehouse-quantum",
+   "name": "Watch: B&G Ark Royal Quantum (Watson Bay Safe House)",
+   "region": "grassrivers",
+   "area": "Watson Bay Safe House, Mariana County",
+   "cat": "watch",
+   "pos": [
+    368.9,
+    603.4
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A B&G Ark Royal Quantum (Black), a key valuable of the La Polilla Negra hideout. Where: The second floor of the Watson Bay Safe House.",
+   "how": [
+    "Raid the La Polilla Negra operation at the Watson Bay Safe House.",
+    "Go to the second floor. The watch is on the desk with the security monitors in the main living area (IGN).",
+    "GameSpot says the safe and a standout weapon are on the same floor."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Gang hideout with armed guards.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-023",
+    "name": "Luxury Watch: B&G Ark Royal Quantum"
+   }
+  },
+  {
+   "id": "watch-palmer-fishing-warehouse-octane-elite",
+   "name": "Watch: Crowex Octane Elite (Palmer Fishing Warehouse)",
+   "region": "grassrivers",
+   "area": "Palmer Fishing Warehouse, west of Watson Bay",
+   "cat": "watch",
+   "pos": [
+    343.5,
+    609.1
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Crowex Octane 'Elite' (Gold), a key valuable of the La Polilla Negra hideout. Where: The second floor of the Palmer Fishing Warehouse, west of Watson Bay.",
+   "how": [
+    "Raid the La Polilla Negra operation at the Palmer Fishing Warehouse.",
+    "Go to the second floor of the main building. IGN puts the watch on a coffee table in the office; GTABase says it is in the upstairs safe, code 1886.",
+    "Sources disagree on the area: IGN says south Bobcat Key, GTABase says Watson Bay. The pin sits at the warehouse on the community map."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Gang hideout. Safe code 1886 (GTABase) may be randomised.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-021",
+    "name": "Luxury Watch: Crowex Octane Elite"
+   }
+  },
+  {
+   "id": "watch-southside-trap-house-ashore",
+   "name": "Watch: B&G Ark Royal Ashore (Southside Trap House)",
+   "region": "vice-city",
+   "area": "Southside Trap House, SW 3rd Ave, Vice City",
+   "cat": "watch",
+   "pos": [
+    458.3,
+    579.5
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A B&G Ark Royal Ashore (Rose), the key valuable of the PTT Youngin$ hideout. Where: The kitchen of the Southside Trap House off SW 3rd Ave, next to the Xero Car Wash.",
+   "how": [
+    "Raid the PTT Youngin$ operation at the trap house.",
+    "Go in the back side screen door into the kitchen. The watch is on the counter (IGN).",
+    "GTABase says it sits next to a collectible weed."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Gang hideout.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-040",
+    "name": "Luxury Watch: B&G Ark Royal Ashore"
+   }
+  },
+  {
+   "id": "watch-kamar-devon-community-center-argonaut",
+   "name": "Watch: Novak Laurent Argonaut (Kamar Devon Community Center)",
+   "region": "vice-city",
+   "area": "Kamar Devon Community Center, Southside, Vice City",
+   "cat": "watch",
+   "pos": [
+    459.3,
+    573.3
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Novak Laurent Argonaut (Bijoux Fantaisie), a key valuable of the PTT Youngin$ hideout. Where: The Kamar Devon Community Center in Southside.",
+   "how": [
+    "Raid the PTT Youngin$ operation at the community center.",
+    "IGN puts the watch on the table with the TV and game console just inside the main front entrance.",
+    "GameSpot calls the place the Kamar Devon Community Center on SW 12th Street."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Gang hideout.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-032",
+    "name": "Luxury Watch (PTT community centre)"
+   }
+  },
+  {
+   "id": "watch-catalan-key-manor-argonaut",
+   "name": "Watch: Novak Laurent Argonaut (Catalan Key manor balcony)",
+   "region": "vice-city",
+   "area": "South Catalan Key, Vice City",
+   "cat": "watch",
+   "pos": [
+    497.8,
+    599.0
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Novak Laurent Argonaut (Haute Fantaisie) on an upper balcony of a big manor. Where: The southern tip of Catalan Key, at the roundabout.",
+   "how": [
+    "Go to the large manor at the roundabout at the southern end of Catalan Key. There are guards in the yard.",
+    "Climb to the roof and drop down onto the second-floor balcony (GameSpot, PowerPyx).",
+    "The watch is on the south-west (pool) side (GTABase). IGN says it is on the corner of an outside couch. One member reports the south-east balcony."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "None known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-001",
+    "name": "Luxury Watch"
+   }
+  },
+  {
+   "id": "watch-vcia-lost-and-found-ashore",
+   "name": "Watch: B&G Ark Royal Ashore (VCIA Lost and Found)",
+   "region": "vice-city",
+   "area": "Vice City International Airport, Vice City",
+   "cat": "watch",
+   "pos": [
+    439.1,
+    536.2
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A B&G Ark Royal Ashore (Black Ceramic) in the airport's Lost and Found room. Where: Inside Vice City International Airport, in the public area before security.",
+   "how": [
+    "Go into the airport terminal but stay in front, before the security checkpoint (GTABase).",
+    "The watch is on the tables in the middle of the room behind the Lost & Found (IGN).",
+    "GameSpot warns there are many guards and a four-star Wanted Level is likely once you are spotted."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Expect a high Wanted Level.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-031",
+    "name": "Luxury Watch: B&G Ark Royal Ashore (Black Ceramic)"
+   }
+  },
+  {
+   "id": "watch-park-apartments-octane-plutus",
+   "name": "Watch: Crowex Octane Plutus (Park Apartments)",
+   "region": "vice-city",
+   "area": "Park Apartments, El Joven Blvd, Vice City",
+   "cat": "watch",
+   "pos": [
+    460.8,
+    530.2
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Crowex Octane 'Plutus' (Platinum) in a top-floor apartment. Where: The Park Apartments on El Joven Blvd, east of the airport.",
+   "how": [
+    "Go up to the top floor of the Park Apartments.",
+    "Enter the apartment second from the right (GameSpot, IGN). GTABase calls it the purple house with a note on the fridge.",
+    "The watch is on a makeup table in the bedroom (IGN). A collectible card is on the fridge (GameSpot)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "None known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-033",
+    "name": "Luxury Watch: Crowex Octane Pluto"
+   }
+  },
+  {
+   "id": "watch-casa-guardia-ambassador",
+   "name": "Watch: Crowex Ambassador (Casa Guardia)",
+   "region": "vice-city",
+   "area": "Casa Guardia, Little Cuba, Vice City",
+   "cat": "watch",
+   "pos": [
+    476.4,
+    499.6
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Crowex Ambassador (Gold), a key valuable of the Guardia Brothers hideout. Where: Casa Guardia on NW 3rd Ave in Little Cuba, near a ladder to the roof. Also on the Casa Guardia card.",
+   "how": [
+    "Climb to the roof and take out the guard lounging there, then use the hatch farthest away and drop down (GameSpot).",
+    "You land next to a table with the watch, near a ladder (GameSpot, GTABase).",
+    "IGN says it is on a third-floor balcony table at the back, reached by dropping from the back roof access."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Gang hideout. Safe code 1965 is on the board at Saber Shipping (see that card).",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-029",
+    "name": "Luxury Watch: Crowex Ambassador"
+   }
+  },
+  {
+   "id": "watch-little-cuba-novak-blue-building",
+   "name": "Watch: Novak Laurent (Little Cuba bathroom room)",
+   "region": "vice-city",
+   "area": "Little Cuba, Vice City",
+   "cat": "watch",
+   "pos": [
+    474.1,
+    513.3
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "A Novak Laurent in the room next to the bathroom with the cart. Where: Little Cuba. GTABase gives no street or building name.",
+   "how": [
+    "Go to the room next to the bathroom with the cart (GTABase).",
+    "A second pin at the same spot on the community map says the watch is in a safe."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "No building name from GTABase.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-020",
+    "name": "Luxury Watch: Novak"
+   },
+   "statusNote": "Only GTABase places this pin. IGN and GameSpot both put a Novak Laurent Haute Grandeur in a blue building in Little Cuba (IGN: a safe in the Farmacia Tu Salud building), which is probably this one, but nothing says so."
+  },
+  {
+   "id": "watch-balsero-domestobot-submerge",
+   "name": "Watch: Crowex Submerge (Domestobot storage unit, Balsero)",
+   "region": "vice-city",
+   "area": "NW 17th St storage unit, Balsero, Vice City",
+   "cat": "watch",
+   "pos": [
+    457.7,
+    501.5
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Crowex Submerge (Yellow Gold and Green) hidden inside a robot vacuum, plus $1,800 cash. Where: A storage unit on NW 17th St in Balsero.",
+   "how": [
+    "Find the storage unit with the Domestobot robot (GameSpot).",
+    "Flip it off: hold L2/LT, then press R1/RB. It opens a hidden compartment with the watch and cash (GameSpot, PowerPyx)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "None.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-039",
+    "name": "Luxury Watch: Crowex Submerge (Domestobot)"
+   }
+  },
+  {
+   "id": "watch-leonida-carrier-warehouse-octane-midas",
+   "name": "Watch: Crowex Octane Midas (Leonida Carrier Warehouse)",
+   "region": "vice-city",
+   "area": "Leonida Carrier Warehouse, Balsero, Vice City",
+   "cat": "watch",
+   "pos": [
+    438.3,
+    490.0
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Crowex Octane 'Midas' (Diamonds and Gold), a key valuable of the hideout run by ex-military guards. Where: Leonida Carrier Warehouse in Balsero on NW 27th St.",
+   "how": [
+    "Go in from the west garage entrance, or climb the outside ladder on the south-east side to the roof (IGN).",
+    "The watch is on the desk in the garage office (IGN)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Gang hideout.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-019",
+    "name": "Luxury Watch: B&G Ark Royal Ashore (gang hideout)"
+   }
+  },
+  {
+   "id": "watch-saber-shipping-facility-ashore",
+   "name": "Watch: B&G Ark Royal Ashore (Saber Shipping Facility)",
+   "region": "vice-city",
+   "area": "Saber Shipping Facility, Balsero and Rockridge border",
+   "cat": "watch",
+   "pos": [
+    463.5,
+    493.3
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A B&G Ark Royal Ashore, a key valuable of the Guardia Brothers hideout. Where: The office of the Saber Shipping Facility on the Balsero and Rockridge border. Also on the Saber Shipping Facility card.",
+   "how": [
+    "Get to the Saber Shipping Facility off Westbrook Dr, near the river and the railway junction (IGN, GameSpot).",
+    "Go in by the door at the top of the roof; it leads to the upstairs office. The watch is on a desk or sideboard in the main office (GameSpot, IGN). GTABase says it is next to the safe."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Gang hideout.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-041",
+    "name": "Luxury Watch: B&G Ark Royal Ashore"
+   }
+  },
+  {
+   "id": "watch-rockridge-two-men-safe",
+   "name": "Watch: Safe watch (two men talking, Rockridge)",
+   "region": "vice-city",
+   "area": "Rockridge, Vice City",
+   "cat": "watch",
+   "pos": [
+    479.1,
+    488.2
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "A watch in a safe in a room where two men are talking. Where: Rockridge. GTABase gives no model name or building.",
+   "how": [
+    "Walk in. The room with two men talking is on the right.",
+    "The safe in that room holds the watch (GTABase)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "No safe code or building name from GTABase.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-025",
+    "name": "Luxury Watch (safe)"
+   },
+   "statusNote": "Only GTABase places this pin. IGN and GameSpot put a Novak Laurent Argonaut in a safe in the office of Augie's Accounting Solutions on NW 8th St, Rockridge, which is probably this one, but nothing says so."
+  },
+  {
+   "id": "watch-marbelle-hotel-ambassador-breakfast",
+   "name": "Watch: Crowex Ambassador Breakfast (Marbelle Hotel safe)",
+   "region": "vice-city",
+   "area": "Marbelle Hotel, NW 8th St, Crosstown",
+   "cat": "watch",
+   "pos": [
+    491.6,
+    491.6
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Crowex Ambassador 'Breakfast' (Platinum) in a safe at the bottom of the stairs in the abandoned Marbelle Hotel. Where: NW 8th St in Crosstown, near a large billboard.",
+   "how": [
+    "Go into the abandoned Marbelle Hotel and check upstairs for clues first (GameSpot).",
+    "After the hotel sequence, a notepad on the roof gives the safe code (PowerPyx). GTABase says two members report 955214.",
+    "Go back down and open the safe at the bottom of the stairs."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Safe code 955214 (reported; may be randomised).",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-008",
+    "name": "Luxury Watch (safe)"
+   }
+  },
+  {
+   "id": "watch-ocean-beach-ratface-penthouse",
+   "name": "Watch: Crowex Submerge Ratface (Ocean Beach penthouse)",
+   "region": "vice-city",
+   "area": "Ocean Beach, Vice City",
+   "cat": "watch",
+   "pos": [
+    557.3,
+    508.6
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Crowex Submerge 'Ratface' (Steel and Black) on a penthouse terrace, next to shopping bags and a couch. Where: A luxury tower in Ocean Beach, on Koko Blvd (IGN).",
+   "how": [
+    "Take the lobby elevator to the top penthouse floor. PowerPyx says use the west elevator, GTABase says the left one in the lobby.",
+    "Go out through the south-west door to the rooftop terrace (PowerPyx). The watch is between the bags next to the couches (GTABase, IGN).",
+    "Sources disagree on the building name (IGN: Luxx Artemis Heights; GameSpot: Lux Apollo) and on the area (GTABase now says Starfish Island). The pin comes from the older community map, so check it in game."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "None known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-017",
+    "name": "Luxury Watch: Crowex Submerge 'Ratface'"
+   }
+  },
+  {
+   "id": "watch-ocean-beach-condatis-haute-grandeur",
+   "name": "Watch: Novak Laurent Haute Grandeur (Condatis rooftop)",
+   "region": "vice-city",
+   "area": "Condatis building, Ocean Beach, Vice City",
+   "cat": "watch",
+   "pos": [
+    562.8,
+    517.6
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Novak Laurent Haute Grandeur (Platinum and Lacquered Green) on a rooftop couch. Where: The Condatis building on Koko Blvd in Ocean Beach.",
+   "how": [
+    "Take the elevator to the penthouse level of the Condatis (GameSpot) and go up onto the roof.",
+    "The watch is on the small L-shaped couch on the rooftop terrace, in the south-west corner (IGN, GTABase).",
+    "GTABase says the building has two roofs; use the left (south-west) one."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "None known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-034",
+    "name": "Luxury Watch: Novak Laurent Haute Grandeur"
+   }
+  },
+  {
+   "id": "watch-port-vice-city-storage-room",
+   "name": "Watch: Storage room watch (Port Vice City)",
+   "region": "vice-city",
+   "area": "Waxman Island, Vice City",
+   "cat": "watch",
+   "pos": [
+    519.4,
+    522.3
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "A watch in a storage room. Where: Waxman Island (GTABase). No model name and no building from that source.",
+   "how": [
+    "Find the storage room and look inside (GTABase)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "No building name from GTABase.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-022",
+    "name": "Luxury Watch"
+   },
+   "statusNote": "Only GTABase places this pin. IGN and GameSpot put a Crowex Ambassador in a storage or baggage room at the Port Vice City cruise terminal, which is probably this one, but nothing says so."
+  },
+  {
+   "id": "watch-dalton-island-beach-ashore",
+   "name": "Watch: B&G Ark Royal Ashore (beach stash, south Dalton Island)",
+   "region": "vice-city",
+   "area": "South Dalton Island, Vice City",
+   "cat": "watch",
+   "pos": [
+    571.9,
+    563.2
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A B&G Ark Royal Ashore hidden among bushes on a beach, plus a wallet. Where: The southern end of Dalton Island, near the Catterline Residence.",
+   "how": [
+    "Go to the beach at the southern end of Dalton Island. Look for a spot with loungers and a lot of junk, like a football and slippers (GameSpot, IGN).",
+    "PowerPyx and GameSpot say you need to play solo, and GameSpot says as Lucia. GTABase says a dog leads you there, but members also found it with no dog.",
+    "The sources use different model names for this one (Chronograph, Charlie, Silver)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Playing solo may be required.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-043",
+    "name": "Luxury Watch: B&G Ark Royal Shore Chrono (beach)"
+   }
+  },
+  {
+   "id": "watch-ocean-beach-dog-morning",
+   "name": "Watch: Morning dog watch (Ocean Beach)",
+   "region": "vice-city",
+   "area": "Ocean Beach, Vice City",
+   "cat": "watch",
+   "pos": [
+    578.5,
+    469.0
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "A watch a dog leads you to on the beach in the morning, only when you play solo. Where: The Ocean Beach shoreline (GTABase).",
+   "how": [
+    "Play solo in the morning and walk the beach until you hear a dog barking (PowerPyx, GTABase).",
+    "Follow the dog to the watch."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Morning only, solo play only.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-030",
+    "name": "Luxury Watch (follow the dog)"
+   },
+   "statusNote": "PowerPyx confirms the morning dog event but names no spot. Only GTABase pins it here."
+  },
+  {
+   "id": "watch-north-beaches-dog-stash",
+   "name": "Watch: Dog's stash (north beaches)",
+   "region": null,
+   "area": "North beaches, Leonard County",
+   "cat": "watch",
+   "pos": [
+    528.6,
+    379.1
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "A watch and a wallet a dog leads you to, on a beach. Where: The beach to the south of the pin, in the north of the map (GTABase).",
+   "how": [
+    "Trigger the random dog event on the beach and follow the dog to the stash (GTABase).",
+    "The dog also drops a wallet with some cash."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Random event; no time or character requirement given.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-045",
+    "name": "Luxury Watch (dog's stash)"
+   },
+   "statusNote": "Only GTABase lists this pin. No outlet names a second dog-event spot, and these three beach pins may be the same watch."
+  },
+  {
+   "id": "watch-casanova-island-octane-kaleidoscope",
+   "name": "Watch: Crowex Octane Kaleidoscope (Casanova Island villa)",
+   "region": "vice-city",
+   "area": "Casanova Island, Rialto Islands, Vice City",
+   "cat": "watch",
+   "pos": [
+    537.0,
+    467.9
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Crowex Octane 'Kaleidoscope' (Sapphires and Gold) on a bedroom table. Where: A big villa on the north-west side of Casanova Island, on Rialto Cswy.",
+   "how": [
+    "Go to the white and green villa on Rialto Cswy on Casanova Island (IGN). Man of Many says it is opposite the house with the golden Urus.",
+    "Go upstairs to the bedroom. The watch is on the round table by the balcony, next to a red chair (IGN, Man of Many)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "None known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-010",
+    "name": "Kaleidoscope"
+   }
+  },
+  {
+   "id": "watch-vespucci-island-north-ambassador",
+   "name": "Watch: Crowex Ambassador (north Vespucci Island house)",
+   "region": "vice-city",
+   "area": "Vespucci Island, Rialto Islands, Vice City",
+   "cat": "watch",
+   "pos": [
+    525.3,
+    468.0
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Crowex Ambassador on a bedroom table. Where: A large house in the north of Vespucci Island that also has a card and a magazine.",
+   "how": [
+    "Go to the large house in the northern part of Vespucci Island (GameSpot).",
+    "Go to the bedroom. GTABase says the watch is on the table there."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "None known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-013",
+    "name": "Luxury Watch: Crowex Ambassador"
+   }
+  },
+  {
+   "id": "watch-vespucci-island-south-ashore-chrono",
+   "name": "Watch: B&G Ark Royal Ashore Chrono (south Vespucci Island villa)",
+   "region": "vice-city",
+   "area": "Vespucci Island, Rialto Islands, Vice City",
+   "cat": "watch",
+   "pos": [
+    532.4,
+    476.0
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A B&G Ark Royal Ashore Chronograph (Rose) on a table in an upstairs bedroom. Where: A white waterfront villa on Neptune Cir at the south-east tip of Vespucci Island.",
+   "how": [
+    "Go to the villa at the south-east tip of Vespucci Island (GameSpot, IGN).",
+    "Go to the second-floor bedroom. The watch is on the table (IGN, GTABase)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "None known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-012",
+    "name": "Ashure Chrono"
+   }
+  },
+  {
+   "id": "watch-rialto-islands-gene-haute-grandeur",
+   "name": "Watch: Novak Laurent Haute Grandeur (Gene stranger event)",
+   "region": "vice-city",
+   "area": "Vice Beach and Rialto Islands, Vice City",
+   "cat": "watch",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "A Novak Laurent Haute Grandeur (Platinum and Lacquered Red) you get from the Naked Gene stranger event. Where: The event starts in the Vice Beach and Ocean Beach area, usually at night. No source gives one exact spot.",
+   "how": [
+    "Look for a naked man shouting that someone took everything, usually at night around Vice Beach (IGN).",
+    "Drive him home and cover for him when asked, without snitching. IGN says he hands you the watch.",
+    "GTABase instead says the watch is on a round table on a back balcony after you meet Gene. Sources disagree, so we have no pin."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Random stranger event; no exact spot known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "id": "watch-leaf-links-garage-quantum",
+   "name": "Watch: B&G Ark Royal Quantum (Leaf Links mansion garage)",
+   "region": "vice-city",
+   "area": "Delamore Dr, Leaf Links, Vice City",
+   "cat": "watch",
+   "pos": [
+    539.8,
+    437.2
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A B&G Ark Royal Quantum (Navy) on a cabinet in a mansion garage. Where: A mansion on Delamore Dr in east Leaf Links, near the bridge to Leonard County.",
+   "how": [
+    "Go to the mansion on Delamore Dr on the east side of Leaf Links, near a bridge (IGN says the one to Leonard County, GameSpot says the one to Washington Beach).",
+    "Open the garage at the back. The watch is on a cabinet in the corner, next to the Vapid Brimstone Golfer (IGN, GTABase)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "None known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-024",
+    "name": "Luxury Watch: B&G Ark Royal Quantum"
+   }
+  },
+  {
+   "id": "watch-waning-sands-mamey-circle-ashore",
+   "name": "Watch: B&G Ark Royal Ashore (Mamey Cir villa, Waning Sands)",
+   "region": "vice-city",
+   "area": "Mamey Cir, Waning Sands, Leonard County",
+   "cat": "watch",
+   "pos": [
+    511.7,
+    402.3
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A B&G Ark Royal Ashore ('Titanic', Black Rose) on a bedroom dresser. Where: A white villa near the middle of Mamey Cir in south Waning Sands.",
+   "how": [
+    "Go to the white villa on Mamey Cir in Waning Sands.",
+    "Go to the bedroom. The watch is on the dresser across from the bed (IGN, GTABase)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "None known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-003",
+    "name": "Luxury Watch: B&G Ark Royal Ashore"
+   }
+  },
+  {
+   "id": "watch-ambrosia-vr-gamer-safe",
+   "name": "Watch: Reservoir St hallway safe (Quantum Red)",
+   "region": "ambrosia",
+   "area": "Reservoir St, Ambrosia",
+   "cat": "watch",
+   "pos": [
+    431.2,
+    383.9
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A B&G Ark Royal Quantum (Red) in a safe in a hallway. Where: A white and green house on Reservoir St in east Ambrosia, the house where a man plays VR.",
+   "how": [
+    "Go to the white and green house on Reservoir St, close to the main road through the suburb (IGN).",
+    "The safe is on a table in the hallway (IGN). GTABase calls it the safe in the house where the man uses VR."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "No safe code known.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-028",
+    "name": "Luxury Watch: B&G Ark Royal"
+   }
+  },
+  {
+   "id": "watch-kingpin-bowling-octane-orca",
+   "name": "Watch: Crowex Octane Orca (Kingpin Bowling)",
+   "region": "port-gellhorn",
+   "area": "Kingpin Bowling, Port Gellhorn, Kelly County",
+   "cat": "watch",
+   "pos": [
+    312.8,
+    411.9
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Crowex Octane 'Orca' (Platinum), a key valuable of the Kolt & Associates hideout. Where: A small office on the south side of the Kingpin Bowling alley off US-9 in Port Gellhorn.",
+   "how": [
+    "Raid the bowling alley, or do it during Hit Kingpin Bowling in Chapter 2.",
+    "Go to the small office on the south side next to the bar, near the east-side door. The watch is on a small round side table (IGN, GameSpot)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Chapter 2 for the story route; gang hideout.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-006",
+    "name": "Crowex Octane 'Orca'"
+   }
+  },
+  {
+   "id": "watch-millport-scoop-container-haute-grandeur",
+   "name": "Watch: Novak Laurent Haute Grandeur (Millport container stack)",
+   "region": "mount-kalaga",
+   "area": "Millport docks, Lummox County",
+   "cat": "watch",
+   "pos": [
+    482.6,
+    290.1
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Novak Laurent Haute Grandeur (Platinum and Lacquered Blue) in a yellow SCOOP container at the very top of a container stack. Where: The Millport docks, near US-28.",
+   "how": [
+    "Finish Meet the Heders in Chapter 3 to get the Cut-Off Tool (GameSpot).",
+    "Build a way up: GameSpot's step-by-step uses a Telehandler to lift a vehicle halfway up the stack, then a semi-truck trailer to climb the middle level. Or land a helicopter on top (GTABase).",
+    "Cut the yellow SCOOP container open and take the watch. Cash is inside too."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Chapter 3 and the Cut-Off Tool.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-042",
+    "name": "Novak Watch"
+   }
+  },
+  {
+   "id": "watch-lake-tallaloko-cabin-ambassador-sprunk",
+   "name": "Watch: Crowex Ambassador Sprunk (Lake Tallaloko cabin)",
+   "region": "mount-kalaga",
+   "area": "Lake Tallaloko, Lummox County",
+   "cat": "watch",
+   "pos": [
+    452.1,
+    293.3
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "A Crowex Ambassador 'Sprunk' (Platinum) on a bedside table in a cabin. Where: A cabin in the guarded camp by Lake Tallaloko, in south Tallaloko.",
+   "how": [
+    "Go to the guarded camp on Lake Tallaloko. GameSpot's trick is to set a marker there and book a RydeMe ride, which drops you fairly close.",
+    "Walk around the lake to the cabin, since the camp is fenced off. Only a few guards are on the way.",
+    "The watch is on the bedside table on the second floor (IGN, GameSpot)."
+   ],
+   "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
+   "needs": "Guards around the camp.",
+   "sources": [
+    {
+     "publisher": "GTABase (fan site)",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
+     "read": "2026-12-07"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-07"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-004",
+    "name": "Luxury Watch: Crowex Ambassador"
+   }
   }
  ]
 }

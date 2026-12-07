@@ -20,6 +20,7 @@ const CATS = {
   meditation: { label: 'Meditation', one: 'Meditation spot', color: '#b57bff', blurb: 'Every place Jason and Lucia can meditate for Focus, in purple like the game’s own icon, and the order that unlocks the last one.' },
   mission: { label: 'Missions', one: 'Mission', color: '#ff8a1f', blurb: 'Side jobs and strangers that start at a place on the map.' },
   service: { label: 'Shops', one: 'Shop', color: '#7ab8ff', blurb: 'Safehouses, garages, fences and gun counters.' },
+  watch: { label: 'Watches', one: 'Watch', color: '#e5a823', blurb: 'Every luxury watch we have a source for, 39 spots for the 34 watches in the game, with the gang hideouts, houses and safes they are in.' },
   landmark: { label: 'Landmarks', one: 'Landmark', color: '#fff3e4', blurb: 'Named buildings and sights, with the real places fans match them to.' },
 };
 const RANK = { Official: 0, Tested: 1, Reported: 2, Unverified: 3, Patched: 4 };

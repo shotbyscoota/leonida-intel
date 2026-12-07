@@ -172,6 +172,7 @@ export function defaultCategory(kind, rec) {
       case 'money': return { cat: 'money-making', also: [] };
       case 'mission': return { cat: 'side-missions', also: /skunk-ape/.test(id) ? ['mysteries'] : [] };
       case 'meditation': return { cat: 'character-abilities', also: ['collectibles'] };
+      case 'watch': return { cat: 'collectibles', also: [] };
       case 'secret': return { cat: 'easter-eggs', also: [] };
       case 'service':
         if (/fence/.test(id)) return { cat: 'money-making', also: [] };

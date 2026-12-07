@@ -80,6 +80,7 @@ for (const page of pages) {
     if (/^p=/.test(hash)) { if (!pinIds().has(hash.slice(2).split('&')[0])) problems.push(`${name}: map pin not found ${raw}`); continue; }
     if (/^c=/.test(hash)) { if (!challengeIds().has(decodeURIComponent(hash.slice(2).split('&')[0]))) problems.push(`${name}: challenge pin not found ${raw}`); continue; }
     if (/^cl=/.test(hash)) continue;
+    if (/^cats?=/.test(hash)) continue;   // map and list filters: #cats=watch, #cat=watch
     if (file.endsWith('.html') && !idsOf(file).has(decodeURIComponent(hash))) problems.push(`${name}: anchor not found ${raw}`);
   }
 }
