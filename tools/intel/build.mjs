@@ -107,7 +107,7 @@ function page({ url, title, desc, noindex = false, body, ld = [], og = 'website'
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${noindex ? '<meta name="robots" content="noindex,follow">\n' : ''}<meta name="theme-color" content="#0b0a0c">
+${noindex ? '<meta name="robots" content="noindex,follow">\n' : '<meta name="robots" content="max-image-preview:large">\n'}<meta name="theme-color" content="#0b0a0c">
 <link rel="canonical" href="${SITE}${url}">
 <meta property="og:type" content="${og}">
 <meta property="og:site_name" content="Leonida Intel">
