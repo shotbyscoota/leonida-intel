@@ -28,7 +28,16 @@
     "permanent-stat-boosts": { "seoTitle": "Permanent Health, Stamina and Focus" },
     "ps5-crash-ce-108255-1": { "seoTitle": "CE-108255-1 crashes after the patch" },
     "raul-plan-softlock": { "seoTitle": "Raul's Plan softlock: he never calls" },
-    "stash-bag-dupe": { "seoTitle": "Stash bag dupe while crouched" },
+    "stash-bag-dupe": {
+      "seoTitle": "Stash bag dupe while crouched",
+      "extraSources": [
+        { "publisher": "GTA BOOM", "url": "https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969", "title": "The GTA 6 Stash Money Glitch Still Works After Update 1.003.000", "date": "2026-12-01" },
+        { "publisher": "Vice City Times", "url": "https://vicecitytimes.com/news/gta-6-money-glitch-still-works-after-patch/", "title": "GTA 6 Money Glitch Still Works After Update 1.003.000", "date": "2026-12-01" },
+        { "publisher": "Insider Gaming", "url": "https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/", "title": "GTA 6 Money Glitch Quietly Patched By Rockstar Games, It Seems (reported dead on Xbox after 1.003.001)", "date": "2026-12-08" },
+        { "publisher": "X / @AdiasorEffect", "url": "https://x.com/AdiasorEffect/status/2130261468855558390", "title": "Player post: no longer works on Xbox after the 8 Dec update", "date": "2026-12-08" },
+        { "publisher": "X / @TheMisterMarcus", "url": "https://x.com/TheMisterMarcus/status/2130268085378494492", "title": "Player post: the drop-bag money glitch is dead", "date": "2026-12-08" }
+      ]
+    },
     "switch-jason-lucia-and-use-focus": { "seoTitle": "Switch characters and use Focus" },
     "tenebrae-lux": { "seoTitle": "Tenebrae Lux on Jason's console" },
     "ultimate-edition": { "seoTitle": "Chapter 1 Ultimate Edition extras" },

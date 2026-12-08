@@ -799,7 +799,7 @@ window.LEONIDA_FEED = {
    "platform": "PS5",
    "version": "1.003.000",
    "evidence": "Crouch while holding the stash bag. Open the weapon wheel (L1/LB), press R1/RB for Items and hold Circle/B on the bag to drop it. Without touching the left stick, turn the camera with the right stick until the pick-up prompt shows, then pick it up. Each pick-up adds the bag's value again, about 12 times a bag (ComicBook.com reports a $130,000 cap; VICE got $277,200 in one bag). Then sell it to Tyrone and start a new bag. Steps from Game Rant and ComicBook.com, 27 Nov.",
-   "note": "Desk check 27 Nov: works on PS5, 1.002.002. On 2 Dec 2026, players told Scotty it still works on 1.003.000. We have not checked it ourselves, so it is Unverified. Single player. Not named in the 1.003.000 notes (the one stash bag fix is dye packs). VICE: BuckMe holds cash above $2 million until…",
+   "note": "Reported, 8 Dec 2026: Insider Gaming and players say it no longer works on Xbox after 1.003.001. Not confirmed on PS5. Before that: Game Rant and ComicBook.com reported it on 27 Nov 2026, and GTA BOOM and Vice City Times reported on 1 Dec 2026 that it still worked on 1.003.000. We have not checked…",
    "firstSeen": "2026-11-27T17:31:00.000Z",
    "lastChecked": "2026-12-02T21:28:00.000Z",
    "glitch": {
