@@ -210,3 +210,15 @@ test('local desk requires its one-time password and rejects cross-origin writes'
   assert.equal(guide.status, 200);
   assert.equal((await guide.json()).model.status, 'disputed');
 });
+
+test('dist/_headers and dist/_redirects carry every rule from netlify.toml', async () => {
+  const { readNetlifyToml, headersFile, redirectLines } = await import('./netlify-config.mjs');
+  const nf = readNetlifyToml(P('netlify.toml'));
+  assert.ok(nf.headers.length >= 12, `expected the header rules, got ${nf.headers.length}`);
+  assert.ok(nf.redirects.length >= 11, `expected the redirect rules, got ${nf.redirects.length}`);
+  assert.equal(fs.readFileSync(P('dist/_headers'), 'utf8'), headersFile(nf));
+  const red = fs.readFileSync(P('dist/_redirects'), 'utf8');
+  for (const line of redirectLines(nf)) assert.ok(red.includes(line + '\n'), `dist/_redirects is missing: ${line}`);
+  assert.ok(red.includes('https://gtadropz.netlify.app/*  https://gtadropz.com/:splat  301!'));
+  assert.ok(red.includes('/index.html  /  301!'));
+});

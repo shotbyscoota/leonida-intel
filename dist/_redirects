@@ -1,1 +1,12 @@
-# Made by tools/intel/build.mjs from content/intel/paths.json. Old guide URLs keep working.
+# Made by tools/intel/build.mjs from netlify.toml and content/intel/paths.json. Do not edit by hand.
+https://gtadropz.netlify.app/*  https://gtadropz.com/:splat  301!
+https://gtadropz.netlify.app  https://gtadropz.com/  301!
+/map.html  /map  301!
+/map  /map.html  200
+/howto.html  /howto  301!
+/howto  /howto.html  200
+/spots.html  /spots  301!
+/spots  /spots.html  200
+/challenges.html  /challenges  301!
+/challenges  /challenges.html  200
+/index.html  /  301!
