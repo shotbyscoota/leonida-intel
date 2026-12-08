@@ -99,7 +99,7 @@ function listItem(g, extra = '') {
 function page({ url, title, desc, noindex = false, body, ld = [], og = 'website', main = 'main', here = '/intel/' }) {
   const socials = Object.entries(site.socials || {}).filter(([, u]) => u);
   const cur = (href) => href === here ? ' aria-current="page"' : '';
-  const desk = '<a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="/affiliate-disclosure/">Affiliate disclosure</a>';
+  const desk = '<a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="/affiliate-disclosure/">Affiliate disclosure</a><a href="/legal/">Legal and takedowns</a>';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -107,7 +107,7 @@ function page({ url, title, desc, noindex = false, body, ld = [], og = 'website'
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${noindex ? '<meta name="robots" content="noindex,follow">\n' : ''}<meta name="theme-color" content="#0b0a0c">
+${noindex ? '<meta name="robots" content="noindex,follow">\n' : '<meta name="robots" content="max-image-preview:large">\n'}<meta name="theme-color" content="#0b0a0c">
 <link rel="canonical" href="${SITE}${url}">
 <meta property="og:type" content="${og}">
 <meta property="og:site_name" content="Leonida Intel">
@@ -141,13 +141,44 @@ ${body}
 <footer>
   <div class="wrap">
     <div class="cols">${desk}<a href="/intel/how-we-verify/">How we verify</a><a href="/intel/submit/">Send a tip or a fix</a><a href="/intel/unconfirmed/">Unconfirmed leads</a>${socials.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="me noopener">${esc(n)}</a>`).join('')}</div>
-    <p>Leonida Intel is an unofficial fan desk from SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto and GTA VI are their trademarks. Every guide links the outlet or test it comes from, with its status. Latest game update we know of: ${esc(M.latest)}. If a step no longer works, <a href="/intel/submit/?kind=correction">tell us</a>.</p>
+    <p>Leonida Intel is an unofficial fan desk from SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>. Every guide links the outlet or test it comes from, with its status. Latest game update we know of: ${esc(M.latest)}. If a step no longer works, <a href="/intel/submit/?kind=correction">tell us</a>.</p>
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
 `;
+}
+
+// A search result shows the <title> as one line. The branded form is used when it
+// fits. A longer name keeps a finished clause and "GTA 6", cut at a comma, colon,
+// question mark or similar break. It never ends on an ellipsis.
+function guideTitle(raw) {
+  const t = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (`${t} (GTA 6) | Leonida Intel`.length <= 70) return `${t} (GTA 6) | Leonida Intel`;
+  if (t.length <= 60) return `${t} (GTA 6)`;
+  return `${clause(t, 52)} (GTA 6)`;
+}
+const DANGLING = /(?:^|\s)(?:a|an|the|to|of|in|on|for|and|or|with|from|your|my|its|by|at|as)$/i;
+const tidyClause = (s) => s.replace(/[\s,;:.–—\-|(/]+$/g, '').replace(/\s+/g, ' ').trim();
+function clause(t, max) {
+  const cuts = [];
+  const take = (end) => {
+    const s = tidyClause(t.slice(0, end));
+    if (s.length >= 18 && s.length <= max && !DANGLING.test(s)) cuts.push(s);
+  };
+  const span = t.slice(0, max);
+  for (let i = 0; i < span.length; i++) {
+    const c = span[i];
+    if (c === '?' || c === '!') take(i + 1);
+    else if (c === ',' || c === ';' || c === ':') take(i);
+    else if (c === '(' && i > 0 && span[i - 1] === ' ') take(i);
+  }
+  for (const m of span.matchAll(/\s+(?:and|or|but|which|while|from|including|before|after)\b/gi)) take(m.index);
+  if (cuts.length) return cuts.sort((a, b) => b.length - a.length)[0];
+  let s = tidyClause(span);
+  while (DANGLING.test(s) && s.includes(' ')) s = tidyClause(s.slice(0, s.lastIndexOf(' ')));
+  return s || tidyClause(span);
 }
 
 // ---------- guide page ----------
@@ -231,8 +262,7 @@ function guidePage(g) {
     <a class="btn sm ghost" href="/intel/submit/?kind=correction&amp;guide=${encodeURIComponent(g.id)}">This is wrong</a>
   </div>`;
 
-  const t = g.seoTitle || g.title;
-  const title = `${t} (GTA 6) | Leonida Intel`.length <= 70 ? `${t} (GTA 6) | Leonida Intel` : `${clip(t, 60)} (GTA 6)`;
+  const title = guideTitle(g.seoTitle || g.title);
   const desc = clip(stripTags(g.answer), 155);
   const ld = [crumbsLd([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])];
   if (g.index) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: clip(g.title, 110), description: desc, dateModified: g.lastVerified || undefined, mainEntityOfPage: SITE + g.url, author: { '@type': 'Organization', name: 'Leonida Intel', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Leonida Intel', url: SITE + '/' }, about: { '@type': 'VideoGame', name: 'Grand Theft Auto VI' }, ...(g.media?.[0] ? { image: SITE + g.media[0].src } : {}) });
@@ -450,9 +480,9 @@ function legalPages() {
 <h2>What the desk is for</h2>
 <p>Patches, cheats, the Leonida map, and the things GTA VI never bothers to explain. Every card says where it came from and how sure we are. Official means Rockstar said it. Reported means a named outlet did. Unverified means one source so far, so treat it as a lead, not a fact.</p>
 <h2>What it is not</h2>
-<p>Not Rockstar. Not Take-Two. Not an official guide, and not a shop for accounts or modded money. Grand Theft Auto and GTA VI are their trademarks. We don't speak for them. If they want something taken down, it comes down.</p>
+<p>Not Rockstar. Not Take-Two. Not an official guide, and not a shop for accounts or modded money. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>. We don't speak for them. To ask about anything on this site, use the <a href="/legal/">legal page</a>.</p>
 <h2>The pictures and the map</h2>
-<p>The night photos on the home page are stand-ins, not shots from the game. The map is drawn from open fan data, and the credit line on the map page names it.</p>`,
+<p>The night photos on the home page are stand-ins, not shots from the game. The map is drawn from open fan data, and the credit line on the map page names it. Some of that data was traced from Rockstar's own map art. What that means is spelled out on the <a href="/legal/">legal page</a>.</p>`,
   });
   const privacy = deskPage({
     url: '/privacy/',
@@ -514,14 +544,41 @@ function legalPages() {
 <h2>When an ad shows up</h2>
 <p>Ads, if they come, are ads. They are not guides and they are not from Rockstar. An ad does not get a verification label. We don't sell the verdict on a card.</p>
 <h2>Still not Rockstar</h2>
-<p>GTADROPZ is an unofficial fan desk run by Scotty. It is not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto and GTA VI are their trademarks.</p>
+<p>GTADROPZ is an unofficial fan desk run by Scotty. It is not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>.</p>
 <p>The cookie side of the same promise is on the <a href="/privacy/">privacy page</a>, including the marked sections for ads and affiliate cookies that are empty until a partner is named.</p>`,
+  });
+
+  const legalEmail = contactReady
+    ? `<a href="mailto:${esc(contactEmail)}">${esc(contactEmail)}</a>`
+    : 'the address on the <a href="/contact/">contact page</a>';
+  const legal = deskPage({
+    url: '/legal/',
+    title: 'Legal notice and takedowns | Leonida Intel',
+    desc: 'GTADROPZ is an unofficial GTA VI fan site. Trademarks, what on the site comes from the game, and how Rockstar, Take-Two or anyone else can ask for something to come down.',
+    script: 'The fine print',
+    poster: 'Legal',
+    prose: `<p class="callout"><b>Short version.</b> GTADROPZ and the Leonida Intel desk are an unofficial fan site. We are not Rockstar Games or Take-Two Interactive, and nobody there has approved this site. If you own something here and want it changed or removed, email ${legalEmail} with the page address. Contact us and we'll review it promptly.</p>
+<h2>Trademarks</h2>
+<p>Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries. Names of places, characters, vehicles, weapons and items from the game belong to their owners. We use them only to say what is in the game. GTADROPZ is the name of this site. It is not a Take-Two or Rockstar product.</p>
+<h2>What on this site comes from the game</h2>
+<ul>
+<li><b>Words.</b> Ours. Each card is a short summary of the outlets linked on it. We link the source and do not paste it. If a passage reads like a copy, tell us and we fix it.</li>
+<li><b>Pictures.</b> The night photos on the home page are stand-ins from Pexels, credited on the home page. The site carries no Rockstar logo, wordmark or key art. Videos from Rockstar's channel and ours play in YouTube's own player with YouTube's thumbnails. We do not copy them here.</li>
+<li><b>Clips.</b> A few guides carry short, muted clips of our own gameplay. The rule for clips is our own gameplay only: no cutscenes on their own, no endings, no leaked footage and no game files.</li>
+<li><b>The map.</b> The coast, water, highways and rail lines come from <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a>, which traced them from Rockstar's printable Leonida map. The buildings, street surfaces and parks are traced from <a href="https://map.gtadb.org">GTADB.ORG</a>'s tiles of the in-game map. Both projects publish under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. That licence covers what those projects made. It does not cover Rockstar's own map art, which stays Rockstar's and Take-Two's. We redrew everything in our own style and copy no map picture. If Rockstar or Take-Two contact us about it, we'll review it promptly.</li>
+<li><b>Leaks.</b> We do not host leaked builds, leaked footage or game files, and we do not link to any of those.</li>
+<li><b>Money.</b> No ads and no affiliate links today. If that changes, the <a href="/affiliate-disclosure/">disclosure page</a> changes first.</li>
+</ul>
+<h2>Asking for something to come down</h2>
+<p>Email ${legalEmail}. Put in the page address, what you want removed or changed, and who you are. A plain email is enough. A person reads it. Contact us and we'll review it promptly.</p>
+<p>Last updated 7 December 2026.</p>`,
   });
   return [
     ['about/index.html', about],
     ['privacy/index.html', privacy],
     ['contact/index.html', contact],
     ['affiliate-disclosure/index.html', disclosure],
+    ['legal/index.html', legal],
   ];
 }
 
@@ -544,9 +601,9 @@ const smPath = P('dist/sitemap.xml');
 const oldSm = fs.readFileSync(smPath, 'utf8');
 const publicHost = /https:\/\/gtadropz\.(?:netlify\.app|com)/g;
 const cleanLoc = (block) => block.replace(publicHost, SITE).replace(/\/(map|howto|spots|challenges)\.html/g, '/$1');
-const keep = [...oldSm.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => cleanLoc(m[0])).filter((u) => !u.includes('/intel/') && !/\/(about|privacy|contact|affiliate-disclosure)\//.test(u));
+const keep = [...oldSm.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => cleanLoc(m[0])).filter((u) => !u.includes('/intel/') && !/\/(about|privacy|contact|affiliate-disclosure|legal)\//.test(u));
 const smUrl = (u, lastmod, freq) => `<url><loc>${SITE}${u}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<changefreq>${freq}</changefreq></url>`;
-const staticUrls = [['/about/', 'monthly'], ['/privacy/', 'monthly'], ['/affiliate-disclosure/', 'yearly']];
+const staticUrls = [['/about/', 'monthly'], ['/privacy/', 'monthly'], ['/affiliate-disclosure/', 'yearly'], ['/legal/', 'monthly']];
 if (contactReady) staticUrls.push(['/contact/', 'yearly']);
 const newest = M.live.map((g) => g.lastVerified).filter(Boolean).sort().pop() || '';
 const intelUrls = [smUrl('/intel/', newest, 'daily'), smUrl('/intel/how-we-verify/', '', 'monthly'),
@@ -578,6 +635,7 @@ const placeIds = new Set(src.places.places.map((p) => p.id));
 for (const k of pages) {
   const h = out.get(k);
   if (!/<title>[^<]{5,}<\/title>/.test(h)) problems.push(`${k}: no title`);
+  if (/<title>[^<]*…/.test(h)) problems.push(`${k}: title is cut off`);
   if (!/<meta name="description" content="[^"]{20,}">/.test(h)) problems.push(`${k}: short description`);
   for (const m of h.matchAll(/href="(\/intel\/[^"]*)"/g)) if (!exists(m[1])) problems.push(`${k}: broken link ${m[1]}`);
   for (const m of h.matchAll(/href="\/map(?:\.html)?#p=([^"]+)"/g)) if (!placeIds.has(decodeURIComponent(m[1]))) problems.push(`${k}: unknown map pin ${m[1]}`);
