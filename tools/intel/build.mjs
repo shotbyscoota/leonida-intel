@@ -150,6 +150,37 @@ ${body}
 `;
 }
 
+// A search result shows the <title> as one line. The branded form is used when it
+// fits. A longer name keeps a finished clause and "GTA 6", cut at a comma, colon,
+// question mark or similar break. It never ends on an ellipsis.
+function guideTitle(raw) {
+  const t = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (`${t} (GTA 6) | Leonida Intel`.length <= 70) return `${t} (GTA 6) | Leonida Intel`;
+  if (t.length <= 60) return `${t} (GTA 6)`;
+  return `${clause(t, 52)} (GTA 6)`;
+}
+const DANGLING = /(?:^|\s)(?:a|an|the|to|of|in|on|for|and|or|with|from|your|my|its|by|at|as)$/i;
+const tidyClause = (s) => s.replace(/[\s,;:.–—\-|(/]+$/g, '').replace(/\s+/g, ' ').trim();
+function clause(t, max) {
+  const cuts = [];
+  const take = (end) => {
+    const s = tidyClause(t.slice(0, end));
+    if (s.length >= 18 && s.length <= max && !DANGLING.test(s)) cuts.push(s);
+  };
+  const span = t.slice(0, max);
+  for (let i = 0; i < span.length; i++) {
+    const c = span[i];
+    if (c === '?' || c === '!') take(i + 1);
+    else if (c === ',' || c === ';' || c === ':') take(i);
+    else if (c === '(' && i > 0 && span[i - 1] === ' ') take(i);
+  }
+  for (const m of span.matchAll(/\s+(?:and|or|but|which|while|from|including|before|after)\b/gi)) take(m.index);
+  if (cuts.length) return cuts.sort((a, b) => b.length - a.length)[0];
+  let s = tidyClause(span);
+  while (DANGLING.test(s) && s.includes(' ')) s = tidyClause(s.slice(0, s.lastIndexOf(' ')));
+  return s || tidyClause(span);
+}
+
 // ---------- guide page ----------
 function guidePage(g) {
   const c = catOf(g.cat);
@@ -231,8 +262,7 @@ function guidePage(g) {
     <a class="btn sm ghost" href="/intel/submit/?kind=correction&amp;guide=${encodeURIComponent(g.id)}">This is wrong</a>
   </div>`;
 
-  const t = g.seoTitle || g.title;
-  const title = `${t} (GTA 6) | Leonida Intel`.length <= 70 ? `${t} (GTA 6) | Leonida Intel` : `${clip(t, 60)} (GTA 6)`;
+  const title = guideTitle(g.seoTitle || g.title);
   const desc = clip(stripTags(g.answer), 155);
   const ld = [crumbsLd([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])];
   if (g.index) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: clip(g.title, 110), description: desc, dateModified: g.lastVerified || undefined, mainEntityOfPage: SITE + g.url, author: { '@type': 'Organization', name: 'Leonida Intel', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Leonida Intel', url: SITE + '/' }, about: { '@type': 'VideoGame', name: 'Grand Theft Auto VI' }, ...(g.media?.[0] ? { image: SITE + g.media[0].src } : {}) });
@@ -605,6 +635,7 @@ const placeIds = new Set(src.places.places.map((p) => p.id));
 for (const k of pages) {
   const h = out.get(k);
   if (!/<title>[^<]{5,}<\/title>/.test(h)) problems.push(`${k}: no title`);
+  if (/<title>[^<]*…/.test(h)) problems.push(`${k}: title is cut off`);
   if (!/<meta name="description" content="[^"]{20,}">/.test(h)) problems.push(`${k}: short description`);
   for (const m of h.matchAll(/href="(\/intel\/[^"]*)"/g)) if (!exists(m[1])) problems.push(`${k}: broken link ${m[1]}`);
   for (const m of h.matchAll(/href="\/map(?:\.html)?#p=([^"]+)"/g)) if (!placeIds.has(decodeURIComponent(m[1]))) problems.push(`${k}: unknown map pin ${m[1]}`);
