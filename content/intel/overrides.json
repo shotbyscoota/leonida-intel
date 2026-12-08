@@ -1,4 +1,37 @@
 {
   "_help": "Per-guide desk overrides keyed by guide id (the place, card or how-to id). Keys: cat, also[], slug, difficulty, time, equipment, character, platforms[], mistakes[], alternatives[], media[], videos[], aliases[], missable, seoTitle, answer, disputed (true or a note), hidden, extraSources[]. The admin dashboard writes this file.",
-  "guides": {}
+  "guides": {
+    "advanced-tracker-bypass": { "seoTitle": "Advanced tracker bypass, two cars" },
+    "can-you-buy-garages-and-safehouses": { "seoTitle": "Can you buy houses or businesses?" },
+    "chapter-1-end-what-you-lose": { "seoTitle": "What you lose before Tourist Trap" },
+    "cheat-codes-18-of-61": { "seoTitle": "18 of 61 cheats have a D-pad code" },
+    "cheats-unlock-rule": { "seoTitle": "Cheats work only after the story" },
+    "collectible-types-and-counts": { "seoTitle": "Collectibles: types and how many" },
+    "early-money-chapters-1-2": { "seoTitle": "Fastest money in Chapters 1 and 2" },
+    "first-person-after-patch": { "seoTitle": "Patch fixes stuck first person" },
+    "gta-plus-free-month-and-cancel": { "seoTitle": "Claim or cancel the free GTA+ month" },
+    "gta-plus-story-mode-benefits": { "seoTitle": "What GTA+ gives you in story mode" },
+    "gta6-100-percent-checklist": { "seoTitle": "What 100% completion requires" },
+    "gta6-first-hours-tips": { "seoTitle": "What to know in your first hours" },
+    "gta6-trophy-list-and-platinum": { "seoTitle": "Trophy list and the platinum" },
+    "gta6-update-1-003-000": { "seoTitle": "Update 1.003.000: the 117 fixes" },
+    "how-random-encounters-work": { "seoTitle": "How random encounters trigger" },
+    "how-to-open-safes": { "seoTitle": "How to open safes and fixed codes" },
+    "late-money-chapters-3-5": { "seoTitle": "Best money in Chapters 3 to 5" },
+    "lucia-topless-glitch": { "seoTitle": "Lucia topless glitch with a vest" },
+    "missing-persons-softlock": { "seoTitle": "Missing Persons softlock as Lucia" },
+    "mod-shops-and-vehicle-customization": { "seoTitle": "Where to customize your car" },
+    "patch-1-002-002": { "seoTitle": "Update 1.002.002: seven fixes" },
+    "patch-1-002-002-graphics-claims": { "seoTitle": "Did patch 1.002.002 hurt PS5 looks?" },
+    "patch-1-003-000": { "seoTitle": "Patch notes for update 1.003.000" },
+    "permanent-stat-boosts": { "seoTitle": "Permanent Health, Stamina and Focus" },
+    "ps5-crash-ce-108255-1": { "seoTitle": "CE-108255-1 crashes after the patch" },
+    "raul-plan-softlock": { "seoTitle": "Raul's Plan softlock: he never calls" },
+    "stash-bag-dupe": { "seoTitle": "Stash bag dupe while crouched" },
+    "switch-jason-lucia-and-use-focus": { "seoTitle": "Switch characters and use Focus" },
+    "tenebrae-lux": { "seoTitle": "Tenebrae Lux on Jason's console" },
+    "ultimate-edition": { "seoTitle": "Chapter 1 Ultimate Edition extras" },
+    "weather-cache-fix": { "seoTitle": "PS5 cache fix for stuck weather" },
+    "xbox-60fps-quick-resume": { "seoTitle": "Xbox Quick Resume breaks the fps cap" }
+  }
 }
