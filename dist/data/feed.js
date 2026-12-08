@@ -1,7 +1,7 @@
 /* written by tools/update-feed.mjs; do not edit by hand */
 window.LEONIDA_FEED = {
- "updated": "2026-12-06T00:36:51.348Z",
- "checked": "2026-12-06T00:36:51.348Z",
+ "updated": "2026-12-08T12:45:00.000Z",
+ "checked": "2026-12-08T12:45:00.000Z",
  "channel": {
   "name": "SX Exclusive",
   "handle": "@SXExclusive",
@@ -638,27 +638,6 @@ window.LEONIDA_FEED = {
    "lastChecked": "2026-12-05T06:46:01.264Z"
   },
   {
-   "id": "desk:stash-bag-dupe",
-   "desk": true,
-   "cat": "glitch",
-   "status": "Unverified",
-   "title": "Stash bag duplication: drop and re-grab a bag while crouched to stack its value",
-   "url": "https://gamerant.com/gta-6-unlimited-money-glitch-stash-bag-duplication-grand-theft-auto-6",
-   "publisher": "Game Rant + ComicBook.com",
-   "via": "desk",
-   "kind": "desk",
-   "date": "2026-11-27T17:31:00.000Z",
-   "platform": "PS5",
-   "version": "1.003.000",
-   "evidence": "Crouch while holding the stash bag. Open the weapon wheel (L1/LB), press R1/RB for Items and hold Circle/B on the bag to drop it. Without touching the left stick, turn the camera with the right stick until the pick-up prompt shows, then pick it up. Each pick-up adds the bag's value again, about 12 times a bag (ComicBook.com reports a $130,000 cap; VICE got $277,200 in one bag). Then sell it to Tyrone and start a new bag. Steps from Game Rant and ComicBook.com, 27 Nov.",
-   "note": "Desk check 27 Nov: works on PS5, 1.002.002. On 2 Dec 2026, players told Scotty it still works on 1.003.000. We have not checked it ourselves, so it is Unverified. Single player. Not named in the 1.003.000 notes (the one stash bag fix is dye packs). VICE: BuckMe holds cash above $2 million until you spend.",
-   "firstSeen": "2026-11-27T17:31:00.000Z",
-   "lastChecked": "2026-12-02T21:28:00.000Z",
-   "glitch": {
-    "reproducesOnLatest": true
-   }
-  },
-  {
    "id": "desk:raul-plan-softlock",
    "desk": true,
    "cat": "glitch",
@@ -807,6 +786,27 @@ window.LEONIDA_FEED = {
    "patchedIn": "1.003.000"
   },
   {
+   "id": "desk:stash-bag-dupe",
+   "desk": true,
+   "cat": "glitch",
+   "status": "Unverified",
+   "title": "Stash bag duplication: drop and re-grab a bag while crouched to stack its value",
+   "url": "https://gamerant.com/gta-6-unlimited-money-glitch-stash-bag-duplication-grand-theft-auto-6",
+   "publisher": "Game Rant + ComicBook.com",
+   "via": "desk",
+   "kind": "desk",
+   "date": "2026-11-27T17:31:00.000Z",
+   "platform": "PS5",
+   "version": "1.003.000",
+   "evidence": "Crouch while holding the stash bag. Open the weapon wheel (L1/LB), press R1/RB for Items and hold Circle/B on the bag to drop it. Without touching the left stick, turn the camera with the right stick until the pick-up prompt shows, then pick it up. Each pick-up adds the bag's value again, about 12 times a bag (ComicBook.com reports a $130,000 cap; VICE got $277,200 in one bag). Then sell it to Tyrone and start a new bag. Steps from Game Rant and ComicBook.com, 27 Nov.",
+   "note": "Desk check 27 Nov: works on PS5, 1.002.002. On 2 Dec 2026, players told Scotty it still works on 1.003.000. We have not checked it ourselves, so it is Unverified. Single player. Not named in the 1.003.000 notes (the one stash bag fix is dye packs). VICE: BuckMe holds cash above $2 million until…",
+   "firstSeen": "2026-11-27T17:31:00.000Z",
+   "lastChecked": "2026-12-02T21:28:00.000Z",
+   "glitch": {
+    "reproducesOnLatest": true
+   }
+  },
+  {
    "id": "gn:CBMiV0FVX3lxTFBBUXZRN3B4Y2lWenFWM0FwOThXYjVXUUQyRV9TVXdFVURzZ2xOZ3JUMWhYVHFkWExQckhuUXpkcGJEODRVbkNEYkhzeXNIRTgwWmxQdW50OA",
    "cat": "glitch",
    "status": "Unverified",
@@ -819,7 +819,8 @@ window.LEONIDA_FEED = {
    "platform": "",
    "version": "",
    "firstSeen": "2026-12-05T18:47:07.015Z",
-   "lastChecked": "2026-12-06T00:36:51.348Z"
+   "lastChecked": "2026-12-06T00:36:51.348Z",
+   "note": "Reported before update 1.003.001 (2026-12-08). Not re-tested since."
   },
   {
    "id": "gn:CBMirgFBVV95cUxNdW5yaXZrcjZKWEtGVWxZNEFVaGR4SGJpNFlyVXJxTHYwRVVXZ2Etb0FLVXhwYmhuZ0UzcWRJMW5odlZkb2E2MHo0TGZTUm5YZEhUQnI1UnUtNURxOFp1X05YcDBmajhxM1Y2RzBLQS1OSnNhQ0xaeTd2TmNaTlBPZWpOR0NGdmZPaGczdXh0RlhKc2Y5V05LQWNJbVhXZ0NyQVpTb014NE54ZXVuTGc",
@@ -834,22 +835,8 @@ window.LEONIDA_FEED = {
    "platform": "",
    "version": "",
    "firstSeen": "2026-12-04T17:00:37.766Z",
-   "lastChecked": "2026-12-04T19:02:07.806Z"
-  },
-  {
-   "id": "gn:CBMiXkFVX3lxTE4wXy1FYjl1YjlNTG4ybnBWbEIxQzBkT0NQWTE0aDZ1eFYyNm9idUloUlZEVkQ5RFhjUUR1U3Vodml1b1pEQ3VTNGhpNlI4cm5tcmgtQldzUG5iNEowSVE",
-   "cat": "glitch",
-   "status": "Unverified",
-   "title": "GTA 6 Bottomless Glitch for Lucia Found",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4wXy1FYjl1YjlNTG4ybnBWbEIxQzBkT0NQWTE0aDZ1eFYyNm9idUloUlZEVkQ5RFhjUUR1U3Vodml1b1pEQ3VTNGhpNlI4cm5tcmgtQldzUG5iNEowSVE?oc=5",
-   "publisher": "GameByte",
-   "via": "Search: glitches",
-   "kind": "search",
-   "date": "2026-12-04T13:27:22.000Z",
-   "platform": "",
-   "version": "",
-   "firstSeen": "2026-12-04T14:23:55.604Z",
-   "lastChecked": "2026-12-06T00:36:51.348Z"
+   "lastChecked": "2026-12-04T19:02:07.806Z",
+   "note": "Reported before update 1.003.001 (2026-12-08). Not re-tested since."
   },
   {
    "id": "desk:permanent-stat-boosts",
@@ -1025,6 +1012,16 @@ window.LEONIDA_FEED = {
  ],
  "patches": [
   {
+   "version": "1.003.001",
+   "date": "2026-12-08",
+   "platforms": "PS5 + Xbox Series X|S",
+   "size": "About 600 MB on PS5 (612 MB per Insider Gaming); 1.77 GB on Xbox Series X|S (Digital Foundry, Pure Xbox)",
+   "summary": "Third update (1.0.3.1 on Xbox). Rockstar added the notes to its Title Update 930.087.001 page. 13 fixes: Fully Catered, Power Play and The Cartel Heist no longer block progress, plus autosaves, heat haze, merged or invisible player models, Joey’s Mod Shop, falling through the map with the phone and Wanted levels.",
+   "status": "Official",
+   "source": "Rockstar Games Customer Support",
+   "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"
+  },
+  {
    "version": "1.003.000",
    "date": "2026-11-30",
    "platforms": "PS5 + Xbox Series X|S",
@@ -1066,8 +1063,8 @@ window.LEONIDA_FEED = {
   }
  ],
  "latestPatch": {
-  "version": "1.003.000",
-  "date": "2026-11-30",
+  "version": "1.003.001",
+  "date": "2026-12-08",
   "status": "Official",
   "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
   "source": "Rockstar Games Customer Support"

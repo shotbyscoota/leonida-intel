@@ -1485,6 +1485,135 @@
       "importedFrom": "patch-1.003.000.json"
     },
     {
+      "id": "gta6-update-1-003-001",
+      "cat": "updates-patches",
+      "also": [],
+      "slug": "gta6-update-1-003-001",
+      "title": "Update 1.003.001 (8 Dec): 13 fixes for Fully Catered, Power Play, The Cartel Heist, autosaves, heat haze, Joey's Mod Shop and Wanted levels",
+      "answer": "Rockstar's third update since launch came out on 8 December 2026 for PS5 and Xbox Series X|S. It fixes three story missions that could stop you moving on (Fully Catered, Power Play and The Cartel Heist), plus autosaves, the heat haze effect, merged or invisible player models, getting stuck in Joey’s Mod Shop, falling through the map while using the phone, and Wanted levels. That is 13 fixes, and the notes list no new content. Rockstar gave no new build number: it added the notes to the same Support page as the 30 November update, under a December 8 heading. Consoles show it as 1.003.001 on PS5 and 1.0.3.1 on Xbox. The stash bag duplication glitch is not in the notes. Insider Gaming and players say it stopped working on Xbox after this update; nobody has reported on PS5 yet, and we have not checked it ourselves.",
+      "summary": "Rockstar's third update, 1.003.001 (1.0.3.1 on Xbox), lists 13 fixes for PS5 and Xbox Series X|S: three stuck missions, autosaves, heat haze, Joey’s Mod Shop and Wanted levels. The stash bag dupe is reported dead on Xbox; we have not checked it.",
+      "aliases": [
+        "GTA 6 patch 1.003.001",
+        "1.0.3.1",
+        "GTA 6 update December 8",
+        "GTA 6 patch notes December 8",
+        "Fully Catered crash",
+        "Power Play whiteboard",
+        "The Cartel Heist explosive bags",
+        "heat haze fix"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "All chapters",
+      "equipment": "",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "1.003.001",
+      "steps": [
+        "Update the game. Digital Foundry reports about 600 MB on PS5, rolling out in waves, and 1.77 GB on Xbox, all at once. Insider Gaming gives 612 MB for PS5. Those sizes and the console version numbers (1.003.001 on PS5, 1.0.3.1 on Xbox) are not on Rockstar's page, so they stay Reported.",
+        "If Fully Catered showed up twice in your mission list or crashed when you finished it, play it again after updating. On 1.003.000 Rockstar's answer was to reboot the game; this update says it fixes the double listing and the crash on completion.",
+        "If you were stuck in Power Play (you could not photograph the objective items or flip the whiteboard) or in The Cartel Heist (the explosive bags were missing from the van after you died), replay it after updating. We have not seen anyone confirm that a save that was already stuck comes back.",
+        "The 13 fixes are listed under Good to know, in Rockstar's order and wording, then the glitch status after this update."
+      ],
+      "mistakes": [
+        "Calling this update 930.087.001. That is the 30 November update's build name. Rockstar put the 8 December notes on the same page, so some outlets and posts repeat the old number. Consoles show 1.003.001 on PS5 and 1.0.3.1 on Xbox.",
+        "Saying Rockstar patched the stash bag money glitch on purpose. The notes do not mention it. Insider Gaming's own headline says “It Seems”.",
+        "Quoting 1.77 GB for PS5. That is the Xbox size. One outlet printed it for PS5; the others say about 600 MB."
+      ],
+      "alternatives": [],
+      "rewards": "",
+      "missable": false,
+      "notes": [
+        "Fix count: 13. Rockstar's December 8 section has one Headline Fixes line, “Fixed multiple issues that resulted in Missions not progressing, including:”, with 3 missions under it, then 10 General lines. Read on Rockstar Support on 8 Dec 2026. The page header still says “Last Updated: November 30, 2026”; the new section sits above the 30 November notes.",
+        "Version: Rockstar gives no number for this update. Digital Foundry and VICE say consoles show 1.003.001 on PS5 and 1.0.3.1 on Xbox; PlayStation LifeStyle also says 1.003.001. VGC and Insider Gaming call it 930.087.001, which is the title of Rockstar's page and the 30 November update's name.",
+        "Headline Fixes (3). Source: Rockstar Support. Fixed multiple issues that resulted in Missions not progressing, including: 1. Fully Catered – fixed an issue that resulted in the Mission appearing twice in Mission list and crashing on completion 2. Power Play – fixed an issue that resulted in the player being unable to photograph the objective items or flip the whiteboard 3. The Cartel Heist – fixed an issue that resulted in the explosive bags missing from the van after dying on Mission",
+        "General (10). Source: Rockstar Support. 4. Improved issues with autosaves not working as expected 5. Fixed a graphics issue with the heat haze effect 6. Fixed an issue that resulted in player models appearing merged 7. Fixed an issue that resulted in player models appearing invisible 8. Fixed an issue that resulted in the player becoming stuck in Joey’s Mod Shop 9. Fixed an issue that resulted in the player clipping through the map when using their in-game phone 10. Fixed an issue that resulted in Wanted levels not being applied correctly 11. Fixed an issue that resulted in incorrect links on Store Page tiles 12. Fixed issues that resulted in LOD pops 13. Fixed multiple issues with in-game text across supported language",
+        "Download size: about 600 MB on PS5 (Digital Foundry, VGC, VICE) or 612 MB (Insider Gaming); 1.77 GB on Xbox Series X|S (Pure Xbox, Digital Foundry, Insider Gaming). Digital Foundry says it rolls out in waves on PS5 and all at once on Xbox. Sportskeeda printed 1.77 GB for PS5 and about 1.8 GB for Xbox; no other outlet we read agrees.",
+        "Rockstar does not call anything on this list a glitch or an exploit. Where a glitch status below is tied to a fix line, that link is ours or the outlet named in that row. Nothing below was checked in play by us.",
+        "Stash bag duplication (stash-bag-dupe): reported dead on Xbox after this update. Label: Reported. Insider Gaming tried it after installing the 1.77 GB update on Xbox Series X and could not make it work, “when just yesterday, it worked fine”; the writer did not know about PS5 yet. Two players on X said the same, one on Xbox. It is not in Rockstar's notes. Sources: https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/ ; https://x.com/AdiasorEffect/status/2130261468855558390 ; https://x.com/TheMisterMarcus/status/2130268085378494492",
+        "Fully Catered listed twice or crashing on completion: fixed. Label: Official. On 1.003.000 a reboot was the workaround. Source: Rockstar notes (Headline Fixes).",
+        "Stuck in Joey’s Mod Shop, clipping through the map while using the phone, Wanted levels not applied correctly, merged or invisible player models: fixed. Label: Official. Source: Rockstar notes (General).",
+        "Garage first-person workaround and BMX gliding: not in the notes, and nobody has reported on them since this update. Label: Unverified for 1.003.001. Both were Reported working on 1.003.000.",
+        "Raul never calls (raul-plan-softlock): not named. The mission fixes name only Fully Catered, Power Play and The Cartel Heist. Label: Unverified."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "Rockstar Games Customer Support",
+          "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+          "date": "2026-12-08",
+          "title": "GTAVI Title Update 930.087.001 Notes (PS5 / XBOX Series X|S), [December 8, 2026] section",
+          "origin": "rockstar"
+        },
+        {
+          "publisher": "Digital Foundry",
+          "url": "https://www.digitalfoundry.net/news/2026/12/third-gta-6-patch-fixes-heat-haze-bug-pop-in-autosaves-and-more",
+          "date": "2026-12-08",
+          "title": "Third GTA 6 Patch Fixes \"Heat Haze\" Bug, Pop-in, Autosaves and More"
+        },
+        {
+          "publisher": "VICE",
+          "url": "https://www.vice.com/en/article/gta-6-update-1-003-001-patch-notes/",
+          "date": "2026-12-08",
+          "title": "GTA 6 Update 1.003.001 Is Live Today – December 8 Patch Notes"
+        },
+        {
+          "publisher": "PlayStation LifeStyle",
+          "url": "https://www.playstationlifestyle.net/2026/12/08/gta-6-ps5-update-december-8-2026-patch-notes",
+          "date": "2026-12-08",
+          "title": "GTA 6 PS5 Update 1.003.001 Rolling Out, Patch Notes Released"
+        },
+        {
+          "publisher": "Insider Gaming",
+          "url": "https://insider-gaming.com/gta-6-december-8-update-full-patch-notes-download-size/",
+          "date": "2026-12-08",
+          "title": "GTA 6 December 8 Update—Full Patch Notes & Download Size"
+        },
+        {
+          "publisher": "Pure Xbox",
+          "url": "https://www.purexbox.com/news/2026/12/gta-6-adds-new-december-8-update-on-xbox-full-patch-notes-revealed",
+          "date": "2026-12-08",
+          "title": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed"
+        },
+        {
+          "publisher": "VGC",
+          "url": "https://www.videogameschronicle.com/news/gta-6-has-a-new-update-which-fixes-more-autosave-issues-and-other-mission-bugs/",
+          "date": "2026-12-08",
+          "title": "GTA 6 has a new update which fixes more autosave issues and other mission bugs"
+        },
+        {
+          "publisher": "Insider Gaming",
+          "url": "https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/",
+          "date": "2026-12-08",
+          "title": "GTA 6 Money Glitch Quietly Patched By Rockstar Games, It Seems"
+        },
+        {
+          "publisher": "X / @AdiasorEffect",
+          "url": "https://x.com/AdiasorEffect/status/2130261468855558390",
+          "date": "2026-12-08",
+          "title": "Xbox: stash bag money glitch no longer works after the 8 Dec update"
+        },
+        {
+          "publisher": "X / @TheMisterMarcus",
+          "url": "https://x.com/TheMisterMarcus/status/2130268085378494492",
+          "date": "2026-12-08",
+          "title": "Drop bag money double-up glitch is dead after the update"
+        }
+      ],
+      "rawStatus": "Official",
+      "officialClaim": true,
+      "disputed": false,
+      "statusNote": "The 13 fix lines are Rockstar's own words, read on Rockstar Support on 8 Dec 2026. Console version numbers (1.003.001 / 1.0.3.1) and download sizes are from outlets, not from Rockstar's page, so those stay Reported. The stash bag row is Reported: Insider Gaming and players say it stopped working on Xbox; no PS5 report yet. No glitch row on this page is Tested.",
+      "lastVerified": "2026-12-08",
+      "state": "published",
+      "reviewNote": "Drafted by Dispatch on 8 Dec 2026 from the 4:20 AM PT scan. Goes live only if Scotty merges the PR.",
+      "importedFrom": "2026-12-08-title-update-1-003-001.md"
+    },
+    {
       "id": "where-to-buy-a-ski-mask",
       "cat": "clothing",
       "also": [
