@@ -450,7 +450,7 @@ function legalPages() {
 <h2>What the desk is for</h2>
 <p>Patches, cheats, the Leonida map, and the things GTA VI never bothers to explain. Every card says where it came from and how sure we are. Official means Rockstar said it. Reported means a named outlet did. Unverified means one source so far, so treat it as a lead, not a fact.</p>
 <h2>What it is not</h2>
-<p>Not Rockstar. Not Take-Two. Not an official guide, and not a shop for accounts or modded money. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>. We don't speak for them. If they want something taken down, it comes down. How to ask is on the <a href="/legal/">legal page</a>.</p>
+<p>Not Rockstar. Not Take-Two. Not an official guide, and not a shop for accounts or modded money. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>. We don't speak for them. To ask about anything on this site, use the <a href="/legal/">legal page</a>.</p>
 <h2>The pictures and the map</h2>
 <p>The night photos on the home page are stand-ins, not shots from the game. The map is drawn from open fan data, and the credit line on the map page names it. Some of that data was traced from Rockstar's own map art. What that means is spelled out on the <a href="/legal/">legal page</a>.</p>`,
   });
@@ -527,7 +527,7 @@ function legalPages() {
     desc: 'GTADROPZ is an unofficial GTA VI fan site. Trademarks, what on the site comes from the game, and how Rockstar, Take-Two or anyone else can ask for something to come down.',
     script: 'The fine print',
     poster: 'Legal',
-    prose: `<p class="callout"><b>Short version.</b> GTADROPZ and the Leonida Intel desk are an unofficial fan site. We are not Rockstar Games or Take-Two Interactive, and nobody there has approved this site. If you own something here and want it changed or removed, email ${legalEmail} with the page address. It comes down first, and we talk after.</p>
+    prose: `<p class="callout"><b>Short version.</b> GTADROPZ and the Leonida Intel desk are an unofficial fan site. We are not Rockstar Games or Take-Two Interactive, and nobody there has approved this site. If you own something here and want it changed or removed, email ${legalEmail} with the page address. Contact us and we'll review it promptly.</p>
 <h2>Trademarks</h2>
 <p>Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries. Names of places, characters, vehicles, weapons and items from the game belong to their owners. We use them only to say what is in the game. GTADROPZ is the name of this site. It is not a Take-Two or Rockstar product.</p>
 <h2>What on this site comes from the game</h2>
@@ -535,12 +535,12 @@ function legalPages() {
 <li><b>Words.</b> Ours. Each card is a short summary of the outlets linked on it. We link the source and do not paste it. If a passage reads like a copy, tell us and we fix it.</li>
 <li><b>Pictures.</b> The night photos on the home page are stand-ins from Pexels, credited on the home page. The site carries no Rockstar logo, wordmark or key art. Videos from Rockstar's channel and ours play in YouTube's own player with YouTube's thumbnails. We do not copy them here.</li>
 <li><b>Clips.</b> A few guides carry short, muted clips of our own gameplay. The rule for clips is our own gameplay only: no cutscenes on their own, no endings, no leaked footage and no game files.</li>
-<li><b>The map.</b> The coast, water, highways and rail lines come from <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a>, which traced them from Rockstar's printable Leonida map. The buildings, street surfaces and parks are traced from <a href="https://map.gtadb.org">GTADB.ORG</a>'s tiles of the in-game map. Both projects publish under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. That licence covers what those projects made. It does not cover Rockstar's own map art, which stays Rockstar's and Take-Two's. We redrew everything in our own style and copy no map picture. If Rockstar or Take-Two ask, the traced layer comes down.</li>
+<li><b>The map.</b> The coast, water, highways and rail lines come from <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a>, which traced them from Rockstar's printable Leonida map. The buildings, street surfaces and parks are traced from <a href="https://map.gtadb.org">GTADB.ORG</a>'s tiles of the in-game map. Both projects publish under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. That licence covers what those projects made. It does not cover Rockstar's own map art, which stays Rockstar's and Take-Two's. We redrew everything in our own style and copy no map picture. If Rockstar or Take-Two contact us about it, we'll review it promptly.</li>
 <li><b>Leaks.</b> We do not host leaked builds, leaked footage or game files, and we do not link to any of those.</li>
 <li><b>Money.</b> No ads and no affiliate links today. If that changes, the <a href="/affiliate-disclosure/">disclosure page</a> changes first.</li>
 </ul>
 <h2>Asking for something to come down</h2>
-<p>Email ${legalEmail}. Put in the page address, what you want removed or changed, and who you are. A plain email is enough. A person reads it. We take the material down first and talk after.</p>
+<p>Email ${legalEmail}. Put in the page address, what you want removed or changed, and who you are. A plain email is enough. A person reads it. Contact us and we'll review it promptly.</p>
 <p>Last updated 7 December 2026.</p>`,
   });
   return [
