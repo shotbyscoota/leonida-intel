@@ -13753,6 +13753,142 @@
     "id": "luxury-watch-004",
     "name": "Luxury Watch: Crowex Ambassador"
    }
-  }
+  },
+ {
+  "id": "rideout-customs",
+  "name": "Rideout Customs (Ultimate Edition mod shop)",
+  "region": "vice-city",
+  "area": "Crosstown",
+  "cat": "service",
+  "pos": [
+   491.5,
+   477.0
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Ultimate Edition only mod shop for donk builds: oversized rims and detailed interiors. Open from Chapter 1. Where: Crosstown, Vice City (pin is at Crosstown's middle).",
+  "how": [
+   "Open the map index, Vehicles, Mod Shops. It has an Ultimate Edition symbol (Push Square).",
+   "Items only sold here are marked in the menu (Push Square)."
+  ],
+  "reward": "Donk rims and interiors you can't get at other shops.",
+  "needs": "Ultimate Edition.",
+  "sources": [
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+    "read": "2026-12-08"
+   },
+   {
+    "publisher": "GamesRadar+",
+    "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-ultimate-edition-pre-order-bonuses/",
+    "read": "2026-12-08"
+   },
+   {
+    "publisher": "KeenGamer",
+    "url": "https://www.keengamer.com/articles/guides/gta-6-all-14-mod-shop-locations-and-vehicle-customization/",
+    "read": "2026-12-08"
+   }
+  ]
+ },
+ {
+  "id": "stock-305",
+  "name": "Stock 305 (Ultimate Edition clothes shop)",
+  "region": "vice-city",
+  "area": "NE 15th St, Stockyard",
+  "cat": "service",
+  "pos": [
+   500.4,
+   456.8
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Ultimate Edition streetwear shop and the one shop sources agree sells ski masks. Open from Chapter 1. Where: NE 15th St, Stockyard (pin is at the Stockyard's middle).",
+  "how": [
+   "Open the map, Style, Casual & Street, and mark Stock 305 (Push Square, our ski mask guide).",
+   "Buy a ski mask (VICE), then wear it from the Items wheel, Neckwear slot."
+  ],
+  "reward": "Ski masks and bandanas (VICE).",
+  "needs": "Ultimate Edition.",
+  "sources": [
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+    "read": "2026-12-08"
+   },
+   {
+    "publisher": "GamesRadar+",
+    "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-ultimate-edition-pre-order-bonuses/",
+    "read": "2026-12-08"
+   },
+   {
+    "publisher": "VICE",
+    "url": "https://www.vice.com/en/article/gta-6-where-to-buy-masks/",
+    "read": "2026-12-08"
+   }
+  ]
+ },
+ {
+  "id": "electric-fang-tattoo",
+  "name": "Electric Fang Tattoo Parlor",
+  "region": "vice-city",
+  "area": "Coral Ave, Stockyard",
+  "cat": "service",
+  "pos": [
+   500.4,
+   456.8
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Tattoo parlor with many Ultimate Edition tattoos. Open from Chapter 1. Where: Coral Ave, Stockyard (pin is at the Stockyard's middle).",
+  "how": [
+   "Set a waypoint from the map: Style, Tattoos (Push Square).",
+   "Ultimate Edition items have a blue tab in the top-right corner (Push Square)."
+  ],
+  "reward": "Tattoos, including Ultimate Edition ones.",
+  "sources": [
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+    "read": "2026-12-08"
+   },
+   {
+    "publisher": "GamesRadar+",
+    "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-ultimate-edition-pre-order-bonuses/",
+    "read": "2026-12-08"
+   }
+  ]
+ },
+ {
+  "id": "saras-unisex-salon",
+  "name": "Sara's Unisex Salon",
+  "region": "vice-city",
+  "area": "Cicada Ave, Hamlet, South Vice-Dale County",
+  "cat": "service",
+  "pos": [
+   421.4,
+   610.6
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Hair salon with Ultimate Edition styles. Open from Chapter 1, but Signature styles unlock in Chapter 2. Where: Cicada Ave, Hamlet (pin is at Hamlet's middle).",
+  "how": [
+   "Set a waypoint from the map: Style, Hair & Beauty (Push Square).",
+   "Ultimate Edition items have a blue tab in the top-right corner (Push Square)."
+  ],
+  "reward": "Hairstyles, including Ultimate Edition ones.",
+  "sources": [
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses",
+    "read": "2026-12-08"
+   },
+   {
+    "publisher": "GamesRadar+",
+    "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-ultimate-edition-pre-order-bonuses/",
+    "read": "2026-12-08"
+   }
+  ]
+ }
  ]
 }
