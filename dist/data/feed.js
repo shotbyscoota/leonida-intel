@@ -157,6 +157,13 @@ window.LEONIDA_FEED = {
  ],
  "drops": [
   {
+   "date": "2026-12-07",
+   "title": "GTA VI leads The Game Awards 2026 with 8 nominations",
+   "body": "The Game Awards is Thursday, 10 Dec, at the Peacock Theater in Los Angeles. The opening act starts at 7:30 PM ET / 4:30 PM PT. GTA VI is up for 8 awards: Game of the Year, Best Game Direction, Best Narrative, Best Art Direction, Best Score and Music, Best Audio Design, Best Performance (Manni L. Perez as Lucia) and Best Action/Adventure. The other Game of the Year nominees are 007 First Light, Control Resonant, Phantom Blade Zero, Resident Evil Requiem and The Legend of Zelda: Ocarina of Time. Fan voting on TheGameAwards.com closes Wednesday, 9 Dec, at 6 PM PT, and winners are 90% jury and 10% fan vote. GTA VI is also in the final 5 for Players’ Voice, a separate award voted on by fans only. Sources: The Game Awards FAQ and Players’ Voice page (date, venue, start time, voting); GamesIndustry.biz, Push Square and TechWiser (the 8 nominations).",
+   "label": "Reported",
+   "link": "https://www.gamesindustry.biz/gta-6-leads-the-game-awards-2026-with-eight-nominations"
+  },
+  {
    "date": "2026-11-17",
    "title": "Preload is live on both consoles",
    "body": "Open since 10 November. Make room for up to 212 GB before Wednesday night.",
