@@ -238,7 +238,7 @@ for (const d of (FEED.drops || []).slice(0, 3)) {
 }
 if (FEED.updated) {
   const t = new Date(FEED.updated), old = Date.now() - t > 8 * 24 * 3600e3;   // publishes weekly, so only older than 8 days is stale
-  el('fresh').textContent = 'Published ' + new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(t) + ' · ' + ago(FEED.updated) + ' · scans every half hour';
+  el('fresh').textContent = 'Published ' + new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(t) + ' · ' + ago(FEED.updated) + ' · checked regularly';
   el('fresh').parentElement.classList.toggle('stale', old);
 }
 

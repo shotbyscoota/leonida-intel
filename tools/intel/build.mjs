@@ -151,22 +151,45 @@ ${body}
 `;
 }
 
-// A search result shows the <title> as one line. The branded form is used when it
-// fits. A longer name keeps a finished clause and "GTA 6", cut at a comma, colon,
-// question mark or similar break. It never ends on an ellipsis.
+// A search result shows the <title> as one line. The branded form is used when the
+// whole title stays within 65 decoded characters; past that, " | Leonida Intel" is
+// dropped. " (GTA 6)" is added only when the name does not already say GTA 6 or
+// GTA VI. A name that is still too long keeps a finished clause, cut at a comma,
+// colon, question mark or similar break, never inside parentheses, so the title
+// never shows an unclosed "(". It never ends on an ellipsis.
+const TITLE_MAX = 65;
+const GAME_IN_TITLE = /GTA (6|VI)/i;
+const balancedParens = (s) => (s.match(/\(/g) || []).length === (s.match(/\)/g) || []).length;
+// depth[i] = how many "(" are open just before character i
+function parenDepths(t) {
+  const d = []; let k = 0;
+  for (const c of t) { d.push(k); if (c === '(') k++; else if (c === ')') k = Math.max(0, k - 1); }
+  d.push(k);
+  return d;
+}
 function guideTitle(raw) {
   const t = String(raw || '').replace(/\s+/g, ' ').trim();
-  if (`${t} (GTA 6) | Leonida Intel`.length <= 70) return `${t} (GTA 6) | Leonida Intel`;
-  if (t.length <= 60) return `${t} (GTA 6)`;
-  return `${clause(t, 52)} (GTA 6)`;
+  const tag = GAME_IN_TITLE.test(t) ? '' : ' (GTA 6)';
+  const brand = ' | Leonida Intel';
+  if (`${t}${tag}${brand}`.length <= TITLE_MAX) return `${t}${tag}${brand}`;
+  if (`${t}${tag}`.length <= TITLE_MAX) return `${t}${tag}`;
+  // The full name plus " (GTA 6)" is over 65. Keep the full name without the tag
+  // rather than cutting into it, as long as the name itself fits.
+  if (t.length <= TITLE_MAX && balancedParens(t)) return t;
+  const short = clause(t, TITLE_MAX - tag.length);
+  return `${short}${tag}`.length <= TITLE_MAX ? `${short}${tag}` : short;
 }
+// Category hubs: "<name>: GTA 6 guides | Leonida Intel", without the brand past 65 characters.
+const withBrand = (t) => `${t} | Leonida Intel`.length <= TITLE_MAX ? `${t} | Leonida Intel` : t;
 const DANGLING = /(?:^|\s)(?:a|an|the|to|of|in|on|for|and|or|with|from|your|my|its|by|at|as)$/i;
 const tidyClause = (s) => s.replace(/[\s,;:.–—\-|(/]+$/g, '').replace(/\s+/g, ' ').trim();
 function clause(t, max) {
   const cuts = [];
+  const dep = parenDepths(t);
   const take = (end) => {
+    if (dep[end] !== 0) return; // never cut inside parentheses
     const s = tidyClause(t.slice(0, end));
-    if (s.length >= 18 && s.length <= max && !DANGLING.test(s)) cuts.push(s);
+    if (s.length >= 18 && s.length <= max && !DANGLING.test(s) && balancedParens(s)) cuts.push(s);
   };
   const span = t.slice(0, max);
   for (let i = 0; i < span.length; i++) {
@@ -174,13 +197,34 @@ function clause(t, max) {
     if (c === '?' || c === '!') take(i + 1);
     else if (c === ',' || c === ';' || c === ':') take(i);
     else if (c === '(' && i > 0 && span[i - 1] === ' ') take(i);
+    else if (c === ')') take(i + 1);
   }
   for (const m of span.matchAll(/\s+(?:and|or|but|which|while|from|including|before|after)\b/gi)) take(m.index);
   if (cuts.length) return cuts.sort((a, b) => b.length - a.length)[0];
+  // no clean break: drop a trailing parenthetical, else cut at a word boundary outside parentheses
+  const noTail = tidyClause(t.replace(/\s*\([^()]*\)\s*$/, ''));
+  if (noTail !== tidyClause(t) && noTail.length >= 18 && noTail.length <= max && balancedParens(noTail)) return noTail;
   let s = tidyClause(span);
-  while (DANGLING.test(s) && s.includes(' ')) s = tidyClause(s.slice(0, s.lastIndexOf(' ')));
+  if (t.length > max && !/\s/.test(t[max]) && !/\s$/.test(span)) s = tidyClause(s.slice(0, s.lastIndexOf(' '))); // don't end mid-word
+  while ((DANGLING.test(s) || !balancedParens(s)) && s.includes(' ')) {
+    if (!balancedParens(s) && s.lastIndexOf('(') > 0) { s = tidyClause(s.slice(0, s.lastIndexOf('('))); continue; }
+    s = tidyClause(s.slice(0, s.lastIndexOf(' ')));
+  }
   return s || tidyClause(span);
 }
+
+// Hand-written meta descriptions for thin guides, keyed by guide id.
+const SEO_DESC = {
+  'classic-controls': "Switch Control Scheme from Default to Classic in Settings to sprint on Cross / A again, the way GTA V played. Classic also moves melee and jump.",
+  'earbuds': "Buy earbuds at an electronics store like Zeke's Gadgets (about $150) and the radio and podcasts follow you on foot. Hold Left on the D-pad for stations.",
+  'flip-car': "The old wiggle-the-stick trick is gone. Get out, walk into the side of the upturned car, then press Square / X to shove it back onto its wheels.",
+  'replay': "GTA VI has no mission replay, so your save slots are the replay. Keep a manual save at the start of each chapter and before big missions, then reload it.",
+  'save': "GTA VI has 15 manual save slots, a hidden 16th for the autosave and no quit button. How to save by hand, and why the game sometimes won't let you.",
+  'meditation-learn-together-port-gellhorn': "The make-up meditation if you skipped it at Jason's house. After 'Coffee Break' in Chapter 2, follow the purple marker to a hilltop east of Port Gellhorn.",
+  'steal-atm': "Tow a wall-mounted ATM with a winch, swerve to break the cash canisters loose and sell the bills to a fence. Get the Dye Pack Jammer first.",
+  'hauners-ridgway': "A free Hauners Ridgway tank you keep, at the end of the President Russo bunker trail. Follow Jose Bermudez's trail to the IAA Black Site hangar.",
+  'key-cloner': "The best cars have no key. From Chapter 3, Randy puts the Key Cloner app on your phone, so you can clone a key at the door with no alarm.",
+};
 
 // ---------- guide page ----------
 function guidePage(g) {
@@ -264,7 +308,10 @@ function guidePage(g) {
   </div>`;
 
   const title = guideTitle(g.seoTitle || g.title);
-  const desc = clip(stripTags(g.answer), 155);
+  // A meta description under about 70 characters is thin. Nine thin guides get a
+  // hand-written one from SEO_DESC (facts already on the page, 120 to 155
+  // characters). The visible short answer on the page does not change.
+  const desc = SEO_DESC[g.id] || clip(stripTags(g.answer), 155);
   const ld = [crumbsLd([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])];
   if (g.index) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: clip(g.title, 110), description: desc, dateModified: g.lastVerified || undefined, mainEntityOfPage: SITE + g.url, author: { '@type': 'Organization', name: 'Leonida Intel', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Leonida Intel', url: SITE + '/' }, about: { '@type': 'VideoGame', name: 'Grand Theft Auto VI' }, ...(g.media?.[0] ? { image: SITE + g.media[0].src } : {}) });
 
@@ -317,7 +364,7 @@ ${un.length ? `<section class="unconf" aria-labelledby="unc-h"><h2 id="unc-h">${
 </div>`;
   const idx = ok.some((g) => g.index);
   const ld = [crumbsLd([HOME, HUB, [c.name, url]]), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${c.name} (GTA 6)`, description: c.blurb, url: SITE + url, mainEntity: { '@type': 'ItemList', itemListElement: ok.filter((g) => g.index).slice(0, 50).map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + g.url, name: g.title })) } }];
-  return page({ url, title: `${c.name}: GTA 6 guides | Leonida Intel`, desc: clip(`${c.blurb} ${ok.length} checked guides with sources and status.`, 155), noindex: !idx, body, ld });
+  return page({ url, title: withBrand(`${c.name}: GTA 6 guides`), desc: clip(`${c.blurb} ${ok.length} checked guides with sources and status.`, 155), noindex: !idx, body, ld });
 }
 
 // ---------- hub ----------
@@ -525,7 +572,7 @@ function legalPages() {
   const contact = deskPage({
     url: '/contact/',
     title: 'Contact | Leonida Intel',
-    desc: 'How to reach the GTADROPZ desk. The public email is not set yet.',
+    desc: 'How to reach the GTADROPZ desk by email, or send a wrong guide, a new find or a screenshot through the tip form. Scotty is also on Twitch and TikTok.',
     script: 'Write in',
     poster: 'Contact',
     noindex: !contactReady,
