@@ -145,19 +145,7 @@
       "note": "1.003.000 (30 Nov) fixes \"a significant number of issues that were causing the game to crash\" but does not name CE-108255-1. No word from Rockstar or Sony on this code; the Sony reply is one support ticket, and PS Store refunds are rare. Gizmodo's overheating idea is a guess.",
       "lastChecked": "2026-11-30T15:40:00Z"
     },
-    {
-      "id": "cheat-codes-18-of-61",
-      "cat": "cheat",
-      "status": "Reported",
-      "title": "Cheats: 18 of 61 have a published D-pad input, including $250,000 and Cycle Weather; the other 43 are still TBA",
-      "publisher": "Red Bull + Shane the Gamer",
-      "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
-      "date": "2026-11-21T00:00:00Z",
-      "platform": "PS5 + Xbox Series X|S",
-      "evidence": "Open the phone (D-pad Up), hold L1 and press R1 (LB, RB on Xbox), then enter the code. $250,000: Up, Right, Down, Left, Up, Left, Down, Right. Cycle Weather: Down, Right, Up, Down, Right, Up, Right. Both unlock when the story ends, as do Unlimited Focus and Attack Force. Any cheat stops saving and switches off trophies/achievements for the session. Both outlets list the same 18.",
-      "note": "Neither says how the codes were checked. Everything Edinburgh (20 Nov) called only the $250,000 code confirmed and gave another unlock for it (earn $250,000 from fenced goods). Not tested by the desk.",
-      "lastChecked": "2026-11-28T23:59:00Z"
-    },
+
     {
       "id": "stash-bag-dupe",
       "cat": "glitch",
