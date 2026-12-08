@@ -641,26 +641,21 @@ window.LEONIDA_FEED = {
    "id": "desk:stash-bag-dupe",
    "desk": true,
    "cat": "glitch",
-   "status": "Tested",
+   "status": "Unverified",
    "title": "Stash bag duplication: drop and re-grab a bag while crouched to stack its value",
    "url": "https://gamerant.com/gta-6-unlimited-money-glitch-stash-bag-duplication-grand-theft-auto-6",
-   "publisher": "Game Rant + ComicBook.com, tested by our desk",
+   "publisher": "Game Rant + ComicBook.com",
    "via": "desk",
    "kind": "desk",
    "date": "2026-11-27T17:31:00.000Z",
    "platform": "PS5",
    "version": "1.003.000",
    "evidence": "Crouch while holding the stash bag. Open the weapon wheel (L1/LB), press R1/RB for Items and hold Circle/B on the bag to drop it. Without touching the left stick, turn the camera with the right stick until the pick-up prompt shows, then pick it up. Each pick-up adds the bag's value again, about 12 times a bag (ComicBook.com reports a $130,000 cap; VICE got $277,200 in one bag). Then sell it to Tyrone and start a new bag. Steps from Game Rant and ComicBook.com, 27 Nov.",
-   "note": "Desk check 27 Nov: works on PS5, 1.002.002. Re-test 2 Dec 2026: Scotty tested it himself on PS5, 1.003.000, and it still works. Single player. Not named in the 1.003.000 notes (the one stash bag fix is dye packs). VICE: BuckMe holds cash above $2 million until you spend.",
+   "note": "Desk check 27 Nov: works on PS5, 1.002.002. On 2 Dec 2026, players told Scotty it still works on 1.003.000. We have not checked it ourselves, so it is Unverified. Single player. Not named in the 1.003.000 notes (the one stash bag fix is dye packs). VICE: BuckMe holds cash above $2 million until you spend.",
    "firstSeen": "2026-11-27T17:31:00.000Z",
    "lastChecked": "2026-12-02T21:28:00.000Z",
    "glitch": {
     "reproducesOnLatest": true
-   },
-   "tested": {
-    "on": "2026-12-02",
-    "version": "1.003.000",
-    "platform": "PS5"
    }
   },
   {
