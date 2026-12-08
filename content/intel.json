@@ -145,19 +145,7 @@
       "note": "1.003.000 (30 Nov) fixes \"a significant number of issues that were causing the game to crash\" but does not name CE-108255-1. No word from Rockstar or Sony on this code; the Sony reply is one support ticket, and PS Store refunds are rare. Gizmodo's overheating idea is a guess.",
       "lastChecked": "2026-11-30T15:40:00Z"
     },
-    {
-      "id": "cheat-codes-18-of-61",
-      "cat": "cheat",
-      "status": "Reported",
-      "title": "Cheats: 18 of 61 have a published D-pad input, including $250,000 and Cycle Weather; the other 43 are still TBA",
-      "publisher": "Red Bull + Shane the Gamer",
-      "url": "https://www.redbull.com/us-en/gta-6-cheat-codes",
-      "date": "2026-11-21T00:00:00Z",
-      "platform": "PS5 + Xbox Series X|S",
-      "evidence": "Open the phone (D-pad Up), hold L1 and press R1 (LB, RB on Xbox), then enter the code. $250,000: Up, Right, Down, Left, Up, Left, Down, Right. Cycle Weather: Down, Right, Up, Down, Right, Up, Right. Both unlock when the story ends, as do Unlimited Focus and Attack Force. Any cheat stops saving and switches off trophies/achievements for the session. Both outlets list the same 18.",
-      "note": "Neither says how the codes were checked. Everything Edinburgh (20 Nov) called only the $250,000 code confirmed and gave another unlock for it (earn $250,000 from fenced goods). Not tested by the desk.",
-      "lastChecked": "2026-11-28T23:59:00Z"
-    },
+
     {
       "id": "stash-bag-dupe",
       "cat": "glitch",
@@ -167,12 +155,11 @@
       "url": "https://gamerant.com/gta-6-unlimited-money-glitch-stash-bag-duplication-grand-theft-auto-6/",
       "date": "2026-11-27T17:31:00Z",
       "platform": "PS5",
-      "version": "1.003.000",
       "glitch": {
         "reproducesOnLatest": true
       },
       "evidence": "Crouch while holding the stash bag. Open the weapon wheel (L1/LB), press R1/RB for Items and hold Circle/B on the bag to drop it. Without touching the left stick, turn the camera with the right stick until the pick-up prompt shows, then pick it up. Each pick-up adds the bag's value again, about 12 times a bag (ComicBook.com reports a $130,000 cap; VICE got $277,200 in one bag). Then sell it to Tyrone and start a new bag. Steps from Game Rant and ComicBook.com, 27 Nov.",
-      "note": "Desk check 27 Nov: works on PS5, 1.002.002. On 2 Dec 2026, players told Scotty it still works on 1.003.000. We have not checked it ourselves, so it is Unverified. Single player. Not named in the 1.003.000 notes (the one stash bag fix is dye packs). VICE: BuckMe holds cash above $2 million until you spend.",
+      "note": "Reported, 8 Dec 2026: Insider Gaming and players say it no longer works on Xbox after 1.003.001. Not confirmed on PS5. Before that: Game Rant and ComicBook.com reported it on 27 Nov 2026, and GTA BOOM and Vice City Times reported on 1 Dec 2026 that it still worked on 1.003.000. We have not checked it ourselves, so it is Unverified. Single player. Not named in the 1.003.000 notes (the one stash bag fix is dye packs). VICE: BuckMe holds cash above $2 million until you spend.",
       "lastChecked": "2026-12-02T21:28:00Z",
       "reviewNote": "7 Dec 2026: Scotty did not test the stash bag dupe himself. Players told him it still works, so the label is now Unverified."
     },

@@ -4,7 +4,7 @@
     "advanced-tracker-bypass": { "seoTitle": "Advanced tracker bypass, two cars" },
     "can-you-buy-garages-and-safehouses": { "seoTitle": "Can you buy houses or businesses?" },
     "chapter-1-end-what-you-lose": { "seoTitle": "What you lose before Tourist Trap" },
-    "cheat-codes-18-of-61": { "seoTitle": "18 of 61 cheats have a D-pad code" },
+    "cheat-codes-18-of-61": { "seoTitle": "All 62 cheat codes for PS5 and Xbox" },
     "cheats-unlock-rule": { "seoTitle": "Cheats work only after the story" },
     "collectible-types-and-counts": { "seoTitle": "Collectibles: types and how many" },
     "early-money-chapters-1-2": { "seoTitle": "Fastest money in Chapters 1 and 2" },
@@ -15,6 +15,7 @@
     "gta6-first-hours-tips": { "seoTitle": "What to know in your first hours" },
     "gta6-trophy-list-and-platinum": { "seoTitle": "Trophy list and the platinum" },
     "gta6-update-1-003-000": { "seoTitle": "Update 1.003.000: the 117 fixes" },
+    "gta6-update-1-003-001": { "seoTitle": "Update 1.003.001: the 13 fixes" },
     "how-random-encounters-work": { "seoTitle": "How random encounters trigger" },
     "how-to-open-safes": { "seoTitle": "How to open safes and fixed codes" },
     "late-money-chapters-3-5": { "seoTitle": "Best money in Chapters 3 to 5" },
@@ -27,7 +28,16 @@
     "permanent-stat-boosts": { "seoTitle": "Permanent Health, Stamina and Focus" },
     "ps5-crash-ce-108255-1": { "seoTitle": "CE-108255-1 crashes after the patch" },
     "raul-plan-softlock": { "seoTitle": "Raul's Plan softlock: he never calls" },
-    "stash-bag-dupe": { "seoTitle": "Stash bag dupe while crouched" },
+    "stash-bag-dupe": {
+      "seoTitle": "Stash bag dupe while crouched",
+      "extraSources": [
+        { "publisher": "GTA BOOM", "url": "https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969", "title": "The GTA 6 Stash Money Glitch Still Works After Update 1.003.000", "date": "2026-12-01" },
+        { "publisher": "Vice City Times", "url": "https://vicecitytimes.com/news/gta-6-money-glitch-still-works-after-patch/", "title": "GTA 6 Money Glitch Still Works After Update 1.003.000", "date": "2026-12-01" },
+        { "publisher": "Insider Gaming", "url": "https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/", "title": "GTA 6 Money Glitch Quietly Patched By Rockstar Games, It Seems (reported dead on Xbox after 1.003.001)", "date": "2026-12-08" },
+        { "publisher": "X / @AdiasorEffect", "url": "https://x.com/AdiasorEffect/status/2130261468855558390", "title": "Player post: no longer works on Xbox after the 8 Dec update", "date": "2026-12-08" },
+        { "publisher": "X / @TheMisterMarcus", "url": "https://x.com/TheMisterMarcus/status/2130268085378494492", "title": "Player post: the drop-bag money glitch is dead", "date": "2026-12-08" }
+      ]
+    },
     "switch-jason-lucia-and-use-focus": { "seoTitle": "Switch characters and use Focus" },
     "tenebrae-lux": { "seoTitle": "Tenebrae Lux on Jason's console" },
     "ultimate-edition": { "seoTitle": "Chapter 1 Ultimate Edition extras" },
