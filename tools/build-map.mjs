@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { clean, safeUrl, STATUSES } from './lib/intel.mjs';
 
 export const SCHEMA = 2;
-export const CATS = ['weapon', 'vehicle', 'secret', 'meditation', 'money', 'mission', 'landmark', 'service'];
+export const CATS = ['weapon', 'vehicle', 'secret', 'meditation', 'money', 'mission', 'landmark', 'service', 'watch'];
 export const PRECISION = ['spot', 'mapped', 'near', 'area', 'region'];
 export const AREA_KINDS = ['county', 'town', 'district', 'island', 'key', 'park', 'lake'];
 // Box around Leonida in Open GTA 6 Map units (0-1024, y grows south). A pin outside it is a typo,

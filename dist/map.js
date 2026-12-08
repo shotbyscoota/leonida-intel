@@ -26,6 +26,7 @@ const CATS = {
   mission: { label: 'Missions', color: '#ff8a1f' },
   landmark: { label: 'Landmarks', color: '#fff3e4' },
   service: { label: 'Shops', color: '#7ab8ff' },
+  watch: { label: 'Watches', one: 'Watch', color: '#e5a823' },   // gold, like the golden watch icon in the game
   // Exploration challenges. Electric indigo, and a circle, so it is not the purple meditation diamond or the sky shop pin.
   challenge: { label: 'Challenges', color: '#6c5ce7' },
 };
@@ -33,7 +34,7 @@ const CATS = {
 // Hash and found-progress helpers. No DOM, so tools/test-map.mjs runs this block on its own.
 // A shared link is #p=<id>&cats=weapon,vehicle&region=<id>&q=<text>&hf=1&v=2d&x=&y=&z=&yaw=&pitch=
 // #p=<id> on its own still opens that place. The progress code is L1. plus the sorted ids.
-const MAP_CATS = ['weapon', 'vehicle', 'secret', 'meditation', 'money', 'mission', 'landmark', 'service'];
+const MAP_CATS = ['weapon', 'vehicle', 'secret', 'meditation', 'money', 'mission', 'landmark', 'service', 'watch'];
 function decodeSafe(s) { try { return decodeURIComponent(String(s).replace(/\+/g, ' ')); } catch (e) { return ''; } }
 function parseMapHash(hash, opt) {
   const allowCat = new Set((opt && opt.cats) || MAP_CATS);
@@ -1365,7 +1366,7 @@ function select(p, fromMap = false, focus = false) {
   if (!p) { card.hidden = true; el('card-found').hidden = false; const shot = el('card-shot'); if (shot) { shot.hidden = true; shot.replaceChildren(); } measureFree(); syncHash(); draw(); return; }
   const cat = CATS[p.cat];
   el('card-status').className = 'lab ' + p.status; el('card-status').textContent = p.status;
-  el('card-cat').textContent = cat.label.replace(/s$/, ''); el('card-cat').style.setProperty('--c', cat.color);
+  el('card-cat').textContent = cat.one || cat.label.replace(/s$/, ''); el('card-cat').style.setProperty('--c', cat.color);
   el('card-name').textContent = p.layer === 'challenge' ? p.challengeName + ': ' + p.name : p.name;
   el('card-where').textContent = [p.area, REG[p.region]?.name || (p.region === null ? 'region not confirmed' : '')].filter(Boolean).join(' · ');
   const shot = el('card-shot');
@@ -1382,6 +1383,7 @@ function select(p, fromMap = false, focus = false) {
   el('card-summary').textContent = p.summary;
   const how = el('card-how'); how.replaceChildren();
   if (p.how?.length) how.append(h('h3', { text: 'How' }), h('ol', {}, ...p.how.map((x) => h('li', { text: x }))));
+  if (p.cat === 'watch') how.append(h('p', { class: 'guide-link' }, h('a', { href: '/intel/collectibles/' + p.id + '/', text: 'Read the full guide' }), ' · ', h('a', { href: '/intel/collectibles/gta-6-luxury-watches-all-locations/', text: 'All luxury watches' })));
   const dl = el('card-dl'); dl.replaceChildren();
   if (p.reward) dl.append(h('dt', { text: 'You get' }), h('dd', { text: p.reward }));
   if (p.needs) dl.append(h('dt', { text: 'Needs' }), h('dd', { text: p.needs }));
@@ -1528,7 +1530,7 @@ function applyList() {
 
 /* ---------- lists below the map ---------- */
 function row(p) {
-  const b = h('button', { type: 'button', 'data-id': p.id, style: `--c:${CATS[p.cat].color}` }, h('i', { 'aria-hidden': 'true' }), h('span', {}, h('b', { text: p.name }), h('small', { text: `${CATS[p.cat].label.replace(/s$/, '')} · ${p.area}` })), h('span', { class: 'lab ' + p.status, text: p.status }));
+  const b = h('button', { type: 'button', 'data-id': p.id, style: `--c:${CATS[p.cat].color}` }, h('i', { 'aria-hidden': 'true' }), h('span', {}, h('b', { text: p.name }), h('small', { text: `${CATS[p.cat].one || CATS[p.cat].label.replace(/s$/, '')} · ${p.area}` })), h('span', { class: 'lab ' + p.status, text: p.status }));
   b.addEventListener('click', () => { el('main').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); select(p, false, true); });
   return h('li', {}, b);
 }
