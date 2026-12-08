@@ -1827,6 +1827,293 @@
       "lastVerified": "2026-12-07",
       "media": [],
       "videos": []
+    },
+    {
+      "id": "gta-6-glitch-tracker",
+      "cat": "glitches-exploits",
+      "also": [
+        "updates-patches",
+        "troubleshooting"
+      ],
+      "slug": "gta-6-glitch-tracker",
+      "title": "Does it still work after 1.003.000? GTA 6 glitch tracker",
+      "seoTitle": "GTA 6 glitch tracker after 1.003.000",
+      "answer": "As of 7 Dec 2026, the latest GTA 6 update is still Title Update 930.087.001 (1.003.000), from 30 November. Players report the stash bag dupe, a garage first-person workaround and a BMX gliding trick still work on this update; we have not checked those three ourselves. Rockstar patched the phone first-person glitch, the Xbox Quick Resume frame-rate trick, stuck weather and the Chapter 3 character-switch softlock, and two outlets say the Lucia denim-jacket topless method is patched too. The other 15 of 23 rows are unclear or sit on thin sources.",
+      "summary": "GTA 6 glitch tracker after Title Update 930.087.001 (1.003.000): what still works, what got patched, and how sure we are. Last checked 7 Dec 2026.",
+      "aliases": [
+        "GTA 6 glitch tracker",
+        "is it patched",
+        "GTA 6 exploits",
+        "stash bag dupe",
+        "1.003.000 glitches",
+        "930.087.001",
+        "still working after the patch",
+        "GTA 6 money glitch",
+        "BMX gliding",
+        "garage first person"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "All chapters",
+      "equipment": "",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "1.003.000 (Title Update 930.087.001)",
+      "steps": [
+        "Check you are on update 1.003.000 (Rockstar's name: Title Update 930.087.001). There was no newer title update as of 7 Dec 2026.",
+        "Read the short answer, then the table. Status (Still works, Patched, Unclear) is for this update only. The label (Official, Reported, Unverified) says how sure we are.",
+        "The date at the top is when we last scanned for a new update. Each row also has its own last-checked date, which is when that row's evidence was last reviewed.",
+        "After the next title update, this same page gets a new last-checked date and updated rows. We will not make a second tracker URL."
+      ],
+      "mistakes": [
+        "Looking for a new tracker URL after each patch. This page stays on one permanent address and just gets a new last-checked date.",
+        "Assuming the stash bag duplication was patched because the notes mention stash bags. That line is only about picking up a bag after a dye pack explodes. GTA BOOM, Vice City Times and Missed In Game say the dupe still works after 1.003.000. We have not checked it ourselves.",
+        "Treating an Unverified row as confirmed. One tracker or one X post is a lead, not a fact.",
+        "Repeating a “Monday, 7 Dec” patch date. Rockstar has not set one."
+      ],
+      "alternatives": [
+        "For the full list of 117 fixes in 1.003.000, see the Update 1.003.000 patch page, linked under Related on this site below."
+      ],
+      "rewards": "",
+      "missable": false,
+      "notes": [
+        "This is a living tracker on one permanent URL. After the next title update, we change the last-checked date and the row statuses on this page. We do not make a new page per patch.",
+        "Status (Still works / Patched / Unclear) is for Title Update 930.087.001 / 1.003.000 only. Labels say how sure we are: Official means Rockstar's 1.003.000 notes name the fix (Rockstar does not call those lines glitches). Reported means more than one named outlet. Unverified means one site, one tracker, a thin X post, or no check of our own.",
+        "Stash bag duplication: players report it still works after 1.003.000 (GTA BOOM's retest, Vice City Times quoting Insider Gaming, Missed In Game's board). We have not checked it ourselves, so the label is Unverified. Rockstar's only stash bag line in the 1.003.000 notes is the dye-pack pickup fix, not this dupe.",
+        "Garage first-person workaround: IGN and gta6date describe the garage route after 1.003.000 patched the phone method, and Missed In Game lists it as working on 1.003 from videos posted 1 and 2 Dec. Rockstar has not said anything about this route.",
+        "BMX gliding: Insider Gaming's 4 Dec guide credits a 3 Dec clip by @TheCassiniGames, and @GTAVIMAYOR posted a clip on 4 Dec saying it still works. A separate claimed cheat-code route is its own row in the table.",
+        "Missing Persons / Missing Tourists character switch: Rockstar lists the Chapter 3 character-switch fix after ‘Missing Tourists’, and GAMINGbible reads it as the fix for this softlock. GTA6BUGS counted 74 “me too” reports in the 48 hours before the update and 4 in the 33 hours after. Nobody has confirmed that already-stuck saves recover, so restart the game fully after updating.",
+        "Lucia topless (denim jacket and vest): Game Rant and GTA BOOM say the denim jacket and vest method no longer works after 1.003.000. Rockstar fixed “some temporary clothing items persisting on the player longer than intended” but does not name this glitch. A 4 Dec X post claimed the denim method still works; it does not override the two outlets. The lucia-topless-glitch card on this site still describes the 1.002.002 status."
+      ],
+      "media": [],
+      "videos": [],
+      "extraHtml": "<h3>Status after Title Update 930.087.001 (1.003.000)</h3>\n<p>Last checked 7 Dec 2026. This is the same page we will update after the next title update, not a new URL each time. Status is for 1.003.000 only.</p>\n<p><b>23 glitches:</b> 3 still work, 5 patched, 15 unclear. Labels: 4 Official, 4 Reported, 15 Unverified.</p>\n<div class=\"tbl\"><table class=\"keys\">\n<thead><tr>\n<th scope=\"col\">Glitch</th>\n<th scope=\"col\">What it does</th>\n<th scope=\"col\">Status on 1.003.000</th>\n<th scope=\"col\">Label</th>\n<th scope=\"col\">Last checked</th>\n<th scope=\"col\">Sources</th>\n<th scope=\"col\">On this site</th>\n</tr></thead><tbody>\n<tr>\n<td>Stash bag duplication</td>\n<td>Drop and re-grab a stash bag while crouched to stack its value, then sell it.</td>\n<td>Still works</td>\n<td>Unverified</td>\n<td>2 Dec 2026</td>\n<td><a href=\"https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969\">GTA BOOM, 1 Dec</a>; <a href=\"https://vicecitytimes.com/news/gta-6-money-glitch-still-works-after-patch/\">Vice City Times, 1 Dec</a>; <a href=\"https://missedingame.com/gta6/patch-status\">Missed In Game</a></td>\n<td><a href=\"/intel/glitches-exploits/stash-bag-dupe/\">stash-bag-dupe</a></td>\n</tr>\n<tr>\n<td>Garage first-person workaround</td>\n<td>Park a personal vehicle outside, get in a car already in the garage, pull out the phone and drive out to stay in first person. A clothes or wardrobe change brings third person back.</td>\n<td>Still works</td>\n<td>Reported</td>\n<td>4 Dec 2026</td>\n<td><a href=\"https://www.gamespot.com/articles/gta-6s-first-person-glitch-has-returned-and-its-easier-to-activate/\">GameSpot, 1 Dec</a>; <a href=\"https://in.ign.com/grand-theft-auto-vi/278246/less-than-24-hours-after-rockstar-patched-out-gta-6s-first-person-glitch-players-have-discovered-a-n\">IGN, 1 Dec</a>; <a href=\"https://gta6date.com/gta-6-new-first-person-glitch-garage-method-patch-1-003/\">gta6date</a>; <a href=\"https://vicepulse.org/t/gta-6-first-person-camera-glitch-after-the-patch\">VicePulse</a></td>\n<td>No card yet (the phone method is a separate row)</td>\n</tr>\n<tr>\n<td>BMX gliding (flying bike)</td>\n<td>Ride a BMX onto a Sea Sparrow&#x27;s skids, switch to Lucia and fly up, switch back, fall off backwards and hold a wheelie to glide.</td>\n<td>Still works</td>\n<td>Reported</td>\n<td>4 Dec 2026</td>\n<td><a href=\"https://insider-gaming.com/how-to-do-the-bike-glitch-in-gta-6-flying-bmx-trick-explained/\">Insider Gaming, 4 Dec</a>; <a href=\"https://vicepulse.org/t/bmx-gliding-glitch-with-a-sea-sparrow-helicopter-and\">VicePulse</a>; <a href=\"https://x.com/GTAVIMAYOR/status/2128730019551752498\">@GTAVIMAYOR, 4 Dec</a></td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>First-person view after using the phone</td>\n<td>Using the in-game phone left you stuck in first person.</td>\n<td>Patched</td>\n<td>Official</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s\">Rockstar Support notes, 30 Nov</a>; <a href=\"https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here\">Push Square, 30 Nov</a></td>\n<td><a href=\"/intel/troubleshooting/first-person-after-patch/\">first-person-after-patch</a></td>\n</tr>\n<tr>\n<td>Xbox Quick Resume frame rate</td>\n<td>A Quick Resume and refresh-rate swap lifted the 30 fps cap, but the game ran sped up. Digital Foundry measured about 36 fps, not 60.</td>\n<td>Patched</td>\n<td>Official</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s\">Rockstar Support notes, 30 Nov</a>; <a href=\"https://www.digitalfoundry.net/news/2026/11/gta-6-patch-removes-quick-resume-unlocked-frame-rate-glitch-on-xbox\">Digital Foundry, 30 Nov</a></td>\n<td><a href=\"/intel/troubleshooting/xbox-60fps-quick-resume/\">xbox-60fps-quick-resume</a></td>\n</tr>\n<tr>\n<td>Stuck weather (and the cache workaround)</td>\n<td>Weather got stuck or flipped too fast after 1.002.002. Players tried a PS5 Safe Mode cache clear; Rockstar never backed those steps.</td>\n<td>Patched</td>\n<td>Official</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s\">Rockstar Support notes, 30 Nov</a> (Headline Fixes, weather line). The pre-fix cache steps are on the site card.</td>\n<td><a href=\"/intel/troubleshooting/weather-cache-fix/\">weather-cache-fix</a></td>\n</tr>\n<tr>\n<td>Missing Persons / Missing Tourists character switch</td>\n<td>After the Chapter 3 mission Rockstar calls Missing Tourists (the site card says Missing Persons), you could get stuck as Lucia and not switch back, which stops the story.</td>\n<td>Patched</td>\n<td>Official</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s\">Rockstar Support notes, 30 Nov</a>; <a href=\"https://www.gamingbible.com/news/gta-6-patch-notes-update-930087001-framerate-autosave-017690-20261130\">GAMINGbible, 30 Nov</a>; leftover reports: <a href=\"https://gta6bugs.com/news/gta-6-after-update-01-003-000-what-players-still-hit\">GTA6BUGS, 1 Dec</a></td>\n<td><a href=\"/intel/troubleshooting/missing-persons-softlock/\">missing-persons-softlock</a></td>\n</tr>\n<tr>\n<td>Lucia topless (denim jacket and vest)</td>\n<td>A long denim jacket, a bulletproof vest and an explosive left Lucia topless.</td>\n<td>Patched</td>\n<td>Reported</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://gamerant.com/gta-6-lucia-topless-glitch-patched-fixed/\">Game Rant, 30 Nov</a>; <a href=\"https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969\">GTA BOOM, 1 Dec</a>. Rockstar's clothing line (not named as this glitch) is in the 30 Nov notes.</td>\n<td><a href=\"/intel/glitches-exploits/lucia-topless-glitch/\">lucia-topless-glitch</a> (this card still describes 1.002.002)</td>\n</tr>\n<tr>\n<td>Warehouse loot loop and Teddy-van refill</td>\n<td>Coming back or reloading to loot Apollo Aggregates / Hamlet warehouse and Teddy-bear vans again.</td>\n<td>Unclear</td>\n<td>Reported</td>\n<td>6 Dec 2026</td>\n<td><a href=\"https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969\">GTA BOOM, 1 Dec</a>; <a href=\"https://mashable.com/entertainment/gta-grand-theft-auto-6-infinite-money-glitch-patch-removed\">Mashable, 2 Dec</a> (warehouse cocaine respawn gone, per Reddit posts; not tested by Mashable); <a href=\"https://missedingame.com/gta6/patch-status\">Missed In Game</a></td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Raul never calls (Raul&#x27;s Plan)</td>\n<td>Lucia is told to wait for Raul&#x27;s call and it never comes, so the story stops.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://gta6bugs.com/news/gta-6-raul-still-not-calling-after-update-01-003-000\">GTA6BUGS, 1 Dec</a>; the glitch itself is also on the site card from <a href=\"https://gamerant.com/gta-6-raul-plan-glitch-not-calling-lucia-fix-how-ps5-xbox/\">Game Rant, 26 Nov</a>. Rockstar's 30 Nov notes fix progress blockers but do not name Raul's call.</td>\n<td><a href=\"/intel/troubleshooting/raul-plan-softlock/\">raul-plan-softlock</a></td>\n</tr>\n<tr>\n<td>Advanced tracker bypass (VICE method)</td>\n<td>Jason drives the stolen exotic car while Lucia leads in her own car, so the tracker never alerts police.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://www.vice.com/en/article/gta-6-advanced-tracker-removal-glitch/\">VICE, 26 Nov</a></td>\n<td><a href=\"/intel/glitches-exploits/advanced-tracker-bypass/\">advanced-tracker-bypass</a></td>\n</tr>\n<tr>\n<td>PS5 crash CE-108255-1</td>\n<td>The game crashes on PS5 with error CE-108255-1 at startup or mid-game.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s\">Rockstar Support notes, 30 Nov</a> (crash line, no error code); <a href=\"https://wpgg.io/gta-6-patch-1-003-000/\">WPGG, 1 Dec</a>. Pre-update reports are on the site card (Gizmodo, Notebookcheck).</td>\n<td><a href=\"/intel/troubleshooting/ps5-crash-ce-108255-1/\">ps5-crash-ce-108255-1</a></td>\n</tr>\n<tr>\n<td>Free Truffade Thrax garage glitch</td>\n<td>A garage method trackers list for getting a Truffade Thrax without buying it. We do not have a checked write-up of the steps.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://missedingame.com/gta6/patch-status\">Missed In Game</a> (no post-1.003 test listed); one X post saying it still works: <a href=\"https://x.com/BattlefieldNET/status/2127810295292735857\">@BattlefieldNET, credits YouTuber Caspahz</a></td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Illegal Operation reset</td>\n<td>A method trackers list for resetting Illegal Operation robberies so you can run them again. We do not have a checked write-up of the steps.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://missedingame.com/gta6/patch-status\">Missed In Game</a> (nobody tested this on 1.003.000, per that tracker)</td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Store robbery reset</td>\n<td>A method trackers list for resetting store robberies so you can run them again. We do not have a checked write-up of the steps.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://missedingame.com/gta6/patch-status\">Missed In Game</a> (nobody tested this on 1.003.000, per that tracker)</td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Chapter 5: cannot get dressed after waking up</td>\n<td>After waking up in Chapter 5, you cannot get dressed, which can block the story.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://gta6bugs.com/news/gta-6-after-update-01-003-000-what-players-still-hit\">GTA6BUGS, 1 Dec</a> (five players on that tracker). Not in Rockstar's notes.</td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Photo studio lights not working</td>\n<td>Photo studio lights stop working after the update, per one post.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td>One X post: <a href=\"https://x.com/hsinsgf/status/2128229157796491329\">@hsinsgf</a></td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Car duplication (two garages, partner, Scooter Bros)</td>\n<td>Duplicate a personal vehicle using two garages, a partner call, and the Scooter Bros app.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td>Guides: <a href=\"https://gamerant.com/gta-6-car-duplication-glitch/\">Game Rant</a>; <a href=\"https://leonidanotes.com/guides/gta-6-car-duplication-glitch\">Leonida Notes</a> (calls post-patch status unconfirmed). After the patch, only small X accounts said it still works: <a href=\"https://x.com/CeeMizz/status/2128236424264610048\">@CeeMizz, 2 Dec</a>; <a href=\"https://x.com/LeonidaSignal/status/2128240612960866719\">@LeonidaSignal, 2 Dec</a></td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>BMX cheat-code route (claimed flying-bike path)</td>\n<td>Insider Gaming also describes a post-story BMX cheat, then jumping off a radio tower, as another way to glide. Only one outlet says this, so we do not print the button code.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>4 Dec 2026</td>\n<td><a href=\"https://insider-gaming.com/how-to-do-the-bike-glitch-in-gta-6-flying-bmx-trick-explained/\">Insider Gaming, 4 Dec</a> only</td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Red barn money loop</td>\n<td>gta6pocket lists a money loop at a red barn, about $8,640 every five minutes. 1.003.000&#x27;s notes do not mention it. We have not checked the steps.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>4 Dec 2026</td>\n<td><a href=\"https://gta6pocket.com/en/glitches/\">gta6pocket glitches list, updated 4 Dec</a></td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Getting into Mandy&#x27;s locked house</td>\n<td>gta6pocket says a van against her window plus the phone trick can get Jason into Mandy&#x27;s locked house or bathroom, and he may not get back out. The phone part may be dead after the first-person fix.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://gta6pocket.com/en/glitches/\">gta6pocket</a>; a small X account posted a “glitch back into Mandy's house” clip on 4 Dec: <a href=\"https://x.com/Juke_Box_Ego/status/2128972775360721102\">@Juke_Box_Ego</a></td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Skip Randy&#x27;s advanced tracker (clone a parked car&#x27;s key)</td>\n<td>One small X account says you can skip Randy&#x27;s advanced tracker by cloning a parked car&#x27;s key and calling your partner over. This is not the same as the VICE bypass already on the site.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td>One 1-follower X account, 5 Dec: <a href=\"https://x.com/leonidadigest/status/2129172116914503811\">@leonidadigest</a></td>\n<td>No card yet (different method from <a href=\"/intel/glitches-exploits/advanced-tracker-bypass/\">advanced-tracker-bypass</a>)</td>\n</tr>\n<tr>\n<td>Register locked cars (race cars, car-meet cars)</td>\n<td>Clips claim you can take cars you are not meant to keep, such as locked race cars or car-meet cars (one clip shows a Pfister Comet S2), and register them as your own. We have no written steps.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>6 Dec 2026</td>\n<td>X clips only, all 5 Dec: <a href=\"https://x.com/DroMeta/status/2129141797720818017\">@DroMeta</a>; <a href=\"https://x.com/BSPGamin/status/2129343030918590960\">@BSPGamin</a>; <a href=\"https://x.com/RoundtableSpace/status/2129376525501747543\">@RoundtableSpace</a> (says &quot;reportedly&quot;); <a href=\"https://x.com/ovni_clipz/status/2129394250249105827\">@ovni_clipz</a>. No outlet write-up found.</td>\n<td>No card yet</td>\n</tr>\n</tbody></table></div>\n<h3>Not in the table</h3>\n<ul>\n<li>Game Rant (1 Dec), citing RockstarINTEL, says 1.003.000 also quietly changed two things that are not in Rockstar's notes: the Threaten prompt on store robberies no longer has a cooldown, and Photo Mode zooms in farther and can leave your character out of the shot. Those are Reported as patch changes, not glitch rows. Source: <a href=\"https://gamerant.com/gta-6-update-1-003-patch-notes/\">Game Rant, 1 Dec</a>.</li>\n<li>Game Rant and GTA BOOM say a bottomless variant of the Lucia clothing glitch still works. We have not checked it, so it is not a row.</li>\n<li>The “patch downgraded the graphics” claim is not a glitch. Digital Foundry found no downgrade on the first patch (1.002.002) and blamed the weather fix. That test did not cover 1.003.000.</li>\n<li>A “next patch on Monday, 7 Dec” line was a Game Rant guess, not a Rockstar date. No newer title update had turned up as of 7 Dec 2026.</li>\n</ul>\n<h3>Changelog</h3>\n<div class=\"tbl\"><table class=\"keys\">\n<thead><tr><th scope=\"col\">Date</th><th scope=\"col\">What changed</th></tr></thead>\n<tbody><tr><td>7 Dec 2026</td><td>Re-checked the 3 Still works and 5 Patched rows against their sources; all still hold. Stash bag duplication label changed from Reported to Unverified: players and outlets report it still works, but we have not checked it ourselves. No title update newer than 930.087.001.</td></tr><tr><td>7 Dec 2026</td><td>Daily check (7:20 AM PT): still no title update newer than 930.087.001; Rockstar Support and @RockstarSupport posted nothing new. No row status or label changed.</td></tr><tr><td>6 Dec 2026</td><td>Daily check: still no title update newer than 930.087.001. Added the &quot;register locked cars&quot; row (Unverified, X clips only). Added Mashable and Who Finished to the warehouse loop row; status stays Unclear.</td></tr><tr><td>5 Dec 2026</td><td>First version of this living page. Latest update Title Update 930.087.001 / 1.003.000 (30 Nov).</td></tr></tbody>\n</table></div>\n<h3>Related on this site</h3>\n<ul>\n<li>Full 1.003.000 patch page: <a href=\"/intel/updates-patches/gta6-update-1-003-000/\">Update 1.003.000 (Title Update 930.087.001)</a></li>\n<li>Patch card for the same update: <a href=\"/intel/updates-patches/patch-1-003-000/\">patch-1-003-000</a></li>\n<li>Stash bag duplication: <a href=\"/intel/glitches-exploits/stash-bag-dupe/\">stash-bag-dupe</a></li>\n<li>First-person after the phone: <a href=\"/intel/troubleshooting/first-person-after-patch/\">first-person-after-patch</a></li>\n<li>Xbox Quick Resume frame rate: <a href=\"/intel/troubleshooting/xbox-60fps-quick-resume/\">xbox-60fps-quick-resume</a></li>\n</ul>",
+      "sources": [
+        {
+          "publisher": "Rockstar Games Customer Support",
+          "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+          "date": "2026-11-30",
+          "title": "GTAVI Title Update 930.087.001 Notes (PS5 / XBOX Series X|S)",
+          "origin": "rockstar"
+        },
+        {
+          "publisher": "Push Square",
+          "url": "https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here",
+          "date": "2026-11-30",
+          "title": "GTA 6 PS5 Patch 1.003 Out Now, Get All the Details Here"
+        },
+        {
+          "publisher": "Digital Foundry",
+          "url": "https://www.digitalfoundry.net/news/2026/11/gta-6-patch-removes-quick-resume-unlocked-frame-rate-glitch-on-xbox",
+          "date": "2026-11-30",
+          "title": "GTA 6 Patch Removes Quick Resume Unlocked Frame-Rate Glitch on Xbox"
+        },
+        {
+          "publisher": "GTA BOOM",
+          "url": "https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969",
+          "date": "2026-12-01",
+          "title": "The GTA 6 Stash Money Glitch Still Works After Update 1.003.000"
+        },
+        {
+          "publisher": "Vice City Times",
+          "url": "https://vicecitytimes.com/news/gta-6-money-glitch-still-works-after-patch/",
+          "date": "2026-12-01",
+          "title": "GTA 6 Money Glitch Still Works After Update 1.003.000"
+        },
+        {
+          "publisher": "Missed In Game",
+          "url": "https://missedingame.com/gta6/patch-status",
+          "title": "GTA 6 patch status"
+        },
+        {
+          "publisher": "Game Rant",
+          "url": "https://gamerant.com/gta-6-lucia-topless-glitch-patched-fixed/",
+          "date": "2026-11-30",
+          "title": "GTA 6: Topless Lucia Glitch Has Finally Been Fixed"
+        },
+        {
+          "publisher": "IGN",
+          "url": "https://in.ign.com/grand-theft-auto-vi/278246/less-than-24-hours-after-rockstar-patched-out-gta-6s-first-person-glitch-players-have-discovered-a-n",
+          "date": "2026-12-01",
+          "title": "Less Than 24 Hours After Rockstar Patched Out GTA 6's First-Person Glitch, Players Have Discovered a New One"
+        },
+        {
+          "publisher": "GameSpot",
+          "url": "https://www.gamespot.com/articles/gta-6s-first-person-glitch-has-returned-and-its-easier-to-activate/",
+          "date": "2026-12-01",
+          "title": "GTA 6's first-person glitch has returned, and it's easier to activate"
+        },
+        {
+          "publisher": "gta6date",
+          "url": "https://gta6date.com/gta-6-new-first-person-glitch-garage-method-patch-1-003/",
+          "title": "GTA 6 new first-person glitch: garage method after patch 1.003"
+        },
+        {
+          "publisher": "VicePulse",
+          "url": "https://vicepulse.org/t/gta-6-first-person-camera-glitch-after-the-patch",
+          "title": "GTA 6 first-person camera glitch after the patch"
+        },
+        {
+          "publisher": "GAMINGbible",
+          "url": "https://www.gamingbible.com/news/gta-6-patch-notes-update-930087001-framerate-autosave-017690-20261130",
+          "date": "2026-11-30",
+          "title": "GTA 6 drops patch update 930.087.001 as framerate and autosave improved"
+        },
+        {
+          "publisher": "GTA6BUGS",
+          "url": "https://gta6bugs.com/news/gta-6-after-update-01-003-000-what-players-still-hit",
+          "date": "2026-12-01",
+          "title": "GTA 6 after update 01.003.000: what players still hit"
+        },
+        {
+          "publisher": "GTA6BUGS",
+          "url": "https://gta6bugs.com/news/gta-6-raul-still-not-calling-after-update-01-003-000",
+          "date": "2026-12-01",
+          "title": "GTA 6 update 01.003.000 doesn't fix Raul not calling, players say"
+        },
+        {
+          "publisher": "WPGG",
+          "url": "https://wpgg.io/gta-6-patch-1-003-000/",
+          "date": "2026-12-01",
+          "title": "GTA 6 patch 1.003.000: bug fixes, download size and the PS5 error"
+        },
+        {
+          "publisher": "VICE",
+          "url": "https://www.vice.com/en/article/gta-6-advanced-tracker-removal-glitch/",
+          "date": "2026-11-26",
+          "title": "How to Do the Advanced Tracker Removal Glitch in GTA 6"
+        },
+        {
+          "publisher": "Game Rant",
+          "url": "https://gamerant.com/gta-6-raul-plan-glitch-not-calling-lucia-fix-how-ps5-xbox/",
+          "date": "2026-11-26",
+          "title": "GTA 6 Raul's Plan glitch: not calling Lucia"
+        },
+        {
+          "publisher": "Insider Gaming",
+          "url": "https://insider-gaming.com/how-to-do-the-bike-glitch-in-gta-6-flying-bmx-trick-explained/",
+          "date": "2026-12-04",
+          "title": "How to do the bike glitch in GTA 6: flying BMX trick explained"
+        },
+        {
+          "publisher": "VicePulse",
+          "url": "https://vicepulse.org/t/bmx-gliding-glitch-with-a-sea-sparrow-helicopter-and",
+          "title": "BMX gliding glitch with a Sea Sparrow helicopter"
+        },
+        {
+          "publisher": "X / @GTAVIMAYOR",
+          "url": "https://x.com/GTAVIMAYOR/status/2128730019551752498",
+          "date": "2026-12-04",
+          "title": "Clip saying the BMX gliding glitch still works"
+        },
+        {
+          "publisher": "Game Rant",
+          "url": "https://gamerant.com/gta-6-car-duplication-glitch/",
+          "title": "GTA 6 car duplication glitch"
+        },
+        {
+          "publisher": "Leonida Notes",
+          "url": "https://leonidanotes.com/guides/gta-6-car-duplication-glitch",
+          "title": "GTA 6 car duplication glitch"
+        },
+        {
+          "publisher": "X / @CeeMizz",
+          "url": "https://x.com/CeeMizz/status/2128236424264610048",
+          "date": "2026-12-02",
+          "title": "Post saying the car duplication still works after the patch"
+        },
+        {
+          "publisher": "X / @LeonidaSignal",
+          "url": "https://x.com/LeonidaSignal/status/2128240612960866719",
+          "date": "2026-12-02",
+          "title": "Post saying the car duplication still works after the patch"
+        },
+        {
+          "publisher": "X / @BattlefieldNET",
+          "url": "https://x.com/BattlefieldNET/status/2127810295292735857",
+          "title": "Post saying the free Thrax garage glitch still works after 1.003"
+        },
+        {
+          "publisher": "X / @hsinsgf",
+          "url": "https://x.com/hsinsgf/status/2128229157796491329",
+          "title": "Post saying photo studio lights are not working after the update"
+        },
+        {
+          "publisher": "gta6pocket",
+          "url": "https://gta6pocket.com/en/glitches/",
+          "date": "2026-12-04",
+          "title": "GTA 6 glitches list (red barn money loop, Mandy's house)"
+        },
+        {
+          "publisher": "X / @Juke_Box_Ego",
+          "url": "https://x.com/Juke_Box_Ego/status/2128972775360721102",
+          "date": "2026-12-04",
+          "title": "Clip: glitch back into Mandy's house"
+        },
+        {
+          "publisher": "X / @leonidadigest",
+          "url": "https://x.com/leonidadigest/status/2129172116914503811",
+          "date": "2026-12-05",
+          "title": "Claim: skip Randy's advanced tracker by cloning a parked car's key"
+        },
+        {
+          "publisher": "Game Rant",
+          "url": "https://gamerant.com/gta-6-update-1-003-patch-notes/",
+          "date": "2026-12-01",
+          "title": "GTA 6 update 1.003 patch notes (changes not in Rockstar's notes)"
+        },
+        {
+          "publisher": "X / @xSilentInvestor",
+          "url": "https://x.com/xSilentInvestor/status/2128639829843812599",
+          "date": "2026-12-04",
+          "title": "Claim that the Lucia denim-jacket glitch still works on the latest patch"
+        },
+        {
+          "publisher": "Mashable",
+          "url": "https://mashable.com/entertainment/gta-grand-theft-auto-6-infinite-money-glitch-patch-removed",
+          "date": "2026-12-02",
+          "title": "'GTA 6' patch removes popular infinite money glitch"
+        },
+        {
+          "publisher": "Who Finished",
+          "url": "https://whofinished.com/en/guides/gta-6-money-glitch",
+          "date": "2026-12-04",
+          "title": "GTA 6 money glitch: what works, what's risky"
+        },
+        {
+          "publisher": "X / @DroMeta",
+          "url": "https://x.com/DroMeta/status/2129141797720818017",
+          "date": "2026-12-05",
+          "title": "Clip: steal and register any locked vehicle"
+        },
+        {
+          "publisher": "X / @BSPGamin",
+          "url": "https://x.com/BSPGamin/status/2129343030918590960",
+          "date": "2026-12-05",
+          "title": "Clip: register locked race cars"
+        },
+        {
+          "publisher": "X / @RoundtableSpace",
+          "url": "https://x.com/RoundtableSpace/status/2129376525501747543",
+          "date": "2026-12-05",
+          "title": "Clip: glitch that reportedly lets you register any locked vehicle"
+        },
+        {
+          "publisher": "X / @ovni_clipz",
+          "url": "https://x.com/ovni_clipz/status/2129394250249105827",
+          "date": "2026-12-05",
+          "title": "Clip: register car-meet cars (Pfister Comet S2)"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "This page has mixed row labels, so the badge is not a claim that every row is Reported. Official is used only where Rockstar's 1.003.000 notes name the fix. Reported means more than one named outlet. Unverified is one site, one tracker, a thin X post, or no check of our own. Status Unclear means we do not have a solid post-1.003.000 answer, or sources disagree. We have not checked any row on this page ourselves. Page last checked 7 Dec 2026; no newer title update was found.",
+      "lastVerified": "2026-12-07",
+      "state": "published"
     }
   ]
 }
