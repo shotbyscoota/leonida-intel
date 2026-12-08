@@ -1337,8 +1337,8 @@
       "also": [],
       "slug": "gta6-update-1-003-000",
       "title": "Update 1.003.000 (Title Update 930.087.001): 117 fixes, from stuck story progress and crashes to weather, the Xbox frame rate and first-person view",
-      "answer": "Rockstar's second update since launch came out on 30 November 2026 for PS5 and Xbox Series X|S. Rockstar's notes list 117 fixes in 10 sections: blocked story and side-mission progress in every chapter, a lot of crashes and black screens, weather that stuck or changed too fast, wrong frame rate on Xbox after resuming, being stuck in first person after using the phone, the Chapter 3 character switch, BuckMe interest, and stunt jumps that would not count. It adds no new content. The stash bag duplication glitch is not in the notes. Players told Scotty it still works, but we have not checked it ourselves.",
-      "summary": "Rockstar's second update since launch, Title Update 930.087.001, lists 117 fixes for PS5 and Xbox Series X|S. It adds no new content. Players say the stash bag duplication still works, but we have not checked it ourselves.",
+      "answer": "Update 1.003.000 came out on 30 November 2026 with 117 fixes and no new content. The stash bag dupe is still reported working. We have not checked it.",
+      "summary": "Rockstar's second update since launch, Title Update 930.087.001, lists 117 fixes for PS5 and Xbox Series X|S. It adds no new content. GTA BOOM and Vice City Times report the stash bag duplication still works. We have not checked it ourselves.",
       "aliases": [
         "GTA 6 patch 1.003.000",
         "Title Update 930.087.001",
@@ -1359,13 +1359,13 @@
       ],
       "version": "1.003.000",
       "steps": [
-        "Install update 1.003.000 (Rockstar's name: Title Update 930.087.001) on PS5 or Xbox Series X|S. Push Square reported 1.178 GB on PS5 and 2.34 GB on Xbox, rolled out in three stages over about six hours on 30 November. Those sizes and the console version numbers are not on Rockstar's page, so they stay Reported.",
+        "Install update 1.003.000 (Rockstar's name: Title Update 930.087.001) on PS5 or Xbox Series X|S. Rockstar's notes do not print a console version (Official). gta.media and GTA BOOM report the console showing 01.003.000 on PS5 and 1.0.3.0 on Xbox, so that mapping stays Reported. Push Square reported 1.178 GB on PS5 and 2.34 GB on Xbox, rolled out in three stages over about six hours on 30 November. Those sizes are not on Rockstar's page, so they stay Reported. Rockstar Support also posted the update on X that day (Official).",
         "Fully close the game and start it again after installing. Rockstar says a reboot clears a duplicate of ‘Fully Catered’ (also reported as “Catering Truck”) that can block completion.",
         "If you were stuck as Lucia in Chapter 3 after Missing Tourists (the site's older card says Missing Persons), try switching characters again after the reboot. Rockstar lists this as fixed. We have not confirmed that already-stuck saves always recover.",
         "The 117 fixes are listed under Good to know, in Rockstar's order and wording, then the glitch status after this update."
       ],
       "mistakes": [
-        "Assuming the stash bag duplication was patched because the notes mention stash bags. That line is only about picking up a bag after a dye pack explodes. Players say the dupe still works on 1.003.000, but we have not checked it ourselves.",
+        "Assuming the stash bag duplication was patched because the notes mention stash bags. That line is only about picking up a bag after a dye pack explodes. GTA BOOM and Vice City Times report the dupe still works on 1.003.000 (Reported).",
         "Skipping the reboot after installing if ‘Fully Catered’ (also reported as “Catering Truck”) is showing twice.",
         "Treating outlet quotes that say ‘Catering Truck’ as a different mission. Game guides call the same Chapter 4 mission Fully Catered."
       ],
@@ -1386,17 +1386,18 @@
         "Vehicle Physics and Behavior Fixes (9). Source: Rockstar Support. 103. Fixed multiple issues with vehicles that would result in them appearing suddenly or clipping into each other 104. Fixed an issue with vehicles that resulted in them having incorrect weight 105. Fixed multiple issues with vehicles that resulted in them disappearing in front of the player 106. Fixed multiple issues with vehicles that resulted in them falling through the ground 107. Fixed an issue with ambient vehicles that resulted in the bumpers detaching too easily 108. Fixed an issue with vehicle trailers in ambient traffic that resulted in the trailers displaying erratic behavior 109. Fixed multiple issues with ambient traffic behavior that resulted in incorrect driving speeds 110. Fixed multiple issues with mounted machine guns that resulted in them moving erratically 111. Fixed an issue with planes that resulted in incorrect behavior after crashing",
         "UI and Display Fixes (6). Source: Rockstar Support. 112. Fixed an issue that resulted in prompts becoming unavailable after character swaps 113. Fixed an issue that resulted in all mission blips being removed from map 114. Fixed an issue that resulted in the region UI not appearing correctly 115. Fixed an issue with the hot tub that resulted in the ‘sit’ prompt not being available 116. Fixed an issue with the in-game phone that resulted in all the apps displaying as ‘unavailable’ 117. Fixed an issue that resulted in the photo gallery displaying as full when using the Camera app on the in-game phone",
         "Rockstar does not call anything on this list a glitch or an exploit. Where a glitch status below is tied to a fix line, that link is ours or the outlet named in that row.",
-        "Glitch status after 1.003.000, covering every glitch the site already lists. Nothing in this table is Tested.",
-        "Stash bag duplication (stash-bag-dupe): players say it still works after 1.003.000. Label: Unverified. Players told Scotty on 2 Dec 2026 that it still works, but we have not checked it ourselves. Rockstar's only stash bag line is the dye-pack pickup fix (Player Behavior). Outlets (GTA BOOM, Vice City Times quoting Insider Gaming) reported the same. Sources: Rockstar notes; https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969 ; https://vicecitytimes.com/news/gta-6-money-glitch-still-works-after-patch/",
+        "Glitch status after 1.003.000, for the glitches this site already lists. Each line below is Official, Reported or Unverified.",
+        "Stash bag duplication (stash-bag-dupe): still reported working after 1.003.000. Label: Reported. GTA BOOM, and Vice City Times quoting Insider Gaming, say it still works. We have not checked it ourselves. Rockstar's only stash bag line is the dye-pack pickup fix (Player Behavior), and that line does not name the duplication. Sources: Rockstar notes; https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969 ; https://vicecitytimes.com/news/gta-6-money-glitch-still-works-after-patch/",
         "Lucia topless glitch (lucia-topless-glitch): the denim jacket and bulletproof vest method is patched, going by two outlets. Label: Reported. Rockstar fixed “some temporary clothing items persisting on the player longer than intended” but does not name the glitch. A bottomless variant is said to still work; we have not written that up. Sources: Rockstar notes (Stores and Clothing); https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969 ; https://gamerant.com/gta-6-lucia-topless-glitch-patched-fixed/",
         "Advanced tracker bypass (advanced-tracker-bypass): unclear. Label: Unverified. The only source is VICE from 26 Nov, which names no version or console. Nothing in Rockstar's notes covers it, and we found no test on 1.003.000. Source: https://www.vice.com/en/article/gta-6-advanced-tracker-removal-glitch/",
         "Xbox Quick Resume frame rate (xbox-60fps-quick-resume): patched. Label: Official for the fix line. Rockstar does not call it a glitch; Digital Foundry ties the two and says the game now keeps its 30 fps cap. Sources: Rockstar notes (Headline); https://www.digitalfoundry.net/news/2026/11/gta-6-patch-removes-quick-resume-unlocked-frame-rate-glitch-on-xbox",
         "PS5 crash CE-108255-1 (ps5-crash-ce-108255-1): unclear. Label: Unverified. Rockstar fixes “a significant number of issues” that crashed the game but does not name this error. WPGG says nothing confirms it is solved. Sony's earlier reply is a single support ticket quoted on 29 Nov. Sources: Rockstar notes (Headline); https://wpgg.io/gta-6-patch-1-003-000/",
         "Raul never calls, “Raul's Plan” softlock (raul-plan-softlock): unclear; players say still broken. Label: Unverified (one tracker site, GTA6BUGS). The notes fix progress blockers and story missions not being available, but neither names Raul's call. Sources: Rockstar notes (Headline); https://gta6bugs.com/news/gta-6-raul-still-not-calling-after-update-01-003-000",
         "Missing Persons / Chapter 3 character switch softlock (missing-persons-softlock): patched, with a few players still reporting being stuck. Label: Official for the fix line. “A few still stuck” is only GTA6BUGS's count. Rockstar names the mission ‘Missing Tourists’. GAMINGbible reads it as the fix for this softlock. Restart the game fully after updating. Nobody has confirmed that already-stuck saves recover. Sources: Rockstar notes (Headline); https://www.gamingbible.com/news/gta-6-patch-notes-update-930087001-framerate-autosave-017690-20261130 ; https://gta6bugs.com/news/gta-6-raul-still-not-calling-after-update-01-003-000",
-        "First-person view after the phone (first-person-after-patch): the phone method is patched. A new garage route is reported. Label: Official for the fix line; the garage route is Reported (IGN, tracing back to one X post and one Reddit post). IGN (1 Dec): drive a personal vehicle to a garage, get into the car already inside, pull out the phone, drive out. Rockstar has not said anything about that route. Sources: Rockstar notes (Headline); https://in.ign.com/grand-theft-auto-vi/278246/less-than-24-hours-after-rockstar-patched-out-gta-6s-first-person-glitch-players-have-discovered-a-n",
+        "First-person view after the phone (first-person-after-patch): the phone method is patched. Label: Official for Rockstar's fix line. IGN ties that line to the phone camera trick (Reported). A garage workaround is Unverified: IGN and gta6date both trace it to one Reddit post (u/Bestasio). The reported steps are to drive a personal vehicle to a garage, get into the car already inside, pull out the phone, then drive out. Rockstar has not said anything about that route. Sources: Rockstar notes (Headline); https://in.ign.com/grand-theft-auto-vi/278246/less-than-24-hours-after-rockstar-patched-out-gta-6s-first-person-glitch-players-have-discovered-a-n ; https://gta6date.com/gta-6-new-first-person-glitch-garage-method-patch-1-003/",
         "Stuck weather and the cache fix (weather-cache-fix): patched. Label: Official for the fix line. Update first; the Safe Mode cache steps are not needed for this. Rockstar also fixed a Chapter 2 time-of-day freeze. The cache steps were player advice, never backed by Rockstar. Not re-checked in play by us. Source: Rockstar notes (Headline).",
-        "Seen while checking, not on the site yet, all Unverified: Apollo Aggregates / Hamlet warehouse loot loop (GTA BOOM's retest says the vans and quick reloads no longer work; Missed In Game lists save-and-reload as untested; the sources disagree); free Thrax garage glitch, Illegal Operation reset and Store robbery reset (almost no post-update tests); Chapter 5 cannot get dressed after waking up (five players on GTA6BUGS). Sources: https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969 ; https://missedingame.com/gta6/patch-status ; https://gta6bugs.com/news/gta-6-after-update-01-003-000-what-players-still-hit"
+        "Apollo Aggregates / Hamlet warehouse loot loop: GTA BOOM says the vans come back empty and quick reloads no longer work (Reported). Missed In Game still lists the save-and-reload version as not checked, so that version stays Unverified. Sources: https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969 ; https://missedingame.com/gta6/patch-status",
+        "Seen while checking, not on the site yet, all Unverified: free Thrax garage glitch, Illegal Operation reset and Store robbery reset (almost no post-update tests); Chapter 5, cannot get dressed after waking up (five players on GTA6BUGS). Sources: https://gta6bugs.com/news/gta-6-after-update-01-003-000-what-players-still-hit"
       ],
       "media": [],
       "videos": [],
@@ -1473,15 +1474,46 @@
           "url": "https://www.talkesport.com/gta-6/gta-6-title-update-930-087-001-patch-notes/",
           "date": "2026-11-30",
           "title": "GTA 6 Update 930.087.001 Patch Notes: All 117 Fixes"
+        },
+        {
+          "publisher": "Rockstar Support",
+          "url": "https://x.com/RockstarSupport/status/2127437872064037302",
+          "date": "2026-11-30",
+          "title": "Title Update 930.087.001",
+          "origin": "rockstar"
+        },
+        {
+          "publisher": "gta.media",
+          "url": "https://gta.media/gta-6-update-1-003/",
+          "date": "2026-12-02",
+          "title": "GTA 6 update 1.003.000 version on PS5 and Xbox"
+        },
+        {
+          "publisher": "Missed In Game",
+          "url": "https://missedingame.com/gta6/patch-status",
+          "date": "2026-12-02",
+          "title": "GTA 6 patch status"
+        },
+        {
+          "publisher": "gta6date",
+          "url": "https://gta6date.com/gta-6-new-first-person-glitch-garage-method-patch-1-003/",
+          "date": "2026-12-02",
+          "title": "GTA 6 new first-person glitch, garage method, patch 1.003"
+        },
+        {
+          "publisher": "GTA6BUGS",
+          "url": "https://gta6bugs.com/news/gta-6-after-update-01-003-000-what-players-still-hit",
+          "date": "2026-12-02",
+          "title": "GTA 6 after update 01.003.000: what players still hit"
         }
       ],
       "rawStatus": "Official",
       "officialClaim": true,
       "disputed": false,
-      "statusNote": "The 117 fix lines are Rockstar's own words, read on Rockstar Support on 2 Dec 2026. Console version numbers (1.003.000 / 1.0.3.0) and download sizes are from outlets, not from Rockstar's page, so those stay Reported. The stash bag row is Unverified: players told Scotty it still works, but we have not checked it ourselves. No glitch row on this page is Tested.",
+      "statusNote": "The 117 fix lines are Rockstar's own words, read on Rockstar Support on 2 Dec 2026. Console version numbers (01.003.000 on PS5, 1.0.3.0 on Xbox) are Reported by gta.media and GTA BOOM, and download sizes are Reported by Push Square. Neither is on Rockstar's page. The stash bag row is Reported from GTA BOOM and Vice City Times. We have not checked it ourselves.",
       "lastVerified": "2026-12-02",
       "state": "published",
-      "reviewNote": "Scotty approved this page going live on 2 Dec 2026. 7 Dec 2026: he did not test the stash bag dupe himself, so that row is now Unverified.",
+      "reviewNote": "7 Dec 2026: the desk has not checked the stash bag dupe. On this page that row is Reported from GTA BOOM and Vice City Times.",
       "importedFrom": "patch-1.003.000.json"
     },
     {

@@ -10,3 +10,6 @@ https://gtadropz.netlify.app  https://gtadropz.com/  301!
 /challenges.html  /challenges  301!
 /challenges  /challenges.html  200
 /index.html  /  301!
+
+# Old guide URLs keep working.
+/intel/updates-patches/patch-1-003-000/ /intel/updates-patches/gta6-update-1-003-000/ 301
