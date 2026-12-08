@@ -157,7 +157,7 @@ export function page(data) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Challenges · Leonida Intel</title>
-<meta name="description" content="GTA VI Exploration challenges for Leonida: what each one asks, the best way to finish it, and a map pin for every location a guide and the community map both name.">
+<meta name="description" content="GTA VI Exploration challenges for Leonida: what each one asks, how to finish it, and a map pin for every location a guide and the community map both name.">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#0b0a0c">
 <meta property="og:type" content="website">
