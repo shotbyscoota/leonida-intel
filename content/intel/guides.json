@@ -1827,6 +1827,102 @@
       "lastVerified": "2026-12-07",
       "media": [],
       "videos": []
+    },
+    {
+      "id": "is-there-gta-6-online",
+      "cat": "troubleshooting",
+      "also": [],
+      "slug": "is-there-gta-6-online",
+      "title": "Is there GTA 6 Online, and when does it come out?",
+      "seoTitle": "Is There GTA 6 Online? Status and Release Date",
+      "answer": "No. GTA 6 is a single-player game. The PlayStation Store FAQ says \"Grand Theft Auto VI is a single-player experience\" and lists it as 1 player. Rockstar hasn't announced an online mode, a name for one, or a date. The old GTA Online (the GTA 5 one) is still running, and Take-Two says it will keep supporting it.",
+      "summary": "",
+      "aliases": [
+        "GTA 6 Online",
+        "GTA VI Online release date",
+        "GTA 6 multiplayer",
+        "GTA 6 online mode"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "",
+      "equipment": "",
+      "character": "",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Want to play online with friends? Use the GTA Online you already have on PS5 or Xbox. Take-Two says it will keep supporting it after GTA 6.",
+        "Don't look for a multiplayer menu in GTA 6. The PlayStation listing says 1 player, and Rockstar told IGN in June the game is a \"single-player experience\".",
+        "Ignore any date you see on TikTok or YouTube unless Rockstar posts it itself (Newswire or @RockstarGames on X). See the claims below.",
+        "Come back here after big Rockstar posts. We'll update this page when anything official drops."
+      ],
+      "mistakes": [
+        "Thinking GTA 6 Online is out. Nothing launched; a \"3 December\" date that went around was never announced by Rockstar (Saffarazzi, 3 Dec).",
+        "Mixing up GTA Online (GTA 5's mode, still live) with a GTA 6 online mode (not announced).",
+        "Paying for PS Plus or Game Pass to play GTA 6. The PlayStation listing says \"Offline play enabled\" and 1 player; you don't need a subscription for a single-player game. (PlayStation listing)"
+      ],
+      "alternatives": [],
+      "rewards": "",
+      "missable": false,
+      "notes": [
+        "Official: PlayStation Store FAQ: \"Does Grand Theft Auto VI have any multiplayer modes or features? Grand Theft Auto VI is a single-player experience.\" The product details also say \"1 player\". (PlayStation, read 8 Dec 2026)",
+        "Official: Rockstar told IGN in a note that GTA 6 is a \"single-player experience\" (IGN, 25 Jun 2026).",
+        "Official: Take-Two at its annual shareholder meeting: \"GTA 6 is a single-player title\" and it \"will continue to support GTA Online after the Grand Theft Auto 6 release\" (quoted by VGC, 18 Sep 2026).",
+        "Official: Take-Two CEO Strauss Zelnick to IGN on 9 Nov 2026: \"We intend to keep supporting GTA Online and it has been very successful. It's been very resilient.\"",
+        "Reported: Twitch CEO Dan Clancy told Bloomberg: \"You are going to see this big bump with GTA 6, but then an even bigger one next year when they launch multiplayer.\" He said Twitch had talked with Rockstar about its plans. He isn't Rockstar, and VGC notes it isn't clear if he was confirming or guessing. (VGC, 18 Sep 2026)",
+        "Unverified: A \"May 1, 2027, $40 standalone\" GTA 6 Online claim spread on 7 Dec. It comes from leaks. Rockstar and Take-Two haven't confirmed any of it (India TV says the same). Don't plan around it.",
+        "Sure that GTA 6 has no online mode today: the PlayStation FAQ, Rockstar's note to IGN and Take-Two all say single-player. Not sure about when online comes: the only pointer to 2027 is the Twitch CEO, not Rockstar. Nothing here is our own check."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "PlayStation",
+          "url": "https://www.playstation.com/en-us/games/grand-theft-auto-vi/",
+          "date": "2026-12-08",
+          "title": "Grand Theft Auto VI game page (FAQ and product details)"
+        },
+        {
+          "publisher": "IGN",
+          "url": "https://www.ign.com/articles/gta-6-is-a-single-player-experience-rockstar-confirms-what-now-for-gta-online",
+          "date": "2026-06-25",
+          "title": "GTA 6 Is a 'Single-Player Experience,' Rockstar Confirms",
+          "origin": "rockstar"
+        },
+        {
+          "publisher": "IGN",
+          "url": "https://www.ign.com/articles/take-two-boss-strauss-zelnick-on-gta-6-expectations-gta-online-and-the-decade-to-come",
+          "date": "2026-11-09",
+          "title": "Take-Two Boss Strauss Zelnick on GTA 6 Expectations, GTA Online, and the Decade to Come"
+        },
+        {
+          "publisher": "VGC",
+          "url": "https://www.videogameschronicle.com/news/twitch-ceo-says-grand-theft-auto-6s-multiplayer-mode-will-launch-next-year/",
+          "date": "2026-09-18",
+          "title": "Twitch CEO says Grand Theft Auto 6's multiplayer mode will launch next year (also quotes Take-Two's shareholder meeting)"
+        },
+        {
+          "publisher": "India TV News",
+          "url": "https://www.indiatvnews.com/technology/gaming/gta-6-online-could-launch-in-may-2027-as-standalone-version-reportedly-priced-at-usd-40-2026-12-07-1061306",
+          "date": "2026-12-07",
+          "title": "GTA 6 online could launch in May 2027 ... reportedly priced at USD 40 (used only to show the claim is unconfirmed)"
+        },
+        {
+          "publisher": "Saffarazzi",
+          "url": "https://www.saffarazzi.com/games/gta-6-online-release-date/",
+          "date": "2026-12-03",
+          "title": "GTA 6 Online Release Date: What We Know on 3 December 2026 (the fake 3 December date)"
+        }
+      ],
+      "rawStatus": "Official",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "Single-player status is Official (PlayStation Store FAQ, Rockstar's note to IGN, Take-Two). The 2027 multiplayer line is Reported (Twitch CEO). The May 2027 / $40 claim is Unverified.",
+      "lastVerified": "2026-12-08",
+      "state": "published"
     }
   ]
 }
