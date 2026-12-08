@@ -1,0 +1,28 @@
+# Made by tools/intel/build.mjs from netlify.toml. Do not edit by hand: change netlify.toml and rebuild.
+/data/feed.js
+  Cache-Control: public, max-age=0, must-revalidate
+/data/leonida.*.js
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/og.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/site.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/map.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/spots.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/howto.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/data/map.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/intel/intel.*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()

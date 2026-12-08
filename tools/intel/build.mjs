@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { P, SITE, STATUSES, STATUS_ORDER, esc, stripTags, clip, niceDate, buildModel, loadSources, searchDoc, readJSON } from './lib.mjs';
+import { readNetlifyToml, headersFile, redirectLines } from '../netlify-config.mjs';
 
 const CHECK = process.argv.includes('--check');
 const src = loadSources();
@@ -623,7 +624,13 @@ for (const [u, id] of Object.entries(paths).sort()) {
   redirects.push(`${u} ${to} 301`);
 }
 for (const g of M.live) if (!paths[g.url]) paths[g.url] = g.id;
-out.set('_redirects', `# Made by tools/intel/build.mjs from content/intel/paths.json. Old guide URLs keep working.\n${redirects.length ? `${redirects.join('\n')}\n` : ''}`);
+// Netlify reads _redirects and _headers inside the published folder. netlify.toml at the repo root is
+// not read when a deploy uploads dist/ on its own, so its rules are copied here. Order matters: the
+// netlify.toml rules (domain redirect, clean URLs) go first, then the old guide URLs.
+const nf = readNetlifyToml(P('netlify.toml'));
+const tomlRedirects = redirectLines(nf);
+out.set('_redirects', `# Made by tools/intel/build.mjs from netlify.toml and content/intel/paths.json. Do not edit by hand.\n${tomlRedirects.length ? `${tomlRedirects.join('\n')}\n` : ''}${redirects.length ? `\n# Old guide URLs keep working.\n${redirects.join('\n')}\n` : ''}`);
+out.set('_headers', headersFile(nf));
 
 // Keep generated HTML and metadata diff-friendly across Windows and Linux.
 for (const [k, v] of out) out.set(k, v.replace(/[ \t]+$/gm, '').replace(/\n+$/, '') + '\n');
