@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { P, SITE, STATUSES, STATUS_ORDER, esc, stripTags, clip, niceDate, buildModel, loadSources, searchDoc, readJSON } from './lib.mjs';
 import { readNetlifyToml, headersFile, redirectLines } from '../netlify-config.mjs';
+import { analyticsSnippet, withAnalytics } from '../lib/analytics.mjs';
 
 const CHECK = process.argv.includes('--check');
 const src = loadSources();
@@ -146,6 +147,7 @@ ${body}
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite" hidden></div>
+${analyticsSnippet()}
 </body>
 </html>
 `;
@@ -535,7 +537,7 @@ function legalPages() {
   const privacy = deskPage({
     url: '/privacy/',
     title: 'Privacy | Leonida Intel',
-    desc: 'What GTADROPZ stores on your device, what it sends, and what it does not collect. No ads and no analytics today.',
+    desc: 'What GTADROPZ stores on your device, what it sends, and what it does not collect. No ads today, and a visit counter that uses no cookies.',
     script: 'Your data',
     poster: 'Privacy',
     prose: `<p>This is the honest list for GTADROPZ as of 3 December 2026. Checked against the code that ships the site, not a generic policy.</p>
@@ -554,7 +556,7 @@ function legalPages() {
 <p>One note lives in sessionStorage, and it lasts only until you close the tab: <code>intel:miss</code>, the searches already sent this visit, so the same dead search is not sent twice.</p>
 <p>Clear it the usual way: your browser’s site data for gtadropz.com. We have no account to log out of, and no copy of those ticks on a server.</p>
 <h2>What we actually receive</h2>
-<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. We do not add our own analytics on top of that. There is no Google Analytics, no Plausible, no pixel, and no ad tag on the site today.</p>
+<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. This site counts visits with GoatCounter, which uses no cookies and collects no personal info. There is no Google Analytics, no pixel, and no ad tag on the site.</p>
 <p>Two forms go to Netlify, because that is how the desk reads them:</p>
 <ul>
 <li><b>Send a tip or a fix</b> (<a href="/intel/submit/">the form</a>). It stores the kind of tip, an optional guide link, a title, what happened, platform, game update, proof links, the credit name you type, and a yes that we may quote you. It does not ask for your email, a password, or payment.</li>
@@ -729,9 +731,10 @@ walk(P('dist/intel'));
 const stale = existing.filter((f) => !want.has(path.normalize(f)) && !(path.dirname(f) === 'intel' && KEEP.has(path.basename(f))));
 for (const [k, v] of out) { const f = P('dist', k); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== v) { changed++; if (!CHECK) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, v); } } }
 // Hand pages keep their own markup. The origin in their canonical, Open Graph and Twitter tags follows siteUrl.
-for (const name of ['index.html', 'map.html', 'howto.html', 'spots.html', 'challenges.html']) {
+// They also get the visitor counter snippet before </body> (tools/lib/analytics.mjs).
+for (const name of ['index.html', 'map.html', 'howto.html', 'spots.html', '404.html', 'challenges.html']) {
   const cur = fs.readFileSync(P('dist', name), 'utf8');
-  const next = cur.replace(/https:\/\/gtadropz\.(?:netlify\.app|com)/g, SITE);
+  const next = withAnalytics(cur.replace(/https:\/\/gtadropz\.(?:netlify\.app|com)/g, SITE));
   if (next !== cur) { changed++; if (!CHECK) fs.writeFileSync(P('dist', name), next); }
 }
 if (!CHECK) {

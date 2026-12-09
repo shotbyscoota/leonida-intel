@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clean, safeUrl } from './lib/intel.mjs';
+import { analyticsSnippet } from './lib/analytics.mjs';
 
 export const SCHEMA = 1;
 const REGIONS = ['vice-city', 'leonida-keys', 'grassrivers', 'port-gellhorn', 'ambrosia', 'mount-kalaga', 'all'];
@@ -277,6 +278,7 @@ footer a:hover{color:var(--bone)}
   </div>
 </footer>
 <script>document.querySelector('.top nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });</script>
+${analyticsSnippet()}
 </body>
 </html>
 `;
