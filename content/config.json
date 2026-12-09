@@ -1,6 +1,10 @@
 {
   "siteUrl": "https://gtadropz.com",
   "_siteUrl": "The one public origin. No trailing slash. tools/intel/build.mjs writes canonicals, Open Graph, Twitter, dist/sitemap.xml and dist/robots.txt from this, and stamps the same origin into the home, map, how-to and list pages.",
+  "brand": "GTADROPZ",
+  "team": "Scotty Tukes / SX Exclusive",
+  "author": "Scotty Tukes",
+  "_brand": "The site's one public name (logo, page titles, og:site_name, footer, About), who runs it, and the guide author in schema. Change it here and rebuild (node tools/intel/build.mjs). The hand pages (index, map, howto, spots, 404, leonida, and tools/build-challenges.mjs) carry the name in their own markup: search them for the old name too. URLs never carry the name.",
   "contactEmail": "shotbyscoota@gmail.com",
   "_contactEmail": "The address on /contact/. While this is a real email, the page is in the sitemap. Set it back to TODO and rebuild to take the page out of the sitemap.",
   "_help": "Edit this file to change what the site pulls in automatically. The scanner (tools/update-feed.mjs) runs every 30 minutes on GitHub Actions, or by hand with: node tools/update-feed.mjs --force",
