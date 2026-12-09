@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://gtadropz.com/</loc><changefreq>hourly</changefreq></url>
-<url><loc>https://gtadropz.com/map</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://gtadropz.com/spots</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://gtadropz.com/howto</loc><changefreq>weekly</changefreq></url>
-<url><loc>https://gtadropz.com/challenges</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/</loc><lastmod>2026-12-09</lastmod><changefreq>hourly</changefreq></url>
+<url><loc>https://gtadropz.com/map</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/spots</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/howto</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/challenges</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/leonida</loc><changefreq>monthly</changefreq></url>
 <url><loc>https://gtadropz.com/about/</loc><changefreq>monthly</changefreq></url>
 <url><loc>https://gtadropz.com/privacy/</loc><changefreq>monthly</changefreq></url>
 <url><loc>https://gtadropz.com/affiliate-disclosure/</loc><changefreq>yearly</changefreq></url>

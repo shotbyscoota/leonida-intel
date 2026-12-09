@@ -18,11 +18,24 @@ const PLACEHOLDER = 'GOATCOUNTER-SITE-CODE-HERE';
 const START = '<!-- Visitor counter (GoatCounter). See tools/lib/analytics.mjs. -->';
 const END = '<!-- /Visitor counter -->';
 
+// Events (GoatCounter "event": true; they show under Events on the dashboard, not as page views):
+//   map-open           a click on any link to /map
+//   signup-submit      the patch alerts form is sent (tools/lib/alerts.mjs)
+//   outbound-rockstar  a click on a link to rockstargames.com (title = the page it goes to)
+// Clicks are counted in the capture phase, so they register before the browser leaves the page.
+// Nothing here runs off gtadropz.com, the same as the counter itself.
+const EVENTS = `function ev(p,t){var g=window.goatcounter;if(g&&g.count)g.count({path:p,title:t||p,event:true});}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.href,location.href);}catch(x){return;}
+if(u.host===location.host&&/^\\/map(\\.html)?$/.test(u.pathname))ev('map-open','Open the map');
+else if(/(^|\\.)rockstargames\\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
+document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);`;
+
 export function analyticsSnippet(code = GOATCOUNTER_CODE) {
   const on = code !== PLACEHOLDER && /^[a-z0-9-]+$/i.test(code);
   const load = on
     ? `if(location.hostname!=='gtadropz.com'&&location.hostname!=='www.gtadropz.com')return;
-var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://${code}.goatcounter.com/count');document.head.appendChild(s);`
+var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://${code}.goatcounter.com/count');document.head.appendChild(s);
+${EVENTS}`
     : `/* Off until the GoatCounter site code replaces ${PLACEHOLDER} in tools/lib/analytics.mjs. */`;
   return `${START}
 <script>(function(){${load}})();</script>
