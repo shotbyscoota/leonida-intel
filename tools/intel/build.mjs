@@ -8,6 +8,7 @@ import path from 'node:path';
 import { P, SITE, STATUSES, STATUS_ORDER, esc, stripTags, clip, niceDate, buildModel, loadSources, searchDoc, readJSON } from './lib.mjs';
 import { readNetlifyToml, headersFile, redirectLines } from '../netlify-config.mjs';
 import { analyticsSnippet, withAnalytics } from '../lib/analytics.mjs';
+import { withBackToTop } from '../lib/backtotop.mjs';
 import { alertsForm, alertsCss, withAlerts } from '../lib/alerts.mjs';
 import { prerenderHome, readFeed, longDate } from '../lib/home.mjs';
 
@@ -766,6 +767,13 @@ const existing = [];
 const walk = (d) => { if (!fs.existsSync(d)) return; for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else existing.push(path.relative(P('dist'), f)); } };
 walk(P('dist/intel'));
 const stale = existing.filter((f) => !want.has(path.normalize(f)) && !(path.dirname(f) === 'intel' && KEEP.has(path.basename(f))));
+// Every page in dist/ gets the "Back to top" button (tools/lib/backtotop.mjs), except the full-screen /map page.
+{
+  const all = [];
+  const walkAll = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walkAll(f); else if (f.endsWith('.html')) all.push(path.relative(P('dist'), f)); } };
+  walkAll(P('dist'));
+  for (const k of all) if (out.has(k)) out.set(k, withBackToTop(out.get(k), k));
+}
 for (const [k, v] of out) { const f = P('dist', k); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== v) { changed++; if (!CHECK) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, v); } } }
 // Hand pages keep their own markup. The origin in their canonical, Open Graph and Twitter tags follows siteUrl.
 // They also get the visitor counter snippet before </body> (tools/lib/analytics.mjs).
@@ -777,6 +785,7 @@ for (const name of ['index.html', 'map.html', 'howto.html', 'spots.html', '404.h
   let next = withAlerts(cur.replace(/https:\/\/gtadropz\.(?:netlify\.app|com)/g, SITE));
   if (name === 'index.html') next = prerenderHome(next, FEED, { checked: factsDay });
   next = withAnalytics(next);
+  next = withBackToTop(next, name);
   if (next !== cur) { changed++; if (!CHECK) fs.writeFileSync(P('dist', name), next); }
 }
 if (!CHECK) {

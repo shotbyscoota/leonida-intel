@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clean, safeUrl } from './lib/intel.mjs';
 import { analyticsSnippet } from './lib/analytics.mjs';
+import { backToTopBlock } from './lib/backtotop.mjs';
 
 export const SCHEMA = 1;
 const REGIONS = ['vice-city', 'leonida-keys', 'grassrivers', 'port-gellhorn', 'ambrosia', 'mount-kalaga', 'all'];
@@ -282,6 +283,7 @@ small{font-size:max(12px,.84em)}
 </footer>
 <script>document.querySelector('.top nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });</script>
 ${analyticsSnippet()}
+${backToTopBlock()}
 </body>
 </html>
 `;
