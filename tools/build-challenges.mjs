@@ -9,6 +9,8 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clean, safeUrl } from './lib/intel.mjs';
+import { analyticsSnippet } from './lib/analytics.mjs';
+import { backToTopBlock } from './lib/backtotop.mjs';
 
 export const SCHEMA = 1;
 const REGIONS = ['vice-city', 'leonida-keys', 'grassrivers', 'port-gellhorn', 'ambrosia', 'mount-kalaga', 'all'];
@@ -156,8 +158,8 @@ export function page(data) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Challenges · Leonida Intel</title>
-<meta name="description" content="GTA VI Exploration challenges for Leonida: what each one asks, the best way to finish it, and a map pin for every location a guide and the community map both name.">
+<title>Challenges · GTADROPZ</title>
+<meta name="description" content="GTA VI Exploration challenges for Leonida: what each one asks, how to finish it, and a map pin for every location a guide and the community map both name.">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#0b0a0c">
 <meta property="og:type" content="website">
@@ -165,7 +167,7 @@ export function page(data) {
 <meta property="og:description" content="Ten Exploration challenges, with the route and every verified location. Unofficial fan guide.">
 <meta property="og:url" content="${site}/challenges">
 <meta property="og:image" content="${site}/og.jpg">
-<meta property="og:site_name" content="Leonida Intel">
+<meta property="og:site_name" content="GTADROPZ">
 <link rel="canonical" href="${site}/challenges">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GTA VI Exploration challenges, pinned on the Leonida map">
@@ -174,6 +176,7 @@ export function page(data) {
 <meta name="twitter:image" content="${site}/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Anton;src:url(fonts/anton-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Dafoe;src:url(fonts/mr-dafoe-400.woff2) format("woff2");font-display:swap}
@@ -223,9 +226,9 @@ a{color:inherit}
 .poster small{display:block;margin-top:4px;font:700 12px/1.3 var(--body);letter-spacing:.14em;color:var(--mute)}
 .card{border:2px solid var(--line);background:var(--ink-2);padding:18px 18px 16px;margin:0 0 16px}
 .card h3{margin:0;font:400 28px/1 var(--poster);text-transform:uppercase}
-.kicker{display:inline-block;margin:0 0 8px;font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#3a2d96;padding:5px 8px}
+.kicker{display:inline-block;margin:0 0 8px;font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#3a2d96;padding:5px 8px}
 .card p{margin:10px 0}
-.card h4{margin:16px 0 0;font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.card h4{margin:16px 0 0;font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .card ol,.card ul{margin:8px 0 0;padding-left:20px}
 .card li{margin:0 0 6px}
 .places{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
@@ -245,15 +248,17 @@ footer a:hover{color:var(--bone)}
   .top nav{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+small{font-size:max(12px,.84em)}
 </style>
 </head>
 <body>
 <a class="skip" href="#list">Skip to the challenges</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><b>Leonida</b> <i>Intel</i><span class="vh"> home</span></a>
+    <a class="brand" href="./"><b>GTADROPZ</b><span class="vh"> home</span></a>
     <nav aria-label="Site">
-      <a href="intel/">All Intel</a><a href="./#intel">Intel</a><a href="./#patches">Patches</a><a href="/map">Map</a><a href="/spots">List</a><a href="/challenges" aria-current="page">Challenges</a><a href="/howto">How to</a><a href="/#characters">Characters</a><a href="./#tv">SX TV</a><a href="./#wire">The Wire</a>
+      <a href="intel/">All Intel</a><a href="./#intel">Intel</a><a href="./#patches">Patches</a><a href="/map">Map</a><a href="/spots">List</a><a href="/challenges" aria-current="page">Challenges</a><a href="/howto">How to</a><a href="/leonida#characters">Characters</a><a href="./#tv">SX TV</a><a href="./#wire">The Wire</a>
     </nav>
   </div>
 </header>
@@ -273,10 +278,12 @@ footer a:hover{color:var(--bone)}
 <footer>
   <div class="wrap">
     <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/affiliate-disclosure/">Affiliate disclosure</a> · <a href="/legal/">Legal</a></p>
-    <p>Leonida Intel is an unofficial fan desk from SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>. Challenge text: the guides linked on each card, read 3 Dec 2026. Pins: Open GTA 6 Map (fbritoferreira), CC BY 4.0, only where a guide names the same place.</p>
+    <p>GTADROPZ is an unofficial GTA VI fan site, run by Scotty Tukes / SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>. Challenge text: the guides linked on each card, read 3 Dec 2026. Pins: Open GTA 6 Map (fbritoferreira), CC BY 4.0, only where a guide names the same place.</p>
   </div>
 </footer>
 <script>document.querySelector('.top nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });</script>
+${analyticsSnippet()}
+${backToTopBlock()}
 </body>
 </html>
 `;

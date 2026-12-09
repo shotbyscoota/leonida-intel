@@ -2,6 +2,16 @@
   "_help": "The patch log on the site, newest first. status: Official only when the source link is Rockstar's own page; Reported when an outlet quotes it. Add a row for every title update.",
   "patches": [
     {
+      "version": "1.003.001",
+      "date": "2026-12-08",
+      "platforms": "PS5 + Xbox Series X|S",
+      "size": "About 600 MB on PS5 (612 MB per Insider Gaming); 1.77 GB on Xbox Series X|S (Digital Foundry, Pure Xbox)",
+      "summary": "Third update (1.0.3.1 on Xbox). Rockstar added the notes to its Title Update 930.087.001 page. 13 fixes: Fully Catered, Power Play and The Cartel Heist no longer block progress, plus autosaves, heat haze, merged or invisible player models, Joey’s Mod Shop, falling through the map with the phone and Wanted levels.",
+      "status": "Official",
+      "source": "Rockstar Games Customer Support",
+      "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"
+    },
+    {
       "version": "1.003.000",
       "date": "2026-11-30",
       "platforms": "PS5 + Xbox Series X|S",

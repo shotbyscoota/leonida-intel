@@ -222,3 +222,56 @@ test('dist/_headers and dist/_redirects carry every rule from netlify.toml', asy
   assert.ok(red.includes('https://gtadropz.netlify.app/*  https://gtadropz.com/:splat  301!'));
   assert.ok(red.includes('/index.html  /  301!'));
 });
+
+test('the home page HTML already carries the counters, patch log, top story and signup', async () => {
+  const { prerenderHome } = await import('./lib/home.mjs');
+  const home = fs.readFileSync(P('dist/index.html'), 'utf8');
+  assert.doesNotMatch(home, /The top story loads here/);
+  assert.match(home, /<ol class="plog" id="plog"><li>/);
+  assert.match(home, /<b id="n-official">\d\d<\/b>/);
+  assert.equal((home.match(/name="patch-alerts"/g) || []).length, 2, 'hero and patch log signup');
+  assert.match(home, /netlify-honeypot="bot-field"/);
+  assert.match(home, /action="\/alerts\/thanks\/"/);
+  assert.match(home, /<a class="btn hot" href="\/map">Open the map<\/a>/);
+  assert.doesNotMatch(home, /Leonida Intel/);
+  assert.ok(fs.existsSync(P('dist/alerts/thanks/index.html')));
+  // Tested stays hidden at 0 and comes back on its own once a desk entry is Tested.
+  const shell = '<div id="c-tested" hidden><b id="n-tested">00</b><small>Tested</small></div>';
+  const feed = (st) => ({ intel: [{ status: st }], patches: [], news: [] });
+  assert.match(prerenderHome(shell, feed('Reported')), /<div id="c-tested" hidden><b id="n-tested">00<\/b>/);
+  assert.match(prerenderHome(shell, feed('Tested')), /<div id="c-tested"><b id="n-tested">01<\/b>/);
+  // feed text is escaped
+  const lead = '<a id="lead-link" href="x" target="_blank">old</a><p id="lead-body">old</p>';
+  const out = prerenderHome(lead, { intel: [], patches: [], news: [{ title: '<img src=x onerror=1> GTA 6 patch', link: 'https://example.com/a', source: 'Ex', date: '2026-12-08T10:00:00Z' }] });
+  assert.match(out, /&lt;img src=x onerror=1&gt; GTA 6 patch/);
+});
+
+test('guides carry Article and BreadcrumbList schema with the author and their own dates', () => {
+  const h = fs.readFileSync(P('dist/intel/collectibles/gta-6-luxury-watches-all-locations/index.html'), 'utf8');
+  const lds = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const art = lds.find((x) => x['@type'] === 'Article');
+  assert.equal(art.author.name, 'Scotty Tukes');
+  assert.equal(art.publisher.name, 'GTADROPZ');
+  assert.match(art.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(lds.some((x) => x['@type'] === 'BreadcrumbList'));
+  assert.match(h, /Last updated <time datetime="\d{4}-\d{2}-\d{2}">/);
+  assert.match(h, /name="patch-alerts"/);
+  assert.doesNotMatch(h, /id="alternatives"/, 'a one-bullet Other ways list is folded into Good to know');
+  assert.match(h, /We list 39 luxury watch spots/);
+});
+
+test('Back to top button is on every page except the full-screen map', async () => {
+  const fs = await import('node:fs'); const path = await import('node:path');
+  const root = path.resolve(new URL('.', import.meta.url).pathname, '..', 'dist');
+  const all = [];
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (f.endsWith('.html')) all.push(path.relative(root, f)); } };
+  walk(root);
+  const has = (k) => (fs.readFileSync(path.join(root, k), 'utf8').match(/<!-- Back to top\. See tools\/lib\/backtotop\.mjs\. -->/g) || []).length;
+  assert.equal(has('map.html'), 0, 'map page should not have the button');
+  for (const k of ['index.html', 'challenges.html', 'howto.html', 'spots.html', 'leonida.html', '404.html', 'intel/index.html', 'alerts/thanks/index.html', 'privacy/index.html']) assert.equal(has(k), 1, `${k} should have the button once`);
+  const missing = all.filter((k) => !has(k) && !['map.html', 'google4ebf8ca134bd1447.html'].includes(k));
+  assert.deepEqual(missing, [], 'pages without the button');
+  const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(home, /<button class="btt" type="button" aria-label="Back to top" hidden>/);
+  assert.match(home, /prefers-reduced-motion: reduce/);
+});

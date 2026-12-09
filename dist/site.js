@@ -1,4 +1,4 @@
-/* Leonida Intel v5: post-launch desk, same Vice City after dark look.
+/* GTADROPZ v5: post-launch desk, same Vice City after dark look.
    Reads window.LEONIDA_FEED (data/feed.js), written by tools/update-feed.mjs. The scan runs every half hour. A publish of new posts, including Rockstar's, goes out every few days.
    Every string from the feed is set with textContent; nothing from a source is ever parsed as HTML. */
 (() => {
@@ -42,6 +42,8 @@ if (latest?.version) { for (const id of ['hero-patch', 'kit-patch']) el(id).text
 const count = (st) => INTEL.filter((i) => i.status === st).length;
 el('n-official').textContent = pad(count('Official'));
 el('n-tested').textContent = pad(count('Tested'));
+// "Tested" means Scotty ran it himself. The box stays hidden at 0 and shows once one exists.
+if (el('c-tested')) el('c-tested').hidden = count('Tested') === 0;
 el('n-reported').textContent = pad(count('Reported'));
 el('n-leads').textContent = pad(count('Unverified'));
 const srcs = FEED.sources || [], okN = srcs.filter((s) => s.ok).length;
@@ -56,7 +58,7 @@ const tapeItems = [
   ...INTEL.filter((i) => i.status === 'Official').slice(0, 3).map((i) => ({ t: i.title, s: 'Rockstar Games', l: i.url })),
   ...(FEED.news || []).slice(0, 8).map((n) => ({ t: n.title, s: n.source, l: n.link })),
 ].filter((x) => safe(x.l));
-if (!tapeItems.length) tapeItems.push({ t: 'GTA VI is out on PS5 and Xbox Series X|S', s: 'Leonida Intel', l: '#facts' });
+if (!tapeItems.length) tapeItems.push({ t: 'GTA VI is out on PS5 and Xbox Series X|S', s: 'GTADROPZ', l: '#facts' });
 const tapeOnce = () => tapeItems.map((x) => h('a', { href: x.l, ...(safe(x.l) ? { target: '_blank', rel: 'noopener' } : {}) }, x.t + ' ', h('em', { text: '· ' + x.s })));
 tapeRun.append(...tapeOnce());
 const dup = h('span', { 'aria-hidden': 'true', style: 'display:contents' }); dup.append(...tapeOnce()); $$('a', dup).forEach((a) => a.tabIndex = -1); tapeRun.append(dup);
@@ -153,6 +155,7 @@ tablist(intelTabs);
 
 /* ---------- patch log ---------- */
 const plog = el('plog');
+plog.replaceChildren();   // the build already wrote a copy into the HTML; draw it fresh from the feed
 for (const p of FEED.patches || []) {
   plog.append(h('li', {},
     h('div', { class: 'v' }, p.version || 'Pre-launch', h('small', { text: (p.date ? dateFmt.format(D(p.date)) : '') + (p.platforms ? ' · ' + p.platforms : '') })),
@@ -238,7 +241,7 @@ for (const d of (FEED.drops || []).slice(0, 3)) {
 }
 if (FEED.updated) {
   const t = new Date(FEED.updated), old = Date.now() - t > 8 * 24 * 3600e3;   // publishes weekly, so only older than 8 days is stale
-  el('fresh').textContent = 'Published ' + new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(t) + ' · ' + ago(FEED.updated) + ' · scans every half hour';
+  el('fresh').textContent = 'Published ' + new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(t) + ' · ' + ago(FEED.updated) + ' · checked regularly';
   el('fresh').parentElement.classList.toggle('stale', old);
 }
 
@@ -270,7 +273,7 @@ ver.addEventListener('input', versionCheck); versionCheck();
 el('share').addEventListener('click', async () => {
   const url = location.href.split('#')[0], text = 'GTA VI patches, cheats, glitches and secrets, each labelled with its source:';
   const out = el('share-out');
-  try { if (navigator.share) { await navigator.share({ title: 'Leonida Intel', text, url }); out.textContent = 'Sent.'; return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { if (navigator.share) { await navigator.share({ title: 'GTADROPZ', text, url }); out.textContent = 'Sent.'; return; } } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text + ' ' + url); out.textContent = 'Link copied. Paste it in the group chat.'; }
   catch (e) { out.textContent = 'Copy this link: ' + url; }
 });

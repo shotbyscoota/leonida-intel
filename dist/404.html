@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wasted · Leonida Intel</title>
+<title>Wasted · GTADROPZ</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0a0c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -31,9 +31,38 @@ a:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
   <i aria-hidden="true">no vacancy</i>
   <h1>Wasted</h1>
   <p>This page is not on the map. The countdown, the clips and the headlines are back at the desk.</p>
-  <a href="./">Back to Leonida Intel</a>
+  <a href="./">Back to GTADROPZ</a>
   <a href="/intel/search/">Search all intel</a>
 </main>
 <footer class="legal404"><p>Unofficial fan site. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries. <a class="lg" href="/legal/">Legal notice and takedown contact</a>.</p></footer>
+<!-- Visitor counter (GoatCounter). See tools/lib/analytics.mjs. -->
+<script>(function(){if(location.hostname!=='gtadropz.com'&&location.hostname!=='www.gtadropz.com')return;
+var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gtadropz.goatcounter.com/count');document.head.appendChild(s);
+function ev(p,t){var g=window.goatcounter;if(g&&g.count)g.count({path:p,title:t||p,event:true});}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.href,location.href);}catch(x){return;}
+if(u.host===location.host&&/^\/map(\.html)?$/.test(u.pathname))ev('map-open','Open the map');
+else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
+document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);})();</script>
+<!-- /Visitor counter -->
+<!-- Back to top. See tools/lib/backtotop.mjs. -->
+<style>
+.btt{--btt-bottom:64px;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--btt-bottom) + env(safe-area-inset-bottom,0px));z-index:90;width:48px;height:48px;border-radius:50%;border:2px solid #0b0a0c;background:#ffd23f;color:#0b0a0c;box-shadow:3px 3px 0 #ff2e7e,0 0 14px rgba(255,46,126,.55);display:grid;place-items:center;padding:0;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}
+.btt.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.btt:hover{background:#fff36b}
+.btt:focus-visible{outline:3px solid #19e3d0;outline-offset:2px}
+.btt svg{width:22px;height:22px;display:block}
+@media (prefers-reduced-motion:reduce){.btt{transition:none}}
+@media print{.btt{display:none}}
+</style>
+<button class="btt" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-8 8h5v8h6v-8h5z" fill="currentColor"/></svg></button>
+<script>(function(){var b=document.querySelector('.btt');if(!b)return;b.hidden=false;var tick=false;
+function upd(){tick=false;b.classList.toggle('on',window.scrollY>window.innerHeight*0.9);}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+addEventListener('resize',upd,{passive:true});upd();
+b.addEventListener('click',function(){var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+var t=document.querySelector('h1')||document.body;if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+try{t.focus({preventScroll:true});}catch(e){}});})();</script>
+<!-- /Back to top -->
 </body>
 </html>

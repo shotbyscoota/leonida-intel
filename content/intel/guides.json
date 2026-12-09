@@ -2,6 +2,109 @@
   "_help": "New editorial guides for ALL LEONIDA INTEL. Fields: id, cat, also[], title, slug, answer (short direct answer, plain text), summary, difficulty (Easy|Medium|Hard), time, progress, equipment, character, platforms[], version, placeId (borrow a map spot), steps[] (plain text), notes[], mistakes[], alternatives[], rewards, missable, media[{src,alt,caption,w,h,marks[]}], videos[{id,title}], sources[{publisher,url,title,date,origin,quote}], officialClaim (true only when a Rockstar source itself says it), tested{on,version,platform}, state (review|published|scheduled|rejected), publishAt (ISO time for scheduled), lastVerified. Never invent sources, coordinates or screenshots.",
   "guides": [
     {
+      "id": "cheat-codes-18-of-61",
+      "cat": "cheat-codes",
+      "also": [],
+      "slug": "cheat-codes-18-of-61",
+      "title": "57 of 62 single-player cheat codes match across outlets. Five are not confirmed yet",
+      "answer": "57 of 62 single-player cheat codes match on PS5 and Xbox Series X|S. Five are Unverified. No PC codes. They turn off trophies, achievements and saving.",
+      "summary": "",
+      "aliases": [
+        "GTA 6 cheats",
+        "GTA 6 cheat codes",
+        "GTA VI cheats",
+        "all cheat codes",
+        "PS5 cheat codes",
+        "Xbox cheat codes"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "After the story, then that cheat's own challenge",
+      "equipment": "",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Finish the story first. GamesRadar+, PowerPyx, GTABase and TotalGTA all say a code does nothing until the story is over, and each cheat also needs its own challenge. After the credits, pause and open Progress, then Cheats. The unlock rule has its own page, linked under Good to know.",
+        "Save before you turn one on. GTABase says a cheat disables trophies on PS5 and achievements on Xbox, and it disables saving until you quit. GamesRadar+ says trophies, achievements and saving stay off for that session. Quit, then load the save, and trophies and saving come back. Anything you did after the cheat is gone.",
+        "In free roam, press Up on the D-pad to take the phone out. That first press is the same on PS5 and Xbox Series X|S.",
+        "The bumper press is not worded the same way. GamesRadar+ says hold L1 and R1 together (LB and RB on Xbox), then enter the code. GTABase says hold L1 and press R1 (hold LB and press RB on Xbox), then enter the D-pad code while still holding the bumpers. PowerPyx and TotalGTA say hold L1 and press R1 (LB and RB), then enter the code.",
+        "Enter that cheat's D-pad code from the list below. Where a page prints both consoles, the directions match. GTABase's PC page says Rockstar has not announced a PC version, and it prints no PC input."
+      ],
+      "mistakes": [
+        "Using a cheat on a save you still want trophies or achievements on. Saving is off, and the awards are off, until you quit and reload.",
+        "Entering a code before that cheat's challenge is done. The outlets say it does nothing.",
+        "Mixing up Raise Heat Level and Raise Wanted Level. One direction is different, and the GTA Wiki prints the same code for both."
+      ],
+      "notes": [
+        "GTABase says some cheats turn each other off. The example it names is Attack Force and Unlimited Focus.",
+        "PowerPyx's page prints the broken words RIGH and ODWN on Raise Wanted Level and Maibatsu Sanchez. Those are not directions. The buttons in this list come from the pages that print a full word.",
+        "The separate Unlimited Nitrous card on this site still says no button code was published. The code in this list is the one GamesRadar+ and GTABase print."
+      ],
+      "extraHtml": "<p>Last checked 8 Dec 2026. How cheats unlock, and what they switch off, is spelled out in the steps and on <a href=\"/intel/cheat-codes/cheats-unlock-rule/\">Cheats only work after the story</a>. Unlimited Nitrous also has <a href=\"/intel/cheat-codes/unlimited-nitrous-cheat/\">its own card</a>.</p>\n<p>Every row below is single-player. PS5 and Xbox Series X|S share the D-pad directions. A row marked Unverified is still listed, with the reason, because one outlet prints it or the outlets do not agree. No input on this page was filled in to make a list look complete.</p>\n<h3>Player</h3>\n<ul class=\"notes\">\n<li><b>$250,000.</b> Instantly gives you $250,000. PS5 and Xbox Series X|S: Up, Right, Down, Left, Up, Left, Down, Right. Unlock: Finish the story. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA. Polygon instead says the unlock is making $250,000 from fenced goods.</li>\n<li><b>Drunk.</b> Instantly makes you and your partner drunk. PS5 and Xbox Series X|S: Up, Left, Right, Up, Up, Left, Right, Up, Left, Right. Unlock: Spend $2,500 on alcohol. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>Raise Heat Level.</b> Raises your heat level across the map. PS5 and Xbox Series X|S: Left, Down, Right, Down, Up, Down, Up. Unlock: Lose a 3-star wanted level 25 times. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><span class=\"st unverified sm\">Unverified</span> <b>Raise Wanted Level.</b> Raises your wanted level across the map. Not confirmed yet, because the outlets do not print the same input. GamesRadar+, GTABase and TotalGTA print Left, Down, Right, Down, Up, Right, Up. The GTA Wiki prints Left, Down, Right, Down, Up, Down, Up, the same code it prints for Raise Heat Level. PowerPyx prints RIGH in the sixth step, which is not a direction, so that page is not used as an input. Unlock: Lose a 3-star wanted level 50 times. PS5 and Xbox Series X|S are the same on each of those pages.</li>\n<li><b>Unlimited Focus.</b> Your Focus never runs out. PS5 and Xbox Series X|S: Down, Up, Up, Down, Up, Down, Up, Down, Up, Right. Unlock: Finish the story. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>No Fall Damage.</b> Makes you immune to fall damage. PS5 and Xbox Series X|S: Down, Up, Up, Up, Up, Up, Up, Up, Down. Unlock: Survive a freefall from 40 feet 20 times. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Parachute.</b> Adds a parachute to your loadout. PS5 and Xbox Series X|S: Right, Up, Left, Up, Right, Up, Left, Up, Right. Unlock: Complete 50 skydives or BASE jumps from 300 feet or higher. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Body Armor.</b> Adds body armor to your loadout. PS5 and Xbox Series X|S: Down, Up, Left, Up, Up, Up, Up, Up, Down, Down. Unlock: Complete 100 workouts. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>Repair Vehicle.</b> Fully repairs the vehicle you're in. PS5 and Xbox Series X|S: Right, Down, Down, Right, Down, Right, Right, Down. Unlock: Get 1st place in 10 races at Gellhorn Raceway, Thrillbilly Mud Club and Boone Speedway. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Unlimited Nitrous.</b> Your vehicle never runs out of nitrous or fuel. PS5 and Xbox Series X|S: Right, Down, Down, Right, Down, Right, Right, Left. Unlock: Complete 50 Stunt Jumps. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki. There is a separate card for this one.</li>\n</ul>\n<h3>Combat</h3>\n<ul class=\"notes\">\n<li><b>Max Ammo.</b> Fills up the ammo of all your weapons. PS5 and Xbox Series X|S: Down, Up, Right, Down, Left, Left, Up, Up, Down, Left. Unlock: Win 25 bronze medals or better at Shooting Ranges. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>Infinite Ammo.</b> Your ammo never runs out. PS5 and Xbox Series X|S: Down, Up, Right, Down, Left, Left, Up, Down, Down, Down. Unlock: Win 25 silver medals or better at Shooting Ranges. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>No Reload.</b> Your ammo never runs out, and you never need to reload. PS5 and Xbox Series X|S: Down, Up, Right, Down, Left, Left, Up, Down, Down, Up. Unlock: Win 25 gold medals at Shooting Ranges. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>All Explosive Weapons.</b> Adds every explosive weapon to your loadout, with full ammo. PS5 and Xbox Series X|S: Right, Up, Left, Up, Right, Up, Left, Up, Left. Unlock: Throw 100 grenades. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Incendiary Ammo.</b> All your ammo becomes incendiary, setting targets on fire. PS5 and Xbox Series X|S: Down, Up, Right, Down, Left, Down, Up, Right, Down, Down. Unlock: Burn 100 enemies with fire damage. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Exploding Bottles.</b> Bottles explode when they're damaged. PS5 and Xbox Series X|S: Down, Up, Left, Left, Right, Down, Down, Up, Left. Unlock: Throw 100 Molotovs. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Explosive Shotgun.</b> Adds a Mason &amp; Keen Shortstraw to your loadout, which fires explosive shells. PS5 and Xbox Series X|S: Down, Up, Right, Down, Left, Down, Up, Right, Down, Left. Unlock: Hit 100 enemies with explosive damage. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Hauners H-AT.</b> Adds a Hauners H-AT to your loadout. PS5 and Xbox Series X|S: Right, Up, Left, Up, Right, Up, Left, Up, Up. Unlock: Blow up 100 vehicles. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Attack Force.</b> Your bullets and melee attacks send targets flying on impact. PS5 and Xbox Series X|S: Down, Up, Left, Left, Right, Down, Down, Up, Down. Unlock: Finish the story. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>Exploding Balls.</b> Sports balls explode on impact. PS5 and Xbox Series X|S: Down, Up, Left, Left, Right, Down, Down, Up, Right. Unlock: Hit 20 enemies with explosive damage. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>Vehicle Force.</b> Hitting people with a vehicle launches them into the air. PS5 and Xbox Series X|S: Down, Up, Left, Left, Right, Down, Left, Up, Down. Unlock: Kill 25 enemies with a vehicle (running over civilians counts too). Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n</ul>\n<h3>Vehicles</h3>\n<ul class=\"notes\">\n<li><b>Interstate Ambulance.</b> Spawns an Interstate Ambulance. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Right, Right, Right. Unlock: Discover the Interstate Ambulance in the Progress menu. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Airboat 09.</b> Spawns an Airboat 09. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Down, Up, Right. Unlock: Complete 5 Survival challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Bravado Banshee.</b> Spawns a Bravado Banshee. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Right, Up, Left. Unlock: Complete all Combat challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Tuff BMX.</b> Spawns a Tuff BMX. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Left, Up, Right. Unlock: Complete 5 Fitness challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Maibatsu Boomazoom.</b> Spawns a Maibatsu Boomazoom. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Left, Up, Left. Unlock: Complete 5 Shopping challenges. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>Nagasaki Carbon RS.</b> Spawns a Nagasaki Carbon RS. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Left, Up, Up. Unlock: Complete all Exploration challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>'65 Vapid Dominator.</b> Spawns a '65 Vapid Dominator. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Right, Left, Right. Unlock: Complete all Fitness challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Progen Emerus.</b> Spawns a Progen Emerus. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Right, Up, Right. Unlock: Complete all Vehicle challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Inflatable Flamingo.</b> Spawns an Inflatable Flamingo. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Down, Up, Down. Unlock: Destroy 50 cocaine flamingos. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>MTL Pumper.</b> Spawns an MTL Pumper fire truck. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Right, Right, Up. Unlock: Discover the MTL Pumper in the Progress menu. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>Vapid Stanier G2 Taxi.</b> Spawns a Vapid Stanier G2 Taxi. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Right, Right, Left. Unlock: Complete 5 Sports challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki. GamesRadar+ spells the car Stainer.</li>\n<li><b>Hauners P-996 Lazer.</b> Spawns a Hauners P-996 Lazer. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Up, Up, Down. Unlock: Complete all challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>HVY Bulldozer.</b> Spawns an HVY Bulldozer. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Right, Right, Down. Unlock: Discover the HVY Bulldozer in the Progress menu. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>Lapwing Mallard.</b> Spawns a Lapwing Mallard. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Up, Up, Up. Unlock: Complete 5 Vehicle challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Brimstone Golfer.</b> Spawns a Brimstone Golfer. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Right, Up, Down. Unlock: Complete all Sports challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><span class=\"st unverified sm\">Unverified</span> <b>Hauners Rhino Tank.</b> Spawns a Hauners Rhino Tank. Not confirmed yet, because the outlets do not print the same input. GamesRadar+, GTABase and the GTA Wiki print Left, Up, Right, Down, Left, Right, Left, Up. PowerPyx prints Left, Up, Right, Down, Left, Up, Up, Up, the same code it prints for Lapwing Mallard. Unlock: Complete all Survival challenges. PS5 and Xbox Series X|S are the same on each of those pages.</li>\n<li><b>Maibatsu Sanchez.</b> Spawns a Maibatsu Sanchez. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Left, Right, Up. Unlock: Complete 5 Criminal challenges. Reported by GamesRadar+, GTABase and the GTA Wiki. PowerPyx prints ODWN in the fourth step, which is not a direction, so that page is not used for this code.</li>\n<li><b>Nagasaki Sea Sparrow.</b> Spawns a Nagasaki Sea Sparrow. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Up, Up, Right. Unlock: Complete 5 Exploration challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Speeder 700 GT.</b> Spawns a Speeder 700 GT. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Down, Up, Up. Unlock: Complete 5 Combat challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Truffade Thrax.</b> Spawns a Truffade Thrax. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Right, Up, Up. Unlock: Complete all Shopping challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Western Zombie Bobber.</b> Spawns a Western Zombie Bobber. PS5 and Xbox Series X|S: Left, Up, Right, Down, Left, Left, Up, Down. Unlock: Complete all Criminal challenges. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n</ul>\n<h3>Time and weather</h3>\n<ul class=\"notes\">\n<li><b>Move Time Forward.</b> Moves the time of day forward. PS5 and Xbox Series X|S: Down, Right, Up, Down, Right, Up, Up. Unlock: Find 10 collectible Watches. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Pause Time of Day.</b> Freezes the time of day. PS5 and Xbox Series X|S: Down, Right, Up, Down, Right, Up, Left. Unlock: Find 20 collectible Watches. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Cycle Weather.</b> Changes the weather, cycling through the different weather types. PS5 and Xbox Series X|S: Down, Right, Up, Down, Right, Up, Right. Unlock: not confirmed yet. GamesRadar+ and Polygon say reveal the whole map. PowerPyx, GTABase and TotalGTA say finish the story. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA. The D-pad input matches across those pages.</li>\n</ul>\n<h3>Screen filters</h3>\n<ul class=\"notes\">\n<li><b>Golden Hour.</b> Gives the game a golden tint and a widescreen aspect ratio. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Up, Up. Unlock: Spend 4 hours holding hands. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Powdered Sugar.</b> Turns the world white, with sparkling highlights. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Up, Right. Unlock: Scan all space debris with WAiNK. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Pinhole.</b> Applies a pinhole camera filter. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Up, Down. Unlock: Clear 25 gang operations with your partner. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Neon Jungle.</b> Adds neon highlights to the world. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Up, Left. Unlock: Discover all 16 Girlypop Vehicles. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Yesteryear.</b> Makes the game look like an old black &amp; white CRT TV. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Right, Up. Unlock: Discover the Ridgeway. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki. GamesRadar+ and TotalGTA spell the unlock location Ridgway.</li>\n<li><b>Cataclysm.</b> Fills the world with murky smoke. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Right, Right. Unlock: Discover Martha's Vamos in the Progress menu. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>Videotape.</b> Makes the game look like an old videotape recording. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Right, Down. Unlock: Complete 50 activities with your partner. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>Dark Mirror.</b> Turns the world black and flips it upside down. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Right, Left. Unlock: Make $500,000 selling vehicles. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>Migraine.</b> Blurs and distorts the screen. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Down, Up. Unlock: Survive for 6 minutes with a 6-star wanted level. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Dollhouse.</b> Applies vivid colors and a narrow aspect ratio. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Down, Right. Unlock: Spend 8 hours with your partner. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><b>Bubblegum.</b> Turns the world purple and yellow, with sparkling highlights. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Down, Down. Unlock: Find all 24 Vice City Flamingos collectible cards. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Fast Forward.</b> Adds motion blur and makes the clouds move faster. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Down, Left. Unlock: Complete 50 meditations. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Fisheye.</b> Applies a fisheye lens effect. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Left, Up. Unlock: Catch 100 fish. Reported by GamesRadar+, GTABase, PowerPyx and the GTA Wiki.</li>\n<li><b>Faded Glory.</b> Makes the game look like an old color CRT TV. PS5 and Xbox Series X|S: Down, Down, Up, Right, Right, Up, Left, Left, Left, Right. Unlock: Rob 50 stores with your partner. Reported by GamesRadar+, GTABase, PowerPyx, the GTA Wiki and TotalGTA.</li>\n<li><span class=\"st unverified sm\">Unverified</span> <b>Pixel Art.</b> Pixelates the screen. Not confirmed yet, because the outlets do not print the same input. GamesRadar+, GTABase and PowerPyx print Down, Down, Up, Right, Right, Up, Left, Left, Left, Down. The GTA Wiki prints Down, Down, Up, Right, Right, Up, Left, Left, Down, one Left shorter. Unlock: Make $250,000 selling collectibles. PS5 and Xbox Series X|S are the same on each of those pages.</li>\n<li><span class=\"st unverified sm\">Unverified</span> <b>Hellscape.</b> Turns the world red and orange, with a heat haze. Not confirmed yet, because the outlets do not print the same input. GamesRadar+, GTABase and PowerPyx print Down, Down, Up, Right, Right, Up, Left, Left, Left, Left. The GTA Wiki prints Down, Down, Up, Right, Right, Up, Left, Left, Left, one Left shorter. Unlock: Steal 100 cop vehicles. PS5 and Xbox Series X|S are the same on each of those pages.</li>\n</ul>\n<h3>Only on the GTA Wiki</h3>\n<ul class=\"notes\">\n<li><span class=\"st unverified sm\">Unverified</span> <b>Super Jump.</b> Increases the height of your jump by 10x with no fall damage. Not confirmed yet: only the GTA Wiki lists this code. PowerPyx, GamesRadar+ and GTABase list 61 cheats and this is not one of them. PS5 and Xbox Series X|S on the wiki: Down, Up, Up, Down, Up, Down, Up, Down, Up, Up. Unlock on the wiki: Jump a vehicle 50 feet or more over a drawbridge 50 times.</li>\n</ul>",
+      "rewards": "",
+      "missable": false,
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "GamesRadar+",
+          "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/",
+          "title": "All GTA 6 cheats and how to unlock them for PS5 and Xbox",
+          "date": "2026-11-27"
+        },
+        {
+          "publisher": "PowerPyx",
+          "url": "https://www.powerpyx.com/gta-6-all-cheats/",
+          "title": "GTA 6 All Cheats",
+          "date": "2026-11-18"
+        },
+        {
+          "publisher": "GTABase",
+          "url": "https://www.gtabase.com/gta-6/gta-6-cheats-ps5-cheat-codes",
+          "title": "GTA 6 cheats for PS5",
+          "date": "2026-11-24"
+        },
+        {
+          "publisher": "GTABase",
+          "url": "https://www.gtabase.com/gta-6/gta-6-cheats-xbox-series-xs-cheat-codes",
+          "title": "GTA 6 cheats for Xbox Series X|S",
+          "date": "2026-11-24"
+        },
+        {
+          "publisher": "GTABase",
+          "url": "https://www.gtabase.com/gta-6/gta-6-cheats-pc-full-list-of-cheat-codes",
+          "title": "GTA 6 cheats for PC: no PC version announced",
+          "date": "2026-11-19"
+        },
+        {
+          "publisher": "TotalGTA",
+          "url": "https://totalgta.com/cheats/",
+          "title": "GTA VI cheats: every cheat code for PS5 and Xbox"
+        },
+        {
+          "publisher": "Polygon",
+          "url": "https://www.polygon.com/gta-6-cheat-codes-list-unlock/",
+          "title": "All cheat codes in GTA 6",
+          "date": "2026-11-21"
+        },
+        {
+          "publisher": "GTA Wiki",
+          "url": "https://gta.wiki/w/Cheats_in_GTA_VI",
+          "title": "Cheats in Grand Theft Auto VI",
+          "date": "2026-11-27"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "statusNote": "Reported by the outlets below. Not a Rockstar statement. A row marked Unverified is listed because the outlets do not agree on the input, or only one outlet prints the code. The other rows match across at least two of those outlets.",
+      "lastVerified": "2026-12-08",
+      "state": "published"
+    },
+    {
       "id": "gta-plus-story-mode-benefits",
       "cat": "gta-plus-rewards",
       "also": [],
@@ -1387,7 +1490,7 @@
         "UI and Display Fixes (6). Source: Rockstar Support. 112. Fixed an issue that resulted in prompts becoming unavailable after character swaps 113. Fixed an issue that resulted in all mission blips being removed from map 114. Fixed an issue that resulted in the region UI not appearing correctly 115. Fixed an issue with the hot tub that resulted in the ‘sit’ prompt not being available 116. Fixed an issue with the in-game phone that resulted in all the apps displaying as ‘unavailable’ 117. Fixed an issue that resulted in the photo gallery displaying as full when using the Camera app on the in-game phone",
         "Rockstar does not call anything on this list a glitch or an exploit. Where a glitch status below is tied to a fix line, that link is ours or the outlet named in that row.",
         "Glitch status after 1.003.000, covering every glitch the site already lists. Nothing in this table is Tested.",
-        "Stash bag duplication (stash-bag-dupe): players say it still works after 1.003.000. Label: Unverified. Players told Scotty on 2 Dec 2026 that it still works, but we have not checked it ourselves. Rockstar's only stash bag line is the dye-pack pickup fix (Player Behavior). Outlets (GTA BOOM, Vice City Times quoting Insider Gaming) reported the same. Sources: Rockstar notes; https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969 ; https://vicecitytimes.com/news/gta-6-money-glitch-still-works-after-patch/",
+        "Stash bag duplication (stash-bag-dupe): players say it still works after 1.003.000. Label: Unverified. Players told Scotty on 2 Dec 2026 that it still works, but we have not checked it ourselves. Rockstar's only stash bag line is the dye-pack pickup fix (Player Behavior). Outlets (GTA BOOM, Vice City Times quoting Insider Gaming) reported the same. Sources: Rockstar notes; https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969 ; https://vicecitytimes.com/news/gta-6-money-glitch-still-works-after-patch/ Reported, 8 Dec 2026: Insider Gaming and players say it no longer works on Xbox after 1.003.001. Not confirmed on PS5. Sources for that: https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/ ; https://x.com/AdiasorEffect/status/2130261468855558390 ; https://x.com/TheMisterMarcus/status/2130268085378494492",
         "Lucia topless glitch (lucia-topless-glitch): the denim jacket and bulletproof vest method is patched, going by two outlets. Label: Reported. Rockstar fixed “some temporary clothing items persisting on the player longer than intended” but does not name the glitch. A bottomless variant is said to still work; we have not written that up. Sources: Rockstar notes (Stores and Clothing); https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969 ; https://gamerant.com/gta-6-lucia-topless-glitch-patched-fixed/",
         "Advanced tracker bypass (advanced-tracker-bypass): unclear. Label: Unverified. The only source is VICE from 26 Nov, which names no version or console. Nothing in Rockstar's notes covers it, and we found no test on 1.003.000. Source: https://www.vice.com/en/article/gta-6-advanced-tracker-removal-glitch/",
         "Xbox Quick Resume frame rate (xbox-60fps-quick-resume): patched. Label: Official for the fix line. Rockstar does not call it a glitch; Digital Foundry ties the two and says the game now keeps its 30 fps cap. Sources: Rockstar notes (Headline); https://www.digitalfoundry.net/news/2026/11/gta-6-patch-removes-quick-resume-unlocked-frame-rate-glitch-on-xbox",
@@ -1478,11 +1581,140 @@
       "rawStatus": "Official",
       "officialClaim": true,
       "disputed": false,
-      "statusNote": "The 117 fix lines are Rockstar's own words, read on Rockstar Support on 2 Dec 2026. Console version numbers (1.003.000 / 1.0.3.0) and download sizes are from outlets, not from Rockstar's page, so those stay Reported. The stash bag row is Unverified: players told Scotty it still works, but we have not checked it ourselves. No glitch row on this page is Tested.",
+      "statusNote": "The 117 fix lines are Rockstar's own words, read on Rockstar Support on 2 Dec 2026. Console version numbers (1.003.000 / 1.0.3.0) and download sizes are from outlets, not from Rockstar's page, so those stay Reported. The stash bag row is Unverified: players told Scotty it still works, but we have not checked it ourselves. Reported, 8 Dec 2026: Insider Gaming and players say it no longer works on Xbox after 1.003.001. Not confirmed on PS5. No glitch row on this page is Tested.",
       "lastVerified": "2026-12-02",
       "state": "published",
       "reviewNote": "Scotty approved this page going live on 2 Dec 2026. 7 Dec 2026: he did not test the stash bag dupe himself, so that row is now Unverified.",
       "importedFrom": "patch-1.003.000.json"
+    },
+    {
+      "id": "gta6-update-1-003-001",
+      "cat": "updates-patches",
+      "also": [],
+      "slug": "gta6-update-1-003-001",
+      "title": "Update 1.003.001 (8 Dec): 13 fixes for Fully Catered, Power Play, The Cartel Heist, autosaves, heat haze, Joey's Mod Shop and Wanted levels",
+      "answer": "Rockstar's third update since launch came out on 8 December 2026 for PS5 and Xbox Series X|S. It fixes three story missions that could stop you moving on (Fully Catered, Power Play and The Cartel Heist), plus autosaves, the heat haze effect, merged or invisible player models, getting stuck in Joey’s Mod Shop, falling through the map while using the phone, and Wanted levels. That is 13 fixes, and the notes list no new content. Rockstar gave no new build number: it added the notes to the same Support page as the 30 November update, under a December 8 heading. Consoles show it as 1.003.001 on PS5 and 1.0.3.1 on Xbox. The stash bag duplication glitch is not in the notes. Insider Gaming and players say it stopped working on Xbox after this update; nobody has reported on PS5 yet, and we have not checked it ourselves.",
+      "summary": "Rockstar's third update, 1.003.001 (1.0.3.1 on Xbox), lists 13 fixes for PS5 and Xbox Series X|S: three stuck missions, autosaves, heat haze, Joey’s Mod Shop and Wanted levels. The stash bag dupe is reported dead on Xbox; we have not checked it.",
+      "aliases": [
+        "GTA 6 patch 1.003.001",
+        "1.0.3.1",
+        "GTA 6 update December 8",
+        "GTA 6 patch notes December 8",
+        "Fully Catered crash",
+        "Power Play whiteboard",
+        "The Cartel Heist explosive bags",
+        "heat haze fix"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "All chapters",
+      "equipment": "",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "1.003.001",
+      "steps": [
+        "Update the game. Digital Foundry reports about 600 MB on PS5, rolling out in waves, and 1.77 GB on Xbox, all at once. Insider Gaming gives 612 MB for PS5. Those sizes and the console version numbers (1.003.001 on PS5, 1.0.3.1 on Xbox) are not on Rockstar's page, so they stay Reported.",
+        "If Fully Catered showed up twice in your mission list or crashed when you finished it, play it again after updating. On 1.003.000 Rockstar's answer was to reboot the game; this update says it fixes the double listing and the crash on completion.",
+        "If you were stuck in Power Play (you could not photograph the objective items or flip the whiteboard) or in The Cartel Heist (the explosive bags were missing from the van after you died), replay it after updating. We have not seen anyone confirm that a save that was already stuck comes back.",
+        "The 13 fixes are listed under Good to know, in Rockstar's order and wording, then the glitch status after this update."
+      ],
+      "mistakes": [
+        "Calling this update 930.087.001. That is the 30 November update's build name. Rockstar put the 8 December notes on the same page, so some outlets and posts repeat the old number. Consoles show 1.003.001 on PS5 and 1.0.3.1 on Xbox.",
+        "Saying Rockstar patched the stash bag money glitch on purpose. The notes do not mention it. Insider Gaming's own headline says “It Seems”.",
+        "Quoting 1.77 GB for PS5. That is the Xbox size. One outlet printed it for PS5; the others say about 600 MB."
+      ],
+      "alternatives": [],
+      "rewards": "",
+      "missable": false,
+      "notes": [
+        "Fix count: 13. Rockstar's December 8 section has one Headline Fixes line, “Fixed multiple issues that resulted in Missions not progressing, including:”, with 3 missions under it, then 10 General lines. Read on Rockstar Support on 8 Dec 2026. The page header still says “Last Updated: November 30, 2026”; the new section sits above the 30 November notes.",
+        "Version: Rockstar gives no number for this update. Digital Foundry and VICE say consoles show 1.003.001 on PS5 and 1.0.3.1 on Xbox; PlayStation LifeStyle also says 1.003.001. VGC and Insider Gaming call it 930.087.001, which is the title of Rockstar's page and the 30 November update's name.",
+        "Headline Fixes (3). Source: Rockstar Support. Fixed multiple issues that resulted in Missions not progressing, including: 1. Fully Catered – fixed an issue that resulted in the Mission appearing twice in Mission list and crashing on completion 2. Power Play – fixed an issue that resulted in the player being unable to photograph the objective items or flip the whiteboard 3. The Cartel Heist – fixed an issue that resulted in the explosive bags missing from the van after dying on Mission",
+        "General (10). Source: Rockstar Support. 4. Improved issues with autosaves not working as expected 5. Fixed a graphics issue with the heat haze effect 6. Fixed an issue that resulted in player models appearing merged 7. Fixed an issue that resulted in player models appearing invisible 8. Fixed an issue that resulted in the player becoming stuck in Joey’s Mod Shop 9. Fixed an issue that resulted in the player clipping through the map when using their in-game phone 10. Fixed an issue that resulted in Wanted levels not being applied correctly 11. Fixed an issue that resulted in incorrect links on Store Page tiles 12. Fixed issues that resulted in LOD pops 13. Fixed multiple issues with in-game text across supported language",
+        "Download size: about 600 MB on PS5 (Digital Foundry, VGC, VICE) or 612 MB (Insider Gaming); 1.77 GB on Xbox Series X|S (Pure Xbox, Digital Foundry, Insider Gaming). Digital Foundry says it rolls out in waves on PS5 and all at once on Xbox. Sportskeeda printed 1.77 GB for PS5 and about 1.8 GB for Xbox; no other outlet we read agrees.",
+        "Rockstar does not call anything on this list a glitch or an exploit. Where a glitch status below is tied to a fix line, that link is ours or the outlet named in that row. Nothing below was checked in play by us.",
+        "Stash bag duplication (stash-bag-dupe): reported dead on Xbox after this update. Label: Reported. Insider Gaming tried it after installing the 1.77 GB update on Xbox Series X and could not make it work, “when just yesterday, it worked fine”; the writer did not know about PS5 yet. Two players on X said the same, one on Xbox. It is not in Rockstar's notes. Sources: https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/ ; https://x.com/AdiasorEffect/status/2130261468855558390 ; https://x.com/TheMisterMarcus/status/2130268085378494492",
+        "Fully Catered listed twice or crashing on completion: fixed. Label: Official. On 1.003.000 a reboot was the workaround. Source: Rockstar notes (Headline Fixes).",
+        "Stuck in Joey’s Mod Shop, clipping through the map while using the phone, Wanted levels not applied correctly, merged or invisible player models: fixed. Label: Official. Source: Rockstar notes (General).",
+        "Garage first-person workaround and BMX gliding: not in the notes, and nobody has reported on them since this update. Label: Unverified for 1.003.001. Both were Reported working on 1.003.000.",
+        "Raul never calls (raul-plan-softlock): not named. The mission fixes name only Fully Catered, Power Play and The Cartel Heist. Label: Unverified."
+      ],
+      "media": [],
+      "videos": [],
+      "sources": [
+        {
+          "publisher": "Rockstar Games Customer Support",
+          "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+          "date": "2026-12-08",
+          "title": "GTAVI Title Update 930.087.001 Notes (PS5 / XBOX Series X|S), [December 8, 2026] section",
+          "origin": "rockstar"
+        },
+        {
+          "publisher": "Digital Foundry",
+          "url": "https://www.digitalfoundry.net/news/2026/12/third-gta-6-patch-fixes-heat-haze-bug-pop-in-autosaves-and-more",
+          "date": "2026-12-08",
+          "title": "Third GTA 6 Patch Fixes \"Heat Haze\" Bug, Pop-in, Autosaves and More"
+        },
+        {
+          "publisher": "VICE",
+          "url": "https://www.vice.com/en/article/gta-6-update-1-003-001-patch-notes/",
+          "date": "2026-12-08",
+          "title": "GTA 6 Update 1.003.001 Is Live Today – December 8 Patch Notes"
+        },
+        {
+          "publisher": "PlayStation LifeStyle",
+          "url": "https://www.playstationlifestyle.net/2026/12/08/gta-6-ps5-update-december-8-2026-patch-notes",
+          "date": "2026-12-08",
+          "title": "GTA 6 PS5 Update 1.003.001 Rolling Out, Patch Notes Released"
+        },
+        {
+          "publisher": "Insider Gaming",
+          "url": "https://insider-gaming.com/gta-6-december-8-update-full-patch-notes-download-size/",
+          "date": "2026-12-08",
+          "title": "GTA 6 December 8 Update—Full Patch Notes & Download Size"
+        },
+        {
+          "publisher": "Pure Xbox",
+          "url": "https://www.purexbox.com/news/2026/12/gta-6-adds-new-december-8-update-on-xbox-full-patch-notes-revealed",
+          "date": "2026-12-08",
+          "title": "GTA 6 Adds New December 8 Update On Xbox, Full Patch Notes Revealed"
+        },
+        {
+          "publisher": "VGC",
+          "url": "https://www.videogameschronicle.com/news/gta-6-has-a-new-update-which-fixes-more-autosave-issues-and-other-mission-bugs/",
+          "date": "2026-12-08",
+          "title": "GTA 6 has a new update which fixes more autosave issues and other mission bugs"
+        },
+        {
+          "publisher": "Insider Gaming",
+          "url": "https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/",
+          "date": "2026-12-08",
+          "title": "GTA 6 Money Glitch Quietly Patched By Rockstar Games, It Seems"
+        },
+        {
+          "publisher": "X / @AdiasorEffect",
+          "url": "https://x.com/AdiasorEffect/status/2130261468855558390",
+          "date": "2026-12-08",
+          "title": "Xbox: stash bag money glitch no longer works after the 8 Dec update"
+        },
+        {
+          "publisher": "X / @TheMisterMarcus",
+          "url": "https://x.com/TheMisterMarcus/status/2130268085378494492",
+          "date": "2026-12-08",
+          "title": "Drop bag money double-up glitch is dead after the update"
+        }
+      ],
+      "rawStatus": "Official",
+      "officialClaim": true,
+      "disputed": false,
+      "statusNote": "The 13 fix lines are Rockstar's own words, read on Rockstar Support on 8 Dec 2026. Console version numbers (1.003.001 / 1.0.3.1) and download sizes are from outlets, not from Rockstar's page, so those stay Reported. The stash bag row is Reported: Insider Gaming and players say it stopped working on Xbox; no PS5 report yet. No glitch row on this page is Tested.",
+      "lastVerified": "2026-12-08",
+      "state": "published",
+      "reviewNote": "Drafted by Dispatch on 8 Dec 2026 from the 4:20 AM PT scan. Goes live only if Scotty merges the PR.",
+      "importedFrom": "2026-12-08-title-update-1-003-001.md"
     },
     {
       "id": "where-to-buy-a-ski-mask",
@@ -1748,7 +1980,7 @@
       ],
       "slug": "gta-6-luxury-watches-all-locations",
       "title": "Where are all the luxury watches in GTA 6?",
-      "answer": "There are 34 luxury watches in GTA 6 (IGN, PowerPyx, GTABase). Most sit in gang hideouts as key valuables; the rest are in houses, safes, a robot vacuum, a capsized yacht, the airport Lost and Found and a few random events. We list 39 spots from GTABase's map, so a few spots are probably the same watch in different places. 38 are pinned on our map.",
+      "answer": "We list 39 luxury watch spots in GTA 6, from GTABase's map, and 38 are pinned on our map. IGN, PowerPyx and GTABase count 34 watches, so a few spots are probably the same watch in different places. Most sit in gang hideouts as key valuables; the rest are in houses, safes, a robot vacuum, a capsized yacht, the airport Lost and Found and a few random events.",
       "summary": "",
       "aliases": [
         "luxury watches",
@@ -1827,6 +2059,384 @@
       "lastVerified": "2026-12-07",
       "media": [],
       "videos": []
+    },
+    {
+      "id": "gta-6-glitch-tracker",
+      "cat": "glitches-exploits",
+      "also": [
+        "updates-patches",
+        "troubleshooting"
+      ],
+      "slug": "gta-6-glitch-tracker",
+      "title": "Does it still work after 1.003.000? GTA 6 glitch tracker",
+      "seoTitle": "Glitch tracker: what still works after 1.003.000",
+      "answer": "As of 8 Dec 2026, the latest GTA 6 update is 1.003.001 (1.0.3.1 on Xbox), out 8 December. Rockstar added its 13 fixes to the same Support page as Title Update 930.087.001 (1.003.000, from 30 November) and gave no new build number. The stash bag dupe is reported dead after 1.003.001: Insider Gaming tried it on Xbox Series X, and IGN, VICE and GamesRadar (as reported by DualShockers) say it no longer works. It is not in Rockstar's notes, so the label stays Reported. One guide site, AskPal, still says it works on PS5 but shows no clip or method. VICE and Insider Gaming say the 1.003.001 fix for clipping through the map with the phone also ended the free Thrax garage trick and the Mandy's house trick. Players reported a garage first-person workaround and a BMX gliding trick working on 1.003.000; only AskPal has said they still work after 1.003.001. Rockstar patched the phone first-person glitch, the Xbox Quick Resume frame-rate trick, stuck weather and the Chapter 3 character-switch softlock in 1.003.000, and two outlets say the Lucia denim-jacket topless method is patched too. Game Rant says 1.003.001 also fixed a Lucia bottomless outfit glitch; that is one outlet, so it stays Unverified. We have not checked any row ourselves. Rows not named here are still 1.003.000 statuses.",
+      "summary": "GTA 6 glitch tracker after Title Update 930.087.001 (1.003.000) and update 1.003.001: what still works, what got patched, and how sure we are. Last checked 9 Dec 2026.",
+      "aliases": [
+        "GTA 6 glitch tracker",
+        "is it patched",
+        "GTA 6 exploits",
+        "stash bag dupe",
+        "1.003.000 glitches",
+        "930.087.001",
+        "still working after the patch",
+        "GTA 6 money glitch",
+        "BMX gliding",
+        "garage first person"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "All chapters",
+      "equipment": "",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "1.003.001 (Title Update 930.087.001 notes page)",
+      "steps": [
+        "Check which update you are on. The latest is 1.003.001 on PS5 (1.0.3.1 on Xbox), out 8 Dec 2026. Rockstar lists its notes on the Title Update 930.087.001 page, the same page as the 30 Nov update (1.003.000).",
+        "Read the short answer, then the table. Status (Still works, Patched, Unclear) is for this update only. The label (Official, Reported, Unverified) says how sure we are.",
+        "The date at the top is when we last scanned for a new update. Each row also has its own last-checked date, which is when that row's evidence was last reviewed.",
+        "After the next title update, this same page gets a new last-checked date and updated rows. We will not make a second tracker URL."
+      ],
+      "mistakes": [
+        "Looking for a new tracker URL after each patch. This page stays on one permanent address and just gets a new last-checked date.",
+        "Assuming the stash bag duplication was patched because the notes mention stash bags. That line is only about picking up a bag after a dye pack explodes. GTA BOOM, Vice City Times and Missed In Game say the dupe still works after 1.003.000. We have not checked it ourselves.",
+        "Treating an Unverified row as confirmed. One tracker or one X post is a lead, not a fact.",
+        "Repeating a “Monday, 7 Dec” patch date. Rockstar has not set one."
+      ],
+      "alternatives": [
+        "For the full list of 117 fixes in 1.003.000, see the Update 1.003.000 patch page, linked under Related on this site below."
+      ],
+      "rewards": "",
+      "missable": false,
+      "notes": [
+        "This is a living tracker on one permanent URL. After the next title update, we change the last-checked date and the row statuses on this page. We do not make a new page per patch.",
+        "Status (Still works / Patched / Unclear) is for Title Update 930.087.001 / 1.003.000, except the stash bag and Mandy's house rows, which were re-checked after 1.003.001 (8 Dec 2026). Labels say how sure we are: Official means Rockstar's 1.003.000 notes name the fix (Rockstar does not call those lines glitches). Reported means more than one named outlet. Unverified means one site, one tracker, a thin X post, or no check of our own.",
+        "Stash bag duplication: Insider Gaming and players say it no longer works on Xbox after 1.003.001. Not confirmed on PS5. Insider Gaming tried it after installing the update on Xbox Series X and could not make it work, “when just yesterday, it worked fine”; its writer did not know about PS5 yet. Two players on X said the same (one says Xbox). It is not in Rockstar's 8 Dec notes, so the label is Reported, not Official. On 1.003.000, GTA BOOM's retest, Vice City Times quoting Insider Gaming, and Missed In Game's board said it still worked. We have not checked it ourselves. Rockstar's only stash bag line in the 1.003.000 notes is the dye-pack pickup fix, not this dupe.",
+        "Garage first-person workaround: IGN and gta6date describe the garage route after 1.003.000 patched the phone method, and Missed In Game lists it as working on 1.003 from videos posted 1 and 2 Dec. Rockstar has not said anything about this route.",
+        "BMX gliding: Insider Gaming's 4 Dec guide credits a 3 Dec clip by @TheCassiniGames, and @GTAVIMAYOR posted a clip on 4 Dec saying it still works. A separate claimed cheat-code route is its own row in the table.",
+        "Missing Persons / Missing Tourists character switch: Rockstar lists the Chapter 3 character-switch fix after ‘Missing Tourists’, and GAMINGbible reads it as the fix for this softlock. GTA6BUGS counted 74 “me too” reports in the 48 hours before the update and 4 in the 33 hours after. Nobody has confirmed that already-stuck saves recover, so restart the game fully after updating.",
+        "Lucia topless (denim jacket and vest): Game Rant and GTA BOOM say the denim jacket and vest method no longer works after 1.003.000. Rockstar fixed “some temporary clothing items persisting on the player longer than intended” but does not name this glitch. A 4 Dec X post claimed the denim method still works; it does not override the two outlets. The lucia-topless-glitch card on this site still describes the 1.002.002 status.",
+        "God mode (Top Fun drone van): Still works on 1.003.001 (reported). Label: Reported. Game Rant (Mohsen Baqery), 9 Dec, says players found it about 24 hours after the 8 Dec patch, going by a YouTube video from Musty Sky. Taunt an NPC near a Top Fun drone race station and start the race just before he attacks. The cops then ignore you, so people use it to rob banks and jewelry stores. Sticky bombs are still needed for some doors. Phone and mission map markers are unavailable while it is on. Driving to a gas station and choosing the repair service ends it. DayOne says reports conflict. gta6pocket says it still works after 1.003.001. DayOne and gta6pocket do not show their own re-test, Game Rant is going by that video, and it is not in Rockstar's notes, so the label is Reported, not Official."
+      ],
+      "media": [],
+      "videos": [],
+      "extraHtml": "<h3>Status after 1.003.000 and 1.003.001</h3>\n<p>Last checked 9 Dec 2026. Latest update: 1.003.001 (1.0.3.1 on Xbox), out 8 Dec 2026. Rockstar added its 13 fixes to the Title Update 930.087.001 notes page. Only the stash bag, free Thrax, Mandy's house, garage first-person, BMX gliding and Lucia bottomless rows were re-checked against it; every other row is still a 1.003.000 status (30 Nov). This is the same page we will update after the next title update, not a new URL each time.</p>\n<p><b>25 glitches:</b> 4 still work, 9 patched (by report or official notes), 12 unclear. Labels: 4 Official, 8 Reported, 13 Unverified, 0 Tested.</p>\n<div class=\"tbl\"><table class=\"keys\">\n<thead><tr>\n<th scope=\"col\">Glitch</th>\n<th scope=\"col\">What it does</th>\n<th scope=\"col\">Status (1.003.000 unless the row says 1.003.001)</th>\n<th scope=\"col\">Label</th>\n<th scope=\"col\">Last checked</th>\n<th scope=\"col\">Sources</th>\n<th scope=\"col\">On this site</th>\n</tr></thead><tbody>\n<tr>\n<td>Stash bag duplication</td>\n<td>Drop and re-grab a stash bag while crouched to stack its value, then sell it.</td>\n<td>Patched in 1.003.001 (reported). Insider Gaming (Xbox Series X), IGN and VICE say the dupe no longer works; IGN and VICE do not name the console. One guide site (AskPal) still says it works on PS5. Worked on 1.003.000. Not in Rockstar's notes.</td>\n<td>Reported</td>\n<td>8 Dec 2026</td>\n<td>After 1.003.001: <a href=\"https://www.ign.com/articles/gta-6-infinite-money-glitch-seemingly-removed-in-latest-update\">IGN, 8 Dec</a> (writer tried it; console not named); <a href=\"https://www.vice.com/en/article/gta-6-update-1-003-001-money-glitch/\">VICE, 8 Dec</a> (the bag drops but the loot no longer doubles); <a href=\"https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/\">Insider Gaming, 8 Dec</a> (tried on Xbox Series X); <a href=\"https://askpal.ca/guides/glitches-and-bugs/\">AskPal, 8 Dec</a> (PS5, still works; says it checked 01.003.001 on PS5; no video or method shown); <a href=\"https://x.com/AdiasorEffect/status/2130261468855558390\">@AdiasorEffect, Xbox, 8 Dec</a>; <a href=\"https://x.com/TheMisterMarcus/status/2130268085378494492\">@TheMisterMarcus, 8 Dec</a>; <a href=\"https://www.gtaboom.com/update-1003001-rockstar-finally-fixed-the-gta-6-stash-bag-money-glitch-2640\">GTA BOOM, 8 Dec</a> (says it stopped working; console not named); <a href=\"https://www.dualshockers.com/gta-6-s-money-glitch-didn-t-survive-rockstar-s-latest-update/\">DualShockers, 8 Dec</a> (says GamesRadar tested it and it no longer works); <a href=\"https://x.com/ItsLuk3r/status/2130408279612248316\">@ItsLuk3r, PS5, 8 Dec</a> (one player says it no longer doubles on PS5). On 1.003.000: <a href=\"https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969\">GTA BOOM, 1 Dec</a>; <a href=\"https://vicecitytimes.com/news/gta-6-money-glitch-still-works-after-patch/\">Vice City Times, 1 Dec</a>; <a href=\"https://missedingame.com/gta6/patch-status\">Missed In Game</a></td>\n<td><a href=\"/intel/glitches-exploits/stash-bag-dupe/\">stash-bag-dupe</a> (card still says it works)</td>\n</tr>\n<tr>\n<td>Garage first-person workaround</td>\n<td>Park a personal vehicle outside, get in a car already in the garage, pull out the phone and drive out to stay in first person. A clothes or wardrobe change brings third person back.</td>\n<td>Still works (1.003.001: one site says so)</td>\n<td>Reported</td>\n<td>8 Dec 2026</td>\n<td>After 1.003.001: <a href=\"https://askpal.ca/guides/glitches-and-bugs/\">AskPal, 8 Dec</a> (says it checked 01.003.001 on PS5; no video or method shown). On 1.003.000: <a href=\"https://www.gamespot.com/articles/gta-6s-first-person-glitch-has-returned-and-its-easier-to-activate/\">GameSpot, 1 Dec</a>; <a href=\"https://in.ign.com/grand-theft-auto-vi/278246/less-than-24-hours-after-rockstar-patched-out-gta-6s-first-person-glitch-players-have-discovered-a-n\">IGN, 1 Dec</a>; <a href=\"https://gta6date.com/gta-6-new-first-person-glitch-garage-method-patch-1-003/\">gta6date</a>; <a href=\"https://vicepulse.org/t/gta-6-first-person-camera-glitch-after-the-patch\">VicePulse</a></td>\n<td>No card yet (the phone method is a separate row)</td>\n</tr>\n<tr>\n<td>BMX gliding (flying bike)</td>\n<td>Ride a BMX onto a Sea Sparrow&#x27;s skids, switch to Lucia and fly up, switch back, fall off backwards and hold a wheelie to glide.</td>\n<td>Still works (1.003.001: one site says so)</td>\n<td>Reported</td>\n<td>8 Dec 2026</td>\n<td>After 1.003.001: <a href=\"https://askpal.ca/guides/glitches-and-bugs/\">AskPal, 8 Dec</a> (says it checked 01.003.001 on PS5; no video or method shown). On 1.003.000: <a href=\"https://insider-gaming.com/how-to-do-the-bike-glitch-in-gta-6-flying-bmx-trick-explained/\">Insider Gaming, 4 Dec</a>; <a href=\"https://vicepulse.org/t/bmx-gliding-glitch-with-a-sea-sparrow-helicopter-and\">VicePulse</a>; <a href=\"https://x.com/GTAVIMAYOR/status/2128730019551752498\">@GTAVIMAYOR, 4 Dec</a></td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>First-person view after using the phone</td>\n<td>Using the in-game phone left you stuck in first person.</td>\n<td>Patched</td>\n<td>Official</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s\">Rockstar Support notes, 30 Nov</a>; <a href=\"https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here\">Push Square, 30 Nov</a></td>\n<td><a href=\"/intel/troubleshooting/first-person-after-patch/\">first-person-after-patch</a></td>\n</tr>\n<tr>\n<td>Xbox Quick Resume frame rate</td>\n<td>A Quick Resume and refresh-rate swap lifted the 30 fps cap, but the game ran sped up. Digital Foundry measured about 36 fps, not 60.</td>\n<td>Patched</td>\n<td>Official</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s\">Rockstar Support notes, 30 Nov</a>; <a href=\"https://www.digitalfoundry.net/news/2026/11/gta-6-patch-removes-quick-resume-unlocked-frame-rate-glitch-on-xbox\">Digital Foundry, 30 Nov</a></td>\n<td><a href=\"/intel/troubleshooting/xbox-60fps-quick-resume/\">xbox-60fps-quick-resume</a></td>\n</tr>\n<tr>\n<td>Stuck weather (and the cache workaround)</td>\n<td>Weather got stuck or flipped too fast after 1.002.002. Players tried a PS5 Safe Mode cache clear; Rockstar never backed those steps.</td>\n<td>Patched</td>\n<td>Official</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s\">Rockstar Support notes, 30 Nov</a> (Headline Fixes, weather line). The pre-fix cache steps are on the site card.</td>\n<td><a href=\"/intel/troubleshooting/weather-cache-fix/\">weather-cache-fix</a></td>\n</tr>\n<tr>\n<td>Missing Persons / Missing Tourists character switch</td>\n<td>After the Chapter 3 mission Rockstar calls Missing Tourists (the site card says Missing Persons), you could get stuck as Lucia and not switch back, which stops the story.</td>\n<td>Patched</td>\n<td>Official</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s\">Rockstar Support notes, 30 Nov</a>; <a href=\"https://www.gamingbible.com/news/gta-6-patch-notes-update-930087001-framerate-autosave-017690-20261130\">GAMINGbible, 30 Nov</a>; leftover reports: <a href=\"https://gta6bugs.com/news/gta-6-after-update-01-003-000-what-players-still-hit\">GTA6BUGS, 1 Dec</a></td>\n<td><a href=\"/intel/troubleshooting/missing-persons-softlock/\">missing-persons-softlock</a></td>\n</tr>\n<tr>\n<td>Lucia topless (denim jacket and vest)</td>\n<td>A long denim jacket, a bulletproof vest and an explosive left Lucia topless.</td>\n<td>Patched</td>\n<td>Reported</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://gamerant.com/gta-6-lucia-topless-glitch-patched-fixed/\">Game Rant, 30 Nov</a>; <a href=\"https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969\">GTA BOOM, 1 Dec</a>. Rockstar's clothing line (not named as this glitch) is in the 30 Nov notes.</td>\n<td><a href=\"/intel/glitches-exploits/lucia-topless-glitch/\">lucia-topless-glitch</a> (this card still describes 1.002.002)</td>\n</tr>\n<tr>\n<td>Lucia bottomless (outfit swap)</td>\n<td>Putting on and taking off certain outfits in a set order left Lucia with no lower clothing.</td>\n<td>Patched in 1.003.001 (one outlet)</td>\n<td>Unverified</td>\n<td>8 Dec 2026</td>\n<td><a href=\"https://gamerant.com/gta-6-bottomless-lucia-glitch-fixed-patched/\">Game Rant, 8 Dec</a> says the 8 Dec update fixed it. Not in Rockstar&#x27;s notes. No second source yet.</td>\n<td>No card</td>\n</tr>\n<tr>\n<td>Warehouse loot loop and Teddy-van refill</td>\n<td>Coming back or reloading to loot Apollo Aggregates / Hamlet warehouse and Teddy-bear vans again.</td>\n<td>Unclear</td>\n<td>Reported</td>\n<td>6 Dec 2026</td>\n<td><a href=\"https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969\">GTA BOOM, 1 Dec</a>; <a href=\"https://mashable.com/entertainment/gta-grand-theft-auto-6-infinite-money-glitch-patch-removed\">Mashable, 2 Dec</a> (warehouse cocaine respawn gone, per Reddit posts; not tested by Mashable); <a href=\"https://missedingame.com/gta6/patch-status\">Missed In Game</a></td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Raul never calls (Raul&#x27;s Plan)</td>\n<td>Lucia is told to wait for Raul&#x27;s call and it never comes, so the story stops.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://gta6bugs.com/news/gta-6-raul-still-not-calling-after-update-01-003-000\">GTA6BUGS, 1 Dec</a>; the glitch itself is also on the site card from <a href=\"https://gamerant.com/gta-6-raul-plan-glitch-not-calling-lucia-fix-how-ps5-xbox/\">Game Rant, 26 Nov</a>. Rockstar's 30 Nov notes fix progress blockers but do not name Raul's call.</td>\n<td><a href=\"/intel/troubleshooting/raul-plan-softlock/\">raul-plan-softlock</a></td>\n</tr>\n<tr>\n<td>Advanced tracker bypass (VICE method)</td>\n<td>Jason drives the stolen exotic car while Lucia leads in her own car, so the tracker never alerts police.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://www.vice.com/en/article/gta-6-advanced-tracker-removal-glitch/\">VICE, 26 Nov</a></td>\n<td><a href=\"/intel/glitches-exploits/advanced-tracker-bypass/\">advanced-tracker-bypass</a></td>\n</tr>\n<tr>\n<td>PS5 crash CE-108255-1</td>\n<td>The game crashes on PS5 with error CE-108255-1 at startup or mid-game.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s\">Rockstar Support notes, 30 Nov</a> (crash line, no error code); <a href=\"https://wpgg.io/gta-6-patch-1-003-000/\">WPGG, 1 Dec</a>. Pre-update reports are on the site card (Gizmodo, Notebookcheck).</td>\n<td><a href=\"/intel/troubleshooting/ps5-crash-ce-108255-1/\">ps5-crash-ce-108255-1</a></td>\n</tr>\n<tr>\n<td>Free Truffade Thrax garage glitch</td>\n<td>A garage method trackers list for getting a Truffade Thrax without buying it. We do not have a checked write-up of the steps. VICE and Insider Gaming describe it as using the phone wall-clip to get through Andrew Node&#x27;s garage door on Starfish Island and take his blue Thrax without doing the No Flusher quest.</td>\n<td>Patched in 1.003.001 (reported)</td>\n<td>Reported</td>\n<td>8 Dec 2026</td>\n<td>After 1.003.001: <a href=\"https://www.vice.com/en/article/gta-6-update-1-003-001-money-glitch/\">VICE, 8 Dec</a> and <a href=\"https://insider-gaming.com/gta-6-update-fixes-notorious-wall-clipping-glitch/\">Insider Gaming, 8 Dec</a> say the phone map-clipping fix ended it; neither shows a re-test. Before: <a href=\"https://missedingame.com/gta6/patch-status\">Missed In Game</a>; one X post saying it still worked on 1.003.000: <a href=\"https://x.com/BattlefieldNET/status/2127810295292735857\">@BattlefieldNET, credits YouTuber Caspahz</a></td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Illegal Operation reset</td>\n<td>A method trackers list for resetting Illegal Operation robberies so you can run them again. We do not have a checked write-up of the steps.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://missedingame.com/gta6/patch-status\">Missed In Game</a> (nobody tested this on 1.003.000, per that tracker)</td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Store robbery reset</td>\n<td>A method trackers list for resetting store robberies so you can run them again. We do not have a checked write-up of the steps.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://missedingame.com/gta6/patch-status\">Missed In Game</a> (nobody tested this on 1.003.000, per that tracker)</td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Chapter 5: cannot get dressed after waking up</td>\n<td>After waking up in Chapter 5, you cannot get dressed, which can block the story.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td><a href=\"https://gta6bugs.com/news/gta-6-after-update-01-003-000-what-players-still-hit\">GTA6BUGS, 1 Dec</a> (five players on that tracker). Not in Rockstar's notes.</td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Photo studio lights not working</td>\n<td>Photo studio lights stop working after the update, per one post.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td>One X post: <a href=\"https://x.com/hsinsgf/status/2128229157796491329\">@hsinsgf</a></td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Car duplication (two garages, partner, Scooter Bros)</td>\n<td>Duplicate a personal vehicle using two garages, a partner call, and the Scooter Bros app.</td>\n<td>Still works on 1.003.001 (reported). One PS5 clip plus two written sources on 9 Dec; none shows its own re-test. Before that: unclear after 1.003.000.</td>\n<td>Reported</td>\n<td>9 Dec 2026</td>\n<td>Guides: <a href=\"https://gamerant.com/gta-6-car-duplication-glitch/\">Game Rant</a>; <a href=\"https://leonidanotes.com/guides/gta-6-car-duplication-glitch\">Leonida Notes</a> (calls post-patch status unconfirmed). After the patch, only small X accounts said it still works: <a href=\"https://x.com/CeeMizz/status/2128236424264610048\">@CeeMizz, 2 Dec</a>; <a href=\"https://x.com/LeonidaSignal/status/2128240612960866719\">@LeonidaSignal, 2 Dec</a>. After 1.003.001: <a href=\"https://x.com/BSPGamin/status/2130463110326841700\">@BSPGamin clip, 8 Dec</a> (PS5 button prompts; shows a duplicate Infernus in the garage; game version not shown); <a href=\"https://khelnow.com/gaming/new-gta-6-infinite-money-glitch-202612\">Khel Now, 9 Dec</a> (method written out; says \"according to recent player reports, the glitch continues to work after the latest GTA 6 update\"); <a href=\"https://gta6pocket.com/en/money-glitch/\">gta6pocket, 9 Dec</a> (lists car duplication as working today)</td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>God mode (Top Fun drone van)</td>\n<td>Hit the drone operator, then start the drone activity as he swings at you; you take no damage until you reload. Phone, weapon wheel, switching and story missions are locked while it is on.</td>\n<td>Still works on 1.003.001 (reported)</td>\n<td>Reported</td>\n<td>9 Dec 2026</td>\n<td><a href=\"https://playday.one/2026/12/09/gta-6-god-mode-invincibility-glitch/\">DayOne (Kat Morton), 9 Dec</a> (gives the steps; says there are \"conflicting reports\" on whether it still works after the latest update); <a href=\"https://gta6pocket.com/en/god-mode-glitch/\">gta6pocket, 9 Dec</a> (says players still use it after 1.003.001); <a href=\"https://gamerant.com/gta-6-money-glitch-god-mode/\">Game Rant (Mohsen Baqery), 9 Dec</a> (players found it about 24 hours after the 8 Dec patch, going by a YouTube video from Musty Sky; taunt an NPC near a Top Fun drone race station and start the race just before he attacks; the cops then ignore you, so people use it to rob banks and jewelry stores, and sticky bombs are still needed for some doors; phone and mission map markers are unavailable while it is on; driving to a gas station and choosing the repair service ends it. DayOne and gta6pocket do not show their own re-test, Game Rant is going by that video, and it is not in Rockstar's notes)</td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>BMX cheat-code route (claimed flying-bike path)</td>\n<td>Insider Gaming also describes a post-story BMX cheat, then jumping off a radio tower, as another way to glide. Only one outlet says this, so we do not print the button code.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>4 Dec 2026</td>\n<td><a href=\"https://insider-gaming.com/how-to-do-the-bike-glitch-in-gta-6-flying-bmx-trick-explained/\">Insider Gaming, 4 Dec</a> only</td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Red barn money loop</td>\n<td>gta6pocket lists a money loop at a red barn, about $8,640 every five minutes. 1.003.000&#x27;s notes do not mention it. We have not checked the steps.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>4 Dec 2026</td>\n<td><a href=\"https://gta6pocket.com/en/glitches/\">gta6pocket glitches list, updated 4 Dec</a></td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Getting into Mandy&#x27;s locked house</td>\n<td>gta6pocket says a van against her window plus the phone trick can get Jason into Mandy&#x27;s locked house or bathroom, and he may not get back out. The phone part may be dead after the first-person fix.</td>\n<td>Patched in 1.003.001 (one outlet)</td>\n<td>Unverified</td>\n<td>8 Dec 2026</td>\n<td><a href=\"https://gta6pocket.com/en/glitches/\">gta6pocket</a>; a small X account posted a “glitch back into Mandy's house” clip on 4 Dec: <a href=\"https://x.com/Juke_Box_Ego/status/2128972775360721102\">@Juke_Box_Ego</a>. 1.003.001 fixed “the player clipping through the map when using their in-game phone” (<a href=\"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s\">Rockstar Support, 8 Dec</a>); Insider Gaming (8 Dec) says that fix ended the Mandy&#x27;s house trick, but it ties this to the fix line and shows no re-test: <a href=\"https://insider-gaming.com/gta-6-update-fixes-notorious-wall-clipping-glitch/\">Insider Gaming, 8 Dec</a>.</td>\n<td>No card yet</td>\n</tr>\n<tr>\n<td>Skip Randy&#x27;s advanced tracker (clone a parked car&#x27;s key)</td>\n<td>One small X account says you can skip Randy&#x27;s advanced tracker by cloning a parked car&#x27;s key and calling your partner over. This is not the same as the VICE bypass already on the site.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>5 Dec 2026</td>\n<td>One 1-follower X account, 5 Dec: <a href=\"https://x.com/leonidadigest/status/2129172116914503811\">@leonidadigest</a></td>\n<td>No card yet (different method from <a href=\"/intel/glitches-exploits/advanced-tracker-bypass/\">advanced-tracker-bypass</a>)</td>\n</tr>\n<tr>\n<td>Register locked cars (race cars, car-meet cars)</td>\n<td>Clips claim you can take cars you are not meant to keep, such as locked race cars or car-meet cars (one clip shows a Pfister Comet S2), and register them as your own. We have no written steps.</td>\n<td>Unclear</td>\n<td>Unverified</td>\n<td>6 Dec 2026</td>\n<td>X clips only, all 5 Dec: <a href=\"https://x.com/DroMeta/status/2129141797720818017\">@DroMeta</a>; <a href=\"https://x.com/BSPGamin/status/2129343030918590960\">@BSPGamin</a>; <a href=\"https://x.com/RoundtableSpace/status/2129376525501747543\">@RoundtableSpace</a> (says &quot;reportedly&quot;); <a href=\"https://x.com/ovni_clipz/status/2129394250249105827\">@ovni_clipz</a>. No outlet write-up found.</td>\n<td>No card yet</td>\n</tr>\n</tbody></table></div>\n<h3>Not in the table</h3>\n<ul>\n<li>Game Rant (1 Dec), citing RockstarINTEL, says 1.003.000 also quietly changed two things that are not in Rockstar's notes: the Threaten prompt on store robberies no longer has a cooldown, and Photo Mode zooms in farther and can leave your character out of the shot. Those are Reported as patch changes, not glitch rows. Source: <a href=\"https://gamerant.com/gta-6-update-1-003-patch-notes/\">Game Rant, 1 Dec</a>.</li>\n<li>The bottomless variant of the Lucia clothing glitch is now its own row (Game Rant says 1.003.001 fixed it).</li>\n<li>The “patch downgraded the graphics” claim is not a glitch. Digital Foundry found no downgrade on the first patch (1.002.002) and blamed the weather fix. That test did not cover 1.003.000.</li>\n<li>A “next patch on Monday, 7 Dec” line was a Game Rant guess, not a Rockstar date. No newer title update had turned up as of 7 Dec 2026.</li>\n</ul>\n<h3>Changelog</h3>\n<div class=\"tbl\"><table class=\"keys\">\n<thead><tr><th scope=\"col\">Date</th><th scope=\"col\">What changed</th></tr></thead>\n<tbody><tr><td>9 Dec 2026</td><td>10:20 AM PT scan: God mode (Top Fun drone van) moved from Unclear to Still works on 1.003.001 (reported). The label moved from Unverified to Reported after Game Rant (Mohsen Baqery). DayOne still says the reports conflict. gta6pocket still says it works after 1.003.001. DayOne and gta6pocket do not show their own re-test, Game Rant is going by a Musty Sky video, and Rockstar's notes do not mention it.</td></tr><tr><td>9 Dec 2026</td><td>car duplication label Unverified to Reported (Khel Now, gta6pocket); new row God mode (Top Fun drone van), Unclear, Unverified.</td></tr><tr><td>8 Dec 2026</td><td>Added a row for the Lucia bottomless outfit glitch: Patched in 1.003.001 (one outlet), label Unverified, from Game Rant (8 Dec). No other row changed.</td></tr><tr><td>8 Dec 2026</td><td>Update 1.003.001 (1.0.3.1 on Xbox) came out; Rockstar added its notes to the 930.087.001 page under “[December 8, 2026]”. Stash bag duplication: status Still works → Patched on Xbox (PS5 not confirmed); label Unverified → Reported (Insider Gaming and two players on X; not in Rockstar's notes). Mandy's house row: added the 8 Dec phone map-clipping fix line; status stays Unclear, label stays Unverified. Other rows were not re-checked against 1.003.001.</td></tr><tr><td>7 Dec 2026</td><td>Re-checked the 3 Still works and 5 Patched rows against their sources; all still hold. Stash bag duplication label changed from Reported to Unverified: players and outlets report it still works, but we have not checked it ourselves. No title update newer than 930.087.001.</td></tr><tr><td>7 Dec 2026</td><td>Daily check (7:20 AM PT): still no title update newer than 930.087.001; Rockstar Support and @RockstarSupport posted nothing new. No row status or label changed.</td></tr><tr><td>6 Dec 2026</td><td>Daily check: still no title update newer than 930.087.001. Added the &quot;register locked cars&quot; row (Unverified, X clips only). Added Mashable and Who Finished to the warehouse loop row; status stays Unclear.</td></tr><tr><td>5 Dec 2026</td><td>First version of this living page. Latest update Title Update 930.087.001 / 1.003.000 (30 Nov).</td></tr></tbody>\n</table></div>\n<h3>Related on this site</h3>\n<ul>\n<li>Full 1.003.000 patch page: <a href=\"/intel/updates-patches/gta6-update-1-003-000/\">Update 1.003.000 (Title Update 930.087.001)</a></li>\n<li>Stash bag duplication: <a href=\"/intel/glitches-exploits/stash-bag-dupe/\">stash-bag-dupe</a></li>\n<li>First-person after the phone: <a href=\"/intel/troubleshooting/first-person-after-patch/\">first-person-after-patch</a></li>\n<li>Xbox Quick Resume frame rate: <a href=\"/intel/troubleshooting/xbox-60fps-quick-resume/\">xbox-60fps-quick-resume</a></li>\n</ul>",
+      "sources": [
+        {
+          "publisher": "Rockstar Games Customer Support",
+          "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+          "date": "2026-11-30",
+          "title": "GTAVI Title Update 930.087.001 Notes (PS5 / XBOX Series X|S)",
+          "origin": "rockstar"
+        },
+        {
+          "publisher": "Push Square",
+          "url": "https://www.pushsquare.com/news/2026/11/gta-6-ps5-patch-1-003-out-now-get-all-the-details-here",
+          "date": "2026-11-30",
+          "title": "GTA 6 PS5 Patch 1.003 Out Now, Get All the Details Here"
+        },
+        {
+          "publisher": "Digital Foundry",
+          "url": "https://www.digitalfoundry.net/news/2026/11/gta-6-patch-removes-quick-resume-unlocked-frame-rate-glitch-on-xbox",
+          "date": "2026-11-30",
+          "title": "GTA 6 Patch Removes Quick Resume Unlocked Frame-Rate Glitch on Xbox"
+        },
+        {
+          "publisher": "GTA BOOM",
+          "url": "https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969",
+          "date": "2026-12-01",
+          "title": "The GTA 6 Stash Money Glitch Still Works After Update 1.003.000"
+        },
+        {
+          "publisher": "Vice City Times",
+          "url": "https://vicecitytimes.com/news/gta-6-money-glitch-still-works-after-patch/",
+          "date": "2026-12-01",
+          "title": "GTA 6 Money Glitch Still Works After Update 1.003.000"
+        },
+        {
+          "publisher": "Missed In Game",
+          "url": "https://missedingame.com/gta6/patch-status",
+          "title": "GTA 6 patch status"
+        },
+        {
+          "publisher": "Game Rant",
+          "url": "https://gamerant.com/gta-6-lucia-topless-glitch-patched-fixed/",
+          "date": "2026-11-30",
+          "title": "GTA 6: Topless Lucia Glitch Has Finally Been Fixed"
+        },
+        {
+          "publisher": "IGN",
+          "url": "https://in.ign.com/grand-theft-auto-vi/278246/less-than-24-hours-after-rockstar-patched-out-gta-6s-first-person-glitch-players-have-discovered-a-n",
+          "date": "2026-12-01",
+          "title": "Less Than 24 Hours After Rockstar Patched Out GTA 6's First-Person Glitch, Players Have Discovered a New One"
+        },
+        {
+          "publisher": "GameSpot",
+          "url": "https://www.gamespot.com/articles/gta-6s-first-person-glitch-has-returned-and-its-easier-to-activate/",
+          "date": "2026-12-01",
+          "title": "GTA 6's first-person glitch has returned, and it's easier to activate"
+        },
+        {
+          "publisher": "gta6date",
+          "url": "https://gta6date.com/gta-6-new-first-person-glitch-garage-method-patch-1-003/",
+          "title": "GTA 6 new first-person glitch: garage method after patch 1.003"
+        },
+        {
+          "publisher": "VicePulse",
+          "url": "https://vicepulse.org/t/gta-6-first-person-camera-glitch-after-the-patch",
+          "title": "GTA 6 first-person camera glitch after the patch"
+        },
+        {
+          "publisher": "GAMINGbible",
+          "url": "https://www.gamingbible.com/news/gta-6-patch-notes-update-930087001-framerate-autosave-017690-20261130",
+          "date": "2026-11-30",
+          "title": "GTA 6 drops patch update 930.087.001 as framerate and autosave improved"
+        },
+        {
+          "publisher": "GTA6BUGS",
+          "url": "https://gta6bugs.com/news/gta-6-after-update-01-003-000-what-players-still-hit",
+          "date": "2026-12-01",
+          "title": "GTA 6 after update 01.003.000: what players still hit"
+        },
+        {
+          "publisher": "GTA6BUGS",
+          "url": "https://gta6bugs.com/news/gta-6-raul-still-not-calling-after-update-01-003-000",
+          "date": "2026-12-01",
+          "title": "GTA 6 update 01.003.000 doesn't fix Raul not calling, players say"
+        },
+        {
+          "publisher": "WPGG",
+          "url": "https://wpgg.io/gta-6-patch-1-003-000/",
+          "date": "2026-12-01",
+          "title": "GTA 6 patch 1.003.000: bug fixes, download size and the PS5 error"
+        },
+        {
+          "publisher": "VICE",
+          "url": "https://www.vice.com/en/article/gta-6-advanced-tracker-removal-glitch/",
+          "date": "2026-11-26",
+          "title": "How to Do the Advanced Tracker Removal Glitch in GTA 6"
+        },
+        {
+          "publisher": "Game Rant",
+          "url": "https://gamerant.com/gta-6-raul-plan-glitch-not-calling-lucia-fix-how-ps5-xbox/",
+          "date": "2026-11-26",
+          "title": "GTA 6 Raul's Plan glitch: not calling Lucia"
+        },
+        {
+          "publisher": "Insider Gaming",
+          "url": "https://insider-gaming.com/how-to-do-the-bike-glitch-in-gta-6-flying-bmx-trick-explained/",
+          "date": "2026-12-04",
+          "title": "How to do the bike glitch in GTA 6: flying BMX trick explained"
+        },
+        {
+          "publisher": "Insider Gaming",
+          "url": "https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/",
+          "date": "2026-12-08",
+          "title": "GTA 6 Money Glitch Quietly Patched By Rockstar Games, It Seems"
+        },
+        {
+          "publisher": "X / @AdiasorEffect",
+          "url": "https://x.com/AdiasorEffect/status/2130261468855558390",
+          "date": "2026-12-08",
+          "title": "Player post: no longer works on Xbox after the 8 Dec update"
+        },
+        {
+          "publisher": "X / @TheMisterMarcus",
+          "url": "https://x.com/TheMisterMarcus/status/2130268085378494492",
+          "date": "2026-12-08",
+          "title": "Player post: the drop-bag money glitch is dead"
+        },
+        {
+          "publisher": "VicePulse",
+          "url": "https://vicepulse.org/t/bmx-gliding-glitch-with-a-sea-sparrow-helicopter-and",
+          "title": "BMX gliding glitch with a Sea Sparrow helicopter"
+        },
+        {
+          "publisher": "X / @GTAVIMAYOR",
+          "url": "https://x.com/GTAVIMAYOR/status/2128730019551752498",
+          "date": "2026-12-04",
+          "title": "Clip saying the BMX gliding glitch still works"
+        },
+        {
+          "publisher": "Game Rant",
+          "url": "https://gamerant.com/gta-6-car-duplication-glitch/",
+          "title": "GTA 6 car duplication glitch"
+        },
+        {
+          "publisher": "Leonida Notes",
+          "url": "https://leonidanotes.com/guides/gta-6-car-duplication-glitch",
+          "title": "GTA 6 car duplication glitch"
+        },
+        {
+          "publisher": "X / @CeeMizz",
+          "url": "https://x.com/CeeMizz/status/2128236424264610048",
+          "date": "2026-12-02",
+          "title": "Post saying the car duplication still works after the patch"
+        },
+        {
+          "publisher": "X / @LeonidaSignal",
+          "url": "https://x.com/LeonidaSignal/status/2128240612960866719",
+          "date": "2026-12-02",
+          "title": "Post saying the car duplication still works after the patch"
+        },
+        {
+          "publisher": "X / @BattlefieldNET",
+          "url": "https://x.com/BattlefieldNET/status/2127810295292735857",
+          "title": "Post saying the free Thrax garage glitch still works after 1.003"
+        },
+        {
+          "publisher": "X / @hsinsgf",
+          "url": "https://x.com/hsinsgf/status/2128229157796491329",
+          "title": "Post saying photo studio lights are not working after the update"
+        },
+        {
+          "publisher": "gta6pocket",
+          "url": "https://gta6pocket.com/en/glitches/",
+          "date": "2026-12-04",
+          "title": "GTA 6 glitches list (red barn money loop, Mandy's house)"
+        },
+        {
+          "publisher": "X / @Juke_Box_Ego",
+          "url": "https://x.com/Juke_Box_Ego/status/2128972775360721102",
+          "date": "2026-12-04",
+          "title": "Clip: glitch back into Mandy's house"
+        },
+        {
+          "publisher": "X / @leonidadigest",
+          "url": "https://x.com/leonidadigest/status/2129172116914503811",
+          "date": "2026-12-05",
+          "title": "Claim: skip Randy's advanced tracker by cloning a parked car's key"
+        },
+        {
+          "publisher": "Game Rant",
+          "url": "https://gamerant.com/gta-6-update-1-003-patch-notes/",
+          "date": "2026-12-01",
+          "title": "GTA 6 update 1.003 patch notes (changes not in Rockstar's notes)"
+        },
+        {
+          "publisher": "X / @xSilentInvestor",
+          "url": "https://x.com/xSilentInvestor/status/2128639829843812599",
+          "date": "2026-12-04",
+          "title": "Claim that the Lucia denim-jacket glitch still works on the latest patch"
+        },
+        {
+          "publisher": "Mashable",
+          "url": "https://mashable.com/entertainment/gta-grand-theft-auto-6-infinite-money-glitch-patch-removed",
+          "date": "2026-12-02",
+          "title": "'GTA 6' patch removes popular infinite money glitch"
+        },
+        {
+          "publisher": "Who Finished",
+          "url": "https://whofinished.com/en/guides/gta-6-money-glitch",
+          "date": "2026-12-04",
+          "title": "GTA 6 money glitch: what works, what's risky"
+        },
+        {
+          "publisher": "X / @DroMeta",
+          "url": "https://x.com/DroMeta/status/2129141797720818017",
+          "date": "2026-12-05",
+          "title": "Clip: steal and register any locked vehicle"
+        },
+        {
+          "publisher": "X / @BSPGamin",
+          "url": "https://x.com/BSPGamin/status/2129343030918590960",
+          "date": "2026-12-05",
+          "title": "Clip: register locked race cars"
+        },
+        {
+          "publisher": "X / @RoundtableSpace",
+          "url": "https://x.com/RoundtableSpace/status/2129376525501747543",
+          "date": "2026-12-05",
+          "title": "Clip: glitch that reportedly lets you register any locked vehicle"
+        },
+        {
+          "publisher": "X / @ovni_clipz",
+          "url": "https://x.com/ovni_clipz/status/2129394250249105827",
+          "date": "2026-12-05",
+          "title": "Clip: register car-meet cars (Pfister Comet S2)"
+        },
+        {
+          "publisher": "IGN",
+          "url": "https://www.ign.com/articles/gta-6-infinite-money-glitch-seemingly-removed-in-latest-update",
+          "date": "2026-12-08",
+          "title": "GTA 6 Infinite Money Glitch Seemingly Removed in Latest Update"
+        },
+        {
+          "publisher": "VICE",
+          "url": "https://www.vice.com/en/article/gta-6-update-1-003-001-money-glitch/",
+          "date": "2026-12-08",
+          "title": "GTA 6 Money Glitch Removed in Update 1.003.001"
+        },
+        {
+          "publisher": "Insider Gaming",
+          "url": "https://insider-gaming.com/gta-6-update-fixes-notorious-wall-clipping-glitch/",
+          "date": "2026-12-08",
+          "title": "GTA 6 update fixes notorious wall clipping glitch"
+        },
+        {
+          "publisher": "GTA BOOM",
+          "url": "https://www.gtaboom.com/update-1003001-rockstar-finally-fixed-the-gta-6-stash-bag-money-glitch-2640",
+          "date": "2026-12-08",
+          "title": "Update 1.003.001: Rockstar Finally Fixed the GTA 6 Stash Bag Money Glitch"
+        },
+        {
+          "publisher": "DualShockers",
+          "url": "https://www.dualshockers.com/gta-6-s-money-glitch-didn-t-survive-rockstar-s-latest-update/",
+          "date": "2026-12-08",
+          "title": "GTA 6's Money Glitch Didn't Survive Rockstar's Latest Update"
+        },
+        {
+          "publisher": "AskPal",
+          "url": "https://askpal.ca/guides/glitches-and-bugs/",
+          "date": "2026-12-08",
+          "title": "GTA 6 glitches, bugs and money exploits"
+        },
+        {
+          "publisher": "Game Rant (Joshua Duckworth)",
+          "url": "https://gamerant.com/gta-6-bottomless-lucia-glitch-fixed-patched/",
+          "date": "2026-12-08",
+          "title": "GTA 6: Bottomless Lucia Glitch Has Finally Been Fixed"
+        },
+        {
+          "publisher": "Khel Now (Mahaksh Chouhan)",
+          "url": "https://khelnow.com/gaming/new-gta-6-infinite-money-glitch-202612",
+          "date": "2026-12-09",
+          "title": "New GTA 6 infinite money glitch after December 8th update"
+        },
+        {
+          "publisher": "gta6pocket",
+          "url": "https://gta6pocket.com/en/money-glitch/",
+          "date": "2026-12-09",
+          "title": "GTA 6 Money Glitches: Which Still Work and Which Are Patched"
+        },
+        {
+          "publisher": "DayOne (Kat Morton)",
+          "url": "https://playday.one/2026/12/09/gta-6-god-mode-invincibility-glitch/",
+          "date": "2026-12-09",
+          "title": "GTA 6 God Mode Glitch – How to Become Invincible"
+        },
+        {
+          "publisher": "gta6pocket",
+          "url": "https://gta6pocket.com/en/god-mode-glitch/",
+          "date": "2026-12-09",
+          "title": "GTA 6 God Mode Glitch: Take No Damage with a Drone Van"
+        },
+        {
+          "publisher": "Game Rant (Mohsen Baqery)",
+          "url": "https://gamerant.com/gta-6-money-glitch-god-mode/",
+          "date": "2026-12-09",
+          "title": "GTA 6 Has a New Money Glitch Following the December 8 Patch"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "This page has mixed row labels, so the badge is not a claim that every row is Reported. Official is used only where Rockstar's 1.003.000 notes name the fix. Reported means more than one named outlet. Unverified is one site, one tracker, a thin X post, or no check of our own. Status Unclear means we do not have a solid post-1.003.000 answer, or sources disagree. We have not checked any row on this page ourselves. Page last checked 9 Dec 2026, the day update 1.003.001 came out. Only the stash bag, free Thrax, Mandy's house, garage first-person, BMX gliding and Lucia bottomless rows were re-checked against it.",
+      "lastVerified": "2026-12-09",
+      "state": "published"
     },
     {
       "id": "is-there-gta-6-online",

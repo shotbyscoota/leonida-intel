@@ -105,7 +105,7 @@
 # path without the extension. /map is a 200 rewrite to /map.html (the browser
 # URL stays /map, and Netlify does not run redirect rules again on a rewrite,
 # so the pair does not loop). /map.html is a forced 301 to /map because the
-# file exists and an unforced rule would be ignored. Same for /howto, /spots and /challenges.
+# file exists and an unforced rule would be ignored. Same for /howto, /spots, /challenges and /leonida.
 # /index.html goes to /. 404.html is left as a file. The hash (#p= on the map)
 # stays in the browser across the 301.
 [[redirects]]
@@ -150,6 +150,17 @@
 [[redirects]]
   from = "/challenges"
   to = "/challenges.html"
+  status = 200
+
+[[redirects]]
+  from = "/leonida.html"
+  to = "/leonida"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/leonida"
+  to = "/leonida.html"
   status = 200
 
 [[redirects]]
