@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How To · Leonida Intel</title>
+<title>How To · GTADROPZ</title>
 <meta name="description" content="GTA VI how-to guides for the things the game never explains: hidden controls, saving, fast travel, the HDR fix, ATMs, bank vaults and secret playlists.">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#0b0a0c">
@@ -18,6 +18,7 @@
 <meta name="twitter:image" content="https://gtadropz.com/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Anton;src:url(fonts/anton-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Dafoe;src:url(fonts/mr-dafoe-400.woff2) format("woff2");font-display:swap}
@@ -56,7 +57,7 @@ button,input{font:inherit;color:inherit}
 .top nav a:hover{color:var(--pink)}
 .top nav a[aria-current="page"]{color:var(--ink);background:var(--yellow)}
 
-.lab{display:inline-block;font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:6px 8px;border:2px solid currentColor;text-decoration:none;white-space:nowrap}
+.lab{display:inline-block;font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:6px 8px;border:2px solid currentColor;text-decoration:none;white-space:nowrap}
 .lab.Official{background:var(--pink);border-color:var(--pink);color:#fff}
 .lab.Tested{background:var(--green);border-color:var(--green);color:var(--ink)}
 .lab.Reported{background:var(--orange);border-color:var(--orange);color:var(--ink)}
@@ -95,7 +96,7 @@ button,input{font:inherit;color:inherit}
 .search input::placeholder{color:var(--mute)}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border:2px solid var(--line);background:none;cursor:pointer;font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:border-color .2s,background .2s}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border:2px solid var(--line);background:none;cursor:pointer;font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:border-color .2s,background .2s}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--bone));box-shadow:0 0 8px var(--c,var(--bone))}
 .chip:hover{border-color:var(--bone)}
 .chip[aria-pressed="true"]{border-color:var(--c,var(--bone));background:color-mix(in srgb,var(--c,var(--bone)) 16%,transparent)}
@@ -115,14 +116,14 @@ main{padding-bottom:clamp(56px,7vw,100px)}
 .rows summary>i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
 .rows summary b{display:block;font-weight:700;font-size:17px;line-height:1.3}
 .rows summary small{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}
-.rows summary .lab{font-size:10px;padding:4px 6px}
+.rows summary .lab{font-size:12px;padding:4px 6px}
 .rows summary .chev{width:20px;height:20px;transition:transform .2s var(--ease);stroke:var(--mute);fill:none;stroke-width:2}
 .rows details[open]>summary .chev{transform:rotate(180deg)}
 .rows summary:hover b{color:var(--pink)}
 .rows summary:focus-visible{outline-offset:-3px}
 .rows .body{padding:0 4px 20px 26px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
 .rows .body p{margin:0 0 10px}
-.rows .body h3{margin:14px 0 8px;font:700 11px/1.35 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.rows .body h3{margin:14px 0 8px;font:700 12px/1.35 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .rows .body h3:first-child{margin-top:0}
 .rows .body ol,.rows .body ul.notes{margin:0;padding-left:20px}
 .rows .body li{margin:0 0 7px}
@@ -138,7 +139,7 @@ main{padding-bottom:clamp(56px,7vw,100px)}
 kbd{display:inline-block;font:700 12px/1.25 var(--body);letter-spacing:.02em;padding:2px 6px;border:1px solid #4a4452;border-bottom-width:3px;background:var(--ink-2);color:var(--bone);white-space:nowrap}
 .tbl{overflow-x:auto;margin:0 0 6px;border-top:2px solid var(--c)}
 .keys{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
-.keys th{font:700 11px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.keys th{font:700 12px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
 .keys td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .keys td:first-child{font-weight:500}
 .keys tr:hover td{background:rgba(255,255,255,.03)}
@@ -160,15 +161,17 @@ footer a:hover{color:var(--bone)}
   html{scroll-padding-top:calc(var(--top) + 12px)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+small{font-size:max(12px,.84em)}
 </style>
 </head>
 <body>
 <a class="skip" href="#list">Skip to the guides</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><b>Leonida</b> <i>Intel</i><span class="vh"> home</span></a>
+    <a class="brand" href="./"><b>GTADROPZ</b><span class="vh"> home</span></a>
     <nav aria-label="Site">
-      <a href="intel/">All Intel</a><a href="./#intel">Intel</a><a href="./#patches">Patches</a><a href="/map">Map</a><a href="/spots">List</a><a href="/challenges">Challenges</a><a href="/howto" aria-current="page">How to</a><a href="/#characters">Characters</a><a href="./#tv">SX TV</a><a href="./#wire">The Wire</a>
+      <a href="intel/">All Intel</a><a href="./#intel">Intel</a><a href="./#patches">Patches</a><a href="/map">Map</a><a href="/spots">List</a><a href="/challenges">Challenges</a><a href="/howto" aria-current="page">How to</a><a href="/leonida#characters">Characters</a><a href="./#tv">SX TV</a><a href="./#wire">The Wire</a>
     </nav>
   </div>
 </header>
@@ -995,13 +998,38 @@ footer a:hover{color:var(--bone)}
 <footer>
   <div class="wrap">
     <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/affiliate-disclosure/">Affiliate disclosure</a> · <a href="/legal/">Legal</a></p>
-    <p>Leonida Intel is an unofficial fan desk from SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>. Every guide here is a summary of the outlet linked on it, checked on 26 Nov 2026 against game update 1.002.002. A later update can change things; if a step no longer works, tell us.</p>
+    <p>GTADROPZ is an unofficial GTA VI fan site, run by Scotty Tukes / SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>. Every guide here is a summary of the outlet linked on it, checked on 26 Nov 2026 against game update 1.002.002. A later update can change things; if a step no longer works, tell us.</p>
   </div>
 </footer>
 <script src="howto.js" defer></script>
 <!-- Visitor counter (GoatCounter). See tools/lib/analytics.mjs. -->
 <script>(function(){if(location.hostname!=='gtadropz.com'&&location.hostname!=='www.gtadropz.com')return;
-var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gtadropz.goatcounter.com/count');document.head.appendChild(s);})();</script>
+var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gtadropz.goatcounter.com/count');document.head.appendChild(s);
+function ev(p,t){var g=window.goatcounter;if(g&&g.count)g.count({path:p,title:t||p,event:true});}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.href,location.href);}catch(x){return;}
+if(u.host===location.host&&/^\/map(\.html)?$/.test(u.pathname))ev('map-open','Open the map');
+else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
+document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);})();</script>
 <!-- /Visitor counter -->
+<!-- Back to top. See tools/lib/backtotop.mjs. -->
+<style>
+.btt{--btt-bottom:64px;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--btt-bottom) + env(safe-area-inset-bottom,0px));z-index:90;width:48px;height:48px;border-radius:50%;border:2px solid #0b0a0c;background:#ffd23f;color:#0b0a0c;box-shadow:3px 3px 0 #ff2e7e,0 0 14px rgba(255,46,126,.55);display:grid;place-items:center;padding:0;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}
+.btt.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.btt:hover{background:#fff36b}
+.btt:focus-visible{outline:3px solid #19e3d0;outline-offset:2px}
+.btt svg{width:22px;height:22px;display:block}
+@media (prefers-reduced-motion:reduce){.btt{transition:none}}
+@media print{.btt{display:none}}
+</style>
+<button class="btt" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-8 8h5v8h6v-8h5z" fill="currentColor"/></svg></button>
+<script>(function(){var b=document.querySelector('.btt');if(!b)return;b.hidden=false;var tick=false;
+function upd(){tick=false;b.classList.toggle('on',window.scrollY>window.innerHeight*0.9);}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+addEventListener('resize',upd,{passive:true});upd();
+b.addEventListener('click',function(){var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+var t=document.querySelector('h1')||document.body;if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+try{t.focus({preventScroll:true});}catch(e){}});})();</script>
+<!-- /Back to top -->
 </body>
 </html>

@@ -292,6 +292,36 @@ test('reclassify fixes old buckets; rejected rules keep checked-wrong items out 
   assert.deepEqual(I.rejectProblems({ title: 'x' }), ['needs a why (one sentence: what was wrong)']);
 });
 
+test('Rockstar Store merch never shows up as Official news', () => {
+  const src = { name: 'Rockstar Newswire + Support', kind: 'official' };
+  const gn = (t, n) => ({ title: `${t} - Rockstar Games`, link: `https://news.google.com/rss/articles/M${n}`, date: 'Mon, 07 Dec 2026 10:00:00 GMT', source: 'Rockstar Games', sourceUrl: 'https://www.rockstargames.com' });
+  const items = I.toItems([
+    gn('Tonal Black Grand Theft Auto VI Logo Tee', 1),
+    gn('Grand Theft Auto VI Winmau® Dartboard Set', 2),
+    gn('Double-Sided Leonida Map and Cover Art Poster', 3),
+    gn('Shop New Additions to the Grand Theft Auto VI Collection at the Rockstar Store', 4),
+    gn('Grand Theft Auto VI Baseball Cap: Black and Pink', 5),
+    { ...gn('Grand Theft Auto VI Launch Updates', 6), sourceUrl: 'https://store.rockstargames.com' },
+    gn('Grand Theft Auto VI Title Update 1.003.001 Notes', 7),
+    gn('In-game radio not working in Grand Theft Auto VI', 8),
+    gn('Claiming linked Rockstar Games account benefits in Grand Theft Auto VI', 9),
+  ], src);
+  assert.deepEqual(items.map((i) => i.title), ['Grand Theft Auto VI Title Update 1.003.001 Notes', 'In-game radio not working in Grand Theft Auto VI', 'Claiming linked Rockstar Games account benefits in Grand Theft Auto VI']);
+  // Outlet guides keep in-game shops and hats: the word list only applies to Rockstar's own posts.
+  const outlet = I.toItems([{ title: 'GTA 6 secret gun shop location', link: 'https://example.com/a', source: 'IGN' }, { title: 'GTA 6 hidden hats guide', link: 'https://example.com/b', source: 'IGN' }], { name: 'IGN', kind: 'outlet', publisher: 'IGN' }, ['IGN']);
+  assert.equal(outlet.length, 2);
+  // Merch an older scan already filed leaves the ledger; real Rockstar news and desk cards stay.
+  const ledger = { items: {
+    m: { title: 'Tonal Black Grand Theft Auto VI Logo Tee', cat: 'official', kind: 'official', status: 'Official', publisher: 'Rockstar Games', url: 'https://news.google.com/rss/articles/T1' },
+    n: { title: 'In-game radio not working in Grand Theft Auto VI', cat: 'official', kind: 'official', status: 'Official', publisher: 'Rockstar Games', url: 'https://news.google.com/rss/articles/T2' },
+    d: { title: 'Desk: long denim jacket glitch', cat: 'glitch', desk: true, kind: 'desk', status: 'Reported', url: 'https://example.com/d' },
+  } };
+  I.reclassify(ledger);
+  assert.equal(ledger.items.m, undefined);
+  assert.ok(ledger.items.n);
+  assert.ok(ledger.items.d);
+});
+
 test('the Actions run starts from whichever ledger copy scanned last (cache or repo)', () => {
   const PICK = join(dirname(fileURLToPath(import.meta.url)), 'pick-ledger.mjs');
   const dir = mkdtempSync(join(tmpdir(), 'ledger-'));

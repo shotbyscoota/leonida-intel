@@ -69,6 +69,20 @@ const RX = {
   glitch: /\bglitch(es|ed)?\b|\bbugs?\b|\bbugged\b|\bexploits?\b|soft-?lock|\bcrash(es|ing)?\b|\bdupe\b|duplication/i,
   secret: /\bsecrets?\b|easter eggs?|\bhidden\b|\bdiscover(ed|y|s)?\b|\btips?\b|\btricks?\b|\bhacks\b|how to|locations?\b|\bguide\b|walkthrough|you (can|didn.t)|\bencounters?\b|\bunlock(s|ed)?\b/i,
 };
+/**
+ * Rockstar Store merch (tees, posters, a dartboard...) comes through the same Rockstar search as real news,
+ * but it is a shop listing, not intel. Only Rockstar's own posts are checked against the word list: words
+ * like "hat" or "shop" mean in-game things in an outlet's guide ("gun shop", "hidden hats").
+ * Any post from the store host is merch, whatever its title says.
+ */
+const MERCH_WORDS = /\b(rockstar store|merch(andise)?|t-?shirts?|tees|tee|shirts?|hoodies?|sweatshirts?|crewnecks?|joggers|sweatpants|socks|posters?|dartboards?|mugs?|hats?|caps?|beanies?|jackets?|apparel|keychains?|stickers?|art prints?|lithographs?|action figures?|plush(ies)?|shop|shopping|collection)\b/i;
+export function isMerch(item = {}) {
+  const host = (() => { try { return new URL(safeUrl(item.sourceUrl || '') || safeUrl(item.url || '') || 'https://x.invalid').hostname.toLowerCase(); } catch { return ''; } })();
+  if (host === 'store.rockstargames.com' || host.startsWith('store.')) return true;
+  const official = item.kind === 'official' || item.status === 'Official' && item.publisher === 'Rockstar Games';
+  if (/\brockstar store\b/i.test(item.title || '')) return true;
+  return official && MERCH_WORDS.test(clean(item.title || '', 400));
+}
 /** Which research bucket a headline belongs to, or null when it is general news. A patch that fixes bugs is a patch. */
 export function classify(title = '') {
   const t = clean(title, 400);
@@ -87,6 +101,7 @@ export function classify(title = '') {
 export function reclassify(ledger) {
   for (const [k, v] of Object.entries(ledger.items || {})) {
     if (v.desk) continue;
+    if (isMerch(v)) { delete ledger.items[k]; continue; }   // store merch picked up by an older scan leaves the ledger
     const c = classify(v.title);
     if (v.kind === 'official') v.cat = c === 'patch' ? 'patch' : 'official';
     else if (!c) delete ledger.items[k];
@@ -153,6 +168,7 @@ export function toItems(entries, source, trusted = []) {
       let host = ''; try { host = new URL(safeUrl(e.sourceUrl) || url).hostname; } catch {}
       if (!(source.officialHosts || ['rockstargames.com']).some((h) => host === h || host.endsWith('.' + h))) continue;
       if (!aboutGta6(title)) continue;
+      if (isMerch({ title, url, sourceUrl: e.sourceUrl, kind: 'official' })) continue;   // Rockstar Store listings are not news
       status = 'Official'; cat = cat === 'patch' ? 'patch' : 'official'; publisher = 'Rockstar Games';
     } else {
       if (!(source.assumeTopic || aboutGta6(title)) || !cat) continue;
@@ -236,7 +252,7 @@ export function applyDesk(ledger, entries = [], now, warn = () => {}) {
     if (match && match !== id) delete ledger.items[match];
     const item = {
       id, desk: true, cat: e.cat, status: e.status, title: clean(e.title, 220), url: cu,
-      publisher: clean(e.publisher || prev?.publisher || 'Leonida Intel desk', 60), via: 'desk', kind: 'desk',
+      publisher: clean(e.publisher || prev?.publisher || 'GTADROPZ desk', 60), via: 'desk', kind: 'desk',
       date: iso(e.date) || prev?.date || '', platform: clean(e.platform || prev?.platform || '', 60), version: clean(e.version || prev?.version || '', 20),
       evidence: clean(e.evidence || '', 500), note: clean(e.note || '', 300), tkey: tk,
       firstSeen: prev?.firstSeen || iso(e.date) || now, lastChecked: iso(e.lastChecked) || prev?.lastChecked || now,
