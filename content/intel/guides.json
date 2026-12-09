@@ -2437,6 +2437,115 @@
       "statusNote": "This page has mixed row labels, so the badge is not a claim that every row is Reported. Official is used only where Rockstar's 1.003.000 notes name the fix. Reported means more than one named outlet. Unverified is one site, one tracker, a thin X post, or no check of our own. Status Unclear means we do not have a solid post-1.003.000 answer, or sources disagree. We have not checked any row on this page ourselves. Page last checked 9 Dec 2026, the day update 1.003.001 came out. Only the stash bag, free Thrax, Mandy's house, garage first-person, BMX gliding and Lucia bottomless rows were re-checked against it.",
       "lastVerified": "2026-12-09",
       "state": "published"
+    },
+    {
+      "id": "car-duplication-glitch",
+      "cat": "glitches-exploits",
+      "also": [
+        "money-making"
+      ],
+      "slug": "car-duplication-glitch",
+      "title": "Car duplication glitch: copy a garage car with Scooter Bros",
+      "seoTitle": "GTA 6 Car Duplication Glitch: Still Works After 1.003.001?",
+      "answer": "Players say it still works after the 8 Dec update (1.003.001). You need Jason and Lucia together, a car in one garage, a different registered car in a second garage, and the Scooter Bros app. Drive the car you want out of the garage, stay in the seat, and request the other car in Scooter Bros. You end up with two of the car you drove out. Rockstar's 1.003.001 notes don't mention it, and we haven't checked it ourselves.",
+      "summary": "Players say it still works after the 8 Dec update (1.003.001). You need Jason and Lucia together, a car in one garage, a different registered car in a second garage, and the Scooter Bros app. Drive the car you want out of the garage, stay in the seat, and request the other car in Scooter Bros. You end up with two of the car you drove out. Rockstar's 1.003.001 notes don't mention it, and we haven't checked it ourselves.",
+      "aliases": [
+        "car dupe",
+        "duplicate cars",
+        "Scooter Bros glitch",
+        "money glitch after update"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "Jason and Lucia together, two garages, and the Scooter Bros app",
+      "equipment": "",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "1.003.001",
+      "steps": [
+        "What you need. Both Jason and Lucia, so not in Chapter 1 (Game Rant).",
+        "Two garages. You can buy garages from Chapter 2 (Game Rant). Khel Now says one garage with two spaces works too, one empty and one full; sources don't agree on this.",
+        "The Scooter Bros app. Leonida Notes says it unlocks after the Chapter 2 mission Moses.",
+        "The car you want to copy, plus a different registered car parked in the other garage. Scooter Bros only lists cars you've registered (Leonida Notes).",
+        "Money for the request. Without Scooter Bros Premium each request costs a few hundred dollars (Game Rant). Leonida Notes says Premium is about $12,500 (Game Rant lists $12,000) and gives three free requests per in-game day.",
+        "Steps. Save in a spare slot first (Leonida Notes, gta6pocket). A patch can kill it without a word.",
+        "Park a different car in Garage 2.",
+        "Drive the car you want to copy into Garage 1 and call the other character over (Game Rant).",
+        "Get back in and drive out until the garage door shuts behind you. Don't get out (Game Rant, Leonida Notes).",
+        "Still in the seat, open your phone, open Scooter Bros and request the car from Garage 2 (Game Rant).",
+        "The camera swings up to the sky. When it comes back, you're standing on the roof of the original car and a copy sits in Garage 1 (Game Rant).",
+        "Back the car you're standing on out of the way and take the copy. To make more, repeat from the new car. Each pass uses one request (Game Rant, Leonida Notes)."
+      ],
+      "mistakes": [
+        "Getting out of the car before you open Scooter Bros. Every written method has you stay in the driver's seat.",
+        "Requesting the same car you're sitting in. Request a different one from the other garage.",
+        "Trying it in Chapter 1. You need both characters.",
+        "Mixing it up with the stash bag dupe. That one stopped working in 1.003.001, going by IGN, VICE and Insider Gaming (see the stash bag card and the glitch tracker)."
+      ],
+      "alternatives": [],
+      "rewards": "",
+      "missable": false,
+      "notes": [
+        "Selling the copies. Moses (Chapter 2) takes cars with no tracker. Randy (Chapter 3) only takes cars on his Wish List. Pay 'n' Spray takes cars with no tracker or a standard tracker, and advanced-tracker cars only after you deliver the Mamba GT to Randy (Leonida Notes; Game Rant also names Moses, Randy and the spray shop).",
+        "Pay 'n' Spray takes about three cars per in-game day (Leonida Notes, citing GamesFuze). So copy expensive cars, not cheap ones.",
+        "Payout depends on the car. gta6pocket says up to about $17,000 per supercar copy. That's one source, so treat it as Unverified.",
+        "How sure are we. Official: Rockstar's 1.003.001 notes (Title Update 930.087.001, 8 Dec section) don't mention car duplication. That only tells us Rockstar didn't list a fix.",
+        "Reported: It still works after 1.003.001. Khel Now (9 Dec) says \"according to recent player reports, the glitch continues to work after the latest GTA 6 update\". gta6pocket (9 Dec) lists car duplication as working today. @BSPGamin posted a clip on 8 Dec, after the update, showing a duplicate car in the garage on PS5 (no version number on screen). None of them shows their own re-test.",
+        "Unverified: The one-garage, two-space version (Khel Now only) and the $17,000 payout (gta6pocket only).",
+        "Ban risk: Khel Now says Rockstar hasn't confirmed bans for this glitch, but exploiting bugs may go against the terms of service.",
+        "We haven't tried it. If you try it on 1.003.001, tell us whether it worked and on which console."
+      ],
+      "media": [],
+      "videos": [],
+      "extraHtml": "<p>See the <a href=\"/intel/glitches-exploits/stash-bag-dupe/\">stash bag card</a> and the <a href=\"/intel/glitches-exploits/gta-6-glitch-tracker/\">glitch tracker</a>.</p>",
+      "sources": [
+        {
+          "publisher": "Game Rant (Waseem Muhammad)",
+          "url": "https://gamerant.com/gta-6-car-duplication-glitch/",
+          "title": "How to Duplicate Supercars and Make Money in GTA 6",
+          "date": "2026-12-02"
+        },
+        {
+          "publisher": "Leonida Notes",
+          "url": "https://leonidanotes.com/guides/gta-6-car-duplication-glitch",
+          "title": "GTA 6 car duplication glitch: how the Scooter Bros garage dupe works and where to sell the copies",
+          "date": "2026-12-01"
+        },
+        {
+          "publisher": "Khel Now (Mahaksh Chouhan)",
+          "url": "https://khelnow.com/gaming/new-gta-6-infinite-money-glitch-202612",
+          "title": "New GTA 6 infinite money glitch after December 8th update",
+          "date": "2026-12-09",
+          "quote": "according to recent player reports, the glitch continues to work after the latest GTA 6 update"
+        },
+        {
+          "publisher": "gta6pocket",
+          "url": "https://gta6pocket.com/en/money-glitch/",
+          "title": "GTA 6 money glitches",
+          "date": "2026-12-09"
+        },
+        {
+          "publisher": "X / @BSPGamin",
+          "url": "https://x.com/BSPGamin/status/2130463110326841700",
+          "title": "*NEW* INFINITE MONEY GLITCH AFTER PATCH! (DUPLICATION)",
+          "date": "2026-12-08"
+        },
+        {
+          "publisher": "Rockstar Games Support",
+          "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+          "title": "GTAVI Title Update 930.087.001 Notes, December 8, 2026 section",
+          "date": "2026-12-08"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "Reported. Last checked 9 Dec 2026, on update 1.003.001, from the sources below. Nothing here is our own check. Players say it still works after the 8 Dec update (1.003.001). That comes from outlets citing player reports, not from Rockstar or from us. Rockstar's 1.003.001 notes don't mention it, and we haven't checked it ourselves.",
+      "lastVerified": "2026-12-09",
+      "state": "published"
     }
   ]
 }
