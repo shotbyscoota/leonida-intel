@@ -13,7 +13,7 @@
 // It also does nothing on deploy previews, branch deploys or localhost, so only real visits
 // to gtadropz.com are counted.
 
-export const GOATCOUNTER_CODE = 'GOATCOUNTER-SITE-CODE-HERE'; // <-- PLACEHOLDER: put Scotty's GoatCounter account name here
+export const GOATCOUNTER_CODE = 'gtadropz'; // <-- PLACEHOLDER: put Scotty's GoatCounter account name here
 const PLACEHOLDER = 'GOATCOUNTER-SITE-CODE-HERE';
 const START = '<!-- Visitor counter (GoatCounter). See tools/lib/analytics.mjs. -->';
 const END = '<!-- /Visitor counter -->';
