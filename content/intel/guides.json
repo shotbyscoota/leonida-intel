@@ -2483,8 +2483,9 @@
         "Official: Take-Two at its annual shareholder meeting: \"GTA 6 is a single-player title\" and it \"will continue to support GTA Online after the Grand Theft Auto 6 release\" (quoted by VGC, 18 Sep 2026).",
         "Official: Take-Two CEO Strauss Zelnick to IGN on 9 Nov 2026: \"We intend to keep supporting GTA Online and it has been very successful. It's been very resilient.\"",
         "Reported: Twitch CEO Dan Clancy told Bloomberg: \"You are going to see this big bump with GTA 6, but then an even bigger one next year when they launch multiplayer.\" He said Twitch had talked with Rockstar about its plans. He isn't Rockstar, and VGC notes it isn't clear if he was confirming or guessing. (VGC, 18 Sep 2026)",
+        "Reported: Kotaku, citing multiple sources, says GTA 6's online mode likely won't arrive until summer 2027 or later, and that late-December rumors aren't accurate. Kotaku contacted Rockstar and didn't hear back before publication, so this is not a Rockstar announcement. (Kotaku, 9 Dec 2026)",
         "Unverified: A \"May 1, 2027, $40 standalone\" GTA 6 Online claim spread on 7 Dec. It comes from leaks. Rockstar and Take-Two haven't confirmed any of it (India TV says the same). Don't plan around it.",
-        "Sure that GTA 6 has no online mode today: the PlayStation FAQ, Rockstar's note to IGN and Take-Two all say single-player. Not sure about when online comes: the only pointer to 2027 is the Twitch CEO, not Rockstar. Nothing here is our own check."
+        "Sure that GTA 6 has no online mode today: the PlayStation FAQ, Rockstar's note to IGN and Take-Two all say single-player. Not sure about when online comes: the Twitch CEO pointed to next year, and Kotaku's sources say summer 2027 or later. Rockstar hasn't announced an online mode or a date. Nothing here is our own check."
       ],
       "media": [],
       "videos": [],
@@ -2525,13 +2526,19 @@
           "url": "https://www.saffarazzi.com/games/gta-6-online-release-date/",
           "date": "2026-12-03",
           "title": "GTA 6 Online Release Date: What We Know on 3 December 2026 (the fake 3 December date)"
+        },
+        {
+          "publisher": "Kotaku",
+          "url": "https://kotaku.com/sources-grand-theft-auto-6s-multiplayer-mode-might-not-arrive-until-summer-2027-or-later-2001006683",
+          "date": "2026-12-09",
+          "title": "Sources: Grand Theft Auto 6's Multiplayer Mode Might Not Arrive Until Summer 2027 Or Later"
         }
       ],
       "rawStatus": "Official",
       "officialClaim": false,
       "disputed": false,
-      "statusNote": "Single-player status is Official (PlayStation Store FAQ, Rockstar's note to IGN, Take-Two). The 2027 multiplayer line is Reported (Twitch CEO). The May 2027 / $40 claim is Unverified.",
-      "lastVerified": "2026-12-08",
+      "statusNote": "Single-player status is Official (PlayStation Store FAQ, Rockstar's note to IGN, Take-Two). The 2027 multiplayer lines are Reported (Twitch CEO; Kotaku's sources say summer 2027 or later, and that late-December rumors aren't accurate). The May 2027 / $40 claim is Unverified.",
+      "lastVerified": "2026-12-09",
       "state": "published"
     }
   ]
