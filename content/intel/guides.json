@@ -2364,6 +2364,106 @@
       "statusNote": "This page has mixed row labels, so the badge is not a claim that every row is Reported. Official is used only where Rockstar's 1.003.000 notes name the fix. Reported means more than one named outlet. Unverified is one site, one tracker, a thin X post, or no check of our own. Status Unclear means we do not have a solid post-1.003.000 answer, or sources disagree. We have not checked any row on this page ourselves. Page last checked 8 Dec 2026, the day update 1.003.001 came out. Only the stash bag and Mandy's house rows were re-checked against it.",
       "lastVerified": "2026-12-08",
       "state": "published"
+    },
+    {
+      "id": "gta-6-mission-list",
+      "cat": "main-story",
+      "also": [],
+      "slug": "gta-6-mission-list",
+      "title": "GTA 6 mission list: every story mission by chapter",
+      "seoTitle": "GTA 6 Mission List: All Story Missions by Chapter",
+      "answer": "GTA 6 has a prologue and five chapters. Polygon counts 93 main story missions, using the game's own Story Recap list: 22 in Chapter 1, 13 in Chapter 2, 26 in Chapter 3, 25 in Chapter 4 and 7 in Chapter 5. Other sites say 91 or 96 because they merge or split a few short missions. The full list is below.",
+      "summary": "Every GTA 6 story mission in order, chapter by chapter, as the game's Story Recap lists them. Why sites count 91 to 96 missions, and what to do first.",
+      "aliases": [
+        "GTA 6 missions",
+        "GTA 6 how many missions",
+        "GTA 6 chapters",
+        "GTA 6 walkthrough"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "",
+      "equipment": "",
+      "character": "",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "Want to know where you are? Open Story Recap in the game. Polygon says its list (below) follows that screen in order.",
+        "Before you start Tourist Trap (Chapter 1), fill your BuckMe family savings and spend the rest. PC Gamer says you lose the money you saved at the end of Chapter 1, but not the family savings. See our \"end of Chapter 1: what you lose\" guide.",
+        "Stuck in Fully Catered, Power Play or The Cartel Heist? Update to 1.003.001 and play it again. Rockstar's 8 Dec notes fix all three. See our 1.003.001 page.",
+        "Don't panic if your order is a little different. Eurogamer says some missions can be done in a different order.",
+        "After the last mission, PC Gamer says the game takes you back to just before the finale, so you can try the other endings."
+      ],
+      "mistakes": [
+        "Thinking you skipped a mission because your count doesn't match a website. Sites count between 91 and 96, so go by your own Story Recap.",
+        "Starting Tourist Trap with cash on you. PC Gamer says money you saved is gone at the end of Chapter 1; family savings stay.",
+        "Looking for \"Pick Up Another Gun\" or \"Fix Your Car\" in your list. Those are Eurogamer's names. Polygon and PC Gamer have \"Gear Up\" and \"Just a Scratch\"."
+      ],
+      "alternatives": [],
+      "rewards": "",
+      "missable": false,
+      "notes": [
+        "Spoilers: mission names from Chapter 3 on give away where the story goes.",
+        "Reported: Chapter 1: Just Like Paradise (22): Prologue, Gone Fishing, Gear Up, Just a Scratch, Lab Fees, Unwanted Attention, Pipework, Hey Arnold!, Island Dreams, Feng Shui, Coming Home, Buck Me, Clean Up After Donnie, Down to Earth, Clear Skies, Day Release, Swamped, Don Gone, Recalibration, Tourist Trap, Home Sweet Home, Discharge Time.",
+        "Reported: Chapter 2: Paradise Lost (13): What's in the Bag?, Ambulance Chaser, Just Moved In, Girls' Trip, Moses, Daily Driver, Slam Dunk, Breakfast Run, Coffee Break, Afternoon Delight, Thrillbillies, Twist Wrist, Smash, Grab, Checking Out.",
+        "Reported: Chapter 3: Tits, Ass, Drug Money (26): Welcome to Vice City, Dealer's Choice, Meet the Heders, Dubious Provenance, Mami Knows Best, South Leonida Real Estate, Tyrone, Here, Kitty Kitty, Kitty Litter Labs, Car Service, Top Billing, Boobie Time, First Impressions, Crosstown Traffic, Credit Check, Steal the Zorruso for Randy, Sinfrontera National Bank, Security Expert, Ride or Die, Company Property, The Missing Link, Safe Word, Cooties, Bricked Up, Hidden Charges, The Cartel Heist.",
+        "Reported: Chapter 4: Vice City, Baby (25): Ocean Beach, Another Life, Company Cars, Lawyer Up, Party Hard, Heavy Lifting, Photo/Shoot, Making Gainz, Watch It, Cash Injections, Amateur Hour, Dirty Work, Too Much Baggage, Adventures in Babysitting, Fresh Evidence, Power Play, Child's Play, Headliners, Close Surveillance, Delivery Method, Team Building, Fully Catered, VCIA Takedown, Sunset, Starting from Zero.",
+        "Reported: Chapter 5: Top of the World, Ma (7): Bird in the Hand, Taking Liberties, VC Baby, Doggie Bag, Operation Savage Glory, Protective Custody, The End of the Road.",
+        "Reported: Chapter names: PC Gamer and gta.guide (Eurogamer matches for Chapters 1 to 4).",
+        "Reported: PC Gamer's Chapter 1 has the same 22 missions in the same order as Polygon (it hides number 18 as a spoiler; Polygon calls it Don Gone).",
+        "Reported: PC Gamer's Chapter 2 has 11, without Thrillbillies and Twist Wrist, Smash, Grab.",
+        "Reported: PC Gamer's Chapter 3 has Caught Slipping between First Impressions and Crosstown Traffic, and no Kitty Litter Labs. Polygon and Eurogamer both list Kitty Litter Labs. PC Gamer calls Car Service \"Car Services\".",
+        "Reported: Chapters 4 and 5 match between Polygon and PC Gamer, except that PC Gamer hides the last mission of each as a spoiler.",
+        "Reported: Eurogamer counts 91 (24, 10, 25, 25, 7) and uses some different names in Chapter 1, like \"Pick Up Another Gun\" and \"Fix Your Car\" where Polygon and PC Gamer have \"Gear Up\" and \"Just a Scratch\".",
+        "Reported: gta.guide says the in-game story list has 96 (22, 13, 27, 27, 7).",
+        "Official: Rockstar's 1.003.001 notes name three story missions: Fully Catered, Power Play and The Cartel Heist. All three are on the list above.",
+        "Sure about a prologue plus five chapters and the chapter names: every source agrees. Fairly sure about Chapters 1, 4 and 5, where Polygon and PC Gamer give the same missions in the same order. Less sure about two spots in Chapters 2 and 3, where they differ (see above). Nothing here is our own check. Once someone goes through Story Recap on a finished save, the list can be marked against it."
+      ],
+      "media": [],
+      "videos": [],
+      "extraHtml": "<p>See our <a href=\"/intel/beginner-guides/chapter-1-end-what-you-lose/\">end of Chapter 1: what you lose</a> guide. See our <a href=\"/intel/updates-patches/gta6-update-1-003-001/\">1.003.001 page</a>.</p>",
+      "sources": [
+        {
+          "publisher": "Polygon",
+          "url": "https://www.polygon.com/gta-6-mission-chapter-list-how-many/",
+          "date": "2026-11-20",
+          "title": "All main story missions in GTA 6 (Giovanni Colantonio)"
+        },
+        {
+          "publisher": "PC Gamer",
+          "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/",
+          "date": "2026-12-01",
+          "title": "Here's every GTA 6 mission and chapter (Sean Martin)"
+        },
+        {
+          "publisher": "Eurogamer",
+          "url": "https://www.eurogamer.net/all-main-story-missions-chapters-gta-6",
+          "date": "2026-11-26",
+          "title": "GTA 6 main missions list in order, and how many missions are there? (Lottie Lynn)"
+        },
+        {
+          "publisher": "gta.guide",
+          "url": "https://gta.guide/gta-6/guides/game-length-and-missions",
+          "date": "2026-11-23",
+          "title": "How long is GTA 6 and how many missions it has"
+        },
+        {
+          "publisher": "Rockstar Support",
+          "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+          "date": "2026-12-08",
+          "title": "GTAVI Title Update 930.087.001 notes, \"[December 8, 2026]\" section, read 8 Dec 2026",
+          "origin": "rockstar"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "The list is Reported (it comes from Polygon and PC Gamer). The three mission names in Rockstar's 1.003.001 notes are Official. Nothing here is our own check.",
+      "lastVerified": "2026-12-08",
+      "state": "published"
     }
   ]
 }
