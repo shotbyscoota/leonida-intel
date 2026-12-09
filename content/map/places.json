@@ -13760,11 +13760,8 @@
   "region": "vice-city",
   "area": "Crosstown",
   "cat": "service",
-  "pos": [
-   491.5,
-   477.0
-  ],
-  "precision": "area",
+  "pos": null,
+  "precision": "region",
   "status": "Reported",
   "summary": "Ultimate Edition only mod shop for donk builds: oversized rims and detailed interiors. Open from Chapter 1. Where: Crosstown, Vice City (pin is at Crosstown's middle).",
   "how": [
@@ -13797,11 +13794,8 @@
   "region": "vice-city",
   "area": "NE 15th St, Stockyard",
   "cat": "service",
-  "pos": [
-   500.4,
-   456.8
-  ],
-  "precision": "area",
+  "pos": null,
+  "precision": "region",
   "status": "Reported",
   "summary": "Ultimate Edition streetwear shop and the one shop sources agree sells ski masks. Open from Chapter 1. Where: NE 15th St, Stockyard (pin is at the Stockyard's middle).",
   "how": [
@@ -13834,11 +13828,8 @@
   "region": "vice-city",
   "area": "Coral Ave, Stockyard",
   "cat": "service",
-  "pos": [
-   500.4,
-   456.8
-  ],
-  "precision": "area",
+  "pos": null,
+  "precision": "region",
   "status": "Reported",
   "summary": "Tattoo parlor with many Ultimate Edition tattoos. Open from Chapter 1. Where: Coral Ave, Stockyard (pin is at the Stockyard's middle).",
   "how": [
@@ -13865,11 +13856,8 @@
   "region": "vice-city",
   "area": "Cicada Ave, Hamlet, South Vice-Dale County",
   "cat": "service",
-  "pos": [
-   421.4,
-   610.6
-  ],
-  "precision": "area",
+  "pos": null,
+  "precision": "region",
   "status": "Reported",
   "summary": "Hair salon with Ultimate Edition styles. Open from Chapter 1, but Signature styles unlock in Chapter 2. Where: Cicada Ave, Hamlet (pin is at Hamlet's middle).",
   "how": [

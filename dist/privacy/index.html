@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy | Leonida Intel</title>
-<meta name="description" content="What GTADROPZ stores on your device, what it sends, and what it does not collect. No ads and no analytics today.">
+<meta name="description" content="What GTADROPZ stores on your device, what it sends, and what it does not collect. No ads today, and a visit counter that uses no cookies.">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#0b0a0c">
 <link rel="canonical" href="https://gtadropz.com/privacy/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leonida Intel">
 <meta property="og:title" content="Privacy | Leonida Intel">
-<meta property="og:description" content="What GTADROPZ stores on your device, what it sends, and what it does not collect. No ads and no analytics today.">
+<meta property="og:description" content="What GTADROPZ stores on your device, what it sends, and what it does not collect. No ads today, and a visit counter that uses no cookies.">
 <meta property="og:url" content="https://gtadropz.com/privacy/">
 <meta property="og:image" content="https://gtadropz.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -55,7 +55,7 @@
 <p>One note lives in sessionStorage, and it lasts only until you close the tab: <code>intel:miss</code>, the searches already sent this visit, so the same dead search is not sent twice.</p>
 <p>Clear it the usual way: your browser’s site data for gtadropz.com. We have no account to log out of, and no copy of those ticks on a server.</p>
 <h2>What we actually receive</h2>
-<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. We do not add our own analytics on top of that. There is no Google Analytics, no Plausible, no pixel, and no ad tag on the site today.</p>
+<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. This site counts visits with GoatCounter, which uses no cookies and collects no personal info. There is no Google Analytics, no pixel, and no ad tag on the site.</p>
 <p>Two forms go to Netlify, because that is how the desk reads them:</p>
 <ul>
 <li><b>Send a tip or a fix</b> (<a href="/intel/submit/">the form</a>). It stores the kind of tip, an optional guide link, a title, what happened, platform, game update, proof links, the credit name you type, and a yes that we may quote you. It does not ask for your email, a password, or payment.</li>
@@ -78,5 +78,9 @@
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite" hidden></div>
+<!-- Visitor counter (GoatCounter). See tools/lib/analytics.mjs. -->
+<script>(function(){if(location.hostname!=='gtadropz.com'&&location.hostname!=='www.gtadropz.com')return;
+var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gtadropz.goatcounter.com/count');document.head.appendChild(s);})();</script>
+<!-- /Visitor counter -->
 </body>
 </html>
