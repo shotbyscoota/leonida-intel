@@ -259,3 +259,19 @@ test('guides carry Article and BreadcrumbList schema with the author and their o
   assert.doesNotMatch(h, /id="alternatives"/, 'a one-bullet Other ways list is folded into Good to know');
   assert.match(h, /We list 39 luxury watch spots/);
 });
+
+test('Back to top button is on every page except the full-screen map', async () => {
+  const fs = await import('node:fs'); const path = await import('node:path');
+  const root = path.resolve(new URL('.', import.meta.url).pathname, '..', 'dist');
+  const all = [];
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (f.endsWith('.html')) all.push(path.relative(root, f)); } };
+  walk(root);
+  const has = (k) => (fs.readFileSync(path.join(root, k), 'utf8').match(/<!-- Back to top\. See tools\/lib\/backtotop\.mjs\. -->/g) || []).length;
+  assert.equal(has('map.html'), 0, 'map page should not have the button');
+  for (const k of ['index.html', 'challenges.html', 'howto.html', 'spots.html', 'leonida.html', '404.html', 'intel/index.html', 'alerts/thanks/index.html', 'privacy/index.html']) assert.equal(has(k), 1, `${k} should have the button once`);
+  const missing = all.filter((k) => !has(k) && !['map.html', 'google4ebf8ca134bd1447.html'].includes(k));
+  assert.deepEqual(missing, [], 'pages without the button');
+  const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(home, /<button class="btt" type="button" aria-label="Back to top" hidden>/);
+  assert.match(home, /prefers-reduced-motion: reduce/);
+});
