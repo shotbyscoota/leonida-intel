@@ -13804,6 +13804,322 @@
     "read": "2026-12-08"
    }
   ]
+ },
+{
+  "id": "y-hotel-fitness-club",
+  "name": "Y Hotel Fitness Club (gym)",
+  "region": "vice-city",
+  "area": "The Y Hotel, Washington Beach (Vice-Dale County)",
+  "cat": "service",
+  "pos": [
+   574.9,
+   463.0
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Hotel gym with a pool, bar and food. Membership is $1,200, but GameSpot says it is also offered free during the story, so don't pay early. Where: inside The Y Hotel (pin is beside our Y Hotel pin).",
+  "how": [
+   "Go to The Y Hotel; TechWiser says the fitness club is on the second floor (lift or stairs).",
+   "Pay the one-time membership at the front desk, or wait: GameSpot says the story offers it free.",
+   "Sources disagree: TechWiser says the club is also called Zenith; GameSpot lists Zenith as a separate gym south of Downtown."
+  ],
+  "reward": "Gym for Health and Stamina, plus pool, bar and food.",
+  "needs": "$1,200, or free through the story (GameSpot).",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/all-gym-locations-in-gta-6/",
+    "read": "2026-12-09"
+   },
+   {
+    "publisher": "TechWiser",
+    "url": "https://techwiser.com/gta-6-gym-locations-membership/",
+    "read": "2026-12-09"
+   }
+  ],
+  "statusNote": "GameSpot names the gym and price; the floor comes from TechWiser.",
+  "mapRef": {
+   "id": "safehouse-005",
+   "name": "Y Hotel, Room 701"
+  }
+ },
+ {
+  "id": "vice-seven-condominiums-gym",
+  "name": "Vice Seven Condominiums Gym",
+  "region": "vice-city",
+  "area": "Tequesta, Vice City",
+  "cat": "service",
+  "pos": [
+   485.8,
+   548.1
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Small condo gym with no extras, $450 to join. Where: in the heart of Tequesta, just above the Tequesta label on the map (GameSpot). Pin is at Tequesta's middle.",
+  "how": [
+   "Enter Vice Seven Condominiums and take the lift to the Bar floor; the gym is through a glass door with red hanging lamps off the balcony (TechWiser).",
+   "Pay the $450 membership once at the desk.",
+   "Sources disagree: TechWiser's table says Tequesta Retreat, but its own write-up and GameSpot say Tequesta."
+  ],
+  "reward": "Gym for Health and Stamina.",
+  "needs": "$450 one-time membership.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/all-gym-locations-in-gta-6/",
+    "read": "2026-12-09"
+   },
+   {
+    "publisher": "TechWiser",
+    "url": "https://techwiser.com/gta-6-gym-locations-membership/",
+    "read": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "id": "dynamix-fitness",
+  "name": "Dynamix Fitness (gym)",
+  "region": "vice-city",
+  "area": "Bayside, Vice City",
+  "cat": "service",
+  "pos": [
+   501.4,
+   478.7
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Glass-fronted gym with a wardrobe to change clothes, $600 to join. Handy in Chapter 3: GameSpot says it is just north of Boobie's apartment. Where: central Bayside, south of Stockyard and east of La Perle (pin is at Bayside's middle).",
+  "how": [
+   "Drive along the road through central Bayside; the gym is on the ground floor of a glass building with an ATM across the end of the road (TechWiser).",
+   "Pay the $600 membership once at the desk.",
+   "Sources disagree: TechWiser's table says Bohemia; its write-up and GameSpot say central Bayside."
+  ],
+  "reward": "Gym for Health and Stamina, wardrobe.",
+  "needs": "$600 one-time membership.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/all-gym-locations-in-gta-6/",
+    "read": "2026-12-09"
+   },
+   {
+    "publisher": "TechWiser",
+    "url": "https://techwiser.com/gta-6-gym-locations-membership/",
+    "read": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "id": "hit-n-run-vc-gloriana-key",
+  "name": "Hit 'N' Run VC street races: Gloriana Key (Port Cruise, The Tunnel)",
+  "region": "vice-city",
+  "area": "Gloriana Key, Vice City",
+  "cat": "money",
+  "pos": [
+   533.2,
+   557
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Two street races, Port Cruise ($2,500 top payout, 6 racers) and The Tunnel ($3,150, 8 racers), for cars rated 500-850. Where: a big parking area about 250 m north of the public restrooms on the south of the key (LootMapped). Pin is at Gloriana Key's middle.",
+  "how": [
+   "Unlocks in Chapter 3: after Dealer's Choice, win Join a Street Race in Salton (Jason); the other Hit 'N' Run VC races then open (LootMapped).",
+   "Buy-in from $250; renting a car costs from $150 (IGN).",
+   "Bring a car rated 500-850, or rent one at the meet (IGN).",
+   "Only first place counts toward the race-win trophy and 100% (LootMapped)."
+  ],
+  "reward": "Up to $2,500 (Port Cruise) and $3,150 (The Tunnel) for first place (IGN).",
+  "needs": "Chapter 3 street-race unlock; $250+ buy-in.",
+  "sources": [
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Hit_N_Run_VC_Races",
+    "read": "2026-12-09"
+   },
+   {
+    "publisher": "LootMapped (fan site)",
+    "url": "https://lootmapped.com/gta-6/activities/street-races/",
+    "read": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "id": "suburban-downtown",
+  "name": "Suburban (streetwear and masks)",
+  "region": "vice-city",
+  "area": "Downtown, Vice City",
+  "cat": "service",
+  "pos": [
+   493.7,
+   516.0
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Streetwear shop that sells bandanas and Bigness masks (VICE) and, per HowToVideoGame, the 1 Hole Ski Mask without the Ultimate Edition. Where: Downtown Vice City, beside the waterfront park (HowToVideoGame). Pin is at Downtown's middle.",
+  "how": [
+   "Open the map and find Suburban under Style, or drive to Downtown by the waterfront park.",
+   "Ask for Masks at the counter. HowToVideoGame priced the 1 Hole Ski Mask at $110 for Jason and $140 for Lucia.",
+   "Put it on: hold L1, press R1 for Items, highlight the mask slot and press Put On (VICE)."
+  ],
+  "reward": "Ski masks, bandanas, Bigness and hockey masks, streetwear.",
+  "needs": "Vice City open.",
+  "sources": [
+   {
+    "publisher": "VICE",
+    "url": "https://www.vice.com/en/article/gta-6-where-to-buy-masks/",
+    "read": "2026-12-09"
+   },
+   {
+    "publisher": "HowToVideoGame (fan site)",
+    "url": "https://howtovideogame.com/gta-6-ski-mask/",
+    "read": "2026-12-09"
+   }
+  ],
+  "statusNote": "VICE confirms Suburban sells masks; the Downtown location and ski-mask prices come from one fan guide."
+ },
+ {
+  "id": "alines-thrift-store",
+  "name": "Aline's Thrift Store",
+  "region": "vice-city",
+  "area": "La Perle, Vice City",
+  "cat": "service",
+  "pos": [
+   483.8,
+   464.6
+  ],
+  "precision": "area",
+  "status": "Unverified",
+  "summary": "Cheap thrift store and the only one guides say sells a ski mask (1 Hole Ski Mask, about $115) without the Ultimate Edition. Where: west side of La Perle, just south of Drip Drops (GamesFuze, HowToVideoGame). Pin is at La Perle's middle.",
+  "how": [
+   "On the map pick Style, then Thrift, then Aline's.",
+   "Check the Masks rack for the 1 Hole Ski Mask (about $115).",
+   "Also sells worn jerseys, pre-loved sneakers, caps and jackets (HowToVideoGame)."
+  ],
+  "reward": "Cheap clothes and a ski mask.",
+  "needs": "Vice City open.",
+  "sources": [
+   {
+    "publisher": "HowToVideoGame (fan site)",
+    "url": "https://howtovideogame.com/gta-6-ski-mask/",
+    "read": "2026-12-09"
+   },
+   {
+    "publisher": "GamesFuze (fan site)",
+    "url": "https://gamesfuze.com/locations/where-to-get-a-ski-mask-or-bandana-in-gta-6/",
+    "read": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "id": "frontier-adventure-golf",
+  "name": "Frontier Adventure Golf (mini golf)",
+  "region": null,
+  "area": "South Waning Sands, Leonard County",
+  "cat": "landmark",
+  "pos": [
+   503.1,
+   387.4
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Old West themed mini-golf course, open from the start of the game. Where: south Waning Sands, near an outlet mall and a racetrack (GameSpot). Pin is at Waning Sands' middle.",
+  "how": [
+   "Pay the gate attendant for a club and ball; choose 18 holes, front nine or back nine (GameSpot).",
+   "Hold L2/LT to aim and build power with the left stick or R2/RT.",
+   "You can invite the other protagonist to play with you (GameSpot)."
+  ],
+  "reward": "Mini-golf round.",
+  "needs": "A fee at the gate for a club and ball (GameSpot).",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/how-to-play-golf-and-mini-golf-in-gta-6/",
+    "read": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "id": "muscle-sands",
+  "name": "Muscle Sands (free outdoor gym)",
+  "region": "vice-city",
+  "area": "East Ocean Beach beachfront, Vice City",
+  "cat": "service",
+  "pos": null,
+  "precision": "region",
+  "status": "Reported",
+  "summary": "The only free gym: outdoor equipment on the sand. Where: on the beachfront in east Ocean Beach (GameSpot). Not placed yet: Ocean Beach's middle already holds another pin.",
+  "how": [
+   "Walk onto the beach in east Ocean Beach and use the equipment; there is no membership fee (GameSpot, TechWiser).",
+   "TechWiser says it has both strength and cardio equipment and counts toward the Fitness challenges once you join."
+  ],
+  "reward": "Free gym for Health and Stamina.",
+  "needs": "Nothing; $0 membership.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/all-gym-locations-in-gta-6/",
+    "read": "2026-12-09"
+   },
+   {
+    "publisher": "TechWiser",
+    "url": "https://techwiser.com/gta-6-gym-locations-membership/",
+    "read": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "id": "hit-n-run-vc-ocean-beach",
+  "name": "Hit 'N' Run VC street races: Ocean Beach (Rialto Run, Beach Blast)",
+  "region": "vice-city",
+  "area": "Ocean Beach, Vice City",
+  "cat": "money",
+  "pos": null,
+  "precision": "region",
+  "status": "Reported",
+  "summary": "The best-paying street races: Rialto Run ($5,000, 6 racers) and Beach Blast ($6,000, 2 laps, 4 racers), for cars rated 500-999. Where: a parking garage about 60-70 m west of Effluvia (LootMapped). Not placed yet: Ocean Beach's middle already holds another pin.",
+  "how": [
+   "Unlocks in Chapter 3: after Dealer's Choice, win Join a Street Race in Salton (Jason); the other Hit 'N' Run VC races then open (LootMapped).",
+   "Buy-in from $500; renting a car costs from $300 (IGN).",
+   "Bring a car rated up to 999; LootMapped suggests doing these last, once you have a fast car."
+  ],
+  "reward": "Up to $5,000 (Rialto Run) and $6,000 (Beach Blast) for first place (IGN).",
+  "needs": "Chapter 3 street-race unlock; $500+ buy-in.",
+  "sources": [
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Hit_N_Run_VC_Races",
+    "read": "2026-12-09"
+   },
+   {
+    "publisher": "LootMapped (fan site)",
+    "url": "https://lootmapped.com/gta-6/activities/street-races/",
+    "read": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "id": "king-gator-adventure-golf",
+  "name": "King Gator Adventure Golf (mini golf)",
+  "region": "port-gellhorn",
+  "area": "South of Buckskin Swamp, Kelly County",
+  "cat": "landmark",
+  "pos": null,
+  "precision": "region",
+  "status": "Reported",
+  "summary": "Alligator-themed mini-golf course, open from the start of the game. Where: south of Buckskin Swamp (GameSpot). Not placed yet: no source ties it to a town or a landmark on our map.",
+  "how": [
+   "Pay the gate attendant for a club and ball; choose 18 holes, front nine or back nine (GameSpot).",
+   "Hold L2/LT to aim and build power with the left stick or R2/RT."
+  ],
+  "reward": "Mini-golf round.",
+  "needs": "A fee at the gate for a club and ball (GameSpot).",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/how-to-play-golf-and-mini-golf-in-gta-6/",
+    "read": "2026-12-09"
+   }
+  ]
  }
  ]
 }
