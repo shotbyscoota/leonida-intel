@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leonida Map · Leonida Intel</title>
+<title>Leonida Map · GTADROPZ</title>
 <meta name="description" content="A 3D and 2D GTA VI map of Leonida: weapons, cars, secrets and money spots pinned on their in-game locations, each with its source and a clear label.">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#0b0a0c">
@@ -12,7 +12,7 @@
 <meta property="og:description" content="Every spot sourced and labelled. Unofficial GTA VI fan map.">
 <meta property="og:url" content="https://gtadropz.com/map">
 <meta property="og:image" content="https://gtadropz.com/og.jpg">
-<meta property="og:site_name" content="Leonida Intel">
+<meta property="og:site_name" content="GTADROPZ">
 <link rel="canonical" href="https://gtadropz.com/map">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Leonida map: secrets, weapons and fast cars">
@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://gtadropz.com/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link id="world-src" href="data/leonida.32d94c29b6.js">
 <script>
 /* The worker fetches the world file once, at low priority, and decodes it off the main thread.
@@ -96,7 +97,7 @@ canvas#map.over{cursor:pointer}
 .search input{flex:1;min-width:0;min-height:44px;padding:0 12px;background:var(--ink);border:0;font-size:15px}
 .search input::placeholder{color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 10px;border:2px solid var(--line);background:none;cursor:pointer;font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;transition:border-color .2s,background .2s}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 10px;border:2px solid var(--line);background:none;cursor:pointer;font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;transition:border-color .2s,background .2s}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
 .chip[aria-pressed="false"]{opacity:.45}
 .chip[aria-pressed="false"] i{box-shadow:none}
@@ -123,11 +124,11 @@ canvas#map.over{cursor:pointer}
 .ctrl .seg button+button{border-top:2px solid var(--line)}
 .ctrl .seg button:hover{color:var(--pink)}
 .ctrl .seg button[aria-pressed="true"]{background:var(--yellow);color:var(--ink)}
-.credit{position:absolute;z-index:3;left:var(--side);bottom:calc(6px + env(safe-area-inset-bottom,0px));margin:0;max-width:min(330px,calc(100% - 2 * var(--side) - 60px));padding:3px 7px;background:rgba(11,10,12,.75);font:600 10.5px/1.35 var(--body);color:var(--mute)}
+.credit{position:absolute;z-index:3;left:var(--side);bottom:calc(6px + env(safe-area-inset-bottom,0px));margin:0;max-width:min(330px,calc(100% - 2 * var(--side) - 60px));padding:3px 7px;background:rgba(11,10,12,.75);font:600 12px/1.35 var(--body);color:var(--mute)}
 .credit a{color:var(--bone);text-underline-offset:2px}
 .compass{position:absolute;z-index:4;right:var(--side);top:16px;width:46px;height:46px;border:2px solid var(--line);background:rgba(11,10,12,.85);display:grid;place-items:center;cursor:pointer}
 .compass b{font:400 14px/1 var(--poster);color:var(--pink);display:block;transition:transform .2s}
-.hint{position:absolute;z-index:3;left:50%;bottom:calc(34px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:700 11px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:center;pointer-events:none;width:min(720px,62%)}
+.hint{position:absolute;z-index:3;left:50%;bottom:calc(34px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:700 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:center;pointer-events:none;width:min(720px,62%)}
 .tip{position:absolute;z-index:5;pointer-events:none;background:var(--ink);border:2px solid var(--pink);padding:6px 9px;font:700 13px/1.2 var(--body);white-space:nowrap;transform:translate(-50%,calc(-100% - 14px))}
 .tip[hidden]{display:none}
 
@@ -137,13 +138,13 @@ canvas#map.over{cursor:pointer}
 .card .x{position:absolute;top:8px;right:8px;width:40px;height:40px;background:none;border:2px solid var(--line);cursor:pointer;font:700 20px/1 var(--body)}
 .card .x:hover{border-color:var(--pink);color:var(--pink)}
 .card .tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-right:46px}
-.lab{display:inline-block;font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:6px 8px;border:2px solid currentColor;text-decoration:none}
+.lab{display:inline-block;font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:6px 8px;border:2px solid currentColor;text-decoration:none}
 .lab.Official{background:var(--pink);border-color:var(--pink);color:#1a0a10}
 .lab.Tested{background:var(--green);border-color:var(--green);color:var(--ink)}
 .lab.Reported{background:var(--orange);border-color:var(--orange);color:var(--ink)}
 .lab.Patched{background:#d91c1c;border-color:#d91c1c;color:#fff}
 .lab.Unverified{border-style:dashed;color:var(--yellow)}
-.cat{font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.cat{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
 .card .shot{margin:10px 0 4px;background:#100e16;border:2px dashed #3a3358;min-height:88px;display:grid;place-items:center}
 .card .shot[hidden]{display:none}
 .card .shot img{width:100%;max-height:200px;object-fit:cover;display:block}
@@ -152,11 +153,11 @@ canvas#map.over{cursor:pointer}
 .card .where{margin:0 0 10px;font-size:14px;color:var(--mute)}
 .card .prec{margin:0 0 12px;font-size:13px;color:var(--yellow)}
 .card p{margin:0 0 12px}
-.card h3{margin:14px 0 6px;font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.card h3{margin:14px 0 6px;font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .card ol{margin:0;padding-left:20px}
 .card li{margin:0 0 6px}
 .card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0 0;font-size:14px}
-.card dt{font:700 11px/1.6 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.card dt{font:700 12px/1.6 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .card dd{margin:0}
 .card .src{list-style:none;padding:0;margin:0;font-size:14px}
 .card .src li{margin:0 0 6px}
@@ -189,7 +190,7 @@ section.below{padding:clamp(56px,7vw,100px) 0}
 .plist i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
 .plist b{font-weight:700}
 .plist small{display:block;color:var(--mute);font-size:13px}
-.plist .lab{font-size:10px;padding:4px 6px}
+.plist .lab{font-size:12px;padding:4px 6px}
 .leads{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 .lead{border:2px dashed var(--line);padding:12px 14px}
 .lead a{font-weight:700;text-decoration:none}
@@ -206,7 +207,7 @@ footer a:hover{color:var(--bone)}
   .stage{height:calc(82svh - var(--top));min-height:480px}
   .hud{top:10px;padding:12px}
   .hud h1 .s{display:none}.hud h1 .p{font-size:30px}
-  .hud .count{margin:4px 0 8px;font-size:10px}
+  .hud .count{margin:4px 0 8px;font-size:12px}
   .search input,.chip,.hud .toggle{min-height:44px}
   .card{max-height:50%}
   .stage.card-open .hud{display:none}
@@ -227,15 +228,17 @@ footer a:hover{color:var(--bone)}
   .method{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+small{font-size:max(12px,.84em)}
 </style>
 </head>
 <body>
 <a class="skip" href="#places">Skip to the list of places</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><b>Leonida</b> <i>Intel</i><span class="vh"> home</span></a>
+    <a class="brand" href="./"><b>GTADROPZ</b><span class="vh"> home</span></a>
     <nav aria-label="Site">
-      <a href="intel/">All Intel</a><a href="./#intel">Intel</a><a href="./#patches">Patches</a><a href="/map" aria-current="page">Map</a><a href="/spots">List</a><a href="/challenges">Challenges</a><a href="/howto">How to</a><a href="/#characters">Characters</a><a href="./#tv">SX TV</a><a href="./#wire">The Wire</a>
+      <a href="intel/">All Intel</a><a href="./#intel">Intel</a><a href="./#patches">Patches</a><a href="/map" aria-current="page">Map</a><a href="/spots">List</a><a href="/challenges">Challenges</a><a href="/howto">How to</a><a href="/leonida#characters">Characters</a><a href="./#tv">SX TV</a><a href="./#wire">The Wire</a>
     </nav>
   </div>
 </header>
@@ -343,7 +346,7 @@ footer a:hover{color:var(--bone)}
 <footer>
   <div class="wrap">
     <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/affiliate-disclosure/">Affiliate disclosure</a> · <a href="/legal/">Legal</a></p>
-    <p>Leonida Intel is an unofficial fan desk from SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG (landmarks; buildings, streets and parks traced from its in-game map tiles), CC BY 4.0, simplified; heights illustrative. The in-game map is Rockstar Games' work. Place facts: the outlets linked on each card.</p>
+    <p>GTADROPZ is an unofficial GTA VI fan site, run by Scotty Tukes / SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG (landmarks; buildings, streets and parks traced from its in-game map tiles), CC BY 4.0, simplified; heights illustrative. The in-game map is Rockstar Games' work. Place facts: the outlets linked on each card.</p>
   </div>
 </footer>
 
@@ -354,7 +357,12 @@ footer a:hover{color:var(--bone)}
 <script>document.querySelector('.top nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });</script>
 <!-- Visitor counter (GoatCounter). See tools/lib/analytics.mjs. -->
 <script>(function(){if(location.hostname!=='gtadropz.com'&&location.hostname!=='www.gtadropz.com')return;
-var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gtadropz.goatcounter.com/count');document.head.appendChild(s);})();</script>
+var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gtadropz.goatcounter.com/count');document.head.appendChild(s);
+function ev(p,t){var g=window.goatcounter;if(g&&g.count)g.count({path:p,title:t||p,event:true});}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.href,location.href);}catch(x){return;}
+if(u.host===location.host&&/^\/map(\.html)?$/.test(u.pathname))ev('map-open','Open the map');
+else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
+document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);})();</script>
 <!-- /Visitor counter -->
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wasted · Leonida Intel</title>
+<title>Wasted · GTADROPZ</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0a0c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -31,13 +31,18 @@ a:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
   <i aria-hidden="true">no vacancy</i>
   <h1>Wasted</h1>
   <p>This page is not on the map. The countdown, the clips and the headlines are back at the desk.</p>
-  <a href="./">Back to Leonida Intel</a>
+  <a href="./">Back to GTADROPZ</a>
   <a href="/intel/search/">Search all intel</a>
 </main>
 <footer class="legal404"><p>Unofficial fan site. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries. <a class="lg" href="/legal/">Legal notice and takedown contact</a>.</p></footer>
 <!-- Visitor counter (GoatCounter). See tools/lib/analytics.mjs. -->
 <script>(function(){if(location.hostname!=='gtadropz.com'&&location.hostname!=='www.gtadropz.com')return;
-var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gtadropz.goatcounter.com/count');document.head.appendChild(s);})();</script>
+var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gtadropz.goatcounter.com/count');document.head.appendChild(s);
+function ev(p,t){var g=window.goatcounter;if(g&&g.count)g.count({path:p,title:t||p,event:true});}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.href,location.href);}catch(x){return;}
+if(u.host===location.host&&/^\/map(\.html)?$/.test(u.pathname))ev('map-open','Open the map');
+else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
+document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);})();</script>
 <!-- /Visitor counter -->
 </body>
 </html>

@@ -8,13 +8,21 @@ import path from 'node:path';
 import { P, SITE, STATUSES, STATUS_ORDER, esc, stripTags, clip, niceDate, buildModel, loadSources, searchDoc, readJSON } from './lib.mjs';
 import { readNetlifyToml, headersFile, redirectLines } from '../netlify-config.mjs';
 import { analyticsSnippet, withAnalytics } from '../lib/analytics.mjs';
+import { alertsForm, alertsCss, withAlerts } from '../lib/alerts.mjs';
+import { prerenderHome, readFeed, longDate } from '../lib/home.mjs';
 
 const CHECK = process.argv.includes('--check');
 const src = loadSources();
 const STEP_CLIPS = readJSON(P('content/intel/howto-clips.json'), { guides: {} }).guides || {};
 const M = buildModel(src);
 const site = readJSON(P('content/intel/site.json'), { socials: {}, spoilerCategories: [], stuck: [] });
-const contactEmail = String(readJSON(P('content/config.json')).contactEmail || 'TODO').trim();
+const CFG = readJSON(P('content/config.json'));
+const contactEmail = String(CFG.contactEmail || 'TODO').trim();
+// The site's one public name, and who runs it. Both live in content/config.json (brand, team),
+// so a later rename is one edit there plus a rebuild. URLs and folders never carry the name.
+const BRAND = String(CFG.brand || 'GTADROPZ').trim();
+const TEAM = String(CFG.team || 'Scotty Tukes / SX Exclusive').trim();
+const AUTHOR = String(CFG.author || 'Scotty Tukes').trim();
 const contactReady = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail);
 const out = new Map(); // dist-relative path -> content
 const problems = [];
@@ -62,7 +70,7 @@ const badge = (s, sm = false, long = false) => `<span class="st ${s}${sm ? ' sm'
 const jsonld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const crumbsLd = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) });
 const crumbs = (items) => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items.map(([n, u], i) => `<li>${i === items.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${u}">${esc(n)}</a>`}</li>`).join('')}</ol></nav>`;
-const HOME = ['Leonida Intel', '/'], HUB = ['All Intel', '/intel/'];
+const HOME = [BRAND, '/'], HUB = ['All Intel', '/intel/'];
 
 // map preview: an SVG window onto the cropped mini-map (render-minimap.py: x0 190, y0 195, 4 px per map unit)
 function mini(pos, span = 320, label = '') {
@@ -73,7 +81,7 @@ function mini(pos, span = 320, label = '') {
 
 function searchBox(id, { big = false, value = '' } = {}) {
   return `<form class="sx" role="search" action="/intel/search/" method="get" data-sx>
-  <label class="vh" for="${id}">Search all Leonida Intel</label>
+  <label class="vh" for="${id}">Search all of ${esc(BRAND)}</label>
   <div class="sx-box">${ICON.search}<input id="${id}" name="q" type="search" value="${esc(value)}" autocomplete="off" spellcheck="false" maxlength="120" placeholder="${big ? 'Try “money glitch”, “bank vault” or “930.087.001”' : 'Search guides'}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-ac"><button class="btn" type="submit">Search</button></div>
   <ul class="sx-ac glass" id="${id}-ac" role="listbox" aria-label="Suggestions" hidden></ul>
 </form>`;
@@ -112,7 +120,7 @@ function page({ url, title, desc, noindex = false, body, ld = [], og = 'website'
 ${noindex ? '<meta name="robots" content="noindex,follow">\n' : '<meta name="robots" content="max-image-preview:large">\n'}<meta name="theme-color" content="#0b0a0c">
 <link rel="canonical" href="${SITE}${url}">
 <meta property="og:type" content="${og}">
-<meta property="og:site_name" content="Leonida Intel">
+<meta property="og:site_name" content="${esc(BRAND)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${url}">
@@ -122,6 +130,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">\n' : '<meta name="rob
 <meta name="twitter:image" content="${SITE}/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/intel/intel.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="module" src="/intel/intel.js"></script>
@@ -131,9 +140,9 @@ ${ld.map(jsonld).join('\n')}
 <a class="skip" href="#${main}">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><b>Leonida</b> <i>Intel</i><span class="vh"> home</span></a>
+    <a class="brand" href="/"><b>${esc(BRAND)}</b><span class="vh"> home</span></a>
     <nav aria-label="Site">
-      <a href="/intel/"${cur('/intel/')}>All Intel</a><a href="/intel/search/"${cur('/intel/search/')}>Search</a><a href="/#patches">Patches</a><a href="/map"${cur('/map')}>Map</a><a href="/spots"${cur('/spots')}>List</a><a href="/challenges"${cur('/challenges')}>Challenges</a><a href="/howto"${cur('/howto')}>How to</a><a href="/#characters">Characters</a><a href="/#tv">SX TV</a><a href="/#wire">The Wire</a>
+      <a href="/intel/"${cur('/intel/')}>All Intel</a><a href="/intel/search/"${cur('/intel/search/')}>Search</a><a href="/#patches">Patches</a><a href="/map"${cur('/map')}>Map</a><a href="/spots"${cur('/spots')}>List</a><a href="/challenges"${cur('/challenges')}>Challenges</a><a href="/howto"${cur('/howto')}>How to</a><a href="/leonida#characters">Characters</a><a href="/#tv">SX TV</a><a href="/#wire">The Wire</a>
     </nav>
   </div>
 </header>
@@ -143,7 +152,7 @@ ${body}
 <footer>
   <div class="wrap">
     <div class="cols">${desk}<a href="/intel/how-we-verify/">How we verify</a><a href="/intel/submit/">Send a tip or a fix</a><a href="/intel/unconfirmed/">Unconfirmed leads</a>${socials.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="me noopener">${esc(n)}</a>`).join('')}</div>
-    <p>Leonida Intel is an unofficial fan desk from SX Exclusive. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>. Every guide links the outlet or test it comes from, with its status. Latest game update we know of: ${esc(M.latest)}. If a step no longer works, <a href="/intel/submit/?kind=correction">tell us</a>.</p>
+    <p>${esc(BRAND)} is an unofficial GTA VI fan site, run by ${esc(TEAM)}. Not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>. Every guide links the outlet or test it comes from, with its status. Latest game update we know of: ${esc(M.latest)}. If a step no longer works, <a href="/intel/submit/?kind=correction">tell us</a>.</p>
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite" hidden></div>
@@ -154,12 +163,12 @@ ${analyticsSnippet()}
 }
 
 // A search result shows the <title> as one line. The branded form is used when the
-// whole title stays within 65 decoded characters; past that, " | Leonida Intel" is
+// whole title stays within 60 decoded characters; past that, " | <brand>" is
 // dropped. " (GTA 6)" is added only when the name does not already say GTA 6 or
 // GTA VI. A name that is still too long keeps a finished clause, cut at a comma,
 // colon, question mark or similar break, never inside parentheses, so the title
 // never shows an unclosed "(". It never ends on an ellipsis.
-const TITLE_MAX = 65;
+const TITLE_MAX = 60;
 const GAME_IN_TITLE = /GTA (6|VI)/i;
 const balancedParens = (s) => (s.match(/\(/g) || []).length === (s.match(/\)/g) || []).length;
 // depth[i] = how many "(" are open just before character i
@@ -172,17 +181,17 @@ function parenDepths(t) {
 function guideTitle(raw) {
   const t = String(raw || '').replace(/\s+/g, ' ').trim();
   const tag = GAME_IN_TITLE.test(t) ? '' : ' (GTA 6)';
-  const brand = ' | Leonida Intel';
+  const brand = ` | ${BRAND}`;
   if (`${t}${tag}${brand}`.length <= TITLE_MAX) return `${t}${tag}${brand}`;
   if (`${t}${tag}`.length <= TITLE_MAX) return `${t}${tag}`;
-  // The full name plus " (GTA 6)" is over 65. Keep the full name without the tag
+  // The full name plus " (GTA 6)" is over 60. Keep the full name without the tag
   // rather than cutting into it, as long as the name itself fits.
   if (t.length <= TITLE_MAX && balancedParens(t)) return t;
   const short = clause(t, TITLE_MAX - tag.length);
   return `${short}${tag}`.length <= TITLE_MAX ? `${short}${tag}` : short;
 }
-// Category hubs: "<name>: GTA 6 guides | Leonida Intel", without the brand past 65 characters.
-const withBrand = (t) => `${t} | Leonida Intel`.length <= TITLE_MAX ? `${t} | Leonida Intel` : t;
+// Category hubs and fixed pages: "<name> | <brand>", without the brand past 60 characters.
+const withBrand = (t) => `${t} | ${BRAND}`.length <= TITLE_MAX ? `${t} | ${BRAND}` : t;
 const DANGLING = /(?:^|\s)(?:a|an|the|to|of|in|on|for|and|or|with|from|your|my|its|by|at|as)$/i;
 const tidyClause = (s) => s.replace(/[\s,;:.–—\-|(/]+$/g, '').replace(/\s+/g, ' ').trim();
 function clause(t, max) {
@@ -265,12 +274,16 @@ function guidePage(g) {
   // details: full text, notes, extra how-to blocks
   const bodyText = g.kind === 'place' ? (stripTags(g.summary).length > stripTags(g.answer).length + 20 ? g.summary : '') : g.body;
   const paras = String(bodyText || '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('');
-  const notes = g.notes.length ? `<ul class="notes">${g.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : '';
+  // A "Common mistakes" or "Other ways" list with a single bullet is too thin to be its own section,
+  // so that one line joins the notes under Good to know. Nothing is dropped.
+  const lone = [g.mistakes, g.alternatives].filter((l) => l?.length === 1).map((l) => l[0]);
+  const allNotes = [...g.notes, ...lone];
+  const notes = allNotes.length ? `<ul class="notes">${allNotes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : '';
   const extra = g.extraHtml ? rewrite(g.extraHtml) : '';
   sec('details', g.steps.length ? 'Good to know' : 'The details', (paras || notes || extra) ? `<div class="g-body">${paras}${notes}${extra}</div>` : '');
 
-  if (g.mistakes?.length) sec('mistakes', 'Common mistakes', `<ul class="notes mist">${g.mistakes.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`);
-  if (g.alternatives?.length) sec('alternatives', 'Other ways', `<ul class="notes alts">${g.alternatives.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`);
+  if (g.mistakes?.length > 1) sec('mistakes', 'Common mistakes', `<ul class="notes mist">${g.mistakes.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`);
+  if (g.alternatives?.length > 1) sec('alternatives', 'Other ways', `<ul class="notes alts">${g.alternatives.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`);
   if (g.videos?.length) sec('videos', 'Videos', g.videos.filter((v) => /^[\w-]{6,20}$/.test(v.id || '')).map((v) => `<div class="vid"><button type="button" data-yt="${esc(v.id)}">▶ Play “${esc(v.title || 'video')}” <small>(loads YouTube)</small></button></div>`).join(''));
 
   // verification
@@ -315,13 +328,15 @@ function guidePage(g) {
   // characters). The visible short answer on the page does not change.
   const desc = SEO_DESC[g.id] || clip(stripTags(g.answer), 155);
   const ld = [crumbsLd([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])];
-  if (g.index) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: clip(g.title, 110), description: desc, dateModified: g.lastVerified || undefined, mainEntityOfPage: SITE + g.url, author: { '@type': 'Organization', name: 'Leonida Intel', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Leonida Intel', url: SITE + '/' }, about: { '@type': 'VideoGame', name: 'Grand Theft Auto VI' }, ...(g.media?.[0] ? { image: SITE + g.media[0].src } : {}) });
+  // Article: the author is the person who runs the site; dates come only from the guide's own data
+  // (published when the guide has one, last checked as the modified date). No date is made up.
+  if (g.index) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: clip(g.title, 110), description: desc, ...(g.published ? { datePublished: g.published.slice(0, 10) } : {}), ...(g.lastVerified ? { dateModified: g.lastVerified } : {}), mainEntityOfPage: SITE + g.url, author: { '@type': 'Person', name: AUTHOR, url: SITE + '/about/' }, publisher: { '@type': 'Organization', name: BRAND, url: SITE + '/' }, about: { '@type': 'VideoGame', name: 'Grand Theft Auto VI' }, ...(g.media?.[0] ? { image: SITE + g.media[0].src } : {}) });
 
   const body = `<div class="wrap">
 ${crumbs([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])}
 <article class="g${spoil ? ' spoil' : ''}" style="--c:${c.color}" data-guide="${esc(g.id)}">
 <header class="g-head">
-  <div class="g-meta"><a class="catl" href="/intel/${c.id}/" style="--c:${c.color}"><i></i>${esc(c.name)}</a>${badge(g.status)}${g.lastVerified ? `<span>Checked ${esc(niceDate(g.lastVerified))}</span>` : ''}${g.version ? `<span>Update ${esc(g.version)}</span>` : ''}</div>
+  <div class="g-meta"><a class="catl" href="/intel/${c.id}/" style="--c:${c.color}"><i></i>${esc(c.name)}</a>${badge(g.status)}${g.published ? `<span>Published <time datetime="${esc(g.published.slice(0, 10))}">${esc(niceDate(g.published))}</time></span>` : ''}${g.lastVerified ? `<span>Last updated <time datetime="${esc(g.lastVerified)}">${esc(niceDate(g.lastVerified))}</time></span>` : ''}${g.version ? `<span>Update ${esc(g.version)}</span>` : ''}</div>
   <h1>${esc(g.title)}</h1>
   <div class="answer glass"><span class="k">Short answer</span><p>${esc(stripTags(g.answer))}</p></div>
   ${spoil ? '<button class="btn sm ghost spoil-btn" type="button" data-spoil aria-pressed="false">Show spoilers</button><noscript><style>.spoil .answer p,.spoil .g-body{filter:none}</style></noscript>' : ''}
@@ -336,6 +351,7 @@ ${crumbs([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])}
   </aside>
 </div>
 </article>
+<div class="alerts-box">${alertsForm('guide')}</div>
 </div>`;
   return page({ url: g.url, title, desc, noindex: !g.index, body, ld, og: 'article' });
 }
@@ -387,7 +403,7 @@ function hubPage() {
   const body = `<section class="hero" aria-labelledby="h1">
   <div class="wrap">
     ${crumbs([HOME, HUB])}
-    <h1 id="h1" style="margin-top:18px"><span class="s">Every secret, sourced</span><span class="p">All Leonida Intel</span></h1>
+    <h1 id="h1" style="margin-top:18px"><span class="s">Every secret, sourced</span><span class="p">All ${esc(BRAND)} intel</span></h1>
     <p class="lede">Glitches, cheats, rare cars, safes, secrets and fixes for GTA VI. Each guide shows where it comes from and how sure we are, from Rockstar’s own word down to a single tip.</p>
     <p class="stamp"><span>${plural(M.live.length, 'guide')}</span><span>${nVer} confirmed</span><span>${nPat} patched</span><span>Update ${esc(M.latest)}</span></p>
     ${searchBox('hq', { big: true })}
@@ -406,8 +422,8 @@ function hubPage() {
 <section class="sec" aria-labelledby="leg-h"><h2 id="leg-h">How sure are we?</h2><p class="lead">Six labels, used the same way everywhere. Several sites repeating one story count as one source. <a href="/intel/how-we-verify/">Full rules</a>.</p><div class="legend">${legend}</div>
 <p><a class="btn ghost" href="/intel/unconfirmed/">See the ${nUn} unconfirmed leads</a> <a class="btn" href="/intel/submit/">Send a tip</a></p></section>
 </div>`;
-  const ld = [crumbsLd([HOME, HUB]), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Leonida Intel', url: SITE + '/', potentialAction: { '@type': 'SearchAction', target: `${SITE}/intel/search/?q={q}`, 'query-input': 'required name=q' } }];
-  return page({ url: '/intel/', title: 'All Leonida Intel: every GTA 6 secret, glitch and guide, sourced', desc: `${M.live.length} GTA VI guides with sources and a clear status on each: glitches, cheats, rare cars, safes, secrets and fixes, checked against update ${M.latest}.`, body, ld });
+  const ld = [crumbsLd([HOME, HUB]), { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND, url: SITE + '/', potentialAction: { '@type': 'SearchAction', target: `${SITE}/intel/search/?q={q}`, 'query-input': 'required name=q' } }];
+  return page({ url: '/intel/', title: clip(`All ${BRAND} intel: every GTA 6 secret, glitch and guide`, TITLE_MAX), desc: `${M.live.length} GTA VI guides with sources and a clear status on each: glitches, cheats, rare cars, safes, secrets and fixes, checked against update ${M.latest}.`, body, ld });
 }
 
 // ---------- search, submit, rules, unconfirmed ----------
@@ -435,7 +451,7 @@ ${crumbs([HOME, HUB, ['Search', '/intel/search/']])}
 <h2 class="vh">Results</h2><ul class="cards" id="results" aria-label="Results"></ul>
 <form name="intel-miss" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="q"><input name="filters"><input name="bot-field"></form>
 </div>`;
-  return page({ url: '/intel/search/', title: 'Search GTA 6 guides | Leonida Intel', desc: 'Search every Leonida Intel guide: glitches, cheats, rare cars, safes, secrets and fixes for GTA VI.', noindex: true, body });
+  return page({ url: '/intel/search/', title: withBrand('Search GTA 6 guides'), desc: `Search every ${BRAND} guide: glitches, cheats, rare cars, safes, secrets and fixes for GTA VI.`, noindex: true, body });
 }
 
 function submitPage() {
@@ -456,15 +472,23 @@ ${crumbs([HOME, HUB, ['Send a tip or a fix', '/intel/submit/']])}
   <label>Links to proof <span class="help">Video, clip or image links only. One per line. Please don’t upload files here.</span><textarea name="evidence" maxlength="600" style="min-height:90px"></textarea></label>
   <label>Credit me as <span class="help">Optional. Your handle, shown on the guide if it goes live.</span><input name="credit" maxlength="40" autocomplete="nickname"></label>
   <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
-  <label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:400;font-size:15px;color:var(--bone)"><input type="checkbox" name="consent" value="yes" required style="min-height:auto;width:20px;height:20px">I made this or I’m allowed to share it, and I’m OK with Leonida Intel quoting it with credit.</label>
+  <label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:400;font-size:15px;color:var(--bone)"><input type="checkbox" name="consent" value="yes" required style="min-height:auto;width:20px;height:20px">I made this or I’m allowed to share it, and I’m OK with ${esc(BRAND)} quoting it with credit.</label>
   <p class="help" style="margin:0;color:var(--mute);font-size:14px">We never ask for passwords, payment or your account details.</p>
   <div><button class="btn" type="submit">Send it</button></div>
 </form>
 </div>`;
-  return page({ url: '/intel/submit/', title: 'Send a GTA 6 tip or a correction | Leonida Intel', desc: 'Found a GTA VI secret, or a guide that no longer works? Send it to Leonida Intel. Every tip is read by a person before it goes live.', body });
+  return page({ url: '/intel/submit/', title: withBrand('Send a GTA 6 tip or a correction'), desc: `Found a GTA VI secret, or a guide that no longer works? Send it to ${BRAND}. Every tip is read by a person before it goes live.`, body });
 }
 
-const thanksPage = () => page({ url: '/intel/submit/thanks/', title: 'Thanks, we got it | Leonida Intel', desc: 'Your tip reached the Leonida Intel desk.', noindex: true, body: `<div class="wrap"><section class="hero"><h1><span class="s">Got it</span><span class="p">Thanks</span></h1><p class="lede">A person reads every tip. If it checks out it goes live with your credit. Nothing is published from a single tip without a check.</p><p><a class="btn" href="/intel/">Back to All Intel</a></p></section></div>` });
+// Where Netlify sends someone after a patch-alerts signup (tools/lib/alerts.mjs).
+function alertsThanksPage() {
+  const patchCat = M.live.filter((g) => g.cat === 'updates-patches' && g.kind === 'editorial' && g.version === M.latest).sort((a, b) => (b.lastVerified || '').localeCompare(a.lastVerified || ''))[0]
+    || M.live.filter((g) => g.cat === 'updates-patches').sort((a, b) => (b.lastVerified || '').localeCompare(a.lastVerified || ''))[0];
+  const patchLink = patchCat ? patchCat.url : '/#patches';
+  return page({ url: '/alerts/thanks/', title: withBrand('You’re on the patch alerts list'), desc: `You signed up for ${BRAND} patch alerts. One email per update.`, noindex: true, here: '/alerts/thanks/', body: `<div class="wrap"><section class="hero"><h1><span class="s">You’re in</span><span class="p">Patch alerts</span></h1><p class="lede">When Rockstar drops an update, you get one email with what changed. Nothing else, and you can get off the list anytime.</p><p class="lede">While you wait:</p><p><a class="btn" href="/map">Open the map</a> <a class="btn ghost" href="${patchLink}">Latest patch notes (${esc(M.latest)})</a></p></section></div>` });
+}
+
+const thanksPage = () => page({ url: '/intel/submit/thanks/', title: withBrand('Thanks, we got it'), desc: `Your tip reached the ${BRAND} desk.`, noindex: true, body: `<div class="wrap"><section class="hero"><h1><span class="s">Got it</span><span class="p">Thanks</span></h1><p class="lede">A person reads every tip. If it checks out it goes live with your credit. Nothing is published from a single tip without a check.</p><p><a class="btn" href="/intel/">Back to All Intel</a></p></section></div>` });
 
 function rulesPage() {
   const legend = STATUS_ORDER.map((s) => `<div>${badge(s, false, true)}<span>${esc(STATUSES[s].means)}</span></div>`).join('');
@@ -481,7 +505,7 @@ ${crumbs([HOME, HUB, ['How we verify', '/intel/how-we-verify/']])}
 <h2>Fixes</h2><p>Every guide has a “This is wrong” button. A person reads every report. <a href="/intel/submit/?kind=correction">Report a problem</a>.</p>
 <h2>Where research comes from</h2><p>Rockstar’s patch notes, Newswire and Support pages, outlets that test the game, and players who show their work. We respect every site’s rules for automated readers and never get around a login or a block.</p>
 </div></div>`;
-  return page({ url: '/intel/how-we-verify/', title: 'How we verify GTA 6 guides | Leonida Intel', desc: 'The six labels Leonida Intel uses, why copies of one story count once, how the confidence score works and why we only use real screenshots.', body, ld: [crumbsLd([HOME, HUB, ['How we verify', '/intel/how-we-verify/']])] });
+  return page({ url: '/intel/how-we-verify/', title: withBrand('How we verify GTA 6 guides'), desc: `The six labels ${BRAND} uses, why copies of one story count once, how the confidence score works and why we only use real screenshots.`, body, ld: [crumbsLd([HOME, HUB, ['How we verify', '/intel/how-we-verify/']])] });
 }
 
 function unconfPage() {
@@ -492,7 +516,7 @@ ${crumbs([HOME, HUB, ['Unconfirmed leads', '/intel/unconfirmed/']])}
 <section class="hero" aria-labelledby="h1" style="padding-bottom:16px"><h1 id="h1"><span class="s">Not facts yet</span><span class="p">Unconfirmed leads</span></h1><p class="lede">${un.length} leads with one source so far, or reports that disagree. Use them as tips. If you can confirm one, <a href="/intel/submit/">send proof</a>.</p></section>
 <div class="unconf" style="margin-top:0">${groups.map(([c, l]) => `<h2 style="margin-top:18px">${esc(c.name)} <small>${l.length}</small></h2><ul class="cards">${l.map((g) => card(g, { pin: false })).join('\n')}</ul>`).join('\n')}</div>
 </div>`;
-  return page({ url: '/intel/unconfirmed/', title: 'Unconfirmed GTA 6 leads | Leonida Intel', desc: 'GTA VI tips we have not been able to confirm yet, kept apart from the checked guides.', noindex: true, body });
+  return page({ url: '/intel/unconfirmed/', title: withBrand('Unconfirmed GTA 6 leads'), desc: 'GTA VI tips we have not been able to confirm yet, kept apart from the checked guides.', noindex: true, body });
 }
 
 // ---------- desk pages (about, privacy, contact, affiliate disclosure) ----------
@@ -517,11 +541,11 @@ function legalPages() {
 <p>Email: <strong class="placeholder">TODO</strong></p>`;
   const about = deskPage({
     url: '/about/',
-    title: 'About GTADROPZ | Leonida Intel',
-    desc: 'GTADROPZ is Scotty’s unofficial GTA VI fan desk: patches, the map, and guides with a source on every card.',
+    title: `About ${BRAND}`,
+    desc: `${BRAND} is Scotty’s unofficial GTA VI fan desk: patches, the map, and guides with a source on every card.`,
     script: 'The desk',
     poster: 'About',
-    prose: `<p>GTADROPZ is this site. Leonida Intel is the desk on it. Same place, run by Scotty. On stream he is SCOOTA tha SHOOTA.</p>
+    prose: `<p>${esc(BRAND)} is an unofficial GTA VI fan site, run by ${esc(TEAM)}. Scotty also streams as SCOOTA tha SHOOTA (@shotbyscoota), and SX Exclusive is his media team. Same people, one site.</p>
 <ul>
 <li>Twitch: <a href="https://www.twitch.tv/shotbyscoota">twitch.tv/shotbyscoota</a></li>
 <li>TikTok: <a href="https://www.tiktok.com/@shotbyscoota">@shotbyscoota</a></li>
@@ -536,11 +560,11 @@ function legalPages() {
   });
   const privacy = deskPage({
     url: '/privacy/',
-    title: 'Privacy | Leonida Intel',
-    desc: 'What GTADROPZ stores on your device, what it sends, and what it does not collect. No ads today, and a visit counter that uses no cookies.',
+    title: withBrand('Privacy'),
+    desc: `What ${BRAND} stores on your device, what it sends, and what it does not collect. No ads today, and a visit counter that uses no cookies.`,
     script: 'Your data',
     poster: 'Privacy',
-    prose: `<p>This is the honest list for GTADROPZ as of 3 December 2026. Checked against the code that ships the site, not a generic policy.</p>
+    prose: `<p>This is the honest list for ${esc(BRAND)} as of 9 December 2026. Checked against the code that ships the site, not a generic policy.</p>
 <h2>What stays on your device</h2>
 <p>The site writes a few notes in your browser’s localStorage so the page can remember you. Nothing in that list is sent to us:</p>
 <ul>
@@ -556,9 +580,10 @@ function legalPages() {
 <p>One note lives in sessionStorage, and it lasts only until you close the tab: <code>intel:miss</code>, the searches already sent this visit, so the same dead search is not sent twice.</p>
 <p>Clear it the usual way: your browser’s site data for gtadropz.com. We have no account to log out of, and no copy of those ticks on a server.</p>
 <h2>What we actually receive</h2>
-<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. This site counts visits with GoatCounter, which uses no cookies and collects no personal info. There is no Google Analytics, no pixel, and no ad tag on the site.</p>
-<p>Two forms go to Netlify, because that is how the desk reads them:</p>
+<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. This site counts visits with GoatCounter, which uses no cookies and collects no personal info. It also counts three kinds of click, with no personal info: opening the map, pressing the patch alerts button, and following a link to Rockstar’s own site. There is no Google Analytics, no pixel, and no ad tag on the site.</p>
+<p>Three forms go to Netlify, because that is how the desk reads them:</p>
 <ul>
+<li><b>Get patch alerts.</b> Your email address and which signup box you used. Your email is used only to send patch alerts, and it is never sold or shared. To get off the list, email the address on the <a href="/contact/">contact page</a> and we delete it.</li>
 <li><b>Send a tip or a fix</b> (<a href="/intel/submit/">the form</a>). It stores the kind of tip, an optional guide link, a title, what happened, platform, game update, proof links, the credit name you type, and a yes that we may quote you. It does not ask for your email, a password, or payment.</li>
 <li><b>A search that finds nothing.</b> The words you typed, and any filters, so we can see the gaps. No name is attached.</li>
 </ul>
@@ -573,8 +598,8 @@ function legalPages() {
   });
   const contact = deskPage({
     url: '/contact/',
-    title: 'Contact | Leonida Intel',
-    desc: 'How to reach the GTADROPZ desk by email, or send a wrong guide, a new find or a screenshot through the tip form. Scotty is also on Twitch and TikTok.',
+    title: withBrand('Contact'),
+    desc: `How to reach the ${BRAND} desk by email, or send a wrong guide, a new find or a screenshot through the tip form. Scotty is also on Twitch and TikTok.`,
     script: 'Write in',
     poster: 'Contact',
     noindex: !contactReady,
@@ -584,8 +609,8 @@ function legalPages() {
   });
   const disclosure = deskPage({
     url: '/affiliate-disclosure/',
-    title: 'Affiliate disclosure | Leonida Intel',
-    desc: 'GTADROPZ does not run affiliate links or ads today. This is the disclosure for when it does.',
+    title: withBrand('Affiliate disclosure'),
+    desc: `${BRAND} does not run affiliate links or ads today. This is the disclosure for when it does.`,
     script: 'The money',
     poster: 'Disclosure',
     prose: `<p class="callout"><b>Not live.</b> Right now the guides do not carry affiliate links, and the site does not run ads. Nothing you click today pays this desk a commission.</p>
@@ -594,7 +619,7 @@ function legalPages() {
 <h2>When an ad shows up</h2>
 <p>Ads, if they come, are ads. They are not guides and they are not from Rockstar. An ad does not get a verification label. We don't sell the verdict on a card.</p>
 <h2>Still not Rockstar</h2>
-<p>GTADROPZ is an unofficial fan desk run by Scotty. It is not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>.</p>
+<p>${esc(BRAND)} is an unofficial fan desk run by Scotty. It is not made, approved or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries, who own the game, its names and its in-game art. <a href="/legal/">Legal notice and takedown contact</a>.</p>
 <p>The cookie side of the same promise is on the <a href="/privacy/">privacy page</a>, including the marked sections for ads and affiliate cookies that are empty until a partner is named.</p>`,
   });
 
@@ -603,13 +628,13 @@ function legalPages() {
     : 'the address on the <a href="/contact/">contact page</a>';
   const legal = deskPage({
     url: '/legal/',
-    title: 'Legal notice and takedowns | Leonida Intel',
-    desc: 'GTADROPZ is an unofficial GTA VI fan site. Trademarks, what on the site comes from the game, and how Rockstar, Take-Two or anyone else can ask for something to come down.',
+    title: withBrand('Legal notice and takedowns'),
+    desc: `${BRAND} is an unofficial GTA VI fan site. Trademarks, what comes from the game, and how Rockstar, Take-Two or anyone can ask for a takedown.`,
     script: 'The fine print',
     poster: 'Legal',
-    prose: `<p class="callout"><b>Short version.</b> GTADROPZ and the Leonida Intel desk are an unofficial fan site. We are not Rockstar Games or Take-Two Interactive, and nobody there has approved this site. If you own something here and want it changed or removed, email ${legalEmail} with the page address. Contact us and we'll review it promptly.</p>
+    prose: `<p class="callout"><b>Short version.</b> ${esc(BRAND)} is an unofficial fan site. We are not Rockstar Games or Take-Two Interactive, and nobody there has approved this site. If you own something here and want it changed or removed, email ${legalEmail} with the page address. Contact us and we'll review it promptly.</p>
 <h2>Trademarks</h2>
-<p>Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries. Names of places, characters, vehicles, weapons and items from the game belong to their owners. We use them only to say what is in the game. GTADROPZ is the name of this site. It is not a Take-Two or Rockstar product.</p>
+<p>Grand Theft Auto, GTA, GTA VI and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. and its subsidiaries. Names of places, characters, vehicles, weapons and items from the game belong to their owners. We use them only to say what is in the game. ${esc(BRAND)} is the name of this site. It is not a Take-Two or Rockstar product.</p>
 <h2>What on this site comes from the game</h2>
 <ul>
 <li><b>Words.</b> Ours. Each card is a short summary of the outlets linked on it. We link the source and do not paste it. If a passage reads like a copy, tell us and we fix it.</li>
@@ -642,6 +667,7 @@ for (const g of M.live) out.set(`${g.url.slice(1)}index.html`, guidePage(g));
 out.set('intel/search/index.html', searchPage());
 out.set('intel/submit/index.html', submitPage());
 out.set('intel/submit/thanks/index.html', thanksPage());
+out.set('alerts/thanks/index.html', alertsThanksPage());
 out.set('intel/how-we-verify/index.html', rulesPage());
 out.set('intel/unconfirmed/index.html', unconfPage());
 for (const [k, v] of legalPages()) out.set(k, v);
@@ -651,8 +677,19 @@ const smPath = P('dist/sitemap.xml');
 const oldSm = fs.readFileSync(smPath, 'utf8');
 const publicHost = /https:\/\/gtadropz\.(?:netlify\.app|com)/g;
 const cleanLoc = (block) => block.replace(publicHost, SITE).replace(/\/(map|howto|spots|challenges)\.html/g, '/$1');
-const keep = [...oldSm.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => cleanLoc(m[0])).filter((u) => !u.includes('/intel/') && !/\/(about|privacy|contact|affiliate-disclosure|legal)\//.test(u));
 const smUrl = (u, lastmod, freq) => `<url><loc>${SITE}${u}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<changefreq>${freq}</changefreq></url>`;
+// Core pages get a lastmod from the newest date in the content each one shows (no build clock, so a
+// rebuild with no content change changes nothing).
+const maxDay = (...ds) => ds.flat().map((d) => String(d || '').slice(0, 10)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().pop() || '';
+const FEED = readFeed(P('dist/data/feed.js'));
+const guideDays = M.live.map((g) => g.lastVerified);
+const homeDay = maxDay(FEED?.updated, (FEED?.patches || []).map((p) => p.date), guideDays);
+const placesDay = maxDay(src.places.updated);
+const challengesDay = maxDay(fs.readdirSync(P('content/challenges')).filter((f) => f.endsWith('.json')).map((f) => readJSON(P('content/challenges', f), {}).updated));
+const howtoDay = maxDay(M.live.filter((g) => g.kind === 'howto').map((g) => g.lastVerified));
+const CORE = [['/', homeDay, 'hourly'], ['/map', placesDay, 'weekly'], ['/spots', placesDay, 'weekly'], ['/howto', howtoDay, 'weekly'], ['/challenges', challengesDay, 'weekly'], ['/leonida', '', 'monthly']];
+const coreLocs = new Set(CORE.map(([u]) => `${SITE}${u}`));
+const keep = [...CORE.map(([u, d, f]) => smUrl(u, d, f)), ...[...oldSm.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => cleanLoc(m[0])).filter((u) => !u.includes('/intel/') && !/\/(about|privacy|contact|affiliate-disclosure|legal|alerts)\//.test(u) && !coreLocs.has((u.match(/<loc>([^<]*)<\/loc>/) || [])[1]))];
 const staticUrls = [['/about/', 'monthly'], ['/privacy/', 'monthly'], ['/affiliate-disclosure/', 'yearly'], ['/legal/', 'monthly']];
 if (contactReady) staticUrls.push(['/contact/', 'yearly']);
 const newest = M.live.map((g) => g.lastVerified).filter(Boolean).sort().pop() || '';
@@ -732,9 +769,14 @@ const stale = existing.filter((f) => !want.has(path.normalize(f)) && !(path.dirn
 for (const [k, v] of out) { const f = P('dist', k); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== v) { changed++; if (!CHECK) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, v); } } }
 // Hand pages keep their own markup. The origin in their canonical, Open Graph and Twitter tags follows siteUrl.
 // They also get the visitor counter snippet before </body> (tools/lib/analytics.mjs).
-for (const name of ['index.html', 'map.html', 'howto.html', 'spots.html', '404.html', 'challenges.html']) {
+// The home page also gets its signup boxes, and a build-time copy of the desk counters, patch log,
+// top story and "facts last checked" date (tools/lib/home.mjs), so the raw HTML is not empty.
+const factsDay = maxDay(guideDays, (FEED?.patches || []).map((p) => p.date));
+for (const name of ['index.html', 'map.html', 'howto.html', 'spots.html', '404.html', 'challenges.html', 'leonida.html']) {
   const cur = fs.readFileSync(P('dist', name), 'utf8');
-  const next = withAnalytics(cur.replace(/https:\/\/gtadropz\.(?:netlify\.app|com)/g, SITE));
+  let next = withAlerts(cur.replace(/https:\/\/gtadropz\.(?:netlify\.app|com)/g, SITE));
+  if (name === 'index.html') next = prerenderHome(next, FEED, { checked: factsDay });
+  next = withAnalytics(next);
   if (next !== cur) { changed++; if (!CHECK) fs.writeFileSync(P('dist', name), next); }
 }
 if (!CHECK) {

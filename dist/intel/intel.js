@@ -122,7 +122,7 @@ async function runPage(push = false) {
   const url = new URL(location.href);
   url.search = new URLSearchParams(Object.entries({ q, ...f }).filter(([k, v]) => v && !(k === 'sort' && v === 'relevance'))).toString();
   history[push ? 'pushState' : 'replaceState'](null, '', url);
-  document.title = q ? `${q}: search | Leonida Intel` : 'Search GTA 6 guides | Leonida Intel';
+  document.title = q ? `${q}: search | GTADROPZ` : 'Search GTA 6 guides | GTADROPZ';
   if (!q) { results.innerHTML = ''; noans.hidden = true; meta.textContent = 'Type a question or a name.'; return; }
   results.innerHTML = '<li class="sk glass"></li><li class="sk glass"></li><li class="sk glass"></li>';
   let idx; try { idx = await loadIndex(); } catch { meta.textContent = 'Search could not load. Check your connection and try again.'; results.innerHTML = ''; return; }
