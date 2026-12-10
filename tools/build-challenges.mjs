@@ -158,19 +158,19 @@ export function page(data) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Challenges · GTADROPZ</title>
+<title>GTA 6 Challenges: every exploration task | GTADROPZ</title>
 <meta name="description" content="GTA VI Exploration challenges for Leonida: what each one asks, how to finish it, and a map pin for every location a guide and the community map both name.">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#0b0a0c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="GTA VI Exploration challenges, pinned on the Leonida map">
+<meta property="og:title" content="GTA 6 Challenges: every exploration task | GTADROPZ">
 <meta property="og:description" content="Ten Exploration challenges, with the route and every verified location. Unofficial fan guide.">
 <meta property="og:url" content="${site}/challenges">
 <meta property="og:image" content="${site}/og.jpg">
 <meta property="og:site_name" content="GTADROPZ">
 <link rel="canonical" href="${site}/challenges">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GTA VI Exploration challenges, pinned on the Leonida map">
+<meta name="twitter:title" content="GTA 6 Challenges: every exploration task | GTADROPZ">
 <meta name="twitter:description" content="Ten Exploration challenges, with the route and every verified location. Unofficial fan guide.">
 <meta name="twitter:url" content="${site}/challenges">
 <meta name="twitter:image" content="${site}/og.jpg">
