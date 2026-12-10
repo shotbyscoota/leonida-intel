@@ -29,13 +29,21 @@
     "ps5-crash-ce-108255-1": { "seoTitle": "CE-108255-1 crashes after the patch" },
     "raul-plan-softlock": { "seoTitle": "Raul's Plan softlock: he never calls" },
     "stash-bag-dupe": {
-      "seoTitle": "Stash bag dupe while crouched",
+      "seoTitle": "GTA 6 Stash Bag Glitch After 1.003.001: What Still Works",
+      "answer": "The old trick is dead. Since the 8 Dec update (1.003.001), dropping the bag while crouched and picking it back up doesn't add value anymore. IGN tried it after the patch and it didn't work. Players say two other ways still work: hand the bag back and forth with your partner, or copy it with a trunk save and reload. Rockstar's notes don't mention any of this, and we haven't tried it ourselves.",
       "extraSources": [
         { "publisher": "GTA BOOM", "url": "https://www.gtaboom.com/the-gta-6-stash-money-glitch-still-works-after-update-5969", "title": "The GTA 6 Stash Money Glitch Still Works After Update 1.003.000", "date": "2026-12-01" },
         { "publisher": "Vice City Times", "url": "https://vicecitytimes.com/news/gta-6-money-glitch-still-works-after-patch/", "title": "GTA 6 Money Glitch Still Works After Update 1.003.000", "date": "2026-12-01" },
         { "publisher": "Insider Gaming", "url": "https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/", "title": "GTA 6 Money Glitch Quietly Patched By Rockstar Games, It Seems (reported dead on Xbox after 1.003.001)", "date": "2026-12-08" },
         { "publisher": "X / @AdiasorEffect", "url": "https://x.com/AdiasorEffect/status/2130261468855558390", "title": "Player post: no longer works on Xbox after the 8 Dec update", "date": "2026-12-08" },
-        { "publisher": "X / @TheMisterMarcus", "url": "https://x.com/TheMisterMarcus/status/2130268085378494492", "title": "Player post: the drop-bag money glitch is dead", "date": "2026-12-08" }
+        { "publisher": "X / @TheMisterMarcus", "url": "https://x.com/TheMisterMarcus/status/2130268085378494492", "title": "Player post: the drop-bag money glitch is dead", "date": "2026-12-08" },
+        { "publisher": "IGN", "url": "https://www.ign.com/articles/gta-6-infinite-money-glitch-seemingly-removed-in-latest-update", "title": "GTA 6 Infinite Money Glitch Seemingly Removed in Latest Update (Simon Cardy)", "date": "2026-12-08" },
+        { "publisher": "gta6pocket", "url": "https://gta6pocket.com/en/stash-bag-duplication-glitch/", "title": "GTA 6 stash bag duplication glitch (patched, but a partner trick works)", "date": "2026-12-09" },
+        { "publisher": "KS Gaming Media", "url": "https://ksgamingmedia.com/gta6/guides/stash-bag-money-glitch/", "title": "GTA 6 stash bag money glitch after the December 8 patch", "date": "2026-12-09" },
+        { "publisher": "Power Up Gaming", "url": "https://powerupgaming.co.uk/2026/12/09/gta-6-new-money-glitch-that-still-works-after-patch/", "title": "GTA 6 New Money Glitch That Still Works After Patch (Serhii Patskan)", "date": "2026-12-09" },
+        { "publisher": "Rockstar Games Support", "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s", "title": "GTAVI Title Update 930.087.001 Notes (8 Dec 2026 section)", "date": "2026-12-08" },
+        { "publisher": "Game Rant", "url": "https://gamerant.com/gta-6-unlimited-money-glitch-stash-bag-duplication-grand-theft-auto-6/", "title": "Stash bag drop and re-grab steps", "date": "2026-11-27" },
+        { "publisher": "ComicBook.com", "title": "Stash bag drop and re-grab steps", "date": "2026-11-27" }
       ]
     },
     "switch-jason-lucia-and-use-focus": { "seoTitle": "Switch characters and use Focus" },
