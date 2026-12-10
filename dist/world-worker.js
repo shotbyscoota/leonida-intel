@@ -127,7 +127,8 @@ async function load(url, mark) {
 function send(msg) { self.postMessage(msg, [...new Set(buffersOf(msg, []))]); }
 
 let queue = [], view = null, busy = 0;
-const PARALLEL = 3;
+// Six at a time: on a slow connection each request waits a round trip before any bytes arrive.
+const PARALLEL = 6;
 // distance from the view centre to a tile's box (0 inside it), in km
 const gap = (t) => view ? Math.hypot(Math.max(t[1] - view[0], 0, view[0] - t[3]), Math.max(t[2] - view[1], 0, view[1] - t[4])) : 0;
 function order() { if (view) queue.sort((a, b) => gap(a) - gap(b)); }

@@ -230,17 +230,24 @@ function unpackWorld(msg) {
 // shapes are appended to WORLD; when one lands in or near the view the city picture is redrawn.
 const WORLD_KEYS = ['land', 'shallow', 'park', 'sand', 'urban', 'paved', 'road', 'hw', 'main', 'st', 'minor', 'rail', 'bld'];
 const LW = window.__leonidaWorld || null;
-let worldAsked = false, worldRedraw = 0;
-const tilesIn = new Set();
+let worldAsked = false, worldRedraw = 0, worldVer = 0;
+const tilesIn = new Set();   // area files that have arrived (or failed for good)
 function addArea(part, bb) {
   if (!WORLD) return;
   for (const k of WORLD_KEYS) { const add = part[k]; if (add && add.length) for (let i = 0; i < add.length; i++) WORLD[k].push(add[i]); }
-  // Only a redraw when the area can show: its shapes are drawn closer than 12 km, and it is near the view.
-  if (cam.dist >= 12 || !bb) return;
-  const r = cam.dist * 2 + 1;
-  if (bb[0] > cam.x + r || bb[2] < cam.x - r || bb[1] > cam.y + r || bb[3] < cam.y - r) return;
-  // several areas often land together: one fresh picture for all of them
-  if (!worldRedraw) worldRedraw = setTimeout(() => { worldRedraw = 0; cache.q = 'stale'; job = null; draw(); }, 90);
+  // A new picture only when the area is on screen (its shapes are drawn closer than 12 km). While other
+  // on-screen areas are still on their way, wait for them (up to 1.5 s): one new picture, not one per area.
+  // On a slow phone a city picture takes seconds to draw, so redrawing for every area would cost more
+  // than it shows.
+  if (!bb || cam.dist >= 12) return;
+  setViewRadius();
+  if (!nearView({ bb })) return;
+  // "Near" is the middle of the view, where shapes are big; areas toward the horizon are dots and wait
+  // for the final picture (when every on-screen area is in).
+  const near = (b) => Math.hypot(Math.max(b[0] - cam.x, 0, cam.x - b[2]), Math.max(b[1] - cam.y, 0, cam.y - b[3])) < Math.max(1, cam.dist);
+  const waiting = (LW && LW.tiles || []).filter((t) => !tilesIn.has(t[0]) && nearView({ bb: t.slice(1, 5) }));
+  if (!waiting.length) { clearTimeout(worldRedraw); worldRedraw = 0; worldVer++; draw(); }
+  else if (near(bb) && !worldRedraw) worldRedraw = setTimeout(() => { worldRedraw = 0; worldVer++; draw(); }, waiting.some((t) => near(t.slice(1, 5))) ? 1500 : 0);
 }
 function showWorld() { try { performance.mark('map-world'); } catch (e) { /* old browser */ } cityT0 = performance.now(); cityFade = RM ? 1 : 0; draw(); }
 /** No worker (or it failed): the same files as plain scripts, the base and then each area in turn. */
@@ -255,8 +262,7 @@ function loadWorldFallback() {
   const next = () => {
     const t = tiles.find((x) => !tilesIn.has(x[0]));
     if (!t) return;
-    tilesIn.add(t[0]);
-    script(t[0], () => { const c = window.LEONIDA_TILE; window.LEONIDA_TILE = null; if (c) addArea(decodeWorld(c), t.slice(1, 5)); next(); });
+    script(t[0], () => { const c = window.LEONIDA_TILE; window.LEONIDA_TILE = null; tilesIn.add(t[0]); if (c) addArea(decodeWorld(c), t.slice(1, 5)); next(); });
   };
   if (WORLD) { next(); return; }
   script(href, () => {
@@ -270,8 +276,9 @@ function loadWorldFallback() {
 function onWorldMsg(msg) {
   if (!msg) return;
   if (msg.kind === 'tile') {
-    if (!msg.ok || worldAsked) return;   // a missing area just stays empty; the rest of the map still works
+    if (worldAsked) return;
     tilesIn.add(msg.url);
+    if (!msg.ok) return;   // a missing area just stays empty; the rest of the map still works
     try { addArea(unpackWorld(msg), msg.bb); } catch (e) { /* a broken area file: leave it out */ }
     return;
   }
@@ -669,7 +676,7 @@ let front = mk(), back = mk(), prev = mk(), job = null;
 const FADE = 220, MARGIN = 0.12;
 /** Marks a step as costly to paint (a frame takes at most three units). */
 const heavy = (w, fn) => Object.assign(fn, { w });
-const cache = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0 };
+const cache = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0, v: 0 };   // v: the world areas it was drawn with
 const old = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0, t: 0 };   // the picture fading out
 let VIEW = { x0: 0, y0: 0, x1: 0, y1: 0 };
 const cityDetailOn = () => !!WORLD;
@@ -691,7 +698,7 @@ function startJob(q) {
     const tc = { x: cam.x, y: cam.y, dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch }, tP = { ...pj() };
     Object.assign(cam, jc); jc = tc; P = tP;
   }
-  job = { B, cam: jc, P, q, M: [mx, my],
+  job = { B, cam: jc, P, q, M: [mx, my], v: worldVer,
     view: { x0: -mx, y0: -my, x1: cw + mx, y1: ch + my }, steps: null, i: 0, d: dpr, w: cw, h: ch };
 }
 /** Draws the next steps of the hidden picture for up to `ms` milliseconds; true when it is finished. */
@@ -710,12 +717,13 @@ function runJob(ms) {
   } finally { Object.assign(cam, save); PJ_OVR = null; ctx = main; VIEW = view; }
   if (J.i < J.steps.length) return false;
   feather(J);
-  // for speed checks (Lighthouse user timings): when the first picture with buildings in it is ready
+  // for speed checks (Lighthouse user timings): the first finished map picture, and the first with buildings in it
+  if (!performance.getEntriesByName('map-picture').length) try { performance.mark('map-picture'); } catch (e) { /* old browser */ }
   if (J.nb && !performance.getEntriesByName('map-buildings').length) try { performance.mark('map-buildings'); } catch (e) { /* old browser */ }
   // finished: the new picture goes on show and fades in over the last one, which is kept until then
   const spare = prev; prev = front; front = J.B; back = spare;
   Object.assign(old, cache, { t: performance.now() });
-  Object.assign(cache, { P: J.P, M: J.M, q: J.q, ok: true, d: J.d, w: J.w, h: J.h });
+  Object.assign(cache, { P: J.P, M: J.M, q: J.q, ok: true, d: J.d, w: J.w, h: J.h, v: J.v });
   job = null;
   return true;
 }
@@ -1057,7 +1065,7 @@ function render(t) {
     const valid = picOk(cache), exact = valid && sameCam(cache.P);
     if (drawPics(t0)) dirty = true;
     // At rest: a full-detail picture for this exact view. Moving: a quick one, only when the last no longer fits.
-    if (!live) { if (!(exact && cache.q === 'full') && !(job && job.q === 'full' && job.d === dpr && sameCam(job.P))) startJob('full'); }
+    if (!live) { if (!(exact && cache.q === 'full' && cache.v === worldVer) && !(job && job.q === 'full' && job.d === dpr && sameCam(job.P))) startJob('full'); }
     else if (!job && !(valid && cacheFits())) startJob('live');
   } else job = null;
   setViewRadius();
