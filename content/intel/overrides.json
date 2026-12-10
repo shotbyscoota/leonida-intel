@@ -27,6 +27,15 @@
     "patch-1-003-000": { "seoTitle": "Patch notes for update 1.003.000" },
     "permanent-stat-boosts": { "seoTitle": "Permanent Health, Stamina and Focus" },
     "ps5-crash-ce-108255-1": { "seoTitle": "CE-108255-1 crashes after the patch" },
+    "randy-car-fence": {
+      "seoTitle": "GTA 6 Randy's Wish List: All 22 Cars and Where to Find Them",
+      "answer": "Randy's Wish List is the set of cars Randy pays for in Chapter 3. GameSpot counts 22 cars, IGN counts 20. The difference is the Mamba GT and the Thrax, which GameSpot counts as part of Randy's story jobs. You start it with \"Steal The Zorrusso for Randy\", and that job also gives you the Key Cloner (IGN, GameSpot).",
+      "mistakes": [
+        "Waiting at a static car's spot before Randy hints it. IGN says it won't be there until he gives you the hint.",
+        "Dropping off a beat-up car. Fix it at the gas station across the street first (IGN).",
+        "Going for the Thrax without a plan for the ferry. You need the ferry both ways (GameSpot)."
+      ]
+    },
     "raul-plan-softlock": { "seoTitle": "Raul's Plan softlock: he never calls" },
     "stash-bag-dupe": {
       "seoTitle": "Stash bag dupe while crouched",
