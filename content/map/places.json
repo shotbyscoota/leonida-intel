@@ -6317,8 +6317,34 @@
    "status": "Reported",
    "summary": "Chapter 3 car fence for flashy cars, takes advanced trackers and pays far more than Moses, e.g. $30,000 for a top-condition Emerus. Where: Randy's shop in Balsero on the outskirts of Vice City.",
    "how": [
-    "Unlock in 'Steal The Zorrusso for Randy' (Chapter 3).",
-    "Bring cars from his wish list for the best payouts."
+    "Unlock Randy in Chapter 3 with \"Steal The Zorrusso for Randy\" (PC Gamer, GamesRadar+, Game Rant).",
+    "Deliver the Zorrusso. Randy gives you the Key Cloner, so you can take cars that need a digital key (IGN).",
+    "Some cars only show up after Randy gives you a hint, which marks a search area on your map. Talk to him after every drop-off to get the next one (IGN calls these \"static\" cars).",
+    "The rest have no fixed spot. Check dealerships, rich neighborhoods and car meets (IGN, GameSpot).",
+    "Before you drop a car off, repair it at the gas station across from Randy's: pull up to a pump, hold Cross / A, pick repair (IGN).",
+    "Randy's Wish List. Spots from GameSpot unless noted.",
+    "Granforma Zorrusso: Parking garage in south Ocean Beach. Also Capri, Peacock Estates, Starfish Island.",
+    "Declasse Mamba GT: House garage on the south side of Leaf Links, only after Randy calls you about it (GameSpot only, not on IGN's list).",
+    "Truffade Thrax: Dalton Island Country Club lot, ferry from Waxman Island both ways. Andrew Node's Thrax is in a locked Starfish Island garage after the NoFlusher questline (GameSpot only, not on IGN's list).",
+    "Invetero Coquette (D10 per IGN): Chatfield Storage & Logistics Illegal Operation on Waxman Island. Also Ocean Beach.",
+    "Ascot Paragon: House in north Bellville, near the Cellerica estates.",
+    "Grotti Itali RSX: House on Vespucci Island or elsewhere in the Rialto Islands. Also Peacock Estates, Starfish Island.",
+    "Pegassi Tempesta: Around Ocean Beach, or any rich area.",
+    "Pegassi Toros: Driveways of rich houses on Starfish Island.",
+    "Bravado Gauntlet Hellfire: South end of the Nova Auto Junkyard, guarded by the M7 Gang.",
+    "Piccia Furia: Peacock Estates, Capri, Starfish Island, near Vice City nightclubs.",
+    "Pfister Growler: Downtown Capri and Capri driveways.",
+    "Buckingham Windsor Drop: Right outside the Y Hotel in Washington Beach, south of Oldby Island.",
+    "Pegassi Infernus ('96 per IGN): 7th floor of a Crosstown parking garage. Cops patrol it, so take the stairs or elevator quietly.",
+    "Gallivanter Baller ST-D: Around the Gallivanter dealership in southeast Southside.",
+    "Ocelot Jugular: Gloriana Key Hit 'n' Run VC car meet, east of Catalan Key.",
+    "Benefactor Dubsta: Outside the NINE1NINE nightclub, north downtown Vice City.",
+    "Pegassi Vitello: House garage on Vinewood Beach, east of Waning Sands, north of Flamingo Island.",
+    "Buckingham Jubilee: Driveway of a rich Bellville mansion and other houses nearby.",
+    "Bravado Banshee: Northeast Southside near the two PTT Youngin$ Illegal Operations, south of the Pay 'n' Spray.",
+    "Grotti Carbonizzare: The Ocean Beach street that runs along the beach.",
+    "Pfister Neon: Peacock Estates driveways, or other rich areas.",
+    "Ubermacht Cypher: Only at the Ubermacht dealership in northeast Southside."
    ],
    "reward": "High car payouts",
    "needs": "Chapter 3.",
@@ -6337,12 +6363,25 @@
      "publisher": "Game Rant",
      "url": "https://gamerant.com/gta-6-chatfield-storage-logistics-safe-code-key-valuable/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/how-to-find-all-cars-on-randys-wish-list-in-gta-6/",
+     "title": "How To Find All Cars On Randy's Wish List In GTA 6 (Joey Carr, 1 Dec 2026)",
+     "read": "2026-12-10"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Randy%27s_Wish_List_-_All_Randy%27s_Car_Locations",
+     "title": "Randy's Wish List - All Randy's Car Locations (updated 1 Dec 2026)",
+     "read": "2026-12-10"
     }
    ],
    "mapRef": {
     "id": "fence-009",
     "name": "Randy"
-   }
+   },
+   "statusNote": "Reported: the list and the spots. GameSpot (1 Dec) and IGN (updated 1 Dec) agree on 20 cars. GameSpot adds the Mamba GT and the Thrax for 22. Unverified: payouts per car. Sources we found don't agree, and neither GameSpot nor IGN lists them, so we left them out. Official: nothing. Rockstar hasn't published a list. We haven't checked these spots ourselves. If a car isn't where it says, tell us."
   },
   {
    "id": "pay-n-spray",
