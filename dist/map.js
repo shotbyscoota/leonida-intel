@@ -167,7 +167,8 @@ for (const ch of CHAL.challenges || []) {
 const challengeById = new Map(challengePins.map((p) => [p.id, p]));
 
 /* ---------- the full map: land, water, roads, rails and buildings, loaded after first paint ---------- */
-// data/leonida.js is about 2 MB, so the light outline draws first and the full map fades in.
+// The full map is a base file plus one file per area (tools/build-map.mjs); the light outline draws first,
+// the base fades in, then buildings and streets area by area, nearest the camera first.
 let WORLD = null, cityFade = 0, cityT0 = 0;
 function decodeWorld(c) {
   const L = (list) => (list || []).map(decodeLine);
@@ -225,27 +226,78 @@ function unpackWorld(msg) {
   for (const k of ['hw', 'main', 'st', 'minor', 'rail']) world[k] = unpackLines(msg.lines[k]);
   return world;
 }
-let worldAsked = false;
-function showWorld() { cityT0 = performance.now(); cityFade = RM ? 1 : 0; draw(); }
-function loadWorldFallback() {
-  if (worldAsked || WORLD) return;
-  worldAsked = true;
-  const href = document.getElementById('world-src')?.getAttribute('href') || 'data/leonida.js';
-  const s = document.createElement('script');
-  s.src = href; s.async = true;
-  s.onload = () => { if (window.LEONIDA_WORLD && !WORLD) { WORLD = decodeWorld(window.LEONIDA_WORLD); window.LEONIDA_WORLD = null; showWorld(); } };
-  document.body.append(s);
+// The world comes in pieces (see world-worker.js): the base first, then one area at a time. Each area's
+// shapes are appended to WORLD; when one lands in or near the view the city picture is redrawn.
+const WORLD_KEYS = ['land', 'shallow', 'park', 'sand', 'urban', 'paved', 'road', 'hw', 'main', 'st', 'minor', 'rail', 'bld'];
+const LW = window.__leonidaWorld || null;
+let worldAsked = false, worldRedraw = 0;
+const tilesIn = new Set();
+function addArea(part, bb) {
+  if (!WORLD) return;
+  for (const k of WORLD_KEYS) { const add = part[k]; if (add && add.length) for (let i = 0; i < add.length; i++) WORLD[k].push(add[i]); }
+  // Only a redraw when the area can show: its shapes are drawn closer than 12 km, and it is near the view.
+  if (cam.dist >= 12 || !bb) return;
+  const r = cam.dist * 2 + 1;
+  if (bb[0] > cam.x + r || bb[2] < cam.x - r || bb[1] > cam.y + r || bb[3] < cam.y - r) return;
+  // several areas often land together: one fresh picture for all of them
+  if (!worldRedraw) worldRedraw = setTimeout(() => { worldRedraw = 0; cache.q = 'stale'; job = null; draw(); }, 90);
 }
-function applyPacked(msg) {
-  if (!msg || !msg.ok || WORLD) { if (!WORLD) loadWorldFallback(); return; }
+function showWorld() { try { performance.mark('map-world'); } catch (e) { /* old browser */ } cityT0 = performance.now(); cityFade = RM ? 1 : 0; draw(); }
+/** No worker (or it failed): the same files as plain scripts, the base and then each area in turn. */
+function loadWorldFallback() {
+  if (worldAsked) return;
+  worldAsked = true;
+  if (LW) LW.stop();
+  const href = document.getElementById('world-src')?.getAttribute('href');
+  if (!href) return;
+  let tiles = (LW && LW.tiles) || [];
+  const script = (src, done) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = done; s.onerror = done; document.body.append(s); };
+  const next = () => {
+    const t = tiles.find((x) => !tilesIn.has(x[0]));
+    if (!t) return;
+    tilesIn.add(t[0]);
+    script(t[0], () => { const c = window.LEONIDA_TILE; window.LEONIDA_TILE = null; if (c) addArea(decodeWorld(c), t.slice(1, 5)); next(); });
+  };
+  if (WORLD) { next(); return; }
+  script(href, () => {
+    if (!window.LEONIDA_WORLD || WORLD) return;
+    WORLD = decodeWorld(window.LEONIDA_WORLD); window.LEONIDA_WORLD = null; showWorld();
+    // the areas nearest the camera first
+    tiles = tiles.slice().sort((a, b) => Math.hypot((a[1] + a[3]) / 2 - cam.x, (a[2] + a[4]) / 2 - cam.y) - Math.hypot((b[1] + b[3]) / 2 - cam.x, (b[2] + b[4]) / 2 - cam.y));
+    next();
+  });
+}
+function onWorldMsg(msg) {
+  if (!msg) return;
+  if (msg.kind === 'tile') {
+    if (!msg.ok || worldAsked) return;   // a missing area just stays empty; the rest of the map still works
+    tilesIn.add(msg.url);
+    try { addArea(unpackWorld(msg), msg.bb); } catch (e) { /* a broken area file: leave it out */ }
+    return;
+  }
+  if (msg.kind === 'done') { if (LW) LW.stop(); return; }
+  // the worker failed: plain scripts take over (the areas already in are not fetched again)
+  if (!msg.ok) { loadWorldFallback(); return; }
+  if (WORLD) return;
   try { WORLD = unpackWorld(msg); } catch (e) { WORLD = null; loadWorldFallback(); return; }
   showWorld();
 }
+// The worker re-orders the areas still waiting by the camera (centre and a radius that covers the view).
+let sentView = '';
+function sendView() {
+  if (!LW || !LW.worker || worldAsked) return;
+  const v = [Math.round(cam.x * 100) / 100, Math.round(cam.y * 100) / 100, Math.round(Math.max(1.5, cam.dist * 1.5) * 100) / 100];
+  const k = v.join();
+  if (k !== sentView) { sentView = k; LW.view(v); }
+}
 function loadWorld() {
-  const pending = window.__leonidaWorld;
-  if (!pending || !pending.then) { loadWorldFallback(); return; }
-  const beat = new Promise((r) => setTimeout(r, 60));
-  Promise.all([pending, beat]).then(([msg]) => applyPacked(msg)).catch(() => loadWorldFallback());
+  if (!LW || !LW.worker) { loadWorldFallback(); return; }
+  sendView();
+  // a short beat so the pins and names get the first frames
+  const held = [];
+  let ready = false;
+  LW.listen((m) => { if (ready) onWorldMsg(m); else held.push(m); });
+  setTimeout(() => { ready = true; for (const m of held.splice(0)) onWorldMsg(m); }, 60);
 }
 
 /* ---------- camera ---------- */
@@ -400,7 +452,8 @@ function frame(t) {
   if (dirty) { dirty = false; render(t); }
   if (anim || zoomTo || job || dirty || (WORLD && cityFade < 1)) loop(); else lastT = 0;
 }
-function draw() { dirty = true; loop(); }
+let viewT = 0;
+function draw() { dirty = true; loop(); if (!viewT) viewT = setTimeout(() => { viewT = 0; sendView(); }, 250); }
 
 /* ---------- filters ---------- */
 const state = { cats: new Set(MAP_CATS), region: '', q: '', hideFound: false, showChallenges: true };
@@ -657,6 +710,8 @@ function runJob(ms) {
   } finally { Object.assign(cam, save); PJ_OVR = null; ctx = main; VIEW = view; }
   if (J.i < J.steps.length) return false;
   feather(J);
+  // for speed checks (Lighthouse user timings): when the first picture with buildings in it is ready
+  if (J.nb && !performance.getEntriesByName('map-buildings').length) try { performance.mark('map-buildings'); } catch (e) { /* old browser */ }
   // finished: the new picture goes on show and fades in over the last one, which is kept until then
   const spare = prev; prev = front; front = J.B; back = spare;
   Object.assign(old, cache, { t: performance.now() });
@@ -792,6 +847,7 @@ function planBuildings(J) {
   // then queue the drawing: tiny, small, and the nearest with walls, far to near
   S.push(() => {
     big.sort((a, b) => a.dep - b.dep);
+    J.nb = big.length + tiny[0].length + tiny[1].length + tiny[2].length + small[0].length + small[1].length + small[2].length;
     const lim = live ? 600 : FULL_BUDGET;
     if (big.length > lim) { for (let i = lim; i < big.length; i++) small[big[i].cls].push(big[i]); big.length = lim; }
     const chunks = (list, n, fn) => { for (let i = 0; i < list.length; i += n) { const part = list.slice(i, i + n); S.push(() => fn(part)); } };

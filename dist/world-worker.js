@@ -1,8 +1,12 @@
-/* Leonida Intel · World decode.
-   The page fetches data/leonida.<hash>.js once and hands this worker the bytes. Decoding happens
-   here, off the main thread, and the typed arrays are transferred back. The page draws the light
-   outline and the pins first; the buildings fade in when this finishes. Keep the maths in step
-   with decodeLine / decodeWorld in map.js (the fallback when a worker is not available). */
+/* Leonida Intel · World fetch and decode.
+   The page (map.html) hands this worker the base world file and the area index that
+   tools/build-map.mjs writes: { base: 'data/leonida.<hash>.js', tiles: [[url, x0, y0, x1, y1], ...] }.
+   The worker fetches the base first (land, water, parks, highways: the map looks right with it),
+   then the area files (buildings and streets), nearest the camera first. The page posts
+   { view: [x, y, r] } whenever the camera settles, and the areas still waiting are re-ordered.
+   Decoding happens here, off the main thread, and the typed arrays are transferred back, one
+   message per file. Keep the maths in step with decodeLine / decodeWorld in map.js (the fallback
+   when a worker is not available). */
 'use strict';
 const U = 0.032, MX0 = 400, MY0 = 488;
 
@@ -104,24 +108,58 @@ function buffersOf(obj, out) {
   return out;
 }
 
-self.onmessage = async (e) => {
-  try {
-    // Low priority so the place list and the renderer use the connection first. One request only:
-    // a preload of the same file does not reach a worker, so the page must not fetch it as well.
-    const res = await fetch(new URL(e.data, self.location.href), { priority: 'low' });
-    if (!res.ok) throw new Error('world ' + res.status);
-    const text = new TextDecoder().decode(await res.arrayBuffer());
-    const mark = 'window.LEONIDA_WORLD = ';
-    const at = text.indexOf(mark);
-    if (at < 0) throw new Error('world file');
-    const src = JSON.parse(text.slice(at + mark.length).trim().replace(/;\s*$/, ''));
-    const world = decodeWorld(src);
-    const packed = { ok: true, polys: {}, lines: {}, bld: packBld(world.bld) };
-    for (const k of ['land', 'shallow', 'park', 'sand', 'urban', 'paved', 'road']) packed.polys[k] = packPolys(world[k]);
-    for (const k of ['hw', 'main', 'st', 'minor', 'rail']) packed.lines[k] = packLines(world[k]);
-    const bufs = [...new Set(buffersOf(packed, []))];
-    self.postMessage(packed, bufs);
-  } catch (err) {
-    self.postMessage({ ok: false, error: String(err && err.message || err) });
+function pack(world) {
+  const packed = { ok: true, polys: {}, lines: {}, bld: packBld(world.bld) };
+  for (const k of ['land', 'shallow', 'park', 'sand', 'urban', 'paved', 'road']) packed.polys[k] = packPolys(world[k]);
+  for (const k of ['hw', 'main', 'st', 'minor', 'rail']) packed.lines[k] = packLines(world[k]);
+  return packed;
+}
+// Low priority so the place list and the renderer use the connection first. One request per file:
+// a preload does not reach a worker, so the page must not fetch these as well.
+async function load(url, mark) {
+  const res = await fetch(new URL(url, self.location.href), { priority: 'low' });
+  if (!res.ok) throw new Error('world ' + res.status);
+  const text = new TextDecoder().decode(await res.arrayBuffer());
+  const at = text.indexOf(mark);
+  if (at < 0) throw new Error('world file');
+  return decodeWorld(JSON.parse(text.slice(at + mark.length).trim().replace(/;\s*$/, '')));
+}
+function send(msg) { self.postMessage(msg, [...new Set(buffersOf(msg, []))]); }
+
+let queue = [], view = null, busy = 0;
+const PARALLEL = 3;
+// distance from the view centre to a tile's box (0 inside it), in km
+const gap = (t) => view ? Math.hypot(Math.max(t[1] - view[0], 0, view[0] - t[3]), Math.max(t[2] - view[1], 0, view[1] - t[4])) : 0;
+function order() { if (view) queue.sort((a, b) => gap(a) - gap(b)); }
+function pump() {
+  while (busy < PARALLEL && queue.length) {
+    const t = queue.shift();
+    busy++;
+    const one = (tries) => load(t[0], 'window.LEONIDA_TILE = ').then((w) => {
+      const msg = pack(w); msg.kind = 'tile'; msg.url = t[0]; msg.bb = t.slice(1, 5);
+      send(msg);
+    }).catch((err) => {
+      if (tries > 0) return new Promise((r) => setTimeout(r, 1500)).then(() => one(tries - 1));
+      self.postMessage({ ok: false, kind: 'tile', url: t[0], bb: t.slice(1, 5), error: String(err && err.message || err) });
+    });
+    one(1).finally(() => { busy--; if (queue.length) pump(); else if (!busy) self.postMessage({ ok: true, kind: 'done' }); });
   }
+}
+
+self.onmessage = async (e) => {
+  const d = e.data || {};
+  if (d.view) { view = d.view; order(); return; }
+  if (!d.base) return;
+  queue = (d.tiles || []).slice();
+  if (d.at) view = d.at;
+  try {
+    const msg = pack(await load(d.base, 'window.LEONIDA_WORLD = '));
+    msg.kind = 'base';
+    send(msg);
+  } catch (err) {
+    self.postMessage({ ok: false, kind: 'base', error: String(err && err.message || err) });
+    return;
+  }
+  order();
+  if (queue.length) pump(); else self.postMessage({ ok: true, kind: 'done' });
 };
