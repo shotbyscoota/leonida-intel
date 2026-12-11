@@ -14457,6 +14457,303 @@
      "read": "2026-12-10"
     }
    ]
+  },
+  {
+   "id": "gellhorn-raceway-races",
+   "name": "Gellhorn Raceway (races and racing challenges)",
+   "region": "port-gellhorn",
+   "area": "Gellhorn Raceway, South Kelly County",
+   "cat": "money",
+   "pos": [
+    315,
+    471.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Leonida's main race track: 11 circuit races (Keep it PG, Superbikes and Supercars loops) plus 3 racing challenges (Introduction, Dragway Trial, Raceway Trial). IGN puts it in the south-east of South Kelly County. Pin is beside our raceway stunt jump pin.",
+   "how": [
+    "Talk to Beau first and drive the supervised Introduction lap (time to beat 01:00.00); that opens the other challenges (IGN).",
+    "Several NPCs hand out races here, so check the map for the right race starter (IGN).",
+    "You need a car of the exact class for each race, or rent one at the track (IGN)."
+   ],
+   "reward": "Race payouts up to $6,000 for 1st in Chapters 1-2 and $12,000 from Chapter 3 (Supercars - Full Loop, IGN). Gold medals in the challenges.",
+   "needs": "Buy-in from $250 (Chapters 1-2) or $500 (Chapter 3+); a car in the right class or a rental.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Racing",
+     "read": "2026-12-11"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Racing_Challenges",
+     "read": "2026-12-11"
+    }
+   ],
+   "mapRef": {
+    "id": "stunt-jump-067",
+    "name": "Gellhorn International Raceway Stunt Jump"
+   }
+  },
+  {
+   "id": "thrillbilly-mud-club-races",
+   "name": "Thrillbilly Mud Club (races and racing challenges)",
+   "region": "ambrosia",
+   "area": "Thrillbilly Mud Club, Frogswater (near North Kelly County)",
+   "cat": "money",
+   "pos": [
+    387.7,
+    363.4
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Off-road hub with 8 races (Trash Dash to Figure 8 Blitz) and 6 of the 13 racing challenges: Hill Climb, Swamp Run (on foot), Drag, Oval, Air Time Stunt Run and Dirt Track. Pin is beside our Billy (Thrillbilly Mud Club) pin.",
+   "how": [
+    "Pick a race or a challenge at the club; rent a dirt bike there if you don't have one (IGN).",
+    "Air Time Stunt Run: stay airborne and do flips and spins for points (gold 1,600, IGN).",
+    "Swamp Run Trial is a foot race; medals go by finishing place (IGN)."
+   ],
+   "reward": "Race payouts up to $6,000 for 1st in Chapters 1-2 and $12,000 from Chapter 3 (Big Mud, IGN). Challenge medals.",
+   "needs": "Buy-in from $150 (Chapters 1-2) or $300 (Chapter 3+); off-road vehicle rated 500-999 or a rental.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Racing",
+     "read": "2026-12-11"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Racing_Challenges",
+     "read": "2026-12-11"
+    }
+   ],
+   "mapRef": {
+    "id": "L512",
+    "name": "Thrillbilly Mud Club"
+   }
+  },
+  {
+   "id": "boone-speedway-races",
+   "name": "Boone Speedway (races and Speedway Trial)",
+   "region": "vice-city",
+   "area": "Hamlet, South Vice-Dale County",
+   "cat": "money",
+   "pos": [
+    416.2,
+    621.9
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Off-road oval with two races (Oval and Figure 8) and the Speedway Trial racing challenge. IGN puts it in south-west Hamlet. Pin is beside our Boone Speedway pin.",
+   "how": [
+    "Races are off-road, rated 700-999; rent an '86 Rancher, '77 Bandito or Street Blazer if you have nothing that fits (IGN).",
+    "Speedway Trial: cross the line as fast as you can; renting a car costs $400 (IGN). Gold is 00:21.000."
+   ],
+   "reward": "Oval pays $1,900 for 1st in Chapters 1-2 and $3,800 from Chapter 3; Figure 8 pays $1,500 / $3,000 (IGN).",
+   "needs": "Buy-in $150-$190 (Chapters 1-2) or $300-$380 (Chapter 3+).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Racing",
+     "read": "2026-12-11"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Racing_Challenges",
+     "read": "2026-12-11"
+    }
+   ],
+   "mapRef": {
+    "id": "vehicle-spawn-060",
+    "name": "Truffade Thrax"
+   }
+  },
+  {
+   "id": "pool-opponent-rusty-anchor",
+   "name": "Pool opponent: The Rusty Anchor",
+   "region": "leonida-keys",
+   "area": "Leonida Keys, Mariana County",
+   "cat": "landmark",
+   "pos": [
+    441.6,
+    677.7
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents, and the closest one to the start of the game. Inside The Rusty Anchor, in the corner near the entrance (IGN). Pin is beside our Rusty Anchor pin.",
+   "how": [
+    "Go in and find the table in the corner by the entrance (IGN).",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat all 7 opponents for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-11"
+    }
+   ],
+   "mapRef": {
+    "id": "food-and-drink-002",
+    "name": "The Rusty Anchor"
+   }
+  },
+  {
+   "id": "top-fun-drones-port-gellhorn",
+   "name": "Top Fun Drones van: Port Gellhorn (Manifest Canyon)",
+   "region": "port-gellhorn",
+   "area": "Manifest Canyon, Kelly County",
+   "cat": "money",
+   "pos": [
+    349.3,
+    352.4
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Drone race van in Manifest Canyon. IGN lists three Port Gellhorn drone races: Manifest Canyon, Red Apple Orchard and Port Gellhorn. Game Rant says the Red Rocks meditation is just east of this van, so the pin sits just west of our meditation pin.",
+   "how": [
+    "Pay the flat fee at the van, then fly the drone through every pink ring under par (IGN).",
+    "Beat a race under par to open the next one in the area (IGN).",
+    "Par times: Manifest Canyon 01:28, Red Apple Orchard 01:12, Port Gellhorn 01:39 (IGN)."
+   ],
+   "reward": "Manifest Canyon pays $750 (IGN). IGN gives no reward for the other two.",
+   "needs": "Cash for the entry fee.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Top_Fun_Drones",
+     "read": "2026-12-11"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-meditation-spot-locations-around-leonida-positive-mental-attitude/",
+     "read": "2026-12-11"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-005",
+    "name": "Red Rocks Meditation"
+   }
+  },
+  {
+   "id": "hamlet-bmx-stunt-run",
+   "name": "Hamlet BMX Stunt Run (racing challenge)",
+   "region": "vice-city",
+   "area": "North Hamlet, South Vice-Dale County",
+   "cat": "secret",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "BMX racing challenge in the north of Hamlet, north-east of Boone Speedway (IGN). Not placed yet: IGN gives no distance, and Hamlet's middle already holds a pin.",
+   "how": [
+    "Beat the challenge score with tricks on a BMX (IGN)."
+   ],
+   "reward": "Medals: gold 3,000, silver 2,000, bronze 1,000 points (IGN).",
+   "needs": "A BMX.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Racing_Challenges",
+     "read": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "waning-sands-motocross-stunt-run",
+   "name": "Waning Sands Motocross Stunt Run (racing challenge)",
+   "region": null,
+   "area": "North Waning Sands, near Richard Barebone State Park",
+   "cat": "secret",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "Motocross racing challenge in the north of Waning Sands, close to Richard Barebone State Park (IGN). Not placed yet: Waning Sands' middle already holds a pin.",
+   "how": [
+    "Do as many tricks as you can while going through the checkpoints (IGN)."
+   ],
+   "reward": "Medals: gold 3,000, silver 2,000, bronze 1,000 points (IGN).",
+   "needs": "A dirt bike.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Racing_Challenges",
+     "read": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "black-spot-tattoo",
+   "name": "Black Spot Tattoo (tattoo parlor)",
+   "region": "vice-city",
+   "area": "Ocean Beach, Vice City (Vice-Dale County)",
+   "cat": "service",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "Tattoo parlor that sells Geometric & Blackwork designs (GAMINGbible). Where: Ocean Beach. Not placed yet: Ocean Beach's middle already holds a pin.",
+   "how": [
+    "Go in, talk to the staff and pick Tattoos & Piercings (GAMINGbible).",
+    "Tattoos work for both Jason and Lucia."
+   ],
+   "reward": "Geometric & Blackwork tattoos.",
+   "needs": "Cash; big purchases generally need a bank account (GAMINGbible).",
+   "sources": [
+    {
+     "publisher": "GAMINGbible",
+     "url": "https://www.gamingbible.com/news/gta-6-tattoo-parlours-guide-430073-20261125",
+     "read": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "dominion-ink",
+   "name": "Dominion Ink (tattoo parlor)",
+   "region": "vice-city",
+   "area": "Downtown Vice City, Vice City (Vice-Dale County)",
+   "cat": "service",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "Tattoo parlor that sells Anime designs (GAMINGbible). Where: Downtown Vice City. Not placed yet: Downtown's middle already holds a pin.",
+   "how": [
+    "Go in, talk to the staff and pick Tattoos & Piercings (GAMINGbible).",
+    "Tattoos work for both Jason and Lucia."
+   ],
+   "reward": "Anime tattoos.",
+   "needs": "Cash; big purchases generally need a bank account (GAMINGbible).",
+   "sources": [
+    {
+     "publisher": "GAMINGbible",
+     "url": "https://www.gamingbible.com/news/gta-6-tattoo-parlours-guide-430073-20261125",
+     "read": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "hyper-ink",
+   "name": "Hyper Ink (tattoo parlor)",
+   "region": "vice-city",
+   "area": "Little Cuba, Vice City (Vice-Dale County)",
+   "cat": "service",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "Tattoo parlor that sells Illustrative designs (GAMINGbible). Where: Little Cuba. Not placed yet: Little Cuba's middle already holds a pin.",
+   "how": [
+    "Go in, talk to the staff and pick Tattoos & Piercings (GAMINGbible).",
+    "Tattoos work for both Jason and Lucia."
+   ],
+   "reward": "Illustrative tattoos.",
+   "needs": "Cash; big purchases generally need a bank account (GAMINGbible).",
+   "sources": [
+    {
+     "publisher": "GAMINGbible",
+     "url": "https://www.gamingbible.com/news/gta-6-tattoo-parlours-guide-430073-20261125",
+     "read": "2026-12-11"
+    }
+   ]
   }
  ]
 }
