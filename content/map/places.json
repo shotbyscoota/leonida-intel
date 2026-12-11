@@ -10395,21 +10395,39 @@
    "id": "wyman-classic-car-wrecks",
    "name": "Wyman's classic car wrecks",
    "region": null,
-   "area": "Port Gellhorn, the Keys, Ambrosia and Lummox County",
+   "area": "Port Gellhorn, the Keys, Kelly and Lummox counties, Vice City and Capri",
    "cat": "mission",
    "pos": null,
    "precision": "region",
    "status": "Reported",
-   "summary": "Ultimate Edition side quest: scan wrecked classics with WAiNK and Wyman rebuilds each car for $1,500. Where: Wrecks to scan: Transgressors around Port Gellhorn, Riatas in Key Lento, Southwind and the Shoreless Keys, Mamba GTs from the Leonida State Prison area to the Lummox north coast.",
+   "summary": "Find Cars for Wyman is an Ultimate Edition side quest that opens in Chapter 2, after you pick up Wyman's Dominator buggy. You scan 15 wrecks with the WAiNK app (3 Transgressors, 3 Riatas, 4 Mamba GTs, 5 Kit Cars), pay Wyman $1,500 per car through BuckMe, and pick each car up at his scrapyard east of Capri. The fifth car, the '72 Deviant, needs no wrecks: Wyman offers it for $1,000.",
    "how": [
-    "After the Thrillbilly Mud Club trip, collect Wyman's buggy at Paradise Garage in Watson Bay.",
-    "Transgressor: N of Sarena's Bargain Store; opposite the Kolt & Associates stash house; behind Dirt Merchants.",
-    "Riata: under a raised house in Key Lento; near Xero Gas in Southwind; behind the old gas station N of Grassrivers Cafe & Deli.",
-    "Mamba GT: farmhouse garage N of the prison; alley garage in Ambrosia; Mud Club pond; collapsed bridge near Moreau.",
-    "Sources disagree: GamesRadar's page text could not be read beyond the headline; wreck spots come from HowToVideoGame. Later cars (Kit Car, Deviant) not covered."
+    "Own the Ultimate Edition. Standard Edition players don't get the quest (PowerPyx).",
+    "Finish Thrillbillies in Chapter 2, then collect the Dominator buggy at Paradise Garage in Watson Bay (PowerPyx; our existing page).",
+    "Wyman texts you about the first car. Find each wreck and scan it with the WAiNK app (PowerPyx).",
+    "When every wreck for that car is scanned, wait about an in-game day. Wyman calls, and you send him $1,500 through BuckMe (PowerPyx).",
+    "Pick the car up at Wyman's scrapyard east of Capri. It stays there until you move it. Register it for a small fee if you want to call it from Scooter Bros (PowerPyx).",
+    "The cars come one at a time, in this order. Wyman only asks for the next one after you finish the last (PowerPyx, GTA6 Univers).",
+    "'67 Transgressor (3 wrecks, Port Gellhorn), 1. Trailer park north of Sarena's Bargain Store, northwest of Dunk's trailer (PowerPyx, GTA6 Univers).",
+    "'67 Transgressor (3 wrecks, Port Gellhorn), 2. Open garage at the back of the house across the street from the Kolt & Associates stash house (PowerPyx, GTA6 Univers).",
+    "'67 Transgressor (3 wrecks, Port Gellhorn), 3. Behind the Dirt Merchants mod shop, south Port Gellhorn (PowerPyx, GTA6 Univers).",
+    "'70 Riata (3 wrecks, Mariana County), 1. Key Lento: under a stilt house north of the Leonida Key Lento Mini Mart (PowerPyx, GTA6 Univers).",
+    "'70 Riata (3 wrecks, Mariana County), 2. Southwind: under a house east of the Xero gas station, near Mile Zero Air Station (PowerPyx, GTA6 Univers).",
+    "'70 Riata (3 wrecks, Mariana County), 3. Old gas station just north of Grassrivers Cafe & Deli. Cops hang around here after Chapter 1, so scan fast (PowerPyx; police note per GTA6 Univers citing PC Gamer).",
+    "'64 Mamba GT (4 wrecks, Kelly County and Lummox County), 1. Garage of a farmhouse north of the Leonida State Prison, west of the highway (PowerPyx, GTA6 Univers).",
+    "'64 Mamba GT (4 wrecks, Kelly County and Lummox County), 2. Ambrosia: garage on the back of the building south of the Xero gas station (PowerPyx, GTA6 Univers).",
+    "'64 Mamba GT (4 wrecks, Kelly County and Lummox County), 3. Thrillbilly Mud Club: half sunk in the pond by the Dirt Track Races start. You can scan it from the bank (PowerPyx, GTA6 Univers).",
+    "'64 Mamba GT (4 wrecks, Kelly County and Lummox County), 4. Collapsed bridge east of Bonanza, by the broken bridge stunt jump, sitting in the water. This is the long drive (PowerPyx, GTA6 Univers).",
+    "Reynolds Kit Car (5 wrecks), 1. Willie's Service Center, south Vice City, just north of the 7th Avenue Garage and west of Vice City Firearms. Breaking in sets off an alarm (PC Gamer, PowerPyx).",
+    "Reynolds Kit Car (5 wrecks), 2. Casanova Island: small gated garage next to a white villa, by the empty lot on the north road. Push the gate open (PC Gamer, PowerPyx).",
+    "Reynolds Kit Car (5 wrecks), 3. Wild Hog Point, southwest of Port Gellhorn: inside a shipping container. You need the cut-off tool from the Chapter 3 mission Meet the Heders (PC Gamer, PowerPyx).",
+    "Reynolds Kit Car (5 wrecks), 4. Watson Bay: behind Donnie's Auto Repair, next to the Pay 'n' Spray (PC Gamer, PowerPyx).",
+    "Reynolds Kit Car (5 wrecks), 5. Capri: locked garage of a house on the northwest road (PC Gamer, PowerPyx).",
+    "'72 Deviant (no wrecks). After the Kit Car, wait a few in-game days. Wyman calls and offers the Deviant. Pay $1,000 through BuckMe and pick it up at the scrapyard (PowerPyx, PC Gamer)."
    ],
-   "reward": "The restored cars, collected at Wyman's scrapyard.",
-   "needs": "Ultimate Edition; Chapter 2; $1,500 per car.",
+   "reward": "The five restored cars, collected at Wyman's scrapyard east of Capri.",
+   "needs": "Ultimate Edition; from Chapter 2; $1,500 per car, $1,000 for the Deviant.",
+   "statusNote": "Reported: the 15 wrecks, the order, the $1,500 and $1,000 fees and the cut-off tool. Unverified: a late start can block the first payment (PowerPyx only). Not from Rockstar. We have not checked them.",
    "sources": [
     {
      "publisher": "GamesRadar+",
@@ -10425,6 +10443,30 @@
      "publisher": "gta6.house (fan site)",
      "url": "https://gta6.house/library/locations/ambrosia",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+     "title": "GTA 6 Find Cars for Wyman Walkthrough - All Wyman Car Locations (Gage, 30 Nov 2026)",
+     "read": "2026-12-11"
+    },
+    {
+     "publisher": "PC Gamer",
+     "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-kit-car-locations/",
+     "title": "GTA 6 Kit Car locations: How to restore the fourth car for Wyman (Sean Martin, 23 Nov 2026)",
+     "read": "2026-12-11"
+    },
+    {
+     "publisher": "GTA6 Univers (fan site)",
+     "url": "https://gta6univers.com/en/guides/gta-6-wyman-classic-car-locations",
+     "title": "GTA 6 Wyman classic car locations: all 15 wrecks (Valentin, updated 3 Dec 2026)",
+     "read": "2026-12-11"
+    },
+    {
+     "publisher": "gta6walk (fan site)",
+     "url": "https://gta6walk.com/side-missions/wymans-classic-car-collection/",
+     "title": "GTA 6 Wyman's Classic Car Collection: All 15 Wreck Locations (23 Nov 2026)",
+     "read": "2026-12-11"
     }
    ]
   },
