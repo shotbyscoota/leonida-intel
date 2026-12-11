@@ -165,12 +165,19 @@ ${analyticsSnippet()}
 
 // A search result shows the <title> as one line. The branded form is used when the
 // whole title stays within 60 decoded characters; past that, " | <brand>" is
-// dropped. " (GTA 6)" is added only when the name does not already say GTA 6 or
-// GTA VI. A name that is still too long keeps a finished clause, cut at a comma,
-// colon, question mark or similar break, never inside parentheses, so the title
-// never shows an unclosed "(". It never ends on an ellipsis.
+// dropped. Every guide title names the game, and the decoded title stays within
+// 65 characters. " (GTA 6)" is appended when that fits. When the suffix does not
+// fit, "GTA 6 " is prefixed. When that still does not fit, the trailing
+// parenthetical location is shortened until one of those forms fits. A title
+// that already says GTA 6 or GTA VI is not given a second copy. A name that is
+// still too long keeps a finished clause, cut at a comma, colon, question mark
+// or similar break, never inside parentheses, so the title never shows an
+// unclosed "(". It never ends on an ellipsis.
 const TITLE_MAX = 60;
+const GUIDE_MAX = 65;
 const GAME_IN_TITLE = /GTA (6|VI)/i;
+const GAME_SUFFIX = ' (GTA 6)';
+const GAME_PREFIX = 'GTA 6 ';
 const balancedParens = (s) => (s.match(/\(/g) || []).length === (s.match(/\)/g) || []).length;
 // depth[i] = how many "(" are open just before character i
 function parenDepths(t) {
@@ -179,17 +186,51 @@ function parenDepths(t) {
   d.push(k);
   return d;
 }
+// Suffix when it fits in 65 decoded characters, otherwise the shorter prefix.
+function withGame(t) {
+  if (GAME_IN_TITLE.test(t)) return t.length <= GUIDE_MAX && balancedParens(t) ? t : '';
+  const suffix = `${t}${GAME_SUFFIX}`;
+  if (suffix.length <= GUIDE_MAX && balancedParens(suffix)) return suffix;
+  const prefix = `${GAME_PREFIX}${t}`;
+  if (prefix.length <= GUIDE_MAX && balancedParens(t)) return prefix;
+  return '';
+}
+// Drop one trailing word at a time from the last parenthetical, then the whole group.
+function shortenLocation(t) {
+  const out = [];
+  const m = /^(.*)\s\(([^()]*)\)$/.exec(t);
+  if (!m) return out;
+  const head = m[1];
+  let inner = m[2];
+  while (/\s/.test(inner)) {
+    inner = inner.replace(/\s+\S+$/, '').replace(/[\s,;:]+$/g, '');
+    if (!inner) break;
+    out.push(`${head} (${inner})`);
+  }
+  if (head) out.push(head);
+  return out;
+}
 function guideTitle(raw) {
   const t = String(raw || '').replace(/\s+/g, ' ').trim();
-  const tag = GAME_IN_TITLE.test(t) ? '' : ' (GTA 6)';
   const brand = ` | ${BRAND}`;
-  if (`${t}${tag}${brand}`.length <= TITLE_MAX) return `${t}${tag}${brand}`;
-  if (`${t}${tag}`.length <= TITLE_MAX) return `${t}${tag}`;
-  // The full name plus " (GTA 6)" is over 60. Keep the full name without the tag
-  // rather than cutting into it, as long as the name itself fits.
-  if (t.length <= TITLE_MAX && balancedParens(t)) return t;
-  const short = clause(t, TITLE_MAX - tag.length);
-  return `${short}${tag}`.length <= TITLE_MAX ? `${short}${tag}` : short;
+  const branded = (s) => (`${s}${brand}`.length <= TITLE_MAX ? `${s}${brand}` : s);
+  if (GAME_IN_TITLE.test(t)) {
+    if (`${t}${brand}`.length <= TITLE_MAX) return `${t}${brand}`;
+    if (t.length <= TITLE_MAX && balancedParens(t)) return t;
+    const short = clause(t, TITLE_MAX);
+    return short.length <= TITLE_MAX ? short : clause(short, TITLE_MAX);
+  }
+  const tagged = withGame(t);
+  if (tagged) return branded(tagged);
+  for (const s of shortenLocation(t)) {
+    const next = withGame(s);
+    if (next) return next;
+  }
+  const cut = clause(t, GUIDE_MAX - GAME_PREFIX.length);
+  const next = withGame(cut) || withGame(clause(t, GUIDE_MAX - GAME_SUFFIX.length));
+  if (next) return next;
+  const forced = `${GAME_PREFIX}${cut}`.replace(/\s+/g, ' ').trim();
+  return forced.length <= GUIDE_MAX ? forced : forced.slice(0, GUIDE_MAX).replace(/[\s,;:.–—\-|(/]+$/g, '').trim();
 }
 // Category hubs and fixed pages: "<name> | <brand>", without the brand past 60 characters.
 const withBrand = (t) => `${t} | ${BRAND}`.length <= TITLE_MAX ? `${t} | ${BRAND}` : t;
@@ -740,6 +781,12 @@ for (const k of pages) {
 for (const g of M.live) {
   const h = out.get(`${g.url.slice(1)}index.html`);
   if (UNCONF.has(g.status) && !h.includes('noindex')) problems.push(`${g.id}: unconfirmed page is indexable`);
+  const decoded = stripTags((/<title>([\s\S]*?)<\/title>/.exec(h) || [])[1] || '');
+  if (!GAME_IN_TITLE.test(decoded)) problems.push(`${g.id}: guide title does not name GTA 6`);
+  if (decoded.length > GUIDE_MAX) problems.push(`${g.id}: guide title is ${decoded.length} decoded characters`);
+  const open = (decoded.match(/\(/g) || []).length;
+  const close = (decoded.match(/\)/g) || []).length;
+  if (open !== close) problems.push(`${g.id}: guide title has unbalanced parentheses`);
 }
 const hidden = M.guides.filter((g) => g.problem);
 for (const g of hidden) problems.push(`${g.id}: ${g.problem}`);
