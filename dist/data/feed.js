@@ -158,10 +158,10 @@ window.LEONIDA_FEED = {
  "drops": [
   {
    "date": "2026-12-10",
-   "title": "GTA VI wins 5 awards at The Game Awards 2026",
-   "body": "GTA VI won 5 awards at The Game Awards on Thursday night, 10 Dec: Best Performance (Manni L. Perez as Lucia), Best Score and Music, Best Audio Design, Best Narrative and Best Game Direction. It lost Best Art Direction to The Legend of Zelda: Ocarina of Time. Game of the Year, Best Action/Adventure and Players' Voice had not been announced when this was written (7:40 PM PT). Sources: The Game Awards on X; Polygon's winners list (Art Direction).",
+   "title": "GTA VI wins 8 awards at The Game Awards 2026, including Game of the Year",
+   "body": "GTA VI won 8 awards at The Game Awards on Thursday night, 10 Dec, including Game of the Year. It took 7 of the 8 awards it was nominated for: Game of the Year, Best Game Direction, Best Narrative, Best Score and Music, Best Audio Design, Best Performance (Manni L. Perez as Lucia) and Best Action/Adventure. It also won Players' Voice, the award decided only by fan vote. It lost Best Art Direction to The Legend of Zelda: Ocarina of Time remake. Sources: Polygon's winners list and GameSpot's winners list (all 7 categories); The Game Awards on X (Best Action/Adventure and Players' Voice); Fextralife and Output Lag (Players' Voice).",
    "label": "Reported",
-   "link": "https://x.com/thegameawards/status/2131229005403525333"
+   "link": "https://x.com/thegameawards/status/2131235030609305872"
   },
   {
    "date": "2026-12-09",
