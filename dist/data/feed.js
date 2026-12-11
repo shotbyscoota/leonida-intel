@@ -157,6 +157,13 @@ window.LEONIDA_FEED = {
  ],
  "drops": [
   {
+   "date": "2026-12-10",
+   "title": "GTA VI wins 5 awards at The Game Awards 2026",
+   "body": "GTA VI won 5 awards at The Game Awards on Thursday night, 10 Dec: Best Performance (Manni L. Perez as Lucia), Best Score and Music, Best Audio Design, Best Narrative and Best Game Direction. It lost Best Art Direction to The Legend of Zelda: Ocarina of Time. Game of the Year, Best Action/Adventure and Players' Voice had not been announced when this was written (7:40 PM PT). Sources: The Game Awards on X; Polygon's winners list (Art Direction).",
+   "label": "Reported",
+   "link": "https://x.com/thegameawards/status/2131229005403525333"
+  },
+  {
    "date": "2026-12-09",
    "title": "Kotaku: GTA 6 online mode likely not before summer 2027",
    "body": "Kotaku says multiple sources told it GTA 6's online mode is still in development and not ready to launch. Rumors of a late December release are wrong, per Kotaku; the plan was about six months after launch, possibly as a beta like Red Dead Online, and some sources said it could come later than summer 2027. Rockstar has not announced an online mode. Source: Kotaku (Zack Zwiezen, 9 Dec).",
