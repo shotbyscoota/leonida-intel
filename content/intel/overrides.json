@@ -42,6 +42,21 @@
     "tenebrae-lux": { "seoTitle": "Tenebrae Lux on Jason's console" },
     "ultimate-edition": { "seoTitle": "Chapter 1 Ultimate Edition extras" },
     "weather-cache-fix": { "seoTitle": "PS5 cache fix for stuck weather" },
-    "xbox-60fps-quick-resume": { "seoTitle": "Xbox Quick Resume breaks the fps cap" }
+    "xbox-60fps-quick-resume": { "seoTitle": "Xbox Quick Resume breaks the fps cap" },
+    "wyman-classic-car-wrecks": {
+      "seoTitle": "GTA 6 Wyman's Towables: All 15 Wreck Locations and 5 Cars",
+      "answer": "Every wreck to scan for Wyman in GTA 6: 3 Transgressors, 3 Riatas, 4 Mamba GTs and 5 Kit Cars, plus the Deviant. Ultimate Edition, from Chapter 2.",
+      "aliases": [
+        "Wyman's towables",
+        "Find Cars for Wyman",
+        "Wyman cars",
+        "Wyman classic cars"
+      ],
+      "mistakes": [
+        "Trying to finish the Kit Car before Chapter 3. The Wild Hog Point container needs the cut-off tool from Meet the Heders (PC Gamer).",
+        "Leaving the whole quest for late in the story. See the Unverified note (PowerPyx).",
+        "Unverified: PowerPyx says the quest can break if you start it late (possibly from Chapter 4): you can't send Wyman the money for the first car. Only PowerPyx says this, and there's no known fix. Doing it in Chapter 2 or 3 is the safe call."
+      ]
+    }
   }
 }
