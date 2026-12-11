@@ -157,6 +157,20 @@ window.LEONIDA_FEED = {
  ],
  "drops": [
   {
+   "date": "2026-12-11",
+   "title": "GTA VI: Original Score by Justice is out now",
+   "body": "Rockstar says the GTA VI: Original Score album is out now. It's composed by Justice and has 51 tracks. It's on streaming now, and also on CD and vinyl. Source: Rockstar Games on X (11 Dec).",
+   "label": "Official",
+   "link": "https://x.com/RockstarGames/status/2131403636005605496"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "GTA VI wins 8 awards at The Game Awards 2026, including Game of the Year",
+   "body": "GTA VI won 8 awards at The Game Awards on Thursday night, 10 Dec, including Game of the Year. It took 7 of the 8 awards it was nominated for: Game of the Year, Best Game Direction, Best Narrative, Best Score and Music, Best Audio Design, Best Performance (Manni L. Perez as Lucia) and Best Action/Adventure. It also won Players' Voice, the award decided only by fan vote. It lost Best Art Direction to The Legend of Zelda: Ocarina of Time remake. Sources: Polygon's winners list and GameSpot's winners list (all 7 categories); The Game Awards on X (Best Action/Adventure and Players' Voice); Fextralife and Output Lag (Players' Voice).",
+   "label": "Reported",
+   "link": "https://x.com/thegameawards/status/2131235030609305872"
+  },
+  {
    "date": "2026-12-09",
    "title": "Kotaku: GTA 6 online mode likely not before summer 2027",
    "body": "Kotaku says multiple sources told it GTA 6's online mode is still in development and not ready to launch. Rumors of a late December release are wrong, per Kotaku; the plan was about six months after launch, possibly as a beta like Red Dead Online, and some sources said it could come later than summer 2027. Rockstar has not announced an online mode. Source: Kotaku (Zack Zwiezen, 9 Dec).",
