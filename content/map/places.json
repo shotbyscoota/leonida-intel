@@ -3949,7 +3949,7 @@
   },
   {
    "id": "vapid-stainer-55",
-   "name": "'55 Vapid Stainer (pre-order bonus)",
+   "name": "'55 Vapid Stanier (pre-order bonus)",
    "region": "vice-city",
    "area": "Ocean View Hotel, Vice Beach",
    "cat": "vehicle",
@@ -3959,12 +3959,12 @@
    ],
    "precision": "mapped",
    "status": "Tested",
-   "summary": "Pre-order bonus car for both editions; collecting it also unlocks the Bonita Court Garage north of Washington Beach. Where: Outside the Ocean View Hotel in Vice Beach.",
+   "summary": "Pre-order bonus car for both editions; collecting it also unlocks the Bonita Court Garage north of Washington Beach. Where: Outside the Ocean View Hotel in Vice Beach. Often misspelled Stainer.",
    "how": [
     "Reach Chapter 3.",
     "Follow the Exploration task to the Ocean View Hotel and collect it."
    ],
-   "reward": "Styled '55 Vapid Stainer plus Bonita Court Garage.",
+   "reward": "Styled '55 Vapid Stanier plus Bonita Court Garage.",
    "needs": "Pre-order bonus only; Chapter 3.",
    "sources": [
     {
@@ -3975,7 +3975,7 @@
    ],
    "mapRef": {
     "id": "vehicle-spawn-004",
-    "name": "'55 Stainer (Ultimate Edition)"
+    "name": "'55 Stanier (Ultimate Edition)"
    },
    "checked": {
     "on": "2026-11-27",
