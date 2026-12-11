@@ -157,6 +157,13 @@ window.LEONIDA_FEED = {
  ],
  "drops": [
   {
+   "date": "2026-12-11",
+   "title": "GTA VI: Original Score by Justice is out now",
+   "body": "Rockstar says the GTA VI: Original Score album is out now. It's composed by Justice and has 51 tracks. It's on streaming now, and also on CD and vinyl. Source: Rockstar Games on X (11 Dec).",
+   "label": "Official",
+   "link": "https://x.com/RockstarGames/status/2131403636005605496"
+  },
+  {
    "date": "2026-12-09",
    "title": "Kotaku: GTA 6 online mode likely not before summer 2027",
    "body": "Kotaku says multiple sources told it GTA 6's online mode is still in development and not ready to launch. Rumors of a late December release are wrong, per Kotaku; the plan was about six months after launch, possibly as a beta like Red Dead Online, and some sources said it could come later than summer 2027. Rockstar has not announced an online mode. Source: Kotaku (Zack Zwiezen, 9 Dec).",
