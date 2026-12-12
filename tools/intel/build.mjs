@@ -5,7 +5,7 @@
 // Output is deterministic (no build timestamps), so a rebuild with no content change changes no file.
 import fs from 'node:fs';
 import path from 'node:path';
-import { P, SITE, STATUSES, STATUS_ORDER, esc, stripTags, clip, niceDate, buildModel, loadSources, searchDoc, readJSON } from './lib.mjs';
+import { P, SITE, STATUSES, STATUS_ORDER, esc, stripTags, clip, niceDate, verCmp, buildModel, loadSources, searchDoc, readJSON } from './lib.mjs';
 import { readNetlifyToml, headersFile, redirectLines } from '../netlify-config.mjs';
 import { analyticsSnippet, withAnalytics } from '../lib/analytics.mjs';
 import { withBackToTop } from '../lib/backtotop.mjs';
@@ -342,7 +342,7 @@ function clause(t, max) {
   return s || tidyClause(span);
 }
 
-// Hand-written meta descriptions for thin guides, keyed by guide id.
+// Hand-written meta descriptions, keyed by guide id. Facts already on the page.
 const SEO_DESC = {
   'classic-controls': "Switch Control Scheme from Default to Classic in Settings to sprint on Cross / A again, the way GTA V played. Classic also moves melee and jump.",
   'earbuds': "Buy earbuds at an electronics store like Zeke's Gadgets (about $150) and the radio and podcasts follow you on foot. Hold Left on the D-pad for stations.",
@@ -353,7 +353,33 @@ const SEO_DESC = {
   'steal-atm': "Tow a wall-mounted ATM with a winch, swerve to break the cash canisters loose and sell the bills to a fence. Get the Dye Pack Jammer first.",
   'hauners-ridgway': "A free Hauners Ridgway tank you keep, at the end of the President Russo bunker trail. Follow Jose Bermudez's trail to the IAA Black Site hangar.",
   'key-cloner': "The best cars have no key. From Chapter 3, Randy puts the Key Cloner app on your phone, so you can clone a key at the door with no alarm.",
+  'vice-seven-condominiums-gym': "Take the lift in Vice Seven Condominiums to the Bar floor; the gym is behind a glass door with red lamps off the balcony. $450 once, trains Health and Stamina.",
+  'rhino-tank': "Hauners Rhino tank location: row of tanks left of the big building by the runway at Mile Zero Air Station, Goose Key. From Chapter 1; unlocks Challenging Tank.",
 };
+
+// Numbered title updates, oldest first. A patch counts from its own date, never before.
+const PATCH_VERSIONS = src.patches
+  .filter((p) => p.version && /^\d{4}-\d{2}-\d{2}/.test(String(p.date || '')))
+  .map((p) => ({ version: String(p.version), date: String(p.date).slice(0, 10) }))
+  .sort((a, b) => a.date.localeCompare(b.date) || verCmp(a.version, b.version));
+// The update already out on that calendar day. patches.json calls 1.002.002 the first
+// post-launch update and does not number the launch build, so an earlier day says so.
+function gameVersionOn(day) {
+  const d = String(day || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return '';
+  let current = '';
+  for (const p of PATCH_VERSIONS) {
+    if (p.date <= d) current = p.version;
+    else break;
+  }
+  return current || 'at launch';
+}
+function checkedLine(day) {
+  const date = niceDate(day);
+  if (!date) return '';
+  const ver = gameVersionOn(day);
+  return ver ? `${date} (game version ${ver})` : date;
+}
 
 // ---------- guide page ----------
 function guidePage(g) {
@@ -373,7 +399,7 @@ function guidePage(g) {
     ['Reward', esc(g.rewards)], ['Chapter', esc(g.chapter)],
     ['Platforms', esc(g.platforms.join(', '))], ['Game version', esc(g.version)],
     ['Missable', g.missable ? esc(g.missable === true ? 'Yes, you can miss it' : String(g.missable)) : ''],
-    ['Last checked', esc(niceDate(g.lastVerified))],
+    ['Last checked', esc(checkedLine(g.lastVerified))],
   ].filter(([, v]) => v);
   const factsHtml = `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 
@@ -470,9 +496,9 @@ function guidePage(g) {
   </div>`;
 
   const title = guideTitle(g.seoTitle || g.title);
-  // A meta description under about 70 characters is thin. Nine thin guides get a
-  // hand-written one from SEO_DESC (facts already on the page, 120 to 155
-  // characters). The visible short answer on the page does not change.
+  // A meta description under about 70 characters is thin. SEO_DESC holds a
+  // hand-written one (facts already on the page, 70 to 160 characters).
+  // The visible short answer on the page does not change.
   const desc = SEO_DESC[g.id] || clip(stripTags(g.answer), 155);
   const ld = [crumbsLd([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])];
   // Article: the author is the person who runs the site; dates come only from the guide's own data
