@@ -49,7 +49,7 @@ jobs:
           node tools/build-map.mjs --check
           node tools/audit-map.mjs
           node tools/intel/build.mjs --check
-          node --test tools/test-intel.mjs
+          node --test tools/test-intel.mjs tools/test-found.mjs
       # The ledger (first-seen / last-checked per finding) lives in the Actions cache between runs,
       # and is committed only together with a publish, so the history is not one commit per scan.
       # The repo copy can be newer than the cache (a desk run on the PC commits it), so the run starts

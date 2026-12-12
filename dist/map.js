@@ -138,15 +138,26 @@ const places = MAP.places.map((p) => ({ ...p, w: p.pos ? W(p.pos) : null, mw: (p
 const placed = places.filter((p) => p.w);
 const byId = new Map(places.map((p) => [p.id, p]));
 const FOUND_KEY = 'leonida-found-v1';
-function loadFound() {
+function readStoredIds() {
+  const LF = window.LeonidaFound;
+  const key = LF ? LF.KEY : FOUND_KEY;
   try {
-    const raw = JSON.parse(localStorage.getItem(FOUND_KEY) || '[]');
-    if (!Array.isArray(raw)) return new Set();
-    return new Set(raw.filter((id) => typeof id === 'string' && byId.has(id)));
-  } catch (e) { return new Set(); }
+    const raw = localStorage.getItem(key);
+    if (LF) return LF.parseFound(raw);
+    const data = JSON.parse(raw || '[]');
+    return Array.isArray(data) ? data.filter((id) => typeof id === 'string') : [];
+  } catch (e) { return []; }
+}
+function loadFound() {
+  return new Set(readStoredIds().filter((id) => byId.has(id)));
 }
 function saveFound() {
-  try { localStorage.setItem(FOUND_KEY, JSON.stringify([...found].sort())); } catch (e) { /* storage blocked: the ticks last for this visit only */ }
+  try {
+    const LF = window.LeonidaFound;
+    if (!LF) { localStorage.setItem(FOUND_KEY, JSON.stringify([...found].sort())); return; }
+    // Keep ids this map does not list, and write the same sorted JSON array the guide pages use.
+    LF.writeFound(localStorage, LF.replaceKnown(readStoredIds(), places.map((p) => p.id), found));
+  } catch (e) { /* storage blocked: the ticks last for this visit only */ }
 }
 let found = loadFound();
 const EXACT = { spot: 1, mapped: 1 };
@@ -1587,4 +1598,14 @@ addEventListener('hashchange', () => {
 });
 if (document.fonts?.ready) document.fonts.ready.then(() => { sprites.clear(); TAGM = null; draw(); });
 loadWorld();
+// Another tab (a guide page, or this map) writes the same leonida-found-v1 list.
+// The storage event fires here, not in the tab that wrote it.
+addEventListener('storage', (e) => {
+  const key = window.LeonidaFound ? window.LeonidaFound.KEY : FOUND_KEY;
+  if (e.key !== key && e.key != null) return;
+  const next = loadFound();
+  if (next.size === found.size && [...next].every((id) => found.has(id))) return;
+  found = next;
+  refresh();
+});
 })();
