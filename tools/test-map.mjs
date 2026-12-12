@@ -127,8 +127,20 @@ test('a pin photo is only the short img path and alt from overrides media[0]', (
   const overrides = JSON.parse(readFileSync(join(root, 'content/intel/overrides.json'), 'utf8'));
   const live = build(real, world, indexShots(overrides));
   const withImg = live.places.filter((p) => p.img);
-  assert.equal(withImg.length, 21, 'the 21 matched wardrobe photos, and nothing else');
+  assert.equal(withImg.length, 27, 'the 27 matched wardrobe photos, and nothing else');
   assert.ok(withImg.every((p) => p.cat === 'watch' && p.alt && /^\/img\/intel\/watches\/[a-z0-9-]+\.webp$/.test(p.img)));
+  const addedShots = {
+    'watch-lake-tallaloko-cabin-ambassador-sprunk': 'jason-crowex-ambassador-sprunk-white-gold-green.webp',
+    'watch-rialto-islands-gene-haute-grandeur': 'lucia-novak-laurent-haute-grandeur-platinum-lacquered-red.webp',
+    'watch-marbelle-hotel-ambassador-breakfast': 'lucia-crowex-ambassador-breakfast-platinum-icy-blue.webp',
+    'watch-park-apartments-octane-plutus': 'lucia-crowex-octane-plutus-platinum-icy-blue.webp',
+    'watch-key-lento-alcazar-party-house': 'lucia-novak-laurent-alcazar-steel-opaline-salmon.webp',
+    'watch-kamar-devon-community-center-argonaut': 'lucia-novak-laurent-argonaut-platinum-diamond.webp',
+  };
+  for (const [id, file] of Object.entries(addedShots)) {
+    const pin = live.places.find((p) => p.id === id);
+    assert.equal(pin && pin.img, `/img/intel/watches/${file}`, id);
+  }
   const cove = live.places.find((p) => p.id === 'watch-capri-coconut-cove-tv-stand');
   assert.match(cove.img, /jason-crowex-ambassador-platinum-diamond\.webp$/);
   // Capri Coconut Cove Court already has the Ambassador photo. No place names the
