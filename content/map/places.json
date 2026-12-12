@@ -14754,6 +14754,304 @@
      "read": "2026-12-11"
     }
    ]
+  },
+  {
+   "id": "aichi-condominiums-outdoor-gym",
+   "name": "Aichi Condominiums Outdoor Gym",
+   "region": "vice-city",
+   "area": "North Washington Beach (Aichi Condominiums), Vice City",
+   "cat": "service",
+   "pos": [
+    565.6,
+    443.3
+   ],
+   "precision": "area",
+   "status": "Reported",
+   "summary": "Outdoor gym on the Aichi Condominiums terrace, $950, no extras. Where: north Washington Beach, east of Leaf Links, just south of the highway to Flamingo Island (GameSpot). Pin is only at Washington Beach's middle.",
+   "how": [
+    "Go to Aichi Condominiums and take the lift to the Terrace floor (TechWiser).",
+    "Pay the one-time $950 fee at the desk; you never pay again (GameSpot, TechWiser)."
+   ],
+   "reward": "Gym for Health and Stamina.",
+   "needs": "$950 membership.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/all-gym-locations-in-gta-6/",
+     "read": "2026-12-12"
+    },
+    {
+     "publisher": "TechWiser",
+     "url": "https://techwiser.com/gta-6-gym-locations-membership/",
+     "read": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "id": "ajax-gym",
+   "name": "Ajax Gym (Lawton Theater)",
+   "region": "vice-city",
+   "area": "Oldby Island, Washington Beach, Vice City",
+   "cat": "service",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "The biggest gym: food, a pool, several floors of equipment and a wardrobe. $1,800, but GameSpot says the story offers it free. Where: the end of the bridge on Oldby Island, just before the highway to Penmarch Isle (GameSpot, TechWiser). Not placed yet: no landmark of ours sits beside it.",
+   "how": [
+    "Don't pay early: GameSpot says membership is offered free during the story.",
+    "Otherwise pay the one-time $1,800 fee at the desk (GameSpot)."
+   ],
+   "reward": "Gym for Health and Stamina, plus food, a pool and a wardrobe.",
+   "needs": "$1,800 membership, or free through the story (GameSpot).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/all-gym-locations-in-gta-6/",
+     "read": "2026-12-12"
+    },
+    {
+     "publisher": "TechWiser",
+     "url": "https://techwiser.com/gta-6-gym-locations-membership/",
+     "read": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "id": "grand-majestic-gym",
+   "name": "Grand Majestic Gym",
+   "region": "vice-city",
+   "area": "Grand Majestic Hotel, south Tequesta, Vice City",
+   "cat": "service",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "The cheapest indoor gym at $250, with food and a pool table. Where: the Grand Majestic Hotel in south Tequesta, north of Peacock Bay (GameSpot). Not placed yet: Tequesta's middle already holds a pin.",
+   "how": [
+    "Go into the Grand Majestic Hotel and take the stairs to the Gym floor (TechWiser).",
+    "Pay the one-time $250 fee at the desk (GameSpot)."
+   ],
+   "reward": "Gym for Health and Stamina, plus food and a pool table.",
+   "needs": "$250 membership.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/all-gym-locations-in-gta-6/",
+     "read": "2026-12-12"
+    },
+    {
+     "publisher": "TechWiser",
+     "url": "https://techwiser.com/gta-6-gym-locations-membership/",
+     "read": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "id": "venus-fitness",
+   "name": "Venus Fitness (gym)",
+   "region": "vice-city",
+   "area": "South Ocean Beach, Vice City",
+   "cat": "service",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "Gym with a wardrobe, $600. Where: south Ocean Beach, south of the central park (GameSpot), near the police station and Sixth & Harper Mall (TechWiser). Not placed yet: Ocean Beach's middle already holds a pin.",
+   "how": [
+    "Pay the one-time $600 fee at the desk (GameSpot)."
+   ],
+   "reward": "Gym for Health and Stamina, plus a wardrobe.",
+   "needs": "$600 membership.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/all-gym-locations-in-gta-6/",
+     "read": "2026-12-12"
+    },
+    {
+     "publisher": "TechWiser",
+     "url": "https://techwiser.com/gta-6-gym-locations-membership/",
+     "read": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "id": "zenith-gym",
+   "name": "Zenith (gym)",
+   "region": "vice-city",
+   "area": "South Downtown, north of Tequesta, Vice City",
+   "cat": "service",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "Gym with food and a wardrobe, $750. Where: just south of Downtown Vice City and north of Tequesta (GameSpot), on the ground floor of the beige Zenith building (TechWiser). Not placed yet: no landmark of ours sits beside it.",
+   "how": [
+    "Pay the one-time $750 fee at the desk (GameSpot)."
+   ],
+   "reward": "Gym for Health and Stamina, plus food and a wardrobe.",
+   "needs": "$750 membership.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/all-gym-locations-in-gta-6/",
+     "read": "2026-12-12"
+    },
+    {
+     "publisher": "TechWiser",
+     "url": "https://techwiser.com/gta-6-gym-locations-membership/",
+     "read": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "id": "june-warehouse",
+   "name": "June Warehouse (Kolt & Associates)",
+   "region": "port-gellhorn",
+   "area": "Port Gellhorn, Kelly County",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "High-security Kolt & Associates illegal operation with three key valuables: the Kolt & Associates Vatra SMG, a no-code safe with cash, and the Vapid Truth & Justice Caracara standout vehicle (IGN). Where: Port Gellhorn, just west of the Delights Cabaret (IGN). Not placed yet: no landmark of ours sits beside it.",
+   "how": [
+    "It shows on the map as Robbery Opportunity only once you get close (IGN).",
+    "When you're spotted, a blue Brooks Boatworks van drives off: stop it for three bags of pills to sell to a fence (IGN).",
+    "Vatra SMG and safe: weapon case on the back wall of the main garage, safe just to its right. A notepad by the TV marks the La Cascara Motel robbery (IGN).",
+    "Caracara: parked just east of the main garage, unlocked (IGN)."
+   ],
+   "reward": "Vatra SMG, safe cash, the Caracara (sells for $6,445 in top condition, $5,550 to register) and pills (IGN).",
+   "needs": "Bring a shotgun; it's packed with gang members (IGN).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/June_Warehouse",
+     "read": "2026-12-12"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "id": "industrial-weed-grow",
+   "name": "Industrial Weed Grow",
+   "region": "grassrivers",
+   "area": "North-west of Grassrivers, north-east of Tola Bay (North Mariana County)",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "High-security weed factory with three key valuables: the Vapid Cultivator Sandking standout vehicle, a no-code safe and a unique weapon in the armory (IGN). Where: north-west of Grassrivers, just north-east of Tola Bay (IGN). Not placed yet: no landmark of ours sits beside it.",
+   "how": [
+    "It only shows on the map once you're in the area, as Robbery Opportunity. Open any time (IGN).",
+    "Sandking: middle of the big warehouse, unlocked; the north side has a direct opening (IGN).",
+    "Safe: office up the stairs at the west end of the warehouse (IGN).",
+    "Unique weapon: the armory on the east side (IGN)."
+   ],
+   "reward": "Sandking (sells for $16,170 in top condition, $6,300 to register), safe cash and a unique weapon (IGN).",
+   "needs": "Shotgun or assault rifle; heavy security (IGN).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Industrial_Weed_Grow",
+     "read": "2026-12-12"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "id": "m7-weed-grow",
+   "name": "Weed Grow (M7)",
+   "region": "mount-kalaga",
+   "area": "East of Lake Tallaloko, East Lummox County",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "M7 gang compound with four key valuables: the Albany Verdant Buccaneer standout vehicle, two no-code safes and the Marabunta Grande Type 9 SMG (IGN). Where: just east of Lake Tallaloko in East Lummox County (IGN). Not placed yet: no landmark of ours sits beside it.",
+   "how": [
+    "Buccaneer: parked outside the main warehouse in the south of the compound (IGN).",
+    "Safe 1 and the Type 9: inside that warehouse, the safe behind the white door on the left and the SMG on the wall of a small back room (IGN).",
+    "Safe 2: in the RV in the north of the compound. Eight bags of weed on the warehouse tables and more in the grey truck east of it (IGN)."
+   ],
+   "reward": "Verdant Buccaneer, Grande Type 9 SMG, two safes of cash and weed to sell (IGN).",
+   "needs": "High security (IGN).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Weed_Grow",
+     "read": "2026-12-12"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "id": "cigar-import-front",
+   "name": "Cigar Import Front (Palmis Liquor)",
+   "region": "vice-city",
+   "area": "La Perle, Vice City",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "Small low-security operation in the back room of the Palmis Liquor store: one no-code safe with cash (IGN). Where: La Perle, just north-east of the La Perle Pay 'n' Spray (IGN). Not placed yet: no landmark of ours sits beside it.",
+   "how": [
+    "Wait in the store until a man walks into the back room; that adds it to the map (IGN).",
+    "Get in through the door behind the clerk, or the open shutter on the left side of the store (IGN).",
+    "The safe is on the back wall next to the bathroom; more cash and Macizo cigars on the tables (IGN)."
+   ],
+   "reward": "Safe cash, loose cash and cigars (IGN).",
+   "needs": "Nothing special; low security (IGN).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Cigar_Import_Front",
+     "read": "2026-12-12"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "id": "ocean-beach-lab",
+   "name": "Ocean Beach Lab",
+   "region": "vice-city",
+   "area": "Ocean Beach, Vice City",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "Chapter 4 drug lab in a garage with two key valuables: a no-code safe and the Zodiac Nipper .38 pistol, plus six bags of ecstasy (IGN). Where: Ocean Beach, just west of the Gabriel Wexler beauty salon, in a garage in the side alley (IGN). Not placed yet: Ocean Beach's middle already holds a pin.",
+   "how": [
+    "A lookout stands outside and warns the others if he gets suspicious (IGN).",
+    "Safe: from the main door, go left up the stairs to the side room (IGN).",
+    "Zodiac Nipper .38: far east side of the garage. Ecstasy on the middle tables (IGN)."
+   ],
+   "reward": "Safe cash, the Zodiac Nipper .38 and ecstasy to sell (IGN).",
+   "needs": "Listed under Chapter 4 by IGN.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Ocean_Beach_Lab",
+     "read": "2026-12-12"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-12"
+    }
+   ]
   }
  ]
 }
