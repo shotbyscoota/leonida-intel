@@ -32,6 +32,19 @@ const problems = [];
 const VERIFIED = new Set(['official', 'gameplay', 'corroborated']);
 const UNCONF = new Set(['unverified', 'disputed']);
 const byId = new Map(M.live.map((g) => [g.id, g]));
+// A photo that already lives on its own place page. A catalog can link the thumbnail there
+// instead of stacking the full image again. Two places sharing one file is ambiguous, so neither links.
+const pageForShot = new Map();
+{
+  const seen = new Map();
+  for (const g of M.live) {
+    if (g.kind !== 'place') continue;
+    const src = g.media?.[0]?.src;
+    if (!src) continue;
+    seen.set(src, seen.has(src) ? null : g);
+  }
+  for (const [src, g] of seen) if (g) pageForShot.set(src, g);
+}
 const catOf = (id) => M.catById[id];
 const inCat = (c) => M.live.filter((g) => g.cat === c.id || g.also.includes(c.id));
 const liveCats = M.cats.filter((c) => M.live.some((g) => g.cat === c.id));
@@ -362,16 +375,37 @@ function guidePage(g) {
     ['Missable', g.missable ? esc(g.missable === true ? 'Yes, you can miss it' : String(g.missable)) : ''],
     ['Last checked', esc(niceDate(g.lastVerified))],
   ].filter(([, v]) => v);
-  sec('facts', 'At a glance', `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`);
+  const factsHtml = `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 
-  // pictures: real captures only, never generated; a missing picture is a capture task
+  // pictures: real captures only, never generated; a missing picture is a capture task.
+  // One photo on a placed guide sits beside the location facts. A long catalog (the watches
+  // guide) is a thumbnail grid that links each matched photo to its own page.
   const media = g.media || [];
+  const gallery = media.length >= 8;
+  const beside = !gallery && media.length === 1 && !!g.location;
+  const shotImg = (m, loading) => `<img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${+m.w || ''}" height="${+m.h || ''}" loading="${loading}" decoding="async">`;
   const shots = media.map((m, i) => {
     const marks = (m.marks || []).map((k) => k.r ? `<span class="ring" style="left:${+k.x}%;top:${+k.y}%;width:${+k.r * 2}%;aspect-ratio:1" aria-hidden="true"></span>` : `<span class="mk" style="left:${+k.x}%;top:${+k.y}%" aria-hidden="true">${esc(k.n ?? i + 1)}</span>`).join('');
     if (m.after) return `<figure class="shot"><div class="cmp" style="--x:50%"><img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${+m.w || ''}" height="${+m.h || ''}" loading="lazy" decoding="async"><img class="after" src="${esc(m.after)}" alt="${esc(m.afterAlt || 'After')}" loading="lazy" decoding="async"><span class="hand"></span><input type="range" min="0" max="100" value="50" aria-label="Before and after: slide to compare"></div>${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}</figure>`;
-    return `<figure class="shot"><button type="button" data-full="${esc(m.full || m.src)}" aria-label="Zoom: ${esc(m.alt)}"><img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${+m.w || ''}" height="${+m.h || ''}" loading="${i ? 'lazy' : 'eager'}" decoding="async">${marks}</button>${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}</figure>`;
+    return `<figure class="shot"><button type="button" data-full="${esc(m.full || m.src)}" aria-label="Zoom: ${esc(m.alt)}">${shotImg(m, i ? 'lazy' : 'eager')}${marks}</button>${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}</figure>`;
   }).join('');
-  sec('pictures', 'Pictures', shots ? `<div class="shots">${shots}</div>` : `<p class="nosh"><b>No screenshot yet.</b> We only show real captures from the game, never made-up images. Took one? <a href="/intel/submit/?kind=screenshot&amp;guide=${encodeURIComponent(g.id)}">Send it in</a> and we will mark it up.</p>`);
+  const galleryItem = (m) => {
+    const owner = pageForShot.get(m.src);
+    const img = shotImg(m, 'lazy');
+    if (owner && owner.id !== g.id) return `<li><a class="shot-link" href="${esc(owner.url)}"><span class="frame">${img}</span><span>${esc(owner.title)}</span></a></li>`;
+    const cap = m.caption || m.alt || '';
+    return `<li><figure class="shot"><button type="button" class="frame" data-full="${esc(m.full || m.src)}" aria-label="Zoom: ${esc(m.alt)}">${img}</button>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure></li>`;
+  };
+  const shotNote = g.id === 'gta-6-luxury-watches-all-locations'
+    ? 'Each linked photo opens that watch on its own page. A photo with no link is one we have not matched to a single spot.'
+    : 'Each linked photo opens its own page.';
+  const missing = `<p class="nosh"><b>No screenshot yet.</b> We only show real captures from the game, never made-up images. Took one? <a href="/intel/submit/?kind=screenshot&amp;guide=${encodeURIComponent(g.id)}">Send it in</a> and we will mark it up.</p>`;
+  const picturesHtml = gallery
+    ? `<ul class="shot-grid">${media.map(galleryItem).join('')}</ul><p class="shot-note">${esc(shotNote)}</p>`
+    : (shots ? `<div class="shots${beside ? ' beside' : ''}">${shots}</div>` : missing);
+  if (shots && !gallery) sec('pictures', 'Pictures', picturesHtml);
+  sec('facts', 'At a glance', factsHtml);
+  if (!shots || gallery) sec('pictures', 'Pictures', picturesHtml);
 
   // steps
   if (g.steps.length) sec('steps', 'Step by step', `<ol class="steps" data-steps="${esc(g.id)}">${g.steps.map((s, i) => `<li>${rewrite(s)}${clipsForStep(g.id, i)}<button class="tick" type="button" aria-pressed="false" aria-label="Mark step ${i + 1} done"></button></li>`).join('')}</ol>`);
@@ -422,6 +456,11 @@ function guidePage(g) {
   const setCat = spot ? '' : soleCat(pinsInHtml(g.extraHtml || ''));
   const foundHtml = spot ? foundBox({ pin: spot.id, cat: spot.cat, name: g.title }) : (setCat ? foundBox({ cat: setCat }) : '');
   const toc = sections.map(([id, label]) => `<li><a href="#${id}">${stripTags(label).replace(/\s*\d+$/, '')}</a></li>`).join('');
+  // A single photo sits with the location facts, above the map rail, so a phone
+  // still shows the watch before the search box and the map preview.
+  const leadIds = beside ? new Set(['pictures', 'facts']) : new Set();
+  const hero = beside ? `<div class="place-hero">${sections.filter(([id]) => leadIds.has(id)).map((s) => s[2]).join('')}</div>` : '';
+  const bodySections = sections.filter(([id]) => !leadIds.has(id));
   const mapcard = g.location?.pos ? `<div class="mapcard glass">${mini(g.location.pos, 420, `Map preview of ${where || 'the spot'}`)}<div class="in"><b>${esc(where || 'On the map')}</b>${g.location.precision !== 'exact' ? '<small>Approximate area</small>' : ''}<a class="btn sm" href="${g.mapLink}">Open on the map</a></div></div>` : '';
   const actions = `<div class="acts">
     <button class="btn sm ghost" type="button" data-bm="${esc(g.id)}" aria-pressed="false">Save</button>
@@ -447,11 +486,11 @@ ${crumbs([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])}
   <div class="g-meta"><a class="catl" href="/intel/${c.id}/" style="--c:${c.color}"><i></i>${esc(c.name)}</a>${badge(g.status)}${g.published ? `<span>Published <time datetime="${esc(g.published.slice(0, 10))}">${esc(niceDate(g.published))}</time></span>` : ''}${g.lastVerified ? `<span>Last updated <time datetime="${esc(g.lastVerified)}">${esc(niceDate(g.lastVerified))}</time></span>` : ''}${g.version ? `<span>Update ${esc(g.version)}</span>` : ''}</div>
   <h1>${esc(g.title)}</h1>
   <div class="answer glass"><span class="k">Short answer</span><p>${esc(stripTags(g.answer))}</p></div>
-  ${spoil ? '<button class="btn sm ghost spoil-btn" type="button" data-spoil aria-pressed="false">Show spoilers</button><noscript><style>.spoil .answer p,.spoil .g-body{filter:none}</style></noscript>' : ''}${foundHtml ? `\n  ${foundHtml}` : ''}
+  ${spoil ? '<button class="btn sm ghost spoil-btn" type="button" data-spoil aria-pressed="false">Show spoilers</button><noscript><style>.spoil .answer p,.spoil .g-body{filter:none}</style></noscript>' : ''}${foundHtml && !beside ? `\n  ${foundHtml}` : ''}
   ${banners.map(([k, t]) => `<p class="banner glass ${k}" role="note">${ICON.warn}<span>${t}</span></p>`).join('')}
 </header>
-<div class="g-grid">
-  <div class="g-main g-body-wrap"><div class="g-body-host">${sections.map((s) => s[2]).join('\n')}</div>${actions}</div>
+${hero ? hero + '\n' : ''}${beside && foundHtml ? foundHtml + '\n' : ''}<div class="g-grid">
+  <div class="g-main g-body-wrap"><div class="g-body-host">${bodySections.map((s) => s[2]).join('\n')}</div>${actions}</div>
   <aside class="rail" aria-label="On this page">
     ${searchBox('gq')}
     ${mapcard}

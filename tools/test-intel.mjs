@@ -48,6 +48,41 @@ test('the live model holds together', () => {
   for (const g of held) assert.ok(!live.includes(g));
 });
 
+test('watch photos sit on their own pages, and the catalog is a thumbnail grid', () => {
+  const hub = fs.readFileSync(P('dist/intel/collectibles/gta-6-luxury-watches-all-locations/index.html'), 'utf8');
+  assert.match(hub, /class="shot-grid"/);
+  assert.doesNotMatch(hub, /<div class="shots">/);
+  const thumbs = [...hub.matchAll(/src="(\/img\/intel\/watches\/[^"]+)"/g)].map((m) => m[1]);
+  assert.equal(thumbs.length, 25);
+  assert.equal(new Set(thumbs).size, 25);
+  const pageLinks = [...hub.matchAll(/href="(\/intel\/collectibles\/watch-[a-z0-9-]+\/)"/g)].map((m) => m[1]);
+  assert.ok(new Set(pageLinks).size >= 39, 'every watch row still links to its own page');
+  assert.match(hub, /Each linked photo opens that watch on its own page/);
+  assert.equal([...hub.matchAll(/loading="lazy"/g)].length, 25);
+
+  const overrides = readJSON(P('content/intel/overrides.json')).guides;
+  const matched = Object.entries(overrides).filter(([, o]) => o.media?.[0]?.src);
+  assert.equal(matched.length, 21);
+  for (const [id, o] of matched) {
+    const html = fs.readFileSync(P(`dist/intel/collectibles/${id}/index.html`), 'utf8');
+    const src = o.media[0].src;
+    assert.ok(html.includes(`src="${src}"`), `${id} shows its photo`);
+    assert.match(html, /class="shots beside"/, `${id} photo sits with the location`);
+    const pic = html.indexOf('id="pictures"');
+    const facts = html.indexOf('id="facts"');
+    assert.ok(pic > 0 && pic < facts, `${id} photo is above the location facts`);
+    assert.equal(html.includes('emerald-pave'), false, id);
+    const hrefAt = hub.indexOf(`href="/intel/collectibles/${id}/"`);
+    const imgAt = hub.indexOf(src, hrefAt);
+    assert.ok(hrefAt >= 0 && imgAt > hrefAt && imgAt - hrefAt < 600, `${id} thumbnail links to its page`);
+  }
+  const cove = fs.readFileSync(P('dist/intel/collectibles/watch-capri-coconut-cove-tv-stand/index.html'), 'utf8');
+  assert.match(cove, /jason-crowex-ambassador-platinum-diamond\.webp/);
+  assert.doesNotMatch(cove, /emerald-pave/);
+  assert.match(hub, /lucia-bg-ark-royal-ashore-white-gold-emerald-pave\.webp/);
+  assert.doesNotMatch(hub, /href="[^"]*emerald-pave/);
+});
+
 test('search: typos, no-answer, and a real hit', () => {
   const data = JSON.parse(fs.readFileSync(P('dist/data/intel-index.json'), 'utf8'));
   const idx = createIndex(data.docs, data.cats);
