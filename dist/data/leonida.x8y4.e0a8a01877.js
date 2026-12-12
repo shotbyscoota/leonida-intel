@@ -1,0 +1,2 @@
+/* written by tools/build-map.mjs from content/map/leonida.json, area x8y4. Open GTA 6 Map (fbritoferreira) and GTA VI Map Tiles (GTADB.ORG), CC BY 4.0; full credits in the base world file. */
+window.LEONIDA_TILE = {"q":40,"bld":[[12,[21134,12447,-2,3,2,3,3,-2,-2,3,3,1,0,3,-3,1,1,-2,-6,-7,0,4,4,6,-4,3,-8,0,-3,-11,7,-3,4,1,0,-3]]],"roads":{"street":[],"minor":[[21201,12686,27,-72,3,-84],[21271,12360,19,69,-29,21]]}};

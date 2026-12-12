@@ -13,8 +13,9 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# The world file's name is its content hash (leonida.<hash>.js), so a year is safe.
-# A return visit takes it from disk and does not revalidate.
+# The world files' names carry their content hash: the base (leonida.<hash>.js) and one file per
+# area (leonida.x<col>y<row>.<hash>.js), all written by tools/build-map.mjs. So a year is safe.
+# A return visit takes them from disk and does not revalidate.
 [[headers]]
   for = "/data/leonida.*.js"
   [headers.values]

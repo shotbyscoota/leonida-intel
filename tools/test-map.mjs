@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { validate, build, SCHEMA, CATS } from './build-map.mjs';
+import { validate, build, SCHEMA, CATS, splitWorld, worldFiles, lineBox, tileKm, TILE } from './build-map.mjs';
 import { loadChallenges, validate as validateChallenges } from './build-challenges.mjs';
 import { spawnSync } from 'node:child_process';
 
@@ -132,6 +132,54 @@ test('the world file is content-hashed and decoded off the page', () => {
   assert.match(readFileSync(join(root, 'netlify.toml'), 'utf8'), /\/data\/leonida\.\*\.js/);
   assert.match(html, /new Worker\('world-worker\.js'\)/);
   assert.match(readFileSync(join(root, 'dist/world-worker.js'), 'utf8'), /priority: 'low'/);
+});
+
+test('the world is split into a base layer and area files, and nothing is lost or doubled', () => {
+  const { base, tiles } = splitWorld(world);
+  // the base keeps everything drawn when zoomed out, and none of the zoomed-in detail
+  for (const k of ['land', 'shallow', 'park', 'sand', 'urban', 'paved', 'rail']) assert.deepEqual(base[k], world[k], k);
+  assert.deepEqual(base.roads, { highway: world.roads.highway, main: world.roads.main });
+  for (const k of ['bld', 'blk', 'road', 'coarse']) assert.equal(base[k], undefined, k);
+  // every building, street surface, street and lane is in exactly one area file
+  const count = (k, f) => tiles.reduce((n, t) => n + (f(t.data) || []).length, 0);
+  assert.equal(count('bld', (d) => d.bld), world.bld.length + world.blk.length);
+  assert.equal(count('road', (d) => d.road), world.road.length);
+  assert.equal(count('street', (d) => d.roads?.street), world.roads.street.length);
+  assert.equal(count('minor', (d) => d.roads?.minor), world.roads.minor.length);
+  const seen = new Set();
+  for (const t of tiles) for (const b of t.data.bld || []) { assert.ok(!seen.has(b), 'a building in two areas'); seen.add(b); }
+  // an area's bounds hold every shape in it, so the page never skips an area it needs
+  const inside = (box, bb) => box[0] >= bb[0] - 1e-9 && box[1] >= bb[1] - 1e-9 && box[2] <= bb[2] + 1e-9 && box[3] <= bb[3] + 1e-9;
+  for (const t of tiles) {
+    for (const b of t.data.bld || []) assert.ok(inside(lineBox(b[1], world.q), t.bb), t.key);
+    for (const r of t.data.road || []) assert.ok(inside(lineBox(r[0], world.q), t.bb), t.key);
+    for (const a of [...(t.data.roads?.street || []), ...(t.data.roads?.minor || [])]) assert.ok(inside(lineBox(a, world.q), t.bb), t.key);
+    assert.equal(t.data.q, world.q);
+  }
+  assert.ok(tiles.length >= 9, 'split into areas, not one file');
+  // y flips: map units grow south, page kilometres grow north
+  assert.deepEqual(tileKm([400, 488, 400 + TILE, 488 + TILE]), [0, -TILE * 0.032, TILE * 0.032, 0].map((v) => Math.round(v * 1000) / 1000));
+});
+
+test('the page names the current base file and area index, every file exists and is cached for a year', () => {
+  const html = readFileSync(join(root, 'dist/map.html'), 'utf8');
+  const W = worldFiles(world);
+  assert.ok(html.includes(`id="world-src" href="data/${W.base}"`), 'base file named on the page');
+  const m = html.match(/<script type="application\/json" id="world-tiles">([^<]*)<\/script>/);
+  assert.ok(m, 'area index on the page');
+  const index = JSON.parse(m[1]);
+  assert.deepEqual(index, W.index);
+  assert.ok(html.indexOf('id="world-tiles"') < html.indexOf("new Worker('world-worker.js')"), 'index is read before the worker starts');
+  const toml = readFileSync(join(root, 'netlify.toml'), 'utf8');
+  const glob = toml.match(/for = "(\/data\/leonida\.\*\.js)"\s*\[headers\.values\]\s*Cache-Control = "[^"]*max-age=31536000, immutable"/);
+  assert.ok(glob, 'a year-long immutable rule for the world files');
+  const re = new RegExp('^' + glob[1].replace(/\./g, '\\.').replace(/\*/g, '.*') + '$');
+  for (const f of W.files) {
+    assert.match(f.name, /^leonida\.(x\d+y\d+\.)?[0-9a-f]{10}\.js$/);
+    assert.ok(existsSync(join(root, 'dist/data', f.name)), f.name);
+    assert.match('/data/' + f.name, re, 'covered by the cache rule');
+  }
+  for (const [url, x0, y0, x1, y1] of index) { assert.ok(url.startsWith('data/leonida.')); assert.ok(x0 <= x1 && y0 <= y1); }
 });
 
 test('a place link still parses, and filters, camera and found-progress round-trip', () => {
