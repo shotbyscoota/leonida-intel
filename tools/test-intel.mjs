@@ -53,16 +53,24 @@ test('watch photos sit on their own pages, and the catalog is a thumbnail grid',
   assert.match(hub, /class="shot-grid"/);
   assert.doesNotMatch(hub, /<div class="shots">/);
   const thumbs = [...hub.matchAll(/src="(\/img\/intel\/watches\/[^"]+)"/g)].map((m) => m[1]);
-  assert.equal(thumbs.length, 25);
-  assert.equal(new Set(thumbs).size, 25);
+  assert.equal(thumbs.length, 31);
+  assert.equal(new Set(thumbs).size, 31);
   const pageLinks = [...hub.matchAll(/href="(\/intel\/collectibles\/watch-[a-z0-9-]+\/)"/g)].map((m) => m[1]);
   assert.ok(new Set(pageLinks).size >= 39, 'every watch row still links to its own page');
   assert.match(hub, /Each linked photo opens that watch on its own page/);
-  assert.equal([...hub.matchAll(/loading="lazy"/g)].length, 25);
+  assert.equal([...hub.matchAll(/loading="lazy"/g)].length, 31);
+  for (const file of [
+    'jason-crowex-ambassador-sprunk-white-gold-green.webp',
+    'lucia-novak-laurent-haute-grandeur-platinum-lacquered-red.webp',
+    'lucia-crowex-ambassador-breakfast-platinum-icy-blue.webp',
+    'lucia-crowex-octane-plutus-platinum-icy-blue.webp',
+    'lucia-novak-laurent-alcazar-steel-opaline-salmon.webp',
+    'lucia-novak-laurent-argonaut-platinum-diamond.webp',
+  ]) assert.ok(thumbs.includes(`/img/intel/watches/${file}`), file);
 
   const overrides = readJSON(P('content/intel/overrides.json')).guides;
   const matched = Object.entries(overrides).filter(([, o]) => o.media?.[0]?.src);
-  assert.equal(matched.length, 21);
+  assert.equal(matched.length, 27);
   for (const [id, o] of matched) {
     const html = fs.readFileSync(P(`dist/intel/collectibles/${id}/index.html`), 'utf8');
     const src = o.media[0].src;

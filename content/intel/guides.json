@@ -2276,6 +2276,13 @@
           "h": 1512
         },
         {
+          "src": "/img/intel/watches/jason-crowex-ambassador-sprunk-white-gold-green.webp",
+          "alt": "Crowex Ambassador 'Sprunk' (White Gold & Green) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "Crowex Ambassador 'Sprunk' (White Gold & Green) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1288
+        },
+        {
           "src": "/img/intel/watches/jason-novak-laurent-haute-grandeur-platinum-lacquered-green.webp",
           "alt": "Novak Laurent Haute Grandeur (Platinum & Lacquered Green) in Jason's wardrobe (Accessories → Watches).",
           "caption": "Novak Laurent Haute Grandeur (Platinum & Lacquered Green) in Jason's wardrobe (Accessories → Watches).",
@@ -2386,6 +2393,41 @@
           "caption": "B&G Ark Royal Ashore (Rose Gold & Black) in Lucia's wardrobe (Accessories → Watches).",
           "w": 1600,
           "h": 1269
+        },
+        {
+          "src": "/img/intel/watches/lucia-novak-laurent-haute-grandeur-platinum-lacquered-red.webp",
+          "alt": "Novak Laurent Haute Grandeur (Platinum & Lacquered Red) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "Novak Laurent Haute Grandeur (Platinum & Lacquered Red) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1305
+        },
+        {
+          "src": "/img/intel/watches/lucia-crowex-ambassador-breakfast-platinum-icy-blue.webp",
+          "alt": "Crowex Ambassador 'Breakfast' (Platinum & Icy Blue) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "Crowex Ambassador 'Breakfast' (Platinum & Icy Blue) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1305
+        },
+        {
+          "src": "/img/intel/watches/lucia-crowex-octane-plutus-platinum-icy-blue.webp",
+          "alt": "Crowex Octane 'Plutus' (Platinum & Icy Blue) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "Crowex Octane 'Plutus' (Platinum & Icy Blue) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1282
+        },
+        {
+          "src": "/img/intel/watches/lucia-novak-laurent-alcazar-steel-opaline-salmon.webp",
+          "alt": "Novak Laurent Alcázar (Steel & Opaline Salmon) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "Novak Laurent Alcázar (Steel & Opaline Salmon) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1293
+        },
+        {
+          "src": "/img/intel/watches/lucia-novak-laurent-argonaut-platinum-diamond.webp",
+          "alt": "Novak Laurent Argonaut (Platinum & Diamond) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "Novak Laurent Argonaut (Platinum & Diamond) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1309
         }
       ],
       "videos": []
