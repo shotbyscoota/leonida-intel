@@ -15,6 +15,8 @@ const el = (id) => document.getElementById(id);
 const h = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (v == null || v === false) continue; if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else if (k === 'style') n.style.cssText = v; else n.setAttribute(k, v); } n.append(...kids.filter((x) => x != null && x !== false)); return n; };
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const safe = (u) => /^https?:\/\//.test(u || '') ? u : null;
+// Same rule as tools/build-map.mjs pinMedia: a pin photo is a local /img path, never a URL.
+const LOCAL_IMG = /^\/img\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:webp|png|jpe?g|avif|gif)$/;
 if (!MAP || !MAP.places) { el('count').textContent = 'Map data did not load.'; return; }
 
 const CATS = {
@@ -1369,32 +1371,47 @@ function paintFound() {
   }
   if (selected) setFoundButton(selected);
 }
+function paintShot(p) {
+  const shot = el('card-shot');
+  if (!shot) return;
+  shot.replaceChildren();
+  shot.classList.remove('photo');
+  if (!p) { shot.hidden = true; return; }
+  if (p.layer === 'challenge') {
+    shot.hidden = false;
+    if (p.image) shot.append(h('img', { src: p.image, alt: p.name + ', in-game screenshot', loading: 'lazy', decoding: 'async' }));
+    else shot.append(h('p', { class: 'soon', text: 'Screenshot coming soon' }));
+    return;
+  }
+  if (!LOCAL_IMG.test(p.img || '')) { shot.hidden = true; return; }
+  shot.hidden = false;
+  shot.classList.add('photo');
+  shot.append(h('img', { src: p.img, alt: String(p.alt || p.name || '').slice(0, 180), loading: 'lazy', decoding: 'async' }));
+}
 function select(p, fromMap = false, focus = false) {
   selected = p || null;
   showTip(null);
   el('main').querySelector('.stage').classList.toggle('card-open', !!p);
   pendingDest = null;
-  if (!p) { card.hidden = true; el('card-found').hidden = false; const shot = el('card-shot'); if (shot) { shot.hidden = true; shot.replaceChildren(); } measureFree(); syncHash(); draw(); return; }
+  if (!p) { card.hidden = true; card.classList.remove('has-photo'); el('card-found').hidden = false; el('card-guide').hidden = true; paintShot(null); measureFree(); syncHash(); draw(); return; }
   const cat = CATS[p.cat];
   el('card-status').className = 'lab ' + p.status; el('card-status').textContent = p.status;
   el('card-cat').textContent = cat.one || cat.label.replace(/s$/, ''); el('card-cat').style.setProperty('--c', cat.color);
   el('card-name').textContent = p.layer === 'challenge' ? p.challengeName + ': ' + p.name : p.name;
   el('card-where').textContent = [p.area, REG[p.region]?.name || (p.region === null ? 'region not confirmed' : '')].filter(Boolean).join(' · ');
-  const shot = el('card-shot');
-  if (shot) {
-    shot.replaceChildren();
-    if (p.layer === 'challenge') {
-      shot.hidden = false;
-      if (p.image) shot.append(h('img', { src: p.image, alt: p.name + ', in-game screenshot', loading: 'lazy', decoding: 'async' }));
-      else shot.append(h('p', { class: 'soon', text: 'Screenshot coming soon' }));
-    } else shot.hidden = true;
-  }
+  paintShot(p);
   el('card-found').hidden = p.layer === 'challenge';
   el('card-prec').textContent = p.w ? PREC[p.precision](p) + (p.mw.length ? ` It has ${p.mw.length + 1} spots: numbered on the map while this card is open.` : '') : 'Not on the map yet: no source says exactly where.';
   el('card-summary').textContent = p.summary;
   const how = el('card-how'); how.replaceChildren();
   if (p.how?.length) how.append(h('h3', { text: 'How' }), h('ol', {}, ...p.how.map((x) => h('li', { text: x }))));
-  if (p.cat === 'watch') how.append(h('p', { class: 'guide-link' }, h('a', { href: '/intel/collectibles/' + p.id + '/', text: 'Read the full guide' }), ' · ', h('a', { href: '/intel/collectibles/gta-6-luxury-watches-all-locations/', text: 'All luxury watches' })));
+  const guide = el('card-guide');
+  guide.replaceChildren();
+  if (p.cat === 'watch') {
+    guide.hidden = false;
+    guide.append(h('a', { href: '/intel/collectibles/' + p.id + '/', text: 'Read the full guide' }), ' · ', h('a', { href: '/intel/collectibles/gta-6-luxury-watches-all-locations/', text: 'All luxury watches' }));
+  } else guide.hidden = true;
+  card.classList.toggle('has-photo', !!(el('card-shot') && !el('card-shot').hidden && el('card-shot').classList.contains('photo')));
   const dl = el('card-dl'); dl.replaceChildren();
   if (p.reward) dl.append(h('dt', { text: 'You get' }), h('dd', { text: p.reward }));
   if (p.needs) dl.append(h('dt', { text: 'Needs' }), h('dd', { text: p.needs }));

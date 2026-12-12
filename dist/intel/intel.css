@@ -255,6 +255,22 @@ mark{background:rgba(255,210,63,.25);color:inherit;padding:0 1px}
 .shot .mk{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;display:grid;place-items:center;font:400 17px/1 var(--poster);color:var(--ink);background:var(--yellow);border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.6),0 0 16px var(--yellow)}
 .shot .ring{position:absolute;transform:translate(-50%,-50%);border:3px solid var(--pink);border-radius:50%;box-shadow:0 0 18px var(--pink)}
 .shot figcaption{font-size:13px;color:var(--mute);padding:6px 2px}
+/* One photo on a placed guide: beside the location facts, above the map rail. */
+.place-hero{display:grid;grid-template-columns:minmax(220px,380px) minmax(0,1fr);gap:8px 22px;align-items:start;margin:clamp(18px,3vw,28px) 0 0}
+.place-hero > section{margin:0}
+.shots.beside .shot button{border-radius:14px;overflow:hidden;border:1px solid rgba(255,46,126,.5);background:#100e16;box-shadow:0 0 0 1px rgba(25,227,208,.28),0 0 22px rgba(255,46,126,.18)}
+.shots.beside .shot img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:radial-gradient(ellipse at 50% 0%,rgba(255,46,126,.16),transparent 55%),#0b0a0c}
+/* A long catalog stays a thumbnail grid. Linked cells open the photo's own page. */
+.shot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.shot-grid .shot{margin:0}
+.shot-grid .frame,.shot-link{display:block;border-radius:12px;overflow:hidden;border:1px solid rgba(255,46,126,.45);background:#100e16;box-shadow:0 0 14px rgba(25,227,208,.12)}
+.shot-grid .shot button.frame{width:100%;padding:0;cursor:zoom-in}
+.shot-link{display:grid;gap:6px;text-decoration:none;min-width:0;border:0;background:none;box-shadow:none;border-radius:0}
+.shot-link .frame{display:block}
+.shot-grid img,.shot-link img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:contain;background:#0b0a0c}
+.shot-grid a:hover .frame,.shot-grid button.frame:hover{border-color:var(--teal);box-shadow:0 0 16px rgba(25,227,208,.35)}
+.shot-link > span:last-child,.shot-grid figcaption{font-size:12px;line-height:1.35;color:var(--bone)}
+.shot-note{margin:12px 0 0;font-size:14px;color:var(--mute);max-width:75ch}
 .nosh{padding:16px;border:2px dashed var(--line);color:var(--mute);font-size:14px}
 .nosh b{color:var(--bone)}
 .cmp{position:relative;overflow:hidden;border:1px solid var(--line);touch-action:pan-y}
@@ -311,6 +327,7 @@ footer a:hover{color:var(--bone)}
   .split{grid-template-columns:1fr}
 }
 @media (max-width:760px){
+  .place-hero{grid-template-columns:1fr}
   .top nav{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
   .tape{height:34px}.tape p{line-height:34px;font-size:12px}.tape .tag{font-size:16px}
   .sx-box .btn{display:none}

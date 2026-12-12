@@ -69,10 +69,37 @@ export function validate(data, world) {
 }
 const host = (u) => { try { return new URL(u).hostname; } catch { return ''; } };
 const inBox = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite) && p[0] >= BOX.x0 && p[0] <= BOX.x1 && p[1] >= BOX.y0 && p[1] <= BOX.y1;
+// A pin photo is a site path only. No scheme, no query, no "..", so the popup can set img.src safely.
+const LOCAL_IMG = /^\/img\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:webp|png|jpe?g|avif|gif)$/;
 
-/** The page payload: text cleaned and capped, so a slip in the JSON can never inject markup. */
-export function build(data, world) {
+/** The first photo on a guide, reduced to the two short strings a map pin is allowed to carry. */
+export function pinMedia(media) {
+  const m = Array.isArray(media) ? media[0] : null;
+  if (!m || typeof m !== 'object') return null;
+  const img = String(m.src || '').trim();
+  if (!LOCAL_IMG.test(img)) return null;
+  const alt = clean(typeof m.alt === 'string' ? m.alt : '', 180);
+  return alt ? { img, alt } : { img };
+}
+
+/** Place id -> { img, alt? } from content/intel/overrides.json (or its guides object). */
+export function indexShots(overrides) {
+  const guides = overrides && typeof overrides === 'object' && !Array.isArray(overrides) ? (overrides.guides || overrides) : null;
+  const out = new Map();
+  if (!guides || typeof guides !== 'object' || Array.isArray(guides)) return out;
+  for (const [id, g] of Object.entries(guides)) {
+    if (!ID.test(id)) continue;
+    const shot = pinMedia(g && g.media);
+    if (shot) out.set(id, shot);
+  }
+  return out;
+}
+
+/** The page payload: text cleaned and capped, so a slip in the JSON can never inject markup.
+ *  shots is an optional Map from indexShots. Pins with no photo omit img and alt entirely. */
+export function build(data, world, shots = null) {
   const t = (s, n) => clean(s || '', n);
+  const media = shots instanceof Map ? shots : new Map();
   return {
     schema: SCHEMA,
     updated: data.updated || '',
@@ -90,6 +117,8 @@ export function build(data, world) {
       if (p.more) o.more = p.more.map((m) => ({ pos: m.pos, label: t(m.label, 60) }));
       if (p.statusNote) o.statusNote = t(p.statusNote, 200);
       if (p.checked) o.checked = { on: t(p.checked.on, 12), version: t(p.checked.version, 20), platform: t(p.checked.platform, 40), clip: safeUrl(p.checked.clip) };
+      const shot = media.get(p.id);
+      if (shot) { o.img = shot.img; if (shot.alt) o.alt = shot.alt; }
       return o;
     }),
   };
@@ -100,11 +129,12 @@ if (/build-map\.mjs$/.test(process.argv[1] || '')) {
   const root = process.env.LEONIDA_ROOT || join(dirname(fileURLToPath(import.meta.url)), '..');
   const data = JSON.parse(readFileSync(join(root, 'content/map/places.json'), 'utf8'));
   const world = JSON.parse(readFileSync(join(root, 'content/map/leonida.json'), 'utf8'));
+  const overrides = JSON.parse(readFileSync(join(root, 'content/intel/overrides.json'), 'utf8'));
   const errs = validate(data, world);
   for (const x of errs) console.log('ERROR ' + x);
   if (errs.length) { console.log(`${errs.length} problem(s); nothing written`); process.exit(1); }
   const out = join(root, 'dist/data/map.js');
-  const text = `/* written by tools/build-map.mjs from content/map/; do not edit by hand */\nwindow.LEONIDA_MAP = ${JSON.stringify(build(data, world))};\n`;
+  const text = `/* written by tools/build-map.mjs from content/map/; do not edit by hand */\nwindow.LEONIDA_MAP = ${JSON.stringify(build(data, world, indexShots(overrides)))};\n`;
   const placed = data.places.filter((p) => p.pos).length;
   // The full map (land, water, roads, buildings) is copied without the first-paint outline; it is only numbers.
   // The filename carries a content hash so Netlify can cache it for a year (see netlify.toml).

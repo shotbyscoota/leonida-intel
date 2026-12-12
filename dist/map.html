@@ -148,9 +148,13 @@ canvas#map.over{cursor:pointer}
 .card .shot{margin:10px 0 4px;background:#100e16;border:2px dashed #3a3358;min-height:88px;display:grid;place-items:center}
 .card .shot[hidden]{display:none}
 .card .shot img{width:100%;max-height:200px;object-fit:cover;display:block}
+.card .shot.photo{min-height:0;margin:12px 0 2px;padding:8px;border:1px solid rgba(255,46,126,.55);border-radius:12px;background:radial-gradient(ellipse at 50% 0%,rgba(255,46,126,.2),transparent 62%),#100e16;box-shadow:0 0 0 1px rgba(25,227,208,.22),0 0 18px rgba(255,46,126,.2)}
+.card .shot.photo img{width:auto;max-width:100%;max-height:132px;height:auto;object-fit:contain;border-radius:8px}
 .card .shot .soon{margin:0;padding:22px 12px;text-align:center;font:700 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#c4b6ff}
 .card h2{margin:12px 0 4px;font:400 34px/.95 var(--poster);text-transform:uppercase}
 .card .where{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.card .guide-link{margin:-4px 0 12px;font:700 14px/1.4 var(--body)}
+.card .guide-link a{color:var(--bone);text-decoration-color:var(--pink);text-underline-offset:3px}
 .card .prec{margin:0 0 12px;font-size:13px;color:var(--yellow)}
 .card p{margin:0 0 12px}
 .card h3{margin:14px 0 6px;font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
@@ -215,7 +219,9 @@ footer a:hover{color:var(--bone)}
   .hud .more{display:none}
   .hud.open .more{display:block}
   .hud .headrow{display:flex;align-items:end;gap:10px}
-  .card{top:auto;bottom:0;left:0;right:0;width:100%;max-height:58%;border-width:2px 0 0;box-shadow:none;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .card{top:auto;bottom:0;left:0;right:0;width:100%;max-height:58%;border-width:2px 0 0;box-shadow:none;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#0b0a0c}
+  .card.has-photo{max-height:72%}
+  .card.has-photo .shot.photo img{max-height:104px}
   .card .x{width:44px;height:44px}
   .ctrl{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   .compass{top:auto;bottom:calc(12px + 292px + env(safe-area-inset-bottom,0px))}
@@ -290,6 +296,7 @@ small{font-size:max(12px,.84em)}
     <div class="shot" id="card-shot" hidden></div>
     <h2 id="card-name"></h2>
     <p class="where" id="card-where"></p>
+    <p class="guide-link" id="card-guide" hidden></p>
     <p class="prec" id="card-prec"></p>
     <p id="card-summary"></p>
     <div id="card-how"></div>

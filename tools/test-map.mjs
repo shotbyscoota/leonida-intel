@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { validate, build, SCHEMA, CATS } from './build-map.mjs';
+import { validate, build, pinMedia, indexShots, SCHEMA, CATS } from './build-map.mjs';
 import { loadChallenges, validate as validateChallenges } from './build-challenges.mjs';
 import { spawnSync } from 'node:child_process';
 
@@ -101,6 +101,40 @@ test('the page payload is plain text only', () => {
   assert.equal(out.places[0].name, 'Tank');
   assert.equal(out.places[0].summary, 'Hi there');
   assert.doesNotMatch(JSON.stringify(out), /<img|onerror|<b>/);
+});
+
+test('a pin photo is only the short img path and alt from overrides media[0]', () => {
+  assert.equal(pinMedia(undefined), null);
+  assert.equal(pinMedia([]), null);
+  assert.equal(pinMedia([{ src: 'https://evil.example/a.webp', alt: 'no' }]), null);
+  assert.equal(pinMedia([{ src: '/img/a.webp" onerror="alert(1)', alt: 'no' }]), null);
+  assert.equal(pinMedia([{ src: '/img/../secret.webp', alt: 'no' }]), null);
+  const shot = pinMedia([{ src: '/img/intel/watches/example-watch.webp', alt: 'A <b>watch</b>', caption: 'drop me', w: 1600, h: 900 }]);
+  assert.deepEqual(shot, { img: '/img/intel/watches/example-watch.webp', alt: 'A watch' });
+
+  const d = base();
+  const id = d.places[0].id;
+  const shots = indexShots({ guides: { [id]: { media: [{ src: shot.img, alt: 'Gold watch in the wardrobe', caption: 'nope', w: 10 }] }, 'Not A Place': { media: [{ src: shot.img, alt: 'x' }] } } });
+  const out = build(d, world, shots);
+  assert.equal(out.places[0].img, shot.img);
+  assert.equal(out.places[0].alt, 'Gold watch in the wardrobe');
+  assert.equal(out.places[0].caption, undefined);
+  assert.equal('w' in out.places[0], false);
+  assert.equal(out.places[1].img, undefined);
+  assert.equal(build(d, world).places[0].img, undefined, 'pins stay photo-free when no overrides are passed');
+  assert.doesNotMatch(JSON.stringify(out.places[0]), /<img|onerror|<b>|caption/);
+
+  const overrides = JSON.parse(readFileSync(join(root, 'content/intel/overrides.json'), 'utf8'));
+  const live = build(real, world, indexShots(overrides));
+  const withImg = live.places.filter((p) => p.img);
+  assert.equal(withImg.length, 21, 'the 21 matched wardrobe photos, and nothing else');
+  assert.ok(withImg.every((p) => p.cat === 'watch' && p.alt && /^\/img\/intel\/watches\/[a-z0-9-]+\.webp$/.test(p.img)));
+  const cove = live.places.find((p) => p.id === 'watch-capri-coconut-cove-tv-stand');
+  assert.match(cove.img, /jason-crowex-ambassador-platinum-diamond\.webp$/);
+  // Capri Coconut Cove Court already has the Ambassador photo. No place names the
+  // narrow three-storey villa or the emerald-pave Ashore, so that file stays off every pin.
+  assert.equal(live.places.some((p) => String(p.img || '').includes('emerald-pave')), false);
+  assert.equal(live.places.find((p) => p.cat === 'weapon').img, undefined);
 });
 
 test('the intel board examples point at spots that exist', () => {
