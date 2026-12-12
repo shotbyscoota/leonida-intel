@@ -1208,8 +1208,8 @@
       ],
       "rawStatus": "Reported",
       "officialClaim": false,
-      "disputed": true,
-      "statusNote": "Sources disagree on whether the Starlet Motel cards are missable.",
+      "disputed": false,
+      "statusNote": "",
       "lastVerified": "2026-12-11",
       "state": "published"
     },
