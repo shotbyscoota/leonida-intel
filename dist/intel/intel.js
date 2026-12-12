@@ -268,6 +268,67 @@ if (sub) {
   sub.addEventListener('submit', () => { sub.evidence.value = sub.evidence.value.split(/\s+/).filter((l) => /^https?:\/\//i.test(l)).join('\n'); });
 }
 
+// ---------- shared found list (same localStorage key as the map) ----------
+function wireFound(F) {
+  const sets = () => window.LEONIDA_FOUND_SETS?.cats || {};
+  const idsOf = (cat) => {
+    const v = sets()[cat];
+    return Array.isArray(v) ? v : (v?.ids || []);
+  };
+  const knownIds = () => new Set(Object.values(sets()).flatMap((c) => Array.isArray(c) ? c : (c?.ids || [])));
+  function read() {
+    try { return F.parseFound(localStorage.getItem(F.KEY)); } catch { return []; }
+  }
+  function paint(ids) {
+    const on = new Set(ids);
+    for (const b of $$('[data-found-toggle]')) {
+      const id = b.getAttribute('data-found-toggle');
+      const pressed = on.has(id);
+      b.setAttribute('aria-pressed', String(pressed));
+      const label = pressed ? 'Found' : 'Mark found';
+      b.textContent = label;
+      const name = b.getAttribute('data-found-name');
+      if (name) b.setAttribute('aria-label', `${label}: ${name}`);
+    }
+    for (const el of $$('[data-found-count]')) {
+      const cat = el.getAttribute('data-found-cat');
+      const list = idsOf(cat);
+      const num = el.querySelector('[data-found-n]');
+      if (!list || !num) continue;
+      num.textContent = String(F.countIn(on, list));
+    }
+  }
+  const paintNow = () => paint(read());
+  paintNow();
+  // The category list is a classic script. If it has not run yet, paint again when it does.
+  if (!window.LEONIDA_FOUND_SETS) {
+    const s = document.querySelector('script[src="/data/found-sets.js"]');
+    s?.addEventListener('load', paintNow, { once: true });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-found-toggle]');
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const id = b.getAttribute('data-found-toggle');
+    if (!id || !F.PLACE_ID.test(id)) return;
+    const known = knownIds();
+    if (known.size && !known.has(id)) return;
+    let next;
+    try { next = F.writeFound(localStorage, F.toggleId(read(), id)); }
+    catch { return; }
+    paint(next);
+    toast(next.includes(id) ? 'Marked found on this device' : 'Removed from found');
+  }, true);
+  addEventListener('storage', (e) => {
+    const next = F.foundFromStorageEvent(e.key, e.newValue);
+    if (next !== null) paint(next);
+  });
+}
+if ($$('[data-found-toggle], [data-found-count]').length) {
+  import('/found.mjs').then((F) => wireFound(F)).catch(() => {});
+}
+
 // ---------- glow that follows the pointer, and calm reveals ----------
 $$('.cat').forEach((el) => el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`); el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`); }));
 const rv = $$('.rv');
