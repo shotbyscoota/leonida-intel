@@ -43,6 +43,237 @@
     "tenebrae-lux": { "seoTitle": "Tenebrae Lux on Jason's console" },
     "ultimate-edition": { "seoTitle": "Chapter 1 Ultimate Edition extras" },
     "weather-cache-fix": { "seoTitle": "PS5 cache fix for stuck weather" },
-    "xbox-60fps-quick-resume": { "seoTitle": "Xbox Quick Resume breaks the fps cap" }
+    "xbox-60fps-quick-resume": { "seoTitle": "Xbox Quick Resume breaks the fps cap" },
+    "watch-balsero-domestobot-submerge": {
+      "media": [
+        {
+          "src": "/img/intel/watches/lucia-crowex-submerge-yellow-gold-green.webp",
+          "alt": "Crowex Submerge (Yellow Gold & Green) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "Crowex Submerge (Yellow Gold & Green) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1243
+        }
+      ]
+    },
+    "watch-belpoint-capsized-yacht-safe": {
+      "media": [
+        {
+          "src": "/img/intel/watches/jason-bg-ark-royal-ashore-steel-blue.webp",
+          "alt": "B&G Ark Royal Ashore (Steel Blue) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "B&G Ark Royal Ashore (Steel Blue) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1509
+        }
+      ]
+    },
+    "watch-capri-clovis-way-argonaut": {
+      "media": [
+        {
+          "src": "/img/intel/watches/jason-novak-laurent-argonaut-steel-gray.webp",
+          "alt": "Novak Laurent Argonaut (Steel & Gray) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "Novak Laurent Argonaut (Steel & Gray) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1542
+        }
+      ]
+    },
+    "watch-capri-coconut-cove-tv-stand": {
+      "media": [
+        {
+          "src": "/img/intel/watches/jason-crowex-ambassador-platinum-diamond.webp",
+          "alt": "Crowex Ambassador (Platinum & Diamond) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "Crowex Ambassador (Platinum & Diamond) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1512
+        }
+      ]
+    },
+    "watch-casa-guardia-ambassador": {
+      "media": [
+        {
+          "src": "/img/intel/watches/lucia-crowex-ambassador-gold-white.webp",
+          "alt": "Crowex Ambassador (Gold & White) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "Crowex Ambassador (Gold & White) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1258
+        }
+      ]
+    },
+    "watch-casanova-island-octane-kaleidoscope": {
+      "media": [
+        {
+          "src": "/img/intel/watches/jason-crowex-octane-kaleidoscope-gold-sapphire.webp",
+          "alt": "Crowex Octane 'Kaleidoscope' (Gold & Sapphire) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "Crowex Octane 'Kaleidoscope' (Gold & Sapphire) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1512
+        }
+      ]
+    },
+    "watch-catalan-key-manor-argonaut": {
+      "media": [
+        {
+          "src": "/img/intel/watches/jason-novak-laurent-argonaut-platinum-sapphire.webp",
+          "alt": "Novak Laurent Argonaut (Platinum & Sapphire) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "Novak Laurent Argonaut (Platinum & Sapphire) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1552
+        }
+      ]
+    },
+    "watch-dalton-island-beach-ashore": {
+      "media": [
+        {
+          "src": "/img/intel/watches/lucia-bg-ark-royal-ashore-chrono-platinum-white.webp",
+          "alt": "B&G Ark Royal Ashore Chrono (Platinum & White) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "B&G Ark Royal Ashore Chrono (Platinum & White) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1279
+        }
+      ]
+    },
+    "watch-key-lento-vr-gamer-safe": {
+      "media": [
+        {
+          "src": "/img/intel/watches/lucia-bg-ark-royal-quantum-titanium-gray.webp",
+          "alt": "B&G Ark Royal Quantum (Titanium & Gray) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "B&G Ark Royal Quantum (Titanium & Gray) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1287
+        }
+      ]
+    },
+    "watch-kingpin-bowling-octane-orca": {
+      "media": [
+        {
+          "src": "/img/intel/watches/jason-crowex-octane-orca-steel-black.webp",
+          "alt": "Crowex Octane 'Orca' (Steel & Black) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "Crowex Octane 'Orca' (Steel & Black) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1509
+        }
+      ]
+    },
+    "watch-leonida-carrier-warehouse-octane-midas": {
+      "media": [
+        {
+          "src": "/img/intel/watches/lucia-crowex-octane-midas-gold-diamond.webp",
+          "alt": "Crowex Octane 'Midas' (Gold & Diamond) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "Crowex Octane 'Midas' (Gold & Diamond) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1248
+        }
+      ]
+    },
+    "watch-millport-scoop-container-haute-grandeur": {
+      "media": [
+        {
+          "src": "/img/intel/watches/jason-novak-laurent-haute-grandeur-platinum-lacquered-blue.webp",
+          "alt": "Novak Laurent Haute Grandeur (Platinum & Lacquered Blue) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "Novak Laurent Haute Grandeur (Platinum & Lacquered Blue) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1510
+        }
+      ]
+    },
+    "watch-ocean-beach-condatis-haute-grandeur": {
+      "media": [
+        {
+          "src": "/img/intel/watches/jason-novak-laurent-haute-grandeur-platinum-lacquered-green.webp",
+          "alt": "Novak Laurent Haute Grandeur (Platinum & Lacquered Green) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "Novak Laurent Haute Grandeur (Platinum & Lacquered Green) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1509
+        }
+      ]
+    },
+    "watch-ocean-beach-ratface-penthouse": {
+      "media": [
+        {
+          "src": "/img/intel/watches/jason-crowex-submerge-ratface-steel-black.webp",
+          "alt": "Crowex Submerge 'Ratface' (Steel & Black) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "Crowex Submerge 'Ratface' (Steel & Black) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1512
+        }
+      ]
+    },
+    "watch-palmer-fishing-warehouse-octane-elite": {
+      "media": [
+        {
+          "src": "/img/intel/watches/lucia-crowex-octane-elite-gold-black.webp",
+          "alt": "Crowex Octane 'Elite' (Gold & Black) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "Crowex Octane 'Elite' (Gold & Black) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1241
+        }
+      ]
+    },
+    "watch-saber-shipping-facility-ashore": {
+      "media": [
+        {
+          "src": "/img/intel/watches/jason-bg-ark-royal-ashore-white-gold-sapphire-pave.webp",
+          "alt": "B&G Ark Royal Ashore (White Gold & Sapphire Pavé) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "B&G Ark Royal Ashore (White Gold & Sapphire Pavé) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1508
+        }
+      ]
+    },
+    "watch-vcia-lost-and-found-ashore": {
+      "media": [
+        {
+          "src": "/img/intel/watches/jason-bg-ark-royal-ashore-black-ceramic.webp",
+          "alt": "B&G Ark Royal Ashore (Black Ceramic) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "B&G Ark Royal Ashore (Black Ceramic) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1508
+        }
+      ]
+    },
+    "watch-vespucci-island-north-ambassador": {
+      "media": [
+        {
+          "src": "/img/intel/watches/lucia-crowex-ambassador-gold-diamond.webp",
+          "alt": "Crowex Ambassador (Gold & Diamond) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "Crowex Ambassador (Gold & Diamond) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1242
+        }
+      ]
+    },
+    "watch-vespucci-island-south-ashore-chrono": {
+      "media": [
+        {
+          "src": "/img/intel/watches/lucia-bg-ark-royal-ashore-chrono-rose-gold-blue.webp",
+          "alt": "B&G Ark Royal Ashore Chrono (Rose Gold & Blue) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "B&G Ark Royal Ashore Chrono (Rose Gold & Blue) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1282
+        }
+      ]
+    },
+    "watch-waning-sands-mamey-circle-ashore": {
+      "media": [
+        {
+          "src": "/img/intel/watches/lucia-bg-ark-royal-ashore-rose-gold-black.webp",
+          "alt": "B&G Ark Royal Ashore (Rose Gold & Black) in Lucia's wardrobe (Accessories → Watches).",
+          "caption": "B&G Ark Royal Ashore (Rose Gold & Black) in Lucia's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1269
+        }
+      ]
+    },
+    "watch-watson-bay-safehouse-quantum": {
+      "media": [
+        {
+          "src": "/img/intel/watches/jason-bg-ark-royal-quantum-titanium-black.webp",
+          "alt": "B&G Ark Royal Quantum (Titanium & Black) in Jason's wardrobe (Accessories → Watches).",
+          "caption": "B&G Ark Royal Quantum (Titanium & Black) in Jason's wardrobe (Accessories → Watches).",
+          "w": 1600,
+          "h": 1511
+        }
+      ]
+    }
   }
 }
