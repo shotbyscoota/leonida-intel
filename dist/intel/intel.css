@@ -337,4 +337,18 @@ footer a:hover{color:var(--bone)}
 
 /* tap targets: links and buttons outside running text are at least 24px tall */
 .crumbs a,footer .cols a,.catl,.top nav a,.brand{min-height:24px;display:inline-flex;align-items:center}
+
+/* shared found list: one button and a live "x of y" count, same data as the map */
+.foundbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:16px 0 0;padding:14px 16px;border-left:4px solid var(--green)}
+.foundbox .found-count{margin:0;font:700 15px/1.35 var(--body)}
+.foundbox .found-note{flex:1 1 100%;margin:0;color:var(--mute);font-size:13px;line-height:1.4}
+.btn.found-toggle[aria-pressed="true"],.btn.found-mini[aria-pressed="true"]{background:var(--green);color:var(--ink);border-color:var(--green)}
+.found-mini{position:relative;z-index:2}
+.card.has-pin .ft{padding-right:64px}
+.g-body li .found-mini{display:inline-flex;margin:6px 0 2px 8px;vertical-align:middle}
+@media (max-width:760px){
+  .foundbox .found-toggle{flex:1 1 100%}
+  .card.has-pin .ft{padding-right:0}
+}
+@media print{.foundbox,.found-mini{break-inside:avoid}}
 small{font-size:max(12px,.84em)}

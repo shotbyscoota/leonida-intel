@@ -259,7 +259,7 @@ export function buildModel(src = loadSources(), { today = new Date().toISOString
       status: v.status, statusNote: p.statusNote || v.note, origins,
       progress: p.needs || '', rewards: p.reward || '',
       platforms: p.checked?.platform ? [p.checked.platform] : [], version: p.checked?.version || '',
-      location: { region: p.region, regionName: region?.name || '', area: p.area || '', pos: p.pos, precision: p.precision, more: p.more || [], placeCat: p.cat },
+      location: { region: p.region, regionName: region?.name || '', area: p.area || '', pos: p.pos, precision: p.precision, more: p.more || [], placeCat: p.cat, placeId: p.id },
       mapLink: `/map#p=${encodeURIComponent(p.id)}`,
       steps: (p.how || []).map(esc), stepsHtml: true,
       sources: srcs, tested: p.checked || null,
@@ -308,7 +308,7 @@ export function buildModel(src = loadSources(), { today = new Date().toISOString
     const raw = g.rawStatus === 'Official' && !official ? 'Reported' : (g.rawStatus || (official ? 'Official' : g.tested ? 'Tested' : 'Reported'));
     const v = verify({ raw, origins, official, disputed: !!g.disputed });
     let location = null, mapLink = '';
-    if (g.placeId) { const p = places.places.find((x) => x.id === g.placeId); if (p) { location = { region: p.region, regionName: regionById[p.region]?.name || '', area: p.area || '', pos: p.pos, precision: p.precision, more: [] }; mapLink = `/map#p=${encodeURIComponent(p.id)}`; } }
+    if (g.placeId) { const p = places.places.find((x) => x.id === g.placeId); if (p) { location = { region: p.region, regionName: regionById[p.region]?.name || '', area: p.area || '', pos: p.pos, precision: p.precision, more: [], placeId: p.id, placeCat: p.cat }; mapLink = `/map#p=${encodeURIComponent(p.id)}`; } }
     guides.push(baseGuide({
       ...g, kind: 'editorial', also: g.also || [], slug: g.slug || slugify(g.title), status: v.status, statusNote: g.statusNote || v.note, origins,
       answer: g.answer || firstSentences(g.summary, 230), summary: g.summary || g.answer || '',
