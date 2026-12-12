@@ -2980,6 +2980,65 @@
       "statusNote": "The list is Reported (it comes from Polygon and PC Gamer). The three mission names in Rockstar's 1.003.001 notes are Official. Nothing here is our own check.",
       "lastVerified": "2026-12-08",
       "state": "published"
+    },
+    {
+      "id": "gta-6-gym-locations",
+      "cat": "properties-businesses",
+      "also": [],
+      "slug": "gta-6-gym-locations",
+      "title": "GTA 6 gym locations: all 9 gyms and what they cost",
+      "answer": "All 9 GTA 6 gyms with membership prices, from free Muscle Sands to the $1,800 Ajax Gym, plus the two the story can give you free. Join one, pay once.",
+      "summary": "",
+      "aliases": [
+        "gta 6 gyms",
+        "all gym locations",
+        "gym membership",
+        "gym prices",
+        "where to work out",
+        "cheapest gym",
+        "free gym"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "",
+      "equipment": "",
+      "character": "",
+      "platforms": [],
+      "version": "",
+      "steps": [
+        "Walk into any gym and pay the one-time fee at the front desk. You never pay again (TechWiser).",
+        "Gyms show up on the map with a blue dumbbell icon. To see which ones you've found, open Map > Activities > Fitness > Gyms (TechWiser).",
+        "Join Muscle Sands first. It's free, has strength and cardio gear, and counts toward the Fitness challenges (TechWiser).",
+        "Hold off on Ajax and the Y Hotel. GameSpot says both are offered free during the story."
+      ],
+      "mistakes": [],
+      "alternatives": [],
+      "rewards": "",
+      "missable": false,
+      "notes": [],
+      "media": [],
+      "videos": [],
+      "extraHtml": "<p>GTA 6 has 9 gyms, all in Vice City. You pay once at the desk and the gym is yours for good. Muscle Sands on Ocean Beach is free. The cheapest indoor gym is Grand Majestic at $250. Ajax Gym ($1,800) and the Y Hotel Fitness Club ($1,200) are the priciest, and GameSpot says the story can give you both for free, so don't pay early (GameSpot, TechWiser). Jason's home gym at the Key Lento house doesn't count as one of the 9 (GameSpot).</p>\n<p>Last checked 12 Dec 2026, from the sources below. Nothing here is our own check.</p>\n<h3>All 9 gyms</h3>\n<div class=\"tbl\"><table class=\"keys\">\n<thead><tr><th scope=\"col\">Gym</th><th scope=\"col\">Where</th><th scope=\"col\">Price</th><th scope=\"col\">Extras</th></tr></thead>\n<tbody>\n<tr><td><a href=\"/intel/properties-businesses/muscle-sands/\">Muscle Sands</a></td><td>Outdoors on the beach, east Ocean Beach</td><td>Free</td><td>None</td></tr>\n<tr><td>Grand Majestic Gym</td><td>Grand Majestic Hotel, south Tequesta, north of Peacock Bay. Take the stairs to the Gym floor</td><td>$250</td><td>Food, pool table</td></tr>\n<tr><td><a href=\"/intel/properties-businesses/vice-seven-condominiums-gym/\">Vice Seven Condominiums Gym</a></td><td>Vice Seven Condominiums, Tequesta. Lift to the Bar floor, out to the balcony, glass door with red hanging lamps</td><td>$450</td><td>None</td></tr>\n<tr><td><a href=\"/intel/properties-businesses/dynamix-fitness/\">Dynamix Fitness</a></td><td>Ground floor of a glass building, central Bayside, south of Stockyard and east of La Perle. Just north of Boobie's apartment in Chapter 3</td><td>$600</td><td>Wardrobe</td></tr>\n<tr><td>Venus Fitness</td><td>Ocean Beach, on the main road south of the central park, near the police station and Sixth &amp; Harper Mall</td><td>$600</td><td>Wardrobe</td></tr>\n<tr><td>Zenith</td><td>Ground floor of the beige Zenith building, south Downtown, north of Tequesta</td><td>$750</td><td>Food, wardrobe</td></tr>\n<tr><td>Aichi Condominiums Outdoor Gym</td><td>Aichi Condominiums, north Washington Beach. Lift to the Terrace floor</td><td>$950</td><td>None</td></tr>\n<tr><td><a href=\"/intel/properties-businesses/y-hotel-fitness-club/\">Y Hotel Fitness Club</a></td><td>The Y Hotel, Washington Beach. Second floor</td><td>$1,200 (free through the story, per GameSpot)</td><td>Pool, bar, food</td></tr>\n<tr><td>Ajax Gym</td><td>Green building at the end of the bridge on Oldby Island, Washington Beach</td><td>$1,800 (free through the story, per GameSpot)</td><td>Food, pool, several floors of gear, wardrobe</td></tr>\n</tbody>\n</table></div>\n<p>Prices and extras: GameSpot. Floors and building details: TechWiser. Both list the same 9 gyms at the same prices.</p>\n<h3>What working out does</h3>\n<ul class=\"notes\">\n<li>Training raises Jason and Lucia's stats. TechWiser splits it into strength (more health) and cardio (more stamina for sprinting and swimming). GameSpot names health, stamina and focus.</li>\n<li>Jason's Key Lento house has some equipment, but TechWiser says there's no cardio gear there, so you need a gym for stamina.</li>\n<li>Every gym works the same way. A pricier gym doesn't give a better workout, just nicer extras (GameSpot, TechWiser).</li>\n</ul>\n<h3>How sure are we</h3>\n<ul class=\"notes\">\n<li><b>Reported:</b> 9 gyms, their names and prices. GameSpot and TechWiser agree on all of them.</li>\n<li><b>Reported, one source:</b> Ajax and Y Hotel being free through the story (GameSpot only; TechWiser just lists the prices). The floors inside each building (TechWiser only).</li>\n<li><b>Unverified:</b> the exact area for a few gyms. TechWiser's table puts Zenith in Little Cuba, Dynamix in Bohemia, Vice Seven in Tequesta Retreat and Aichi in Bay Harbor, but its own write-ups and GameSpot give the areas in the table above. TechWiser also says the Y Hotel club is \"also known as Zenith\", while GameSpot lists Zenith as a separate gym south of Downtown. We went with GameSpot on both.</li>\n<li>Nothing on this page is from Rockstar, and we haven't checked it ourselves.</li>\n</ul>",
+      "sources": [
+        {
+          "publisher": "GameSpot (Joey Carr)",
+          "url": "https://www.gamespot.com/articles/all-gym-locations-in-gta-6/",
+          "title": "All Gym Locations In GTA 6, 24 Nov 2026",
+          "date": "2026-12-12"
+        },
+        {
+          "publisher": "TechWiser (Shida Aruya)",
+          "url": "https://techwiser.com/gta-6-gym-locations-membership/",
+          "title": "All 9 Gym Locations in GTA 6 and How to Get Membership, 24 Nov 2026",
+          "date": "2026-12-12"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-12",
+      "state": "published"
     }
   ]
 }
