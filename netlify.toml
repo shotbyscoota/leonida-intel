@@ -13,10 +13,27 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# The world file's name is its content hash (leonida.<hash>.js), so a year is safe.
-# A return visit takes it from disk and does not revalidate.
+# Hashed filenames, written by tools/build-map.mjs, so a year is safe.
+# A return visit takes them from disk and does not revalidate.
+# World: the base (leonida.<hash>.js) and one file per area (leonida.x<col>y<row>.<hash>.js).
+# Map first paint: the pins index (pins.<hash>.js), place cards (details.<hash>.js) and the renderer (map.<hash>.js).
 [[headers]]
   for = "/data/leonida.*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/data/pins.*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/data/details.*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/map.*.js"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
