@@ -86,6 +86,59 @@
           "h": 720
         }
       ]
+    },
+    "watch-watson-bay-safehouse-quantum": {
+      "2": [
+        {
+          "src": "/img/intel/howto/watson-bay-safehouse-02-watch-on-desk.mp4",
+          "poster": "/img/intel/howto/watson-bay-safehouse-02-watch-on-desk.jpg",
+          "caption": "The desk with the security monitors, and the B&G Ark Royal Quantum pickup.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "3": [
+        {
+          "src": "/img/intel/howto/watson-bay-safehouse-01-safe-code.mp4",
+          "poster": "/img/intel/howto/watson-bay-safehouse-01-safe-code.jpg",
+          "caption": "The safe keypad, entering 1819.",
+          "w": 1280,
+          "h": 720
+        }
+      ]
+    },
+    "giant-crab-research-outpost": {
+      "4": [
+        {
+          "src": "/img/intel/howto/crab-01-boathouse.mp4",
+          "poster": "/img/intel/howto/crab-01-boathouse.jpg",
+          "caption": "Boathouse keypad 0212, then the jet ski and the Crabshack VF5 SMG pickup.",
+          "w": 1280,
+          "h": 720
+        }
+      ]
+    },
+    "jewelry-stores": {
+      "5": [
+        {
+          "src": "/img/intel/howto/icegem-01-safe.mp4",
+          "poster": "/img/intel/howto/icegem-01-safe.jpg",
+          "caption": "The Icegem safe keypad. Safe code 0094 is what showed in Scotty's game. Free-roam safe codes can vary per player.",
+          "w": 1280,
+          "h": 720
+        }
+      ]
+    },
+    "how-to-open-safes": {
+      "6": [
+        {
+          "src": "/img/intel/howto/lombank-01-safe.mp4",
+          "poster": "/img/intel/howto/lombank-01-safe.jpg",
+          "caption": "The LOMBANK office safe. Code 2935 and Marked Bills are what showed in Scotty's game. Codes may vary per player.",
+          "w": 1280,
+          "h": 720
+        }
+      ]
     }
   }
 }

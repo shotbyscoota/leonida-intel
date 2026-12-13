@@ -168,8 +168,16 @@ test('a pin photo is only the short img path and alt from overrides media[0]', (
   const overrides = JSON.parse(readFileSync(join(root, 'content/intel/overrides.json'), 'utf8'));
   const live = build(real, world, indexShots(overrides));
   const withImg = live.places.filter((p) => p.img);
-  assert.equal(withImg.length, 27, 'the 27 matched wardrobe photos, and nothing else');
-  assert.ok(withImg.every((p) => p.cat === 'watch' && p.alt && /^\/img\/intel\/watches\/[a-z0-9-]+\.webp$/.test(p.img)));
+  const wardrobe = withImg.filter((p) => p.cat === 'watch');
+  assert.equal(wardrobe.length, 27, 'the 27 matched wardrobe photos');
+  assert.ok(wardrobe.every((p) => p.alt && /^\/img\/intel\/watches\/[a-z0-9-]+\.webp$/.test(p.img)));
+  const gameplayPins = {
+    'giant-crab-research-outpost': '/img/intel/howto/crab-01-boathouse.webp',
+    'jewelry-stores': '/img/intel/howto/icegem-01-safe.webp',
+  };
+  for (const [id, img] of Object.entries(gameplayPins)) assert.equal(live.places.find((p) => p.id === id).img, img, id);
+  assert.equal(withImg.length, wardrobe.length + Object.keys(gameplayPins).length, 'wardrobe photos plus the stream screenshots on those two pins');
+  assert.match(live.places.find((p) => p.id === 'watch-watson-bay-safehouse-quantum').img, /jason-bg-ark-royal-quantum-titanium-black\.webp$/);
   const addedShots = {
     'watch-lake-tallaloko-cabin-ambassador-sprunk': 'jason-crowex-ambassador-sprunk-white-gold-green.webp',
     'watch-rialto-islands-gene-haute-grandeur': 'lucia-novak-laurent-haute-grandeur-platinum-lacquered-red.webp',

@@ -19,7 +19,18 @@
     "gta6-update-1-003-000": { "seoTitle": "Update 1.003.000: the 117 fixes" },
     "gta6-update-1-003-001": { "seoTitle": "Update 1.003.001: the 13 fixes" },
     "how-random-encounters-work": { "seoTitle": "How random encounters trigger" },
-    "how-to-open-safes": { "seoTitle": "How to open safes and fixed codes" },
+    "how-to-open-safes": {
+      "seoTitle": "How to open safes and fixed codes",
+      "media": [
+        {
+          "src": "/img/intel/howto/lombank-01-safe.webp",
+          "alt": "LOMBANK office safe keypad showing 2935.",
+          "caption": "The LOMBANK office safe keypad showing 2935. In our playthrough; codes may vary per player.",
+          "w": 992,
+          "h": 558
+        }
+      ]
+    },
     "late-money-chapters-3-5": { "seoTitle": "Best money in Chapters 3 to 5" },
     "lucia-topless-glitch": { "seoTitle": "Lucia topless glitch with a vest" },
     "missing-persons-softlock": { "seoTitle": "Missing Persons softlock as Lucia" },
@@ -339,6 +350,63 @@
           "caption": "B&G Ark Royal Quantum (Titanium & Black) in Jason's wardrobe (Accessories → Watches).",
           "w": 1600,
           "h": 1511
+        },
+        {
+          "src": "/img/intel/howto/watson-bay-safehouse-01a-safe-keypad-start.webp",
+          "alt": "Watson Bay safe house keypad before the code, display reading 1---.",
+          "caption": "The safe keypad at the start of the code.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/watson-bay-safehouse-01b-safe-keypad-1819.webp",
+          "alt": "Watson Bay safe house keypad showing 1819.",
+          "caption": "The safe keypad showing 1819, from Scotty's playthrough on stream.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/watson-bay-safehouse-02a-desk-monitors.webp",
+          "alt": "Desk with security monitors in the Watson Bay safe house.",
+          "caption": "The desk with the security monitors.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/watson-bay-safehouse-02b-quantum-unlocked.webp",
+          "alt": "B&G Ark Royal Quantum pickup at the desk with the security monitors.",
+          "caption": "The B&G Ark Royal Quantum pickup at that desk. A cheat-unlock banner is also on screen.",
+          "w": 1600,
+          "h": 900
+        }
+      ]
+    },
+    "giant-crab-research-outpost": {
+      "media": [
+        {
+          "src": "/img/intel/howto/crab-01-boathouse.webp",
+          "alt": "Boathouse keypad showing 0212.",
+          "caption": "The boathouse keypad showing 0212.",
+          "w": 1440,
+          "h": 810
+        },
+        {
+          "src": "/img/intel/howto/crab-01b-boathouse-jetski.webp",
+          "alt": "Jet ski inside the giant crab research outpost boathouse.",
+          "caption": "The jet ski inside the boathouse.",
+          "w": 1440,
+          "h": 810
+        }
+      ]
+    },
+    "jewelry-stores": {
+      "media": [
+        {
+          "src": "/img/intel/howto/icegem-01-safe.webp",
+          "alt": "Icegem safe keypad showing 0094.",
+          "caption": "The Icegem safe keypad showing 0094. In our playthrough; free-roam codes may vary per player.",
+          "w": 992,
+          "h": 558
         }
       ]
     },
