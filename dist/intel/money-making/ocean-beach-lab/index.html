@@ -64,7 +64,7 @@
   <p><a href="/intel/how-we-verify/">How we decide this</a></p>
 </div></section>
 <section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources <small>2</small></h2><ol class="srcs"><li><span class="o">1</span><a href="https://www.ign.com/wikis/gta-6/Ocean_Beach_Lab" target="_blank" rel="noopener nofollow">IGN</a><small>12 Dec 2026</small></li><li><span class="o">2</span><a href="https://www.ign.com/wikis/gta-6/Illegal_Operations" target="_blank" rel="noopener nofollow">IGN</a><small>12 Dec 2026</small></li></ol></section>
-<section id="related" aria-labelledby="related-h"><h2 id="related-h">Related</h2><ul class="list"><li><a href="/intel/money-making/hit-n-run-vc-ocean-beach/" style="--c:#4dff88"><i></i><span><b>Hit &#39;N&#39; Run VC street races: Ocean Beach (Rialto Run, Beach Blast)</b><small>Money</small></span><span class="st corroborated sm">Corroborated</span></a></li><li><a href="/intel/money-making/cigar-import-front/" style="--c:#4dff88"><i></i><span><b>Cigar Import Front (Palmis Liquor)</b><small>Money</small></span><span class="st unverified sm">Unverified</span></a></li><li><a href="/intel/money-making/boone-speedway-races/" style="--c:#4dff88"><i></i><span><b>Boone Speedway (races and Speedway Trial)</b><small>Money</small></span><span class="st unverified sm">Unverified</span></a></li><li><a href="/intel/money-making/industrial-weed-grow/" style="--c:#4dff88"><i></i><span><b>Industrial Weed Grow</b><small>Money</small></span><span class="st unverified sm">Unverified</span></a></li></ul></section></div><div class="acts">
+<section id="related" aria-labelledby="related-h"><h2 id="related-h">Related</h2><ul class="list"><li><a href="/intel/money-making/cigar-import-front/" style="--c:#4dff88"><i></i><span><b>Cigar Import Front (Palmis Liquor)</b><small>Money</small></span><span class="st unverified sm">Unverified</span></a></li><li><a href="/intel/money-making/boone-speedway-races/" style="--c:#4dff88"><i></i><span><b>Boone Speedway (races and Speedway Trial)</b><small>Money</small></span><span class="st unverified sm">Unverified</span></a></li><li><a href="/intel/money-making/industrial-weed-grow/" style="--c:#4dff88"><i></i><span><b>Industrial Weed Grow</b><small>Money</small></span><span class="st unverified sm">Unverified</span></a></li><li><a href="/intel/collectibles/watch-ocean-beach-ratface-penthouse/" style="--c:#ffd23f"><i></i><span><b>Watch: Crowex Submerge Ratface (Ocean Beach penthouse)</b><small>Collectibles</small></span><span class="st corroborated sm">Corroborated</span></a></li></ul></section></div><div class="acts">
     <button class="btn sm ghost" type="button" data-bm="ocean-beach-lab" aria-pressed="false">Save</button>
     <button class="btn sm ghost" type="button" data-done="ocean-beach-lab" aria-pressed="false">Mark done</button>
     <button class="btn sm ghost" type="button" data-copy>Copy link</button>
@@ -107,5 +107,25 @@ if(u.host===location.host&&/^\/map(\.html)?$/.test(u.pathname))ev('map-open','Op
 else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
 document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);})();</script>
 <!-- /Visitor counter -->
+<!-- Back to top. See tools/lib/backtotop.mjs. -->
+<style>
+.btt{--btt-bottom:64px;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--btt-bottom) + env(safe-area-inset-bottom,0px));z-index:90;width:48px;height:48px;border-radius:50%;border:2px solid #0b0a0c;background:#ffd23f;color:#0b0a0c;box-shadow:3px 3px 0 #ff2e7e,0 0 14px rgba(255,46,126,.55);display:grid;place-items:center;padding:0;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}
+.btt.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.btt:hover{background:#fff36b}
+.btt:focus-visible{outline:3px solid #19e3d0;outline-offset:2px}
+.btt svg{width:22px;height:22px;display:block}
+@media (prefers-reduced-motion:reduce){.btt{transition:none}}
+@media print{.btt{display:none}}
+</style>
+<button class="btt" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-8 8h5v8h6v-8h5z" fill="currentColor"/></svg></button>
+<script>(function(){var b=document.querySelector('.btt');if(!b)return;b.hidden=false;var tick=false;
+function upd(){tick=false;b.classList.toggle('on',window.scrollY>window.innerHeight*0.9);}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+addEventListener('resize',upd,{passive:true});upd();
+b.addEventListener('click',function(){var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+var t=document.querySelector('h1')||document.body;if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+try{t.focus({preventScroll:true});}catch(e){}});})();</script>
+<!-- /Back to top -->
 </body>
 </html>

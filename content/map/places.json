@@ -14108,29 +14108,55 @@
    "id": "hit-n-run-vc-ocean-beach",
    "name": "Hit 'N' Run VC street races: Ocean Beach (Rialto Run, Beach Blast)",
    "region": "vice-city",
-   "area": "Ocean Beach, Vice City",
+   "area": "Salton, La Perle, Gloriana Key and Ocean Beach",
    "cat": "money",
    "pos": null,
    "precision": "region",
    "status": "Reported",
-   "summary": "The best-paying street races: Rialto Run ($5,000, 6 racers) and Beach Blast ($6,000, 2 laps, 4 racers), for cars rated 500-999. Where: a parking garage about 60-70 m west of Effluvia (LootMapped). Not placed yet: Ocean Beach's middle already holds another pin.",
+   "summary": "There are 9 Hit 'N' Run VC street races at 4 meetups in Vice City: 3 in Salton, 2 in La Perle, 2 on Gloriana Key and 2 in Ocean Beach. They open in Chapter 3 once Jason wins Join a Street Race. The two Ocean Beach races pay the most: $5,000 and $6,000 for first (IGN, LootMapped).",
    "how": [
-    "Unlocks in Chapter 3: after Dealer's Choice, win Join a Street Race in Salton (Jason); the other Hit 'N' Run VC races then open (LootMapped).",
-    "Buy-in from $500; renting a car costs from $300 (IGN).",
-    "Bring a car rated up to 999; LootMapped suggests doing these last, once you have a fast car."
+    "Play Dealer's Choice in Chapter 3. A bit later Manuel adds Jason to a group chat and invites him to a race (LootMapped, gta6locations).",
+    "Do the optional mission Join a Street Race in Salton, near the edge of Little Cuba. If you don't see it, switch to Jason (LootMapped).",
+    "You don't need your own car for that first race. Bring your own and it has to be rated about 500 to 780 (LootMapped). Unverified, one source (LootMapped): the organiser rents one for $600 to $900, and that first race pays $3,000.",
+    "Win it and the other Hit 'N' Run VC races show up on the map. Filter the map by Activities > Racing (LootMapped, gta6locations).",
+    "All 9 races. Ratings, buy-ins and 1st-place pay match on IGN and LootMapped. Neither lists a buy-in for the La Perle races. Buy-in is the minimum; renting a car at the meet costs extra (IGN). Lap and racer counts are on IGN.",
+    "Shoreline, Salton. Rating 500-780. Buy-in from $150. 1st place $1,500 (IGN, LootMapped).",
+    "Freeway Run, Salton. Rating 500-780. Buy-in from $150. 1st place $1,900 (IGN, LootMapped).",
+    "Airport Run, Salton. Rating 500-780. Buy-in from $150. 1st place $2,250 (IGN, LootMapped).",
+    "Little Cuba Run, La Perle. Rating 500-850. Buy-in not listed. 1st place $2,500 (IGN, LootMapped).",
+    "Mural Tour, La Perle. Rating 500-850. Buy-in not listed. 1st place $3,150 (IGN, LootMapped).",
+    "Port Cruise, Gloriana Key. Rating 500-850. Buy-in from $250. 1st place $2,500 (IGN, LootMapped).",
+    "The Tunnel, Gloriana Key. Rating 500-850. Buy-in from $250. 1st place $3,150 (IGN, LootMapped).",
+    "Rialto Run, Ocean Beach. Rating 500-999. Buy-in from $500. 1st place $5,000. 6 racers (IGN, LootMapped).",
+    "Beach Blast, Ocean Beach. Rating 500-999. Buy-in from $500. 1st place $6,000. 2 laps, 4 racers (IGN, LootMapped).",
+    "Salton (3 races). Unverified, one source (LootMapped): one meet about 200 m south of the Vice River, close to where Join a Street Race starts.",
+    "La Perle (2 races). Unverified, one source (LootMapped): Little Cuba Run and Mural Tour start side by side in the Stockyard area, about 250 m west of the Avis. gta6locations calls it a gas station meetup.",
+    "Gloriana Key (2 races). Unverified, one source (LootMapped): a big parking area about 250 m north of the public restrooms on the south of the key. gta6locations describes this meet differently. Port Cruise and The Tunnel also have a page at /intel/money-making/hit-n-run-vc-gloriana-key/.",
+    "Ocean Beach (2 races). Unverified, one source (LootMapped): a parking garage 60 to 70 m west of Effluvia. Buy-in from $500, and renting a car costs from $300 (IGN). Rialto Run and Beach Blast pay the most.",
+    "Best order: Salton first (cheapest buy-in, lowest rating cap), then La Perle and Gloriana Key, and Ocean Beach last once you have a fast car. The two Ocean Beach races alone pay $11,000 (LootMapped).",
+    "Unverified, one source (LootMapped): the 9 street races count toward the Earn Cash, Not Kudos trophy (win 20 different races) and 100% (30 different races). No second source. Rockstar has not published a race list, and the 1.003.000 and 1.003.001 notes do not change street races."
    ],
-   "reward": "Up to $5,000 (Rialto Run) and $6,000 (Beach Blast) for first place (IGN).",
-   "needs": "Chapter 3 street-race unlock; $500+ buy-in.",
+   "reward": "1st place from $1,500 (Shoreline) to $6,000 (Beach Blast). Ocean Beach pays the most (IGN, LootMapped).",
+   "needs": "Chapter 3, after winning Join a Street Race. Buy-in from $150 in Salton to $500 at Ocean Beach.",
+   "statusNote": "Reported: 9 races, 4 meetups, ratings, buy-ins and 1st-place pay. Unverified, one source: meetup distances, $600-$900 rental, $3,000 first-race pay, trophy and 100% count. Not from Rockstar.",
    "sources": [
     {
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Hit_N_Run_VC_Races",
-     "read": "2026-12-09"
+     "title": "Hit N Run VC Races - GTA 6 Guide (updated 2 Dec 2026)",
+     "read": "2026-12-12"
     },
     {
      "publisher": "LootMapped (fan site)",
      "url": "https://lootmapped.com/gta-6/activities/street-races/",
-     "read": "2026-12-09"
+     "title": "GTA 6 Street Races: All 9 Hit 'N Run Races and Payouts (updated 7 Dec 2026)",
+     "read": "2026-12-12"
+    },
+    {
+     "publisher": "gta6locations (fan site)",
+     "url": "https://gta6locations.com/gta-6-street-race-locations/",
+     "title": "Street Races: Hit 'N' Run VC Checklist (undated)",
+     "read": "2026-12-12"
     }
    ]
   },
