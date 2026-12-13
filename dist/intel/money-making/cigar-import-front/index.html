@@ -50,7 +50,7 @@
   <p class="banner glass warn" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.5"/></svg><span>Unverified lead. One source so far, or our own check did not repeat it. Treat it as a tip, not a fact.</span></p>
 </header>
 <div class="g-grid">
-  <div class="g-main g-body-wrap"><div class="g-body-host"><section id="facts" aria-labelledby="facts-h"><h2 id="facts-h">At a glance</h2><dl class="facts"><div><dt>Category</dt><dd><a href="/intel/money-making/">Money-making methods</a></dd></div><div><dt>You need</dt><dd>Nothing special; low security (IGN).</dd></div><div><dt>Where</dt><dd>La Perle, Vice City, Vice City</dd></div><div><dt>Reward</dt><dd>Safe cash, loose cash and cigars (IGN).</dd></div><div><dt>Last checked</dt><dd>12 Dec 2026</dd></div></dl></section>
+  <div class="g-main g-body-wrap"><div class="g-body-host"><section id="facts" aria-labelledby="facts-h"><h2 id="facts-h">At a glance</h2><dl class="facts"><div><dt>Category</dt><dd><a href="/intel/money-making/">Money-making methods</a></dd></div><div><dt>You need</dt><dd>Nothing special; low security (IGN).</dd></div><div><dt>Where</dt><dd>La Perle, Vice City, Vice City</dd></div><div><dt>Pin accuracy</dt><dd>Region only</dd></div><div><dt>Reward</dt><dd>Safe cash, loose cash and cigars (IGN).</dd></div><div><dt>Last checked</dt><dd>12 Dec 2026</dd></div></dl></section>
 <section id="pictures" aria-labelledby="pictures-h"><h2 id="pictures-h">Pictures</h2><p class="nosh"><b>No screenshot yet.</b> We only show real captures from the game, never made-up images. Took one? <a href="/intel/submit/?kind=screenshot&amp;guide=cigar-import-front">Send it in</a> and we will mark it up.</p></section>
 <section id="steps" aria-labelledby="steps-h"><h2 id="steps-h">Step by step</h2><ol class="steps" data-steps="cigar-import-front"><li>Wait in the store until a man walks into the back room; that adds it to the map (IGN).<button class="tick" type="button" aria-pressed="false" aria-label="Mark step 1 done"></button></li><li>Get in through the door behind the clerk, or the open shutter on the left side of the store (IGN).<button class="tick" type="button" aria-pressed="false" aria-label="Mark step 2 done"></button></li><li>The safe is on the back wall next to the bathroom; more cash and Macizo cigars on the tables (IGN).<button class="tick" type="button" aria-pressed="false" aria-label="Mark step 3 done"></button></li></ol></section>
 <section id="verification" aria-labelledby="verification-h"><h2 id="verification-h">How sure are we?</h2><div class="verify glass" style="--c:var(--yellow)">
@@ -106,5 +106,25 @@ if(u.host===location.host&&/^\/map(\.html)?$/.test(u.pathname))ev('map-open','Op
 else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
 document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);})();</script>
 <!-- /Visitor counter -->
+<!-- Back to top. See tools/lib/backtotop.mjs. -->
+<style>
+.btt{--btt-bottom:64px;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--btt-bottom) + env(safe-area-inset-bottom,0px));z-index:90;width:48px;height:48px;border-radius:50%;border:2px solid #0b0a0c;background:#ffd23f;color:#0b0a0c;box-shadow:3px 3px 0 #ff2e7e,0 0 14px rgba(255,46,126,.55);display:grid;place-items:center;padding:0;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}
+.btt.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.btt:hover{background:#fff36b}
+.btt:focus-visible{outline:3px solid #19e3d0;outline-offset:2px}
+.btt svg{width:22px;height:22px;display:block}
+@media (prefers-reduced-motion:reduce){.btt{transition:none}}
+@media print{.btt{display:none}}
+</style>
+<button class="btt" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-8 8h5v8h6v-8h5z" fill="currentColor"/></svg></button>
+<script>(function(){var b=document.querySelector('.btt');if(!b)return;b.hidden=false;var tick=false;
+function upd(){tick=false;b.classList.toggle('on',window.scrollY>window.innerHeight*0.9);}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+addEventListener('resize',upd,{passive:true});upd();
+b.addEventListener('click',function(){var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+var t=document.querySelector('h1')||document.body;if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+try{t.focus({preventScroll:true});}catch(e){}});})();</script>
+<!-- /Back to top -->
 </body>
 </html>

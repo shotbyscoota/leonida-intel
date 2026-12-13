@@ -164,7 +164,7 @@ function searchBox(id, { big = false, value = '' } = {}) {
 
 function card(g, { pin = true, found = false } = {}) {
   const c = catOf(g.cat);
-  const where = g.location ? [g.location.area, g.location.regionName].filter(Boolean).join(', ') : '';
+  const where = placeWhere(g.location);
   const hasPin = pin && g.location?.pos;
   const spot = found ? pinOf(g) : null;
   const foundBtn = spot ? `<button class="btn sm ghost found-mini" type="button" data-found-toggle="${esc(spot.id)}" data-found-name="${esc(g.title)}" aria-pressed="false" aria-label="Mark found: ${esc(g.title)}">Mark found</button>` : '';
@@ -355,6 +355,32 @@ const SEO_DESC = {
   'key-cloner': "The best cars have no key. From Chapter 3, Randy puts the Key Cloner app on your phone, so you can clone a key at the door with no alarm.",
 };
 
+// Map precision is spot, mapped, near, area or region. There is no value "exact".
+// mapped and spot are the exact pins the map draws with no ring. near and area
+// are the approximate ring. region is region-only, including a guide with no pin.
+function pinAccuracyLabel(precision) {
+  if (precision === 'mapped' || precision === 'spot') return 'Exact spot';
+  if (precision === 'region') return 'Region only';
+  if (precision === 'near' || precision === 'area') return 'Approximate area';
+  return '';
+}
+function placeWhere(loc) {
+  if (!loc) return '';
+  const area = loc.area || '';
+  const region = loc.regionName || '';
+  // An area that is only the region name would otherwise read "Capri, Capri".
+  if (area && region && area.toLowerCase() === region.toLowerCase()) return region;
+  return [area, region].filter(Boolean).join(', ');
+}
+// Steps are plain text. [[guide-id|label]] becomes a link to that guide.
+function linkGuides(html) {
+  return String(html || '').replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, label) => {
+    const g = byId.get(id);
+    if (!g) return label || id;
+    return `<a href="${esc(g.url)}">${label || esc(g.title)}</a>`;
+  });
+}
+
 // ---------- guide page ----------
 function guidePage(g) {
   const c = catOf(g.cat);
@@ -364,12 +390,13 @@ function guidePage(g) {
   const sec = (id, label, html) => { if (html) sections.push([id, label, `<section id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${label}</h2>${html}</section>`]); };
 
   // facts
-  const where = g.location ? [g.location.area, g.location.regionName].filter(Boolean).join(', ') : '';
+  const where = placeWhere(g.location);
+  const pinAcc = g.location && (g.location.pos || g.location.precision === 'region') ? pinAccuracyLabel(g.location.precision) : '';
   const facts = [
     ['Category', `<a href="/intel/${c.id}/">${esc(c.name)}</a>`],
     ['Difficulty', esc(g.difficulty)], ['Time', esc(g.time)], ['You need', esc(g.progress)],
     ['Equipment', esc(Array.isArray(g.equipment) ? g.equipment.join(', ') : g.equipment)], ['Character', esc(g.character)],
-    ['Where', esc(where)], ['Pin accuracy', g.location?.pos ? esc(g.location.precision === 'exact' ? 'Exact spot' : 'Approximate area') : ''],
+    ['Where', esc(where)], ['Pin accuracy', esc(pinAcc)],
     ['Reward', esc(g.rewards)], ['Chapter', esc(g.chapter)],
     ['Platforms', esc(g.platforms.join(', '))], ['Game version', esc(g.version)],
     ['Missable', g.missable ? esc(g.missable === true ? 'Yes, you can miss it' : String(g.missable)) : ''],
@@ -408,7 +435,7 @@ function guidePage(g) {
   if (!shots || gallery) sec('pictures', 'Pictures', picturesHtml);
 
   // steps
-  if (g.steps.length) sec('steps', 'Step by step', `<ol class="steps" data-steps="${esc(g.id)}">${g.steps.map((s, i) => `<li>${rewrite(s)}${clipsForStep(g.id, i)}<button class="tick" type="button" aria-pressed="false" aria-label="Mark step ${i + 1} done"></button></li>`).join('')}</ol>`);
+  if (g.steps.length) sec('steps', 'Step by step', `<ol class="steps" data-steps="${esc(g.id)}">${g.steps.map((s, i) => `<li>${linkGuides(rewrite(s))}${clipsForStep(g.id, i)}<button class="tick" type="button" aria-pressed="false" aria-label="Mark step ${i + 1} done"></button></li>`).join('')}</ol>`);
 
   // details: full text, notes, extra how-to blocks
   const bodyText = g.kind === 'place' ? (stripTags(g.summary).length > stripTags(g.answer).length + 20 ? g.summary : '') : g.body;
@@ -461,7 +488,8 @@ function guidePage(g) {
   const leadIds = beside ? new Set(['pictures', 'facts']) : new Set();
   const hero = beside ? `<div class="place-hero">${sections.filter(([id]) => leadIds.has(id)).map((s) => s[2]).join('')}</div>` : '';
   const bodySections = sections.filter(([id]) => !leadIds.has(id));
-  const mapcard = g.location?.pos ? `<div class="mapcard glass">${mini(g.location.pos, 420, `Map preview of ${where || 'the spot'}`)}<div class="in"><b>${esc(where || 'On the map')}</b>${g.location.precision !== 'exact' ? '<small>Approximate area</small>' : ''}<a class="btn sm" href="${g.mapLink}">Open on the map</a></div></div>` : '';
+  const mapAcc = g.location?.pos ? pinAccuracyLabel(g.location.precision) : '';
+  const mapcard = g.location?.pos ? `<div class="mapcard glass">${mini(g.location.pos, 420, `Map preview of ${where || 'the spot'}`)}<div class="in"><b>${esc(where || 'On the map')}</b>${mapAcc ? `<small>${esc(mapAcc)}</small>` : ''}<a class="btn sm" href="${g.mapLink}">Open on the map</a></div></div>` : '';
   const actions = `<div class="acts">
     <button class="btn sm ghost" type="button" data-bm="${esc(g.id)}" aria-pressed="false">Save</button>
     <button class="btn sm ghost" type="button" data-done="${esc(g.id)}" aria-pressed="false">Mark done</button>

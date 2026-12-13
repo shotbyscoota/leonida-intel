@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-07",
+ "updated": "2026-12-13",
  "regions": [
   {
    "id": "vice-city",
@@ -62,6 +62,16 @@
    ],
    "blurb": "Forest and rivers in Lummox County: Mount Kalaga National Park and the Kalaga Reservoir.",
    "official": true
+  },
+  {
+   "id": "capri",
+   "name": "Capri",
+   "anchor": [
+    289.2,
+    506.8
+   ],
+   "blurb": "City in Mariana County. A map filter for Capri spots. Not one of the six regions Rockstar named.",
+   "official": false
   }
  ],
  "areas": [
@@ -1446,7 +1456,7 @@
   {
    "id": "capri-garage",
    "name": "Seaspray Emerus (north-west Capri garage)",
-   "region": null,
+   "region": "capri",
    "area": "Capri",
    "cat": "vehicle",
    "pos": [
@@ -2443,14 +2453,14 @@
    ],
    "precision": "mapped",
    "status": "Reported",
-   "summary": "A modified Truffade Thrax that GamesRadar ranks as the fastest car in the game. No keys or trackers, but $70,000 to register. Where: Behind a pair of garage doors on the west side of a building on Starfish Island.",
+   "summary": "Scan the No Flusher tags with WAiNK before you go. The garage stays shut until that chain is done. It is a modified Truffade Thrax that GamesRadar ranks as the fastest car in the game. No keys or tracker, but $70,000 to register. Where: Behind the garage doors on the west side of the building on Starfish Island, north of the southern middle dock.",
    "how": [
-    "Legit route: scan 10 of the 15 No Flusher tags around Vice Beach with WAiNK It and follow the group-chat clues.",
-    "Glitch route (may be patched): wedge a car diagonally against the garage doors, crouch in the gap and open your phone to clip inside.",
-    "Open the doors from the inside panel and drive off before security reacts."
+    "Do this first: scan 10 of the 15 No Flusher tags around Vice Beach with WAiNK, then follow the group-chat clues. Our page is [[no-flushers-dr-merle|No Flushers and Dr. Merle]]. The garage stays locked until that is done.",
+    "On Starfish Island, the house is north of the southern middle dock. Deal with the two security guards, then open the garage doors on the west side of the building.",
+    "Drive the Thrax off before security reacts. It has no keys and no tracker. Registration is $70,000."
    ],
    "reward": "Fastest Thrax variant; registration $70,000.",
-   "needs": "Private property with security; the glitch may be patched.",
+   "needs": "No Flusher tags finished first. Private property with security.",
    "sources": [
     {
      "publisher": "GamesRadar+",
@@ -2485,12 +2495,12 @@
    ],
    "precision": "area",
    "status": "Tested",
-   "summary": "The last car on Randy's Wish List, unlocked as the optional mission 'Steal the Truffade Thrax' once every other list car is delivered. Where: Parked directly opposite Spa Spendido at the Dalton Island Club, reached by ferry or from Gloriana Key.",
+   "summary": "After you deliver every other Randy's Wish List car, wait for Randy to call you. Steal the Truffade Thrax does not appear under Touch Pad, Story, Optional until that call. Where: Parked directly opposite Spa Spendido at the Dalton Island Club, reached by ferry or from Gloriana Key.",
    "how": [
-    "Deliver all other Randy's Wish List cars.",
-    "Start 'Steal the Truffade Thrax' from Touch Pad > Story > Optional.",
-    "At Dalton Island Club, quietly deal with the two guards.",
-    "Clone the key, drive onto the ferry, lose the 3-star wanted level on arrival and park in Randy's garage."
+    "Deliver every other Randy's Wish List car, then wait for Randy to call you. Steal the Truffade Thrax does not appear on the Touch Pad until that call.",
+    "After the call, open Touch Pad, then Story, then Optional, and start Steal the Truffade Thrax.",
+    "Dalton Island Club is at the southeast corner of Leonida. Take the ferry, or the short crossing from Gloriana Key. The Thrax is parked directly opposite Spa Spendido.",
+    "Deal with the two guards quietly, clone the key, drive onto the ferry, lose the 3-star wanted level when you land, and park in the garage Randy names."
    ],
    "reward": "Completes Randy's list, leading to Delivery Day and Raul's Tempesta.",
    "needs": "Key Cloner; two guards; 3-star wanted level when you land.",
@@ -2519,11 +2529,10 @@
    ],
    "precision": "mapped",
    "status": "Tested",
-   "summary": "The final reward for Randy's Wish List. It is registered to you automatically and comes with the Domestic Timbers garage. Where: Inside the Balsero garage that Randy texts you after the Wish List is complete.",
+   "summary": "Finish Delivery Day, then wait for Randy to call and text you. Raul's Pegassi Tempesta is not in the garage until that call. It is registered to you automatically and comes with the Domestic Timbers garage. Where: The Balsero garage Randy names.",
    "how": [
-    "Finish every Randy's Wish List car, including the Thrax.",
-    "Complete Delivery Day ($25,000 and the Supply & Demand trophy).",
-    "After Randy calls and texts, drive to the Balsero garage and collect the car."
+    "Wait for Randy to call and text you. This only happens after Delivery Day, once every Wish List car including the Thrax is delivered. The Tempesta is not in the garage until that call.",
+    "Drive to the Balsero garage he names and collect the car. It registers to you automatically, and you also get the Domestic Timbers garage."
    ],
    "reward": "Pegassi Tempesta, auto-registered, plus the Domestic Timbers garage.",
    "needs": "Whole Randy's Wish List (Key Cloner, Chapter 3+).",
@@ -3376,7 +3385,7 @@
   {
    "id": "vapid-32-hustler",
    "name": "Vapid '32 Hustler (Dubious Provenance)",
-   "region": null,
+   "region": "capri",
    "area": "Capri",
    "cat": "vehicle",
    "pos": null,
@@ -3433,7 +3442,7 @@
   {
    "id": "red-hot-hustler",
    "name": "Red Hot Hustler",
-   "region": null,
+   "region": "capri",
    "area": "Capri",
    "cat": "vehicle",
    "pos": [
@@ -3473,10 +3482,11 @@
    ],
    "precision": "mapped",
    "status": "Reported",
-   "summary": "A Bravado Banshee lifted and reinforced for dirt-track racing. Where: In a junkyard in Hamlet.",
+   "summary": "A Bravado Banshee lifted and reinforced for dirt-track racing. Where: In the junkyard beside Boone Speedway in Hamlet, South Vice-Dale County.",
    "how": [
-    "Go to the spot named above.",
-    "Scan it with the WAiNK It app to check its lock and tracker, then take it."
+    "In Hamlet, go to Boone Speedway. The lifted DriveShaft Banshee is parked in the junkyard beside the speedway.",
+    "Scan it with the WAiNK It app to check its lock and tracker, then take it.",
+    "This is the dirt-track car, not Randy's showroom Banshee. The reliable Wish List car is [[sunrise-premium-autos-banshee|Sunrise Premium Autos Banshee]] in Southside."
    ],
    "reward": "Off-road Bravado Banshee.",
    "needs": "Lock and tracker not stated by the source. To keep it, register with Moses (Chapter 2+) or at a Pay 'n' Spray.",
@@ -3493,9 +3503,41 @@
    }
   },
   {
+   "id": "sunrise-premium-autos-banshee",
+   "name": "Bravado Banshee (Sunrise Premium Autos)",
+   "region": "vice-city",
+   "area": "Sunrise Premium Autos, Southside",
+   "cat": "vehicle",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "Randy's reliable Bravado Banshee is the blue-and-white car on the showroom floor at Sunrise Premium Autos in Southside, the next building south of Marlin Motors. Push Square and AllThingsHow both name this showroom. No community-map record gives the door, so the spot is the Southside district only. Where: El Joven Blvd, Southside, Vice City.",
+   "how": [
+    "Get the Key Cloner from Randy in Chapter 3 before you go. The showroom Banshee is keyless and will not open before that.",
+    "In Southside, find Marlin Motors by the hexagonal roofs and the MARLIN MOTORS sign. Sunrise Premium Autos is the next showroom south, with the red-and-black SUNRISE PREMIUM AUTOS sign, on El Joven Blvd.",
+    "Go inside. The Banshee is the blue car with a white stripe, facing the front glass. Use Clone Key at the driver's door.",
+    "Drive out through that glass for the Capital Offense trophy, then take the car to Randy.",
+    "A separate 3 AM random spawn is reported outside the Sweetbay Inn in Capri: [[bravado-banshee-capri|Bravado Banshee at the Sweetbay Inn]]."
+   ],
+   "reward": "Bravado Banshee for Randy's Wish List. Leaving through the showroom glass is the Capital Offense trophy.",
+   "needs": "Key Cloner from Chapter 3. AllThingsHow's scan lists it as alarmed, with an Advanced tracker.",
+   "sources": [
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "AllThingsHow",
+     "url": "https://allthings.how/gta-6-car-dealerships/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
    "id": "enforcer-coquette",
    "name": "Enforcer Coquette",
-   "region": null,
+   "region": "capri",
    "area": "Police HQ, Capri",
    "cat": "vehicle",
    "pos": [
@@ -3845,18 +3887,16 @@
   {
    "id": "wyman-deviant",
    "name": "'72 Deviant (Wyman finale)",
-   "region": null,
+   "region": "capri",
    "area": "Wyman's Auto Salvage, edge of Capri",
    "cat": "vehicle",
    "pos": null,
    "precision": "region",
    "status": "Reported",
-   "summary": "The fifth and final Wyman car; there are no wrecks to scan. Where: Collected at Wyman's Auto Salvage after he calls you.",
+   "summary": "Finish the first four Wyman cars, then wait for Wyman to call you. The '72 Deviant is not at the yard until that call. Where: Wyman's Auto Salvage, on the edge of Capri.",
    "how": [
-    "Finish the first four Wyman cars.",
-    "Wait for Wyman's call and pay the fee.",
-    "Collect the Deviant from his scrapyard.",
-    "Sources disagree: Push Square says the fee is $1,000; fan sites say $1,500."
+    "Finish the first four Wyman cars, then wait for Wyman to call you. The Deviant is not at the scrapyard until that call.",
+    "Pay the fee on the call, then collect the '72 Deviant from Wyman's Auto Salvage on the edge of Capri."
    ],
    "reward": "'72 Deviant classic.",
    "needs": "Ultimate Edition only.",
@@ -4903,20 +4943,20 @@
   {
    "id": "bravado-banshee-capri",
    "name": "Bravado Banshee (Sweetbay Inn)",
-   "region": null,
-   "area": "East Buckley Drive, Capri",
+   "region": "capri",
+   "area": "Sweetbay Inn, East Buckley Drive",
    "cat": "vehicle",
    "pos": [
     284,
     497.3
    ],
    "precision": "mapped",
-   "status": "Tested",
-   "summary": "A Randy's Wish List sports car that GTA-Xtreme saw here around 3 am in-game. Where: In the parking spaces outside the Sweetbay Inn on East Buckley Drive.",
+   "status": "Reported",
+   "summary": "A 3 AM random spawn, not a car that sits here all day. GTA-Xtreme saw a Randy's Wish List Banshee in the parking spaces outside the Sweetbay Inn on East Buckley Drive in Capri. The reliable car is the showroom Banshee at Sunrise Premium Autos in Southside. Where: East Buckley Drive, Capri.",
    "how": [
-    "Visit the Sweetbay Inn around 3 am in-game.",
-    "Clone the key if it is locked.",
-    "Sources disagree: Game Rant says list Banshees spawn randomly at homes in rich Capri."
+    "This is a 3 AM random spawn. Go to the Sweetbay Inn on East Buckley Drive in Capri around 3 AM in-game and check the parking spaces outside.",
+    "If the Banshee is there and locked, use Clone Key at the driver's door, then take it.",
+    "The reliable Banshee is the showroom car at Sunrise Premium Autos in Southside: [[sunrise-premium-autos-banshee|Sunrise Premium Autos Banshee]]."
    ],
    "reward": "Bravado Banshee.",
    "needs": "Key Cloner likely; random spawn.",
@@ -4925,16 +4965,16 @@
      "publisher": "GTA-Xtreme (fan site)",
      "url": "https://www.gta-xtreme.com/gta-6/locations/hidden-cars",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-randy-wish-list-vehicles-locations/",
+     "read": "2026-11-28"
     }
    ],
    "mapRef": {
     "id": "standout-vehicle-138",
     "name": "Bravado Banshee"
-   },
-   "checked": {
-    "on": "2026-11-28",
-    "version": "1.002.002",
-    "platform": "PS5"
    },
    "statusNote": "We delivered this car to Randy when we finished his Wish List; this parking spot is one place it turns up, not one we checked."
   },
@@ -7398,7 +7438,7 @@
   {
    "id": "toretto-vamos-capri",
    "name": "Dom Toretto's car",
-   "region": null,
+   "region": "capri",
    "area": "Western Capri (Mariana County)",
    "cat": "secret",
    "pos": null,
@@ -7619,7 +7659,7 @@
   {
    "id": "ghostbusters-car-capri",
    "name": "Ghostbusters car",
-   "region": null,
+   "region": "capri",
    "area": "South-east Capri (Mariana County)",
    "cat": "secret",
    "pos": null,
@@ -9387,7 +9427,7 @@
   {
    "id": "pixel-elegy",
    "name": "Annis Pixel Elegy",
-   "region": null,
+   "region": "capri",
    "area": "Capri Construction Yard, Capri",
    "cat": "vehicle",
    "pos": [
@@ -10079,7 +10119,7 @@
   {
    "id": "fountain-of-youth",
    "name": "Fountain of Youth",
-   "region": null,
+   "region": "capri",
    "area": "Capri (a gazebo, per community map data)",
    "cat": "secret",
    "pos": [
@@ -10244,7 +10284,7 @@
   {
    "id": "capri-warehouse-ritual",
    "name": "Capri warehouse demon ritual",
-   "region": null,
+   "region": "capri",
    "area": "Northern Capri, by Tortoise Lake (Mariana County)",
    "cat": "secret",
    "pos": [
@@ -11158,7 +11198,7 @@
   {
    "id": "neon-capri-driveway",
    "name": "Pfister Neon (Capri driveway)",
-   "region": null,
+   "region": "capri",
    "area": "North Capri",
    "cat": "vehicle",
    "pos": [
@@ -11271,9 +11311,9 @@
    ],
    "precision": "mapped",
    "status": "Tested",
-   "summary": "A Randy's Wish List mission car. Beebom puts it on Waxman Island, matching the community map's Randy's-request pin. Game Rant lists it with the random Capri spawns; Push Square does not list it yet and says Randy's Coquette D10 job is still to be added.",
+   "summary": "Wait for Randy to call you about the Invetero Coquette D10. The car is a mission spawn and is not in the compound until that call. Where: A secure compound on Waxman Island. Beebom and the community map agree on Waxman Island; Game Rant also lists random Capri spawns.",
    "how": [
-    "Beebom says this is a mission car that is marked on the map once Randy gives you the job; keep working Randy's list and he will call.",
+    "Wait for Randy to call you about the Invetero Coquette D10. The car is not in the compound, and the job is not on the map, until that call.",
     "Go to the marked spot on Waxman Island (the pin is the community map's Randy's-request point).",
     "Use Clone Key at the driver's door; expect a tracker.",
     "Spelling: Push Square writes Ivetero, Beebom and the community map write Invetero."
@@ -11311,7 +11351,7 @@
   {
    "id": "carbonizzare-north-capri",
    "name": "Grotti Carbonizzare (North Capri car parks)",
-   "region": null,
+   "region": "capri",
    "area": "North Capri",
    "cat": "vehicle",
    "pos": [
@@ -12113,7 +12153,7 @@
   {
    "id": "breaking-bad-pest-control-capri",
    "name": "Breaking Bad fumigation tent (Leonida Pest Control)",
-   "region": null,
+   "region": "capri",
    "area": "Eastern Capri (Mariana County)",
    "cat": "secret",
    "pos": [
@@ -12253,7 +12293,7 @@
   {
    "id": "watch-capri-clovis-way-argonaut",
    "name": "Watch: Novak Laurent Argonaut (Clovis Way, Capri)",
-   "region": null,
+   "region": "capri",
    "area": "Clovis Way, north Capri, Mariana County",
    "cat": "watch",
    "pos": [
@@ -12295,7 +12335,7 @@
   {
    "id": "watch-capri-coconut-cove-tv-stand",
    "name": "Watch: Crowex Ambassador (Coconut Cove Ct, Capri)",
-   "region": null,
+   "region": "capri",
    "area": "Coconut Cove Ct, west Capri, Mariana County",
    "cat": "watch",
    "pos": [
@@ -12336,7 +12376,7 @@
   {
    "id": "watch-capri-bedroom-side-table",
    "name": "Watch: Second-floor bedroom side table (Capri)",
-   "region": null,
+   "region": "capri",
    "area": "West Capri, Mariana County",
    "cat": "watch",
    "pos": [
@@ -12367,7 +12407,7 @@
   {
    "id": "watch-capri-upstairs-argonaut",
    "name": "Watch: Novak Argonaut (upstairs bedroom, Capri)",
-   "region": null,
+   "region": "capri",
    "area": "West Capri, Mariana County",
    "cat": "watch",
    "pos": [
@@ -12399,7 +12439,7 @@
   {
    "id": "watch-capri-upstairs-bedroom-ashore",
    "name": "Watch: B&G Ark Royal Ashore (upstairs bedroom, south Capri)",
-   "region": null,
+   "region": "capri",
    "area": "South Capri, Mariana County",
    "cat": "watch",
    "pos": [
@@ -12430,7 +12470,7 @@
   {
    "id": "watch-capri-vr-gamer-safe",
    "name": "Watch: Capri VR house safe (Quantum)",
-   "region": null,
+   "region": "capri",
    "area": "Capri, Mariana County",
    "cat": "watch",
    "pos": [
