@@ -86,6 +86,47 @@ test('positions stay on the map, and unknown places stay off it', () => {
   assert.deepEqual(one({ pos: null, precision: 'region', mapRef: undefined, more: undefined }), []);
 });
 
+test('Capri is a region filter and its places use it', () => {
+  const capri = real.regions.find((r) => r.id === 'capri');
+  assert.ok(capri && capri.name === 'Capri' && capri.anchor.length === 2);
+  const ids = [
+    'bravado-banshee-capri',
+    'watch-capri-clovis-way-argonaut',
+    'watch-capri-coconut-cove-tv-stand',
+    'watch-capri-bedroom-side-table',
+    'watch-capri-upstairs-argonaut',
+    'watch-capri-upstairs-bedroom-ashore',
+    'watch-capri-vr-gamer-safe',
+  ];
+  for (const id of ids) assert.equal(real.places.find((p) => p.id === id).region, 'capri', id);
+  const banshee = real.places.find((p) => p.id === 'bravado-banshee-capri');
+  assert.equal(banshee.status, 'Reported');
+  assert.equal(banshee.checked, undefined);
+  assert.ok(banshee.how.every((s) => !/Sources disagree/.test(s)));
+  assert.match(banshee.how[0], /3 AM/);
+  assert.match(banshee.how.join(' '), /sunrise-premium-autos-banshee/);
+  const showroom = real.places.find((p) => p.id === 'sunrise-premium-autos-banshee');
+  assert.equal(showroom.status, 'Reported');
+  assert.equal(showroom.precision, 'region');
+  assert.equal(showroom.pos, null);
+  assert.equal(showroom.region, 'vice-city');
+  assert.ok(showroom.sources.some((s) => s.publisher === 'Push Square'));
+  assert.ok(showroom.sources.some((s) => s.publisher === 'AllThingsHow'));
+  const driveshaft = real.places.find((p) => p.id === 'driveshaft-banshee');
+  assert.ok(driveshaft.how.every((s) => !/Go to the spot named above/.test(s)));
+  assert.match(driveshaft.how[0], /Boone Speedway/);
+  for (const [id, re] of [
+    ['thrax-dalton-island', /wait for Randy to call/i],
+    ['coquette-d10-waxman-island', /wait for Randy to call/i],
+    ['wyman-deviant', /wait for Wyman to call/i],
+    ['pegassi-tempesta-raul', /wait for Randy to call/i],
+  ]) assert.match(real.places.find((p) => p.id === id).how[0], re, id);
+  const andrew = real.places.find((p) => p.id === 'andrew-node-thrax');
+  assert.match(andrew.how[0], /No Flusher/);
+  assert.match(andrew.how[0], /no-flushers-dr-merle/);
+  assert.ok(andrew.how.every((s) => !/glitch/i.test(s)));
+});
+
 test('ids, regions and categories are checked', () => {
   const d = base(); d.places.push({ ...d.places[0] });
   assert.match(validate(d, world).join(), /duplicate id/);

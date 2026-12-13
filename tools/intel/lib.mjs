@@ -326,6 +326,7 @@ export function buildModel(src = loadSources(), { today = new Date().toISOString
     const o = overrides[g.id];
     if (o) {
       for (const k of ['cat', 'also', 'slug', 'difficulty', 'time', 'equipment', 'character', 'mistakes', 'alternatives', 'media', 'videos', 'aliases', 'missable', 'seoTitle', 'progress', 'answer']) if (o[k] !== undefined) g[k] = o[k];
+      if (Array.isArray(o.notes)) g.notes = o.notes.map((n) => String(n));
       if (o.platforms) g.platforms = o.platforms;
       if (o.disputed) { g.status = 'disputed'; g.statusNote = o.disputed === true ? 'Players report mixed results.' : String(o.disputed); }
       if (o.hidden) g.state = 'hidden';

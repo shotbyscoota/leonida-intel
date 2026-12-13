@@ -91,6 +91,33 @@ test('watch photos sit on their own pages, and the catalog is a thumbnail grid',
   assert.doesNotMatch(hub, /href="[^"]*emerald-pave/);
 });
 
+test('pin labels match the map, and the phone-call steps stay at the top', () => {
+  const exact = fs.readFileSync(P('dist/intel/rare-vehicles/bravado-banshee-capri/index.html'), 'utf8');
+  assert.match(exact, /Pin accuracy<\/dt><dd>Exact spot/);
+  assert.match(exact, /<small>Exact spot<\/small>/);
+  assert.doesNotMatch(exact, /Approximate area/);
+  assert.doesNotMatch(exact, /class="st gameplay"/);
+  assert.doesNotMatch(exact, /Sources disagree/);
+  assert.match(exact, /href="\/intel\/rare-vehicles\/sunrise-premium-autos-banshee\/"/);
+  assert.match(exact, /3 AM/);
+  const rough = fs.readFileSync(P('dist/intel/rare-vehicles/sunrise-premium-autos-banshee/index.html'), 'utf8');
+  assert.match(rough, /Pin accuracy<\/dt><dd>Region only/);
+  assert.doesNotMatch(rough, /Approximate area/);
+  assert.match(rough, /Reported|Corroborated/);
+  assert.doesNotMatch(rough, /Gameplay verified|class="st gameplay"/);
+  const area = fs.readFileSync(P('dist/intel/rare-vehicles/thrax-dalton-island/index.html'), 'utf8');
+  assert.match(area, /Approximate area/);
+  assert.doesNotMatch(area, /Exact spot/);
+  assert.match(area, /wait for Randy to call/i);
+  const coquette = fs.readFileSync(P('dist/intel/rare-vehicles/coquette-d10-waxman-island/index.html'), 'utf8');
+  assert.match(coquette, /Exact spot/);
+  assert.match(coquette, /Wait for Randy to call/);
+  const andrew = fs.readFileSync(P('dist/intel/rare-vehicles/andrew-node-thrax/index.html'), 'utf8');
+  assert.match(andrew, /href="\/intel\/side-missions\/no-flushers-dr-merle\/"/);
+  assert.match(andrew, /Possibly patched shortcut/);
+  assert.doesNotMatch(andrew, /Glitch route/);
+});
+
 test('search: typos, no-answer, and a real hit', () => {
   const data = JSON.parse(fs.readFileSync(P('dist/data/intel-index.json'), 'utf8'));
   const idx = createIndex(data.docs, data.cats);

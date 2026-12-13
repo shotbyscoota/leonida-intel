@@ -1,5 +1,5 @@
 {
-  "_help": "Per-guide desk overrides keyed by guide id (the place, card or how-to id). Keys: cat, also[], slug, difficulty, time, equipment, character, platforms[], mistakes[], alternatives[], media[], videos[], aliases[], missable, seoTitle, answer, disputed (true or a note), hidden, extraSources[]. The admin dashboard writes this file.",
+  "_help": "Per-guide desk overrides keyed by guide id (the place, card or how-to id). Keys: cat, also[], slug, difficulty, time, equipment, character, platforms[], mistakes[], alternatives[], media[], videos[], aliases[], missable, seoTitle, answer, notes[], disputed (true or a note), hidden, extraSources[]. The admin dashboard writes this file.",
   "guides": {
     "advanced-tracker-bypass": { "seoTitle": "Advanced tracker bypass, two cars" },
     "can-you-buy-garages-and-safehouses": { "seoTitle": "Can you buy houses or businesses?" },
@@ -340,6 +340,45 @@
           "w": 1600,
           "h": 1511
         }
+      ]
+    },
+    "andrew-node-thrax": {
+      "answer": "Scan the No Flusher tags with WAiNK before you go. The garage on Starfish Island stays shut until that chain is done. The car is a modified Truffade Thrax with no keys or tracker, and registration is $70,000.",
+      "progress": "No Flusher tags finished first. Private property with security on Starfish Island.",
+      "notes": [
+        "Possibly patched shortcut: wedge a car diagonally against the garage doors, crouch in the gap and open your phone to clip inside. That is not the legit route. Use the No Flusher tags."
+      ]
+    },
+    "bravado-banshee-capri": {
+      "answer": "A 3 AM random spawn in the parking spaces outside the Sweetbay Inn on East Buckley Drive in Capri. It is not always there. The reliable Banshee is the showroom car at Sunrise Premium Autos in Southside.",
+      "notes": [
+        "Game Rant says Wish List Banshees can also turn up at random homes in rich Capri. The Sweetbay Inn spaces are one reported place, not a guaranteed spawn."
+      ]
+    },
+    "coquette-d10-waxman-island": {
+      "answer": "Wait for Randy to call you about the Invetero Coquette D10. The car is a mission spawn on Waxman Island and is not in the compound until that call.",
+      "progress": "Randy's phone call before the job appears. Key Cloner (Chapter 3)."
+    },
+    "driveshaft-banshee": {
+      "answer": "The lifted DriveShaft Banshee is in the junkyard beside Boone Speedway in Hamlet. It is the dirt-track car, not Randy's showroom Banshee at Sunrise Premium Autos in Southside."
+    },
+    "pegassi-tempesta-raul": {
+      "answer": "Finish Delivery Day, then wait for Randy to call and text you. Raul's Tempesta is in the Balsero garage only after that call, and it is registered to you automatically.",
+      "progress": "Delivery Day finished, then Randy's phone call. Key Cloner (Chapter 3)."
+    },
+    "sunrise-premium-autos-banshee": {
+      "answer": "The reliable Bravado Banshee is the blue-and-white showroom car at Sunrise Premium Autos in Southside, just south of Marlin Motors. You need the Key Cloner from Chapter 3.",
+      "progress": "Key Cloner from Chapter 3. Showroom car on El Joven Blvd, just south of Marlin Motors."
+    },
+    "thrax-dalton-island": {
+      "answer": "After you deliver every other Randy's Wish List car, wait for Randy to call. Steal the Truffade Thrax does not show on the Touch Pad until that call. The car is parked opposite Spa Spendido at the Dalton Island Club.",
+      "progress": "Every other Wish List car delivered, then Randy's phone call. Key Cloner."
+    },
+    "wyman-deviant": {
+      "answer": "Finish the first four Wyman cars, then wait for Wyman to call you. The '72 Deviant is at his scrapyard on the edge of Capri only after that call.",
+      "progress": "First four Wyman cars done, then Wyman's phone call. Ultimate Edition only.",
+      "notes": [
+        "Push Square says the fee on that call is $1,000. Fan sites say $1,500."
       ]
     }
   }
