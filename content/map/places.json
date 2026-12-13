@@ -6803,13 +6803,13 @@
     640.1
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "Restore power, read the password scratched into the floor, and log into the researcher's computer. Logging out triggers an ambush by an unkillable giant crab; then open the safe and boathouse. Where: An abandoned research outpost in Gullet Marsh, south-west of Pelican Valley and just north of the Leonida Keys; a fracking tower nearby is the landmark.",
    "how": [
     "Turn on the breaker box outside the main building.",
     "Read the floorboard carving in the side room: password CLEAVES.",
     "Log in, read the journal, log out and survive the crab with button prompts.",
-    "Safe code 0072; boathouse keypad 0212.",
+    "Safe code 0072; boathouse keypad 0212, then the jet ski and the Crabshack VF5 SMG.",
     "Sources disagree: Dexerto's page itself is inconsistent on whether the safe holds cash or a jet ski."
    ],
    "reward": "Crabshack VF5 SMG in the boathouse, a jet ski, and cash (GTA Culture says about $10,000).",
@@ -6834,7 +6834,13 @@
    "mapRef": {
     "id": "hidden-package-128",
     "name": "Mutated Giant Crab (research lab)"
-   }
+   },
+   "checked": {
+    "on": "2026-12-13",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Tested on stream: boathouse keypad 0212, the jet ski and the Crabshack VF5 SMG. Safe code 0072 and the cash amount are still from the guides."
   },
   {
    "id": "hyde-island-hunt",
@@ -9248,7 +9254,7 @@
     "Vice-Dale, $14k-$25k: Donovan Banks & Co. (Downtown), Icegem, Blanc & Giroux (Decor District), Roval (Ocean Beach), Covgari, Akoya, Rococo Rich, Legendary Custom Jewelry.",
     "Vice-Dale, lower: Plush, All That Glitters, Peacock (Peacock Bay), Marshal's ($9k-$20k); Richardson ($4.5k-$12k); The Jewelry Place, Crown Jewels ($1k-$10k).",
     "Leonard: Brilliant Cuts (Belville, $9k-$20k), Skala, Kowalski ($14k-$25k).",
-    "Story-job safe codes: Richardson 6815, Donovan Banks 0104, Casa de Empeño (pawn) 1680. Free-roam safe codes are random.",
+    "Story-job safe codes: Richardson 6815, Donovan Banks 0104, Casa de Empeño (pawn) 1680. Free-roam safe codes are random. In our playthrough the Icegem safe showed 0094; codes may vary per player.",
     "Sources disagree: store names, districts and takes come from fan guides; Game Rant confirms only the story-job codes. games.gg lists Blanc & Giroux, Royal and Covgari at $14k-$35k and the others at $14k-$25k, and spells Roval as Royal.",
     "District labels: Downtown, Ocean Beach, Peacock Bay and Belville come from GTA6Daily; Capri and Decor District from gta6.house."
    ],
@@ -12552,12 +12558,12 @@
     603.4
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "A B&G Ark Royal Quantum (Black), a key valuable of the La Polilla Negra hideout. Where: The second floor of the Watson Bay Safe House.",
    "how": [
     "Raid the La Polilla Negra operation at the Watson Bay Safe House.",
-    "Go to the second floor. The watch is on the desk with the security monitors in the main living area (IGN).",
-    "GameSpot says the safe and a standout weapon are on the same floor."
+    "Go to the second floor. The watch is on the desk with the security monitors in the main living area (IGN). The clip shows that desk, not which floor.",
+    "GameSpot says the safe and a standout weapon are on the same floor. Scotty's playthrough on stream used safe code 1819. The footage does not show which floor."
    ],
    "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
    "needs": "Gang hideout with armed guards.",
@@ -12581,7 +12587,13 @@
    "mapRef": {
     "id": "luxury-watch-023",
     "name": "Luxury Watch: B&G Ark Royal Quantum"
-   }
+   },
+   "checked": {
+    "on": "2026-12-13",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Tested on stream: the watch on the desk and safe code 1819. The second-floor line is still from IGN and GameSpot."
   },
   {
    "id": "watch-palmer-fishing-warehouse-octane-elite",

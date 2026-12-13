@@ -69,13 +69,19 @@ test('watch photos sit on their own pages, and the catalog is a thumbnail grid',
   ]) assert.ok(thumbs.includes(`/img/intel/watches/${file}`), file);
 
   const overrides = readJSON(P('content/intel/overrides.json')).guides;
-  const matched = Object.entries(overrides).filter(([, o]) => o.media?.[0]?.src);
+  const matched = Object.entries(overrides).filter(([id, o]) => id.startsWith('watch-') && o.media?.[0]?.src);
   assert.equal(matched.length, 27);
   for (const [id, o] of matched) {
     const html = fs.readFileSync(P(`dist/intel/collectibles/${id}/index.html`), 'utf8');
     const src = o.media[0].src;
     assert.ok(html.includes(`src="${src}"`), `${id} shows its photo`);
-    assert.match(html, /class="shots beside"/, `${id} photo sits with the location`);
+    if (o.media.length === 1) assert.match(html, /class="shots beside"/, `${id} photo sits with the location`);
+    else {
+      assert.match(html, /class="shots"/, `${id} photos stay in the pictures block`);
+      assert.doesNotMatch(html, /class="shots beside"/, `${id} extra shots are not the single beside photo`);
+      const first = html.indexOf(`src="${src}"`);
+      for (const extra of o.media.slice(1)) assert.ok(html.indexOf(`src="${extra.src}"`) > first, `${id} keeps the wardrobe photo first`);
+    }
     const pic = html.indexOf('id="pictures"');
     const facts = html.indexOf('id="facts"');
     assert.ok(pic > 0 && pic < facts, `${id} photo is above the location facts`);
