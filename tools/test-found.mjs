@@ -103,7 +103,8 @@ test('the map and the guide pages share one parser and listen for other tabs', (
   assert.match(map, /LF\.writeFound/);
   assert.match(map, /LF\.replaceKnown/);
   assert.match(map, /addEventListener\('storage'/);
-  assert.ok(html.indexOf('src="/found.mjs"') < html.indexOf('src="map.js"'), 'found.mjs runs before map.js');
+  assert.ok(html.indexOf('src="/found.mjs"') < html.indexOf('id="map-src"'), 'found.mjs runs before the map renderer');
+  assert.match(html, /id="map-src" src="map\.[0-9a-f]{10}\.js"/);
   const intel = fs.readFileSync(P('dist/intel/intel.js'), 'utf8');
   assert.match(intel, /import\('\/found\.mjs'\)/);
   assert.match(intel, /foundFromStorageEvent/);

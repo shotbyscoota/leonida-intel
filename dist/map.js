@@ -1,15 +1,19 @@
 /* Leonida Intel · The map.
    Leonida's real geography (coast, water, roads, rails and buildings from the Open GTA 6 Map data,
    CC BY 4.0) drawn in neon on a plain 2D canvas, in 3D or flat 2D: no libraries, no CDN, no WebGL, so it
-   keeps working for years in any browser. Data: window.LEONIDA_MAP (data/map.js, built from content/map/
-   by tools/build-map.mjs) and, optionally, window.LEONIDA_FEED (data/feed.js) for the latest patch
-   and fresh leads. The full city is decoded in world-worker.js so the page stays responsive.
+   keeps working for years in any browser. First paint reads window.LEONIDA_PINS (data/pins.<hash>.js,
+   built from content/map/ by tools/build-map.mjs): pin fields, filters and the light outline. Place
+   cards (steps, sources, summary, photos) load from data/details.<hash>.js when a pin opens.
+   window.LEONIDA_MAP (data/map.js) is the full file /list and the home page still read. The latest
+   patch and fresh leads (data/feed.js) and exploration pins (data/challenges.js) load after the first
+   picture, so they do not hold it up. The full city is decoded in world-worker.js, base first and then
+   the area nearest the camera, so the page stays responsive.
    Every string from the data is set with textContent, never parsed as HTML.
    Renders only when something changes (no idle animation loop), so it is light on phones. */
 (() => {
 'use strict';
-const MAP = window.LEONIDA_MAP;
-const FEED = window.LEONIDA_FEED || {};
+const MAP = window.LEONIDA_PINS || window.LEONIDA_MAP;
+let FEED = window.LEONIDA_FEED || {};
 const $ = (s, r = document) => r.querySelector(s);
 const el = (id) => document.getElementById(id);
 const h = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (v == null || v === false) continue; if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else if (k === 'style') n.style.cssText = v; else n.setAttribute(k, v); } n.append(...kids.filter((x) => x != null && x !== false)); return n; };
@@ -137,6 +141,7 @@ const coarse = decodePolys(MAP.world.coarse);
 const [mbx0, mby0, mbx1, mby1] = MAP.world.bbox;
 const bx0 = (mbx0 - MX0) * U, bx1 = (mbx1 - MX0) * U, by0 = (MY0 - mby1) * U, by1 = (MY0 - mby0) * U;
 const places = MAP.places.map((p) => ({ ...p, w: p.pos ? W(p.pos) : null, mw: (p.more || []).map((m) => ({ label: m.label, w: W(m.pos) })) }));
+const hay = (p) => [p.name, p.area, ...(p.aka || []), p.summary, p.reward, p.challengeName, REG[p.region]?.name].filter(Boolean).join(' ').toLowerCase();
 const placed = places.filter((p) => p.w);
 const byId = new Map(places.map((p) => [p.id, p]));
 const FOUND_KEY = 'leonida-found-v1';
@@ -163,24 +168,31 @@ function saveFound() {
 }
 let found = loadFound();
 const EXACT = { spot: 1, mapped: 1 };
-// Exploration pins from content/challenges/, built by tools/build-challenges.mjs. Missing data just means no layer.
-const CHAL = window.LEONIDA_CHALLENGES || { challenges: [] };
+// Exploration pins from content/challenges/, built by tools/build-challenges.mjs. The file loads after
+// the first picture (see loadChallenges). Missing data just means no layer yet.
 const challengePins = [];
-for (const ch of CHAL.challenges || []) {
-  for (const loc of ch.locations || []) {
-    if (!loc.pos) continue;
-    challengePins.push({
-      id: loc.id, name: loc.name, layer: 'challenge', cat: 'challenge', region: loc.region || null, area: loc.area || '',
-      w: W(loc.pos), precision: loc.precision || 'mapped', status: 'Reported', summary: loc.note || ch.description,
-      how: ch.how || [], reward: '', needs: '', sources: loc.sources?.length ? loc.sources : (ch.sources || []),
-      mapRef: loc.mapRef || null, mw: [], image: loc.image || ch.image || '', challengeName: ch.name,
-    });
+const challengeById = new Map();
+function ingestChallenges() {
+  const CHAL = window.LEONIDA_CHALLENGES;
+  if (!CHAL || challengePins.length) return;
+  for (const ch of CHAL.challenges || []) {
+    for (const loc of ch.locations || []) {
+      if (!loc.pos) continue;
+      const pin = {
+        id: loc.id, name: loc.name, layer: 'challenge', cat: 'challenge', region: loc.region || null, area: loc.area || '',
+        w: W(loc.pos), precision: loc.precision || 'mapped', status: 'Reported', summary: loc.note || ch.description,
+        how: ch.how || [], reward: '', needs: '', sources: loc.sources?.length ? loc.sources : (ch.sources || []),
+        mapRef: loc.mapRef || null, mw: [], image: loc.image || ch.image || '', challengeName: ch.name,
+      };
+      challengePins.push(pin);
+      challengeById.set(pin.id, pin);
+    }
   }
 }
-const challengeById = new Map(challengePins.map((p) => [p.id, p]));
 
 /* ---------- the full map: land, water, roads, rails and buildings, loaded after first paint ---------- */
-// data/leonida.js is about 2 MB, so the light outline draws first and the full map fades in.
+// The full map is a base file plus one file per area (tools/build-map.mjs). The light outline draws first,
+// the base fades in, then buildings and streets area by area, nearest the camera first.
 let WORLD = null, cityFade = 0, cityT0 = 0;
 function decodeWorld(c) {
   const L = (list) => (list || []).map(decodeLine);
@@ -238,27 +250,120 @@ function unpackWorld(msg) {
   for (const k of ['hw', 'main', 'st', 'minor', 'rail']) world[k] = unpackLines(msg.lines[k]);
   return world;
 }
-let worldAsked = false;
-function showWorld() { cityT0 = performance.now(); cityFade = RM ? 1 : 0; draw(); }
-function loadWorldFallback() {
-  if (worldAsked || WORLD) return;
-  worldAsked = true;
-  const href = document.getElementById('world-src')?.getAttribute('href') || 'data/leonida.js';
-  const s = document.createElement('script');
-  s.src = href; s.async = true;
-  s.onload = () => { if (window.LEONIDA_WORLD && !WORLD) { WORLD = decodeWorld(window.LEONIDA_WORLD); window.LEONIDA_WORLD = null; showWorld(); } };
-  document.body.append(s);
+// The world comes in pieces (see world-worker.js): the base first, then one area at a time. Each area's
+// shapes are appended to WORLD. A new picture is drawn once per batch of areas that are actually on
+// screen, not once per file, so the second pass does not pile long tasks onto the main thread.
+const WORLD_KEYS = ['land', 'shallow', 'park', 'sand', 'urban', 'paved', 'road', 'hw', 'main', 'st', 'minor', 'rail', 'bld'];
+const LW = window.__leonidaWorld || null;
+let worldAsked = false, worldRedraw = 0, worldVer = 0;
+const tilesIn = new Set();   // area files that have arrived (or failed for good)
+function addArea(part, bb) {
+  if (!WORLD) return;
+  for (const k of WORLD_KEYS) { const add = part[k]; if (add && add.length) for (let i = 0; i < add.length; i++) WORLD[k].push(add[i]); }
+  // A new picture only when the area is on screen (its shapes are drawn closer than 12 km). While other
+  // on-screen areas are still on their way, wait for them (up to 1.5 s): one new picture, not one per area.
+  if (!bb || cam.dist >= 12) return;
+  setViewRadius();
+  if (!nearView({ bb })) return;
+  const near = (b) => Math.hypot(Math.max(b[0] - cam.x, 0, cam.x - b[2]), Math.max(b[1] - cam.y, 0, cam.y - b[3])) < Math.max(1, cam.dist);
+  const waiting = (LW && LW.tiles || []).filter((t) => !tilesIn.has(t[0]) && nearView({ bb: t.slice(1, 5) }));
+  if (!waiting.length) { clearTimeout(worldRedraw); worldRedraw = 0; worldVer++; draw(); }
+  else if (near(bb) && !worldRedraw) worldRedraw = setTimeout(() => { worldRedraw = 0; worldVer++; draw(); }, waiting.some((t) => near(t.slice(1, 5))) ? 1500 : 0);
 }
-function applyPacked(msg) {
-  if (!msg || !msg.ok || WORLD) { if (!WORLD) loadWorldFallback(); return; }
+function showWorld() { try { performance.mark('map-world'); } catch (e) { /* old browser */ } cityT0 = performance.now(); cityFade = RM ? 1 : 0; draw(); }
+/** No worker (or it failed): the same files as plain scripts, the base and then each area in turn. */
+function loadWorldFallback() {
+  if (worldAsked) return;
+  worldAsked = true;
+  if (LW) LW.stop();
+  const href = document.getElementById('world-src')?.getAttribute('href');
+  if (!href) return;
+  let tiles = (LW && LW.tiles) || [];
+  const script = (src, done) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = done; s.onerror = done; document.body.append(s); };
+  const next = () => {
+    const t = tiles.find((x) => !tilesIn.has(x[0]));
+    if (!t) return;
+    script(t[0], () => { const c = window.LEONIDA_TILE; window.LEONIDA_TILE = null; tilesIn.add(t[0]); if (c) addArea(decodeWorld(c), t.slice(1, 5)); next(); });
+  };
+  if (WORLD) { next(); return; }
+  script(href, () => {
+    if (!window.LEONIDA_WORLD || WORLD) return;
+    WORLD = decodeWorld(window.LEONIDA_WORLD); window.LEONIDA_WORLD = null; showWorld();
+    tiles = tiles.slice().sort((a, b) => Math.hypot((a[1] + a[3]) / 2 - cam.x, (a[2] + a[4]) / 2 - cam.y) - Math.hypot((b[1] + b[3]) / 2 - cam.x, (b[2] + b[4]) / 2 - cam.y));
+    next();
+  });
+}
+function onWorldMsg(msg) {
+  if (!msg) return;
+  if (msg.kind === 'tile') {
+    if (worldAsked) return;
+    tilesIn.add(msg.url);
+    if (!msg.ok) return;   // a missing area just stays empty; the rest of the map still works
+    try { addArea(unpackWorld(msg), msg.bb); } catch (e) { /* a broken area file: leave it out */ }
+    return;
+  }
+  if (msg.kind === 'done') { if (LW) LW.stop(); return; }
+  if (!msg.ok) { loadWorldFallback(); return; }
+  if (WORLD) return;
   try { WORLD = unpackWorld(msg); } catch (e) { WORLD = null; loadWorldFallback(); return; }
   showWorld();
 }
+// The worker re-orders the areas still waiting by the camera (centre and a radius that covers the view).
+let sentView = '';
+function sendView() {
+  if (!LW || !LW.worker || worldAsked) return;
+  const v = [Math.round(cam.x * 100) / 100, Math.round(cam.y * 100) / 100, Math.round(Math.max(1.5, cam.dist * 1.5) * 100) / 100];
+  const k = v.join();
+  if (k !== sentView) { sentView = k; LW.view(v); }
+}
 function loadWorld() {
-  const pending = window.__leonidaWorld;
-  if (!pending || !pending.then) { loadWorldFallback(); return; }
-  const beat = new Promise((r) => setTimeout(r, 60));
-  Promise.all([pending, beat]).then(([msg]) => applyPacked(msg)).catch(() => loadWorldFallback());
+  if (!LW || !LW.worker) { loadWorldFallback(); return; }
+  sendView();
+  // a short beat so the pins and names get the first frames
+  const held = [];
+  let ready = false;
+  LW.listen((m) => { if (ready) onWorldMsg(m); else held.push(m); });
+  setTimeout(() => { ready = true; for (const m of held.splice(0)) onWorldMsg(m); }, 60);
+}
+
+/* ---------- pins first, details and the other lists after ---------- */
+function loadScript(src) {
+  return new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = () => resolve(true);
+    s.onerror = () => resolve(false);
+    document.body.append(s);
+  });
+}
+function applyDetails(bag) {
+  if (!bag) return;
+  for (const p of places) {
+    const d = bag[p.id];
+    if (!d) continue;
+    Object.assign(p, d);
+    if (d.more) p.mw = d.more.map((m) => ({ label: m.label, w: W(m.pos) }));
+  }
+}
+let detailsP = null, chalP = null;
+function loadDetails() {
+  if (places.length && places.every((p) => p.summary != null)) return Promise.resolve();
+  if (window.LEONIDA_DETAILS) { applyDetails(window.LEONIDA_DETAILS); window.LEONIDA_DETAILS = null; return Promise.resolve(); }
+  if (detailsP) return detailsP;
+  const href = document.getElementById('details-src')?.getAttribute('href');
+  if (!href) return Promise.resolve();
+  detailsP = loadScript(href).then(() => { applyDetails(window.LEONIDA_DETAILS); window.LEONIDA_DETAILS = null; });
+  return detailsP;
+}
+function loadChallenges() {
+  if (window.LEONIDA_CHALLENGES) { ingestChallenges(); return Promise.resolve(); }
+  if (chalP) return chalP;
+  chalP = loadScript('data/challenges.js').then(() => ingestChallenges());
+  return chalP;
+}
+function loadFeed() {
+  if (window.LEONIDA_FEED) { paintLeads(); return Promise.resolve(); }
+  return loadScript('data/feed.js').then(() => paintLeads());
 }
 
 /* ---------- camera ---------- */
@@ -413,16 +518,17 @@ function frame(t) {
   if (dirty) { dirty = false; render(t); }
   if (anim || zoomTo || job || dirty || (WORLD && cityFade < 1)) loop(); else lastT = 0;
 }
-function draw() { dirty = true; loop(); }
+let viewT = 0;
+function draw() { dirty = true; loop(); if (!viewT) viewT = setTimeout(() => { viewT = 0; sendView(); }, 250); }
 
 /* ---------- filters ---------- */
 const state = { cats: new Set(MAP_CATS), region: '', q: '', hideFound: false, showChallenges: true };
 const challengeOn = (p) => state.showChallenges && (!state.region || p.region === state.region) &&
-  (!state.q || (p.name + ' ' + (p.area || '') + ' ' + (p.summary || '') + ' ' + (p.challengeName || '')).toLowerCase().includes(state.q));
+  (!state.q || hay(p).includes(state.q));
 const shown = (p) => p.layer === 'challenge' ? challengeOn(p) : visible(p);
 let shareCam = false, hashWrite = false, pendingDest = null;
 const visible = (p) => state.cats.has(p.cat) && (!state.region || p.region === state.region) &&
-  (!state.q || (p.name + ' ' + p.area + ' ' + p.summary + ' ' + (p.reward || '') + ' ' + (REG[p.region]?.name || '')).toLowerCase().includes(state.q)) &&
+  (!state.q || hay(p).includes(state.q)) &&
   (!state.hideFound || !found.has(p.id));
 
 /* ---------- render ---------- */
@@ -629,7 +735,7 @@ let front = mk(), back = mk(), prev = mk(), job = null;
 const FADE = 220, MARGIN = 0.12;
 /** Marks a step as costly to paint (a frame takes at most three units). */
 const heavy = (w, fn) => Object.assign(fn, { w });
-const cache = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0 };
+const cache = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0, v: 0 };   // v: the world areas it was drawn with
 const old = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0, t: 0 };   // the picture fading out
 let VIEW = { x0: 0, y0: 0, x1: 0, y1: 0 };
 const cityDetailOn = () => !!WORLD;
@@ -651,7 +757,7 @@ function startJob(q) {
     const tc = { x: cam.x, y: cam.y, dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch }, tP = { ...pj() };
     Object.assign(cam, jc); jc = tc; P = tP;
   }
-  job = { B, cam: jc, P, q, M: [mx, my],
+  job = { B, cam: jc, P, q, M: [mx, my], v: worldVer,
     view: { x0: -mx, y0: -my, x1: cw + mx, y1: ch + my }, steps: null, i: 0, d: dpr, w: cw, h: ch };
 }
 /** Draws the next steps of the hidden picture for up to `ms` milliseconds; true when it is finished. */
@@ -670,10 +776,13 @@ function runJob(ms) {
   } finally { Object.assign(cam, save); PJ_OVR = null; ctx = main; VIEW = view; }
   if (J.i < J.steps.length) return false;
   feather(J);
+  // for speed checks (Lighthouse user timings): the first finished map picture, and the first with buildings in it
+  if (!performance.getEntriesByName('map-picture').length) try { performance.mark('map-picture'); } catch (e) { /* old browser */ }
+  if (J.nb && !performance.getEntriesByName('map-buildings').length) try { performance.mark('map-buildings'); } catch (e) { /* old browser */ }
   // finished: the new picture goes on show and fades in over the last one, which is kept until then
   const spare = prev; prev = front; front = J.B; back = spare;
   Object.assign(old, cache, { t: performance.now() });
-  Object.assign(cache, { P: J.P, M: J.M, q: J.q, ok: true, d: J.d, w: J.w, h: J.h });
+  Object.assign(cache, { P: J.P, M: J.M, q: J.q, ok: true, d: J.d, w: J.w, h: J.h, v: J.v });
   job = null;
   return true;
 }
@@ -712,10 +821,13 @@ function projP(P, x, y) {
   return [P.cx + xr * f, P.cy - yr * P.cp * f];
 }
 const sameCam = (A) => A.x === cam.x && A.y === cam.y && A.dist === cam.dist && A.yaw === cam.yaw && A.pitch === cam.pitch && A.fv === freeVer;
+// Zooming in stretches the cached picture. Past STRETCH_IN it is already soft, so a crisp picture
+// starts immediately instead of riding a blurry slab out to 2x. BLUR_AT is where that slab fades.
+const STRETCH_IN = 1.28, BLUR_AT = 1.35, BLUR_GONE = 1.9;
 /** Is the cached picture still close enough to lay onto the current view? */
 function cacheFits() {
   const P0 = cache.P, P1 = pj(), zoom = P0.dist / P1.dist;
-  if (zoom > 1.7 || zoom < 0.8 || Math.abs(P0.pitch - P1.pitch) > 0.2) return false;
+  if (zoom > STRETCH_IN || zoom < 0.8 || Math.abs(P0.pitch - P1.pitch) > 0.2) return false;
   const [mx, my] = cache.M;
   for (const [sx, sy] of [[0, ch], [cw, ch], [cw / 2, ch * 0.6]]) {
     const g = unproj(sx, sy); if (!g) return false;
@@ -728,9 +840,9 @@ function cacheFits() {
 function warpPic(cv, C, alpha) {
   const P1 = pj(), P0 = C.P, [mx, my] = C.M, W = C.w + 2 * mx, H = C.h + 2 * my;
   const zoom = P0.dist / P1.dist;
-  // Stretched past 2x, a picture drawn from further out turns to blurred blocks: it fades out instead,
-  // and the fresh picture fades in when it is ready (usually within a few frames).
-  if (zoom > 2) alpha *= clamp01((3.2 - zoom) / 1.2);
+  // Stretched past BLUR_AT, a picture drawn from further out turns to blurred blocks: it fades out
+  // straight away, and the fresh picture (started at STRETCH_IN) fades in when it is ready.
+  if (zoom > BLUR_AT) alpha *= clamp01((BLUR_GONE - zoom) / (BLUR_GONE - BLUR_AT));
   if (zoom > 6 || zoom < 0.2 || alpha <= 0.01) return;
   let top = 0;
   if (P1.sp > 0.02) top = Math.max(0, P1.cy - ((P1.cp - 0.04) / P1.sp) * P1.f);   // no ground above the horizon
@@ -776,28 +888,42 @@ const SH = [-LIGHT[0] * 0.5, -LIGHT[1] * 0.5];
 // Window rows: a faint lit line along each floor of a tall wall, warm or cool by the block's class.
 const WIN = ['rgba(255,214,150,', 'rgba(140,240,255,', 'rgba(255,150,200,'];
 const FULL_BUDGET = 2600;
+// While the map is moving, keep far more lit walls than the old 600 cap. The gap between 600 and
+// 2,600 is what made blocks vanish and then pop back when the camera settled.
+const MOVE_WALLS = 1600;
 // Height scale: a little taller than life in 3D, so blocks read from above; nothing in 2D (flat footprints).
 const hk = () => 1.5 * clamp01((cam.pitch - 0.1) / 0.5);
 let EXH = 1.5;
 let BX = new Float32Array(64), BY = new Float32Array(64), RX = new Float32Array(64), RY = new Float32Array(64);
+/** Footprint plus the rise of the walls, so a tower just off the edge of the view is not dropped. */
+function bldNear(b) {
+  const box = b.pts && b.pts.bb;
+  if (!box) return true;
+  const pad = b.h * 1.6 + 0.04;
+  return nearView({ bb: [box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad] });
+}
 function planBuildings(J) {
   if (!WORLD || cam.dist > 7) return;
   const fade = clamp01((7 - cam.dist) / 2.5), live = J.q === 'live';
   if (fade < 0.02) return;
-  const minR = live ? 1.3 : 0.6, big = [], small = [[], [], []], tiny = [[], [], []], S = J.steps, all = WORLD.bld;
-  // sort into tiers, a batch of buildings per step
-  const sortN = live ? 15000 : 6000;
+  // The moving picture used to skip anything under 1.3 px and then the rest picture drew it. That
+  // gap is what made blocks pop. Keep the cutoff close to the rest picture.
+  const minR = live ? 0.75 : 0.6, big = [], small = [[], [], []], tiny = [[], [], []], S = J.steps, all = WORLD.bld;
+  // A few hundred buildings per step, and a box test before any projection, so one frame stays short
+  // even when every area file has arrived and the second picture draws the city.
+  const sortN = 400;
   for (let i0 = 0; i0 < all.length; i0 += sortN) S.push(() => {
     setViewRadius();
     const P = pj();
     for (let i = i0, i1 = Math.min(all.length, i0 + sortN); i < i1; i++) {
-      const b = all[i], dx = b.cx - P.x, dy = b.cy - P.y;
-      if (dx * dx + dy * dy > VR2) continue;
+      const b = all[i];
+      if (!bldNear(b)) continue;
+      const dx = b.cx - P.x, dy = b.cy - P.y;
       const xr = dx * P.c - dy * P.s, yr = dx * P.s + dy * P.c, depth = P.dist + yr * P.sp;
       if (depth < P.near * 2) continue;
       const f = P.f / depth, x = P.cx + xr * f, y = P.cy - yr * P.cp * f, rp = b.r * f, hp = b.h * EXH * f;
       if (x + rp < VIEW.x0 - 8 || x - rp > VIEW.x1 + 8 || y + rp < VIEW.y0 - 8 || y - rp - hp > VIEW.y1 + 8) continue;
-      if (rp < minR && hp < minR * 3) continue;   // the quick picture made while moving leaves out the tiniest
+      if (rp < minR && hp < minR * 3) continue;
       if (rp < 1.3 && hp < 3) tiny[b.cls].push(b);
       else if (rp < 2.2 && hp < 5) small[b.cls].push(b); else { b.dep = depth; big.push(b); }
     }
@@ -805,19 +931,22 @@ function planBuildings(J) {
   // then queue the drawing: tiny, small, and the nearest with walls, far to near
   S.push(() => {
     big.sort((a, b) => a.dep - b.dep);
-    const lim = live ? 600 : FULL_BUDGET;
+    J.nb = big.length + tiny[0].length + tiny[1].length + tiny[2].length + small[0].length + small[1].length + small[2].length;
+    const lim = live ? MOVE_WALLS : FULL_BUDGET;
     if (big.length > lim) { for (let i = lim; i < big.length; i++) small[big[i].cls].push(big[i]); big.length = lim; }
-    const chunks = (list, n, fn) => { for (let i = 0; i < list.length; i += n) { const part = list.slice(i, i + n); S.push(() => fn(part)); } };
+    // One batch per frame (heavy). A bigger batch is a long task, which is what raised TBT when the
+    // area files triggered a second picture.
+    const chunks = (list, n, fn) => { for (let i = 0; i < list.length; i += n) { const part = list.slice(i, i + n); S.push(heavy(3, () => fn(part))); } };
     // tiny and far: a dot of the edge colour, one fill per batch (an outline would be wider than the roof).
     // line(..., true) already returns to the first corner; closePath() on a path this big is very slow in Chrome.
-    for (let k = 0; k < 3; k++) chunks(tiny[k], 650, (part) => {
+    for (let k = 0; k < 3; k++) chunks(tiny[k], 220, (part) => {
       ctx.globalCompositeOperation = 'source-over'; ctx.beginPath();
       for (const b of part) line(b.pts, b.h * EXH, true);
       ctx.globalAlpha = fade * (k ? 0.75 : 0.42); ctx.fillStyle = EDGE[k]; ctx.fill(); ctx.globalAlpha = 1;
     });
     // small: a dark footprint on the ground under a lit roof, so even a small block stands up off the
     // street; one path for the footprints and one for the roofs per batch
-    for (let k = 0; k < 3; k++) chunks(small[k], 320, (part) => {
+    for (let k = 0; k < 3; k++) chunks(small[k], 120, (part) => {
       ctx.globalCompositeOperation = 'source-over'; ctx.lineJoin = 'miter'; ctx.beginPath();
       for (const b of part) line(b.pts, 0, true);
       ctx.globalAlpha = fade * 0.9; ctx.fillStyle = BASE_SMALL; ctx.fill();
@@ -830,8 +959,8 @@ function planBuildings(J) {
       ctx.globalAlpha = 1; ctx.lineJoin = 'round'; ctx.miterLimit = 10;
     });
     // near: lit walls and a roof, far to near, in batches from the far end
-    const per = 80;   // a bigger batch is more GPU work in one frame (measured: more dropped frames)
-    for (let e = big.length; e > 0; e -= per) { const part = big.slice(Math.max(0, e - per), e); S.push(() => drawBlocks(part, fade, live)); }
+    const per = live ? 24 : 32;   // one short step per frame; a bigger batch is a long task
+    for (let e = big.length; e > 0; e -= per) { const part = big.slice(Math.max(0, e - per), e); S.push(heavy(3, () => drawBlocks(part, fade, live))); }
   });
 }
 /** Ground shadows for a batch, one path: per block, the outline around its footprint and the same
@@ -1013,9 +1142,13 @@ function render(t) {
     pj();
     const valid = picOk(cache), exact = valid && sameCam(cache.P);
     if (drawPics(t0)) dirty = true;
-    // At rest: a full-detail picture for this exact view. Moving: a quick one, only when the last no longer fits.
-    if (!live) { if (!(exact && cache.q === 'full') && !(job && job.q === 'full' && job.d === dpr && sameCam(job.P))) startJob('full'); }
-    else if (!job && !(valid && cacheFits())) startJob('live');
+    // At rest: a full-detail picture for this exact view, redrawn when new areas land in it.
+    // Moving: a quick one as soon as the cached slab would stretch past STRETCH_IN.
+    if (!live) {
+      const current = exact && cache.q === 'full' && cache.v === worldVer;
+      const painting = job && job.q === 'full' && job.d === dpr && sameCam(job.P) && job.v === worldVer;
+      if (!current && !painting) { if (job) job = null; startJob('full'); }
+    } else if (!job && !(valid && cacheFits() && cache.v === worldVer)) startJob('live');
   } else job = null;
   setViewRadius();
   // far out: the light outline's coast glows live (the picture has none at that distance)
@@ -1075,6 +1208,14 @@ function render(t) {
       ctx.setLineDash([]);
     }
     const S = PS[cat], bw = 12 * Math.max(0.45, fog);
+    // A dark plate under every head, drawn before the diamond, so a roof cannot hide the pin.
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.beginPath();
+    for (const { top, pk: k } of list) {
+      const z = 4.5 * k * zoomK / 8;
+      ctx.moveTo(top[0] + 10 * z, top[1]); ctx.arc(top[0], top[1], 10 * z, 0, Math.PI * 2);
+    }
+    ctx.fillStyle = 'rgba(11,10,12,0.9)'; ctx.globalAlpha = 0.92 * dim; ctx.fill();
     // stem: the glow strip stretched from the ground to the head
     ctx.globalAlpha = fog * dim;
     for (const { base, top } of list) {
@@ -1095,14 +1236,16 @@ function render(t) {
     }
     ctx.globalAlpha = 1;
   }
-  // the selected and hovered pins, full size and bright, on top; the selected one gets a crosshair on its spot
-  ctx.globalCompositeOperation = 'lighter';
+  // the selected and hovered pins, full size and bright, on top; the selected one gets a crosshair on its spot.
+  // The stem glows. The head is drawn solid (source-over) on a dark plate so it stays in front of any block.
   for (const { p, base, top, exact } of solo) {
     const col = CATS[p.cat].color, isSel = selected === p;
+    ctx.globalCompositeOperation = 'lighter';
     ctx.beginPath();
     if (ringRad(p) && pinRing(p)) { ctx.setLineDash(p.precision === 'region' ? [4, 5] : []); ctx.strokeStyle = col; ctx.globalAlpha = isSel ? 0.6 : 0.3; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]); }
     ctx.beginPath(); ctx.moveTo(base[0], base[1]); ctx.lineTo(top[0], top[1]);
     glow(col, isSel ? [[14, 0.1], [6, 0.28], [2, 1]] : [[8, 0.08], [3.2, 0.24], [1.45, 0.95]]);
+    ctx.globalCompositeOperation = 'source-over';
     if (isSel) {
       const r0 = 7 + (exact ? pulse * 5 : 0);
       ctx.beginPath(); ctx.arc(base[0], base[1], r0, 0, Math.PI * 2); ctx.strokeStyle = '#fff3e4'; ctx.globalAlpha = 0.9; ctx.lineWidth = 1.5; ctx.stroke();
@@ -1111,6 +1254,8 @@ function render(t) {
       ctx.stroke(); ctx.globalAlpha = 1;
     }
     const r = (isSel ? 7 + pulse * 3 : 7) * zoomK;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.beginPath(); ctx.arc(top[0], top[1], r + 3, 0, Math.PI * 2); ctx.fillStyle = 'rgba(11,10,12,0.92)'; ctx.globalAlpha = 1; ctx.fill();
     ctx.beginPath();
     if (p.cat === 'challenge') ctx.arc(top[0], top[1], r, 0, Math.PI * 2);
     else { ctx.moveTo(top[0], top[1] - r); ctx.lineTo(top[0] + r, top[1]); ctx.lineTo(top[0], top[1] + r); ctx.lineTo(top[0] - r, top[1]); ctx.closePath(); }
@@ -1150,7 +1295,10 @@ function render(t) {
   const placedNames = []; nameBoxes = [];
   for (const a of AREAS_BY_RANK) {
     const lim = SHOW[a.kind] || 16; if (cam.dist > lim) continue;
+    // Close in, district and island names sit on the pin tags. Towns, parks and water stay.
+    if (cam.dist < 3.5 && (a.kind === 'district' || a.kind === 'island')) continue;
     const p = proj(...(a.w || (a.w = W(a.pos))), 0.05); if (!p || p[2] > cam.dist * 2.2 || p[0] < 0 || p[0] > cw || p[1] < 0 || p[1] > ch) continue;
+    if (hitList.some((it) => (it.x - p[0]) * (it.x - p[0]) + (it.y - p[1]) * (it.y - p[1]) < 26 * 26)) continue;
     const tw = ctx.measureText(a.name.toUpperCase()).width + 8;
     if (!roomFor(p[0] - tw / 2, p[1] - 9, tw, 18)) continue;
     if (placedNames.some((b) => Math.abs(b[0] - p[0]) < (b[2] + tw) / 2 && Math.abs(b[1] - p[1]) < 15)) continue;
@@ -1322,14 +1470,14 @@ canvas.addEventListener('keydown', (e) => { if (e.key === 'v' || e.key === 'V') 
 el('home').addEventListener('click', () => fitAll(placed.filter(visible), true, view === '2d' ? 0 : PITCH3D));
 
 /* ---------- latest patch, for staleness warnings ---------- */
-const latest = FEED.latestPatch && FEED.latestPatch.version ? FEED.latestPatch : null;
+let latest = FEED.latestPatch && FEED.latestPatch.version ? FEED.latestPatch : null;
 
 /* ---------- detail card ---------- */
 const card = el('card');
 const PREC = {
   spot: () => 'Position: checked on the spot.',
-  mapped: (p) => `Position: exact. Taken from the community map data (Open GTA 6 Map): "${p.mapRef.name}".`,
-  near: (p) => `Position: next to it. The pin is on "${p.mapRef.name}", right beside the spot.`,
+  mapped: (p) => p.mapRef ? `Position: exact. Taken from the community map data (Open GTA 6 Map): "${p.mapRef.name}".` : 'Position: exact spot.',
+  near: (p) => p.mapRef ? `Position: next to it. The pin is on "${p.mapRef.name}", right beside the spot.` : 'Position: next to it.',
   area: () => 'Position: approximate. Only the town or district is known, so the pin sits in its middle (the ring).',
   region: () => 'Position: rough. Only the region is known (dashed ring).',
 };
@@ -1402,7 +1550,7 @@ function select(p, fromMap = false, focus = false) {
   paintShot(p);
   el('card-found').hidden = p.layer === 'challenge';
   el('card-prec').textContent = p.w ? PREC[p.precision](p) + (p.mw.length ? ` It has ${p.mw.length + 1} spots: numbered on the map while this card is open.` : '') : 'Not on the map yet: no source says exactly where.';
-  el('card-summary').textContent = p.summary;
+  el('card-summary').textContent = p.summary || '';
   const how = el('card-how'); how.replaceChildren();
   if (p.how?.length) how.append(h('h3', { text: 'How' }), h('ol', {}, ...p.how.map((x) => h('li', { text: x }))));
   const guide = el('card-guide');
@@ -1417,8 +1565,9 @@ function select(p, fromMap = false, focus = false) {
   if (p.needs) dl.append(h('dt', { text: 'Needs' }), h('dd', { text: p.needs }));
   if (p.checked) dl.append(h('dt', { text: 'Tested' }), h('dd', { text: `${p.checked.on} on ${p.checked.platform}, v${p.checked.version}` }));
   if (p.mw.length) dl.append(h('dt', { text: 'Spots' }), h('dd', {}, h('ol', {}, ...[p.mapRef?.name || p.name, ...p.mw.map((m) => m.label)].map((x) => h('li', { text: x })))));
-  const src = el('card-src'); src.replaceChildren(...p.sources.map((s) => h('li', {}, safe(s.url) ? h('a', { href: s.url, target: '_blank', rel: 'noopener', text: s.publisher }) : s.publisher, s.read ? h('small', { text: ' · read ' + dateFmt.format(D(s.read)) }) : null)));
-  const lastRead = p.sources.map((s) => s.read).filter(Boolean).sort().pop();
+  const sources = p.sources || [];
+  const src = el('card-src'); src.replaceChildren(...sources.map((s) => h('li', {}, safe(s.url) ? h('a', { href: s.url, target: '_blank', rel: 'noopener', text: s.publisher }) : s.publisher, s.read ? h('small', { text: ' · read ' + dateFmt.format(D(s.read)) }) : null)));
+  const lastRead = sources.map((s) => s.read).filter(Boolean).sort().pop();
   let warn = p.status === 'Tested' ? '' : 'Not tested by us yet.';
   if (latest && lastRead && D(latest.date) > D(lastRead) && !(p.checked && p.checked.version === latest.version)) warn = `Read before update ${latest.version} (${dateFmt.format(D(latest.date))}). It may have changed; check in game.`;
   el('card-warn').textContent = [p.statusNote ? 'Why ' + p.status + ': ' + p.statusNote : '', warn].filter(Boolean).join(' ');
@@ -1438,6 +1587,11 @@ function select(p, fromMap = false, focus = false) {
   shareCam = true;
   syncHash(pendingDest);
   if (focus) card.focus({ preventScroll: true });
+  // Steps, sources and the photo live in the details file. The header is already up; fill the card when it arrives.
+  if (p.layer !== 'challenge' && p.summary == null) {
+    const id = p.id;
+    loadDetails().then(() => { if (selected && selected.id === id && selected.summary != null) select(selected, true, false); });
+  }
 }
 el('card-x').addEventListener('click', () => { select(null); canvas.focus(); });
 // Street level: fly right down onto the pin, tilted, so the blocks around it stand up.
@@ -1495,7 +1649,12 @@ if (state.region) regSel.value = state.region;
 regSel.addEventListener('change', () => { state.region = regSel.value; refresh(); const list = placed.filter(visible); if (list.length) fitAll(list); });
 let qt = 0;
 el('q').value = boot.q;
-el('q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); refresh(); const list = placed.filter(visible); if (state.q && list.length) fitAll(list); }, 160); });
+el('q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => {
+  state.q = e.target.value.trim().toLowerCase();
+  const run = () => { refresh(); const list = placed.filter(visible); if (state.q && list.length) fitAll(list); };
+  run();
+  if (state.q && places.some((p) => p.summary == null)) loadDetails().then(run);
+}, 160); });
 el('hide-found').setAttribute('aria-pressed', String(state.hideFound));
 el('hide-found').addEventListener('click', () => {
   state.hideFound = !state.hideFound;
@@ -1546,7 +1705,7 @@ function refresh() {
 }
 /** The list under the map follows the same search, category and region as the pins. */
 function applyList() {
-  const match = (p) => p.w ? visible(p) : (!state.q || (p.name + ' ' + p.area + ' ' + p.summary).toLowerCase().includes(state.q));
+  const match = (p) => p.w ? visible(p) : (!state.q || hay(p).includes(state.q));
   for (const b of document.querySelectorAll('#plist button[data-id], #ulist button[data-id]')) {
     const p = byId.get(b.dataset.id);
     b.parentElement.hidden = !(p && match(p));
@@ -1568,10 +1727,18 @@ for (const g of groups) if (g.items.length) plist.append(h('div', { class: 'reg'
 const unplaced = places.filter((p) => !p.w);
 const ulist = el('ulist');
 if (unplaced.length) ulist.append(h('div', { class: 'reg' }, h('ul', { class: 'plist' }, ...unplaced.map(row)))); else el('unplaced').hidden = true;
-const leads = el('leads');
-const fresh = (FEED.intel || []).filter((i) => (i.cat === 'secret' || i.cat === 'cheat') && i.status !== 'Official' && safe(i.url)).slice(0, 8);
-for (const i of fresh) leads.append(h('div', { class: 'lead' }, h('span', { class: 'lab ' + i.status, text: i.status }), ' ', h('a', { href: i.url, target: '_blank', rel: 'noopener', text: i.title }), h('small', { text: i.publisher + (i.date ? ' · ' + dateFmt.format(D(i.date)) : '') })));
-if (!fresh.length) el('fresh').hidden = true;
+function paintLeads() {
+  FEED = window.LEONIDA_FEED || FEED;
+  latest = FEED.latestPatch && FEED.latestPatch.version ? FEED.latestPatch : null;
+  const leads = el('leads');
+  if (!leads) return;
+  const fresh = (FEED.intel || []).filter((i) => (i.cat === 'secret' || i.cat === 'cheat') && i.status !== 'Official' && safe(i.url)).slice(0, 8);
+  leads.replaceChildren();
+  for (const i of fresh) leads.append(h('div', { class: 'lead' }, h('span', { class: 'lab ' + i.status, text: i.status }), ' ', h('a', { href: i.url, target: '_blank', rel: 'noopener', text: i.title }), h('small', { text: i.publisher + (i.date ? ' · ' + dateFmt.format(D(i.date)) : '') })));
+  const box = el('fresh'); if (box) box.hidden = !fresh.length;
+  if (selected && selected.sources) select(selected, true, false);
+}
+if (el('fresh')) el('fresh').hidden = true;
 
 /* ---------- start ---------- */
 resize();
@@ -1604,17 +1771,26 @@ addEventListener('hashchange', () => {
     for (const b of document.querySelectorAll('#view button')) b.setAttribute('aria-pressed', String(b.dataset.v === view));
   }
   if (s.cam) { shareCam = true; pendingDest = null; Object.assign(cam, s.cam); anim = null; zoomTo = null; }
-  const p = s.p ? places.find((x) => x.id === s.p) || null : (s.c ? challengeById.get(s.c) || null : null);
-  if (p !== selected) {
-    const write = hashWrite; hashWrite = false; select(p, !!s.cam || !p); hashWrite = write;
-  } else if (!s.cam && (s.region || s.q)) {
-    const list = placed.filter(visible);
-    if (list.length) fitAll(list);
-  }
-  refresh();
+  const openHashed = () => {
+    const p = s.p ? places.find((x) => x.id === s.p) || null : (s.c ? challengeById.get(s.c) || null : null);
+    if (p !== selected) {
+      const write = hashWrite; hashWrite = false; select(p, !!s.cam || !p); hashWrite = write;
+    } else if (!s.cam && (s.region || s.q)) {
+      const list = placed.filter(visible);
+      if (list.length) fitAll(list);
+    }
+    refresh();
+  };
+  if (s.c && !challengeById.has(s.c)) { loadChallenges().then(openHashed); return; }
+  if ((s.p || s.q) && places.some((p) => p.summary == null)) { loadDetails().then(openHashed); return; }
+  openHashed();
 });
 if (document.fonts?.ready) document.fonts.ready.then(() => { sprites.clear(); TAGM = null; draw(); });
 loadWorld();
+if (boot.p || boot.q) loadDetails().then(() => { if (boot.q) refresh(); if (selected && selected.summary != null) select(selected, true, false); });
+if (boot.c) loadChallenges().then(() => { const p = challengeById.get(boot.c); if (p && (!selected || selected.id !== p.id)) select(p, !!boot.cam); refresh(); });
+// Feed and exploration pins are not needed for the first picture. Load them on the next frame.
+requestAnimationFrame(() => { loadFeed(); if (!boot.c) loadChallenges().then(() => refresh()); });
 // Another tab (a guide page, or this map) writes the same leonida-found-v1 list.
 // The storage event fires here, not in the tab that wrote it.
 addEventListener('storage', (e) => {
