@@ -372,7 +372,7 @@ footer a:hover{color:var(--bone)}
 @media print{.foundbox,.found-mini{break-inside:avoid}}
 small{font-size:max(12px,.84em)}
 
-/* All Intel hub on a phone: one swipe row of problems, so Categories starts on the first screen.
+/* All Intel hub on a phone: the I'm stuck chips are one swipe row at the bottom of the page.
    Desktop keeps the wrapped chips. No motion of its own; snap is off when the reader asks for less motion. */
 @media (max-width:640px){
   .hub{padding:8px 0 58px}

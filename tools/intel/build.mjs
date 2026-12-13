@@ -590,7 +590,6 @@ function hubPage() {
   <div class="tape" aria-hidden="true"><span class="tag">Intel</span><p><span>${M.live.length} guides</span><span>${nVer} confirmed</span><span>Real screenshots only</span><span>Every claim sourced</span><span>Unconfirmed kept apart</span><span>Checked against ${esc(M.latest)}</span></p></div>
 </section>
 <div class="wrap">
-<section class="sec stuck-sec" aria-labelledby="stuck-h"><div class="stuck glass"><h2 id="stuck-h">I’m stuck</h2><p>Start from the problem. These jump straight to the fix.</p><div class="stuck-row"><div class="chips">${stuck}<a class="chip" href="/intel/troubleshooting/">All fixes</a></div></div></div></section>
 <section class="sec" id="saved" aria-labelledby="saved-h" hidden><h2 id="saved-h">Saved <small>on this device</small></h2><ul class="cards" data-saved></ul></section>
 <section class="sec cats-sec" aria-labelledby="cats-h"><h2 id="cats-h">Categories <small>${liveCats.length}</small></h2><p class="lead">Categories appear once they have a guide. Nothing is padded out.</p><div class="cats">${catCards}</div></section>
 <section class="sec split">
@@ -599,6 +598,7 @@ function hubPage() {
 </section>
 <section class="sec" aria-labelledby="leg-h"><h2 id="leg-h">How sure are we?</h2><p class="lead">Six labels, used the same way everywhere. Several sites repeating one story count as one source. <a href="/intel/how-we-verify/">Full rules</a>.</p><div class="legend">${legend}</div>
 <p><a class="btn ghost" href="/intel/unconfirmed/">See the ${nUn} unconfirmed leads</a> <a class="btn" href="/intel/submit/">Send a tip</a></p></section>
+<section class="sec stuck-sec" aria-labelledby="stuck-h"><div class="stuck glass"><h2 id="stuck-h">I’m stuck</h2><p>Start from the problem. These jump straight to the fix.</p><div class="stuck-row"><div class="chips">${stuck}<a class="chip" href="/intel/troubleshooting/">All fixes</a></div></div></div></section>
 </div>`;
   const ld = [crumbsLd([HOME, HUB]), { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND, url: SITE + '/', potentialAction: { '@type': 'SearchAction', target: `${SITE}/intel/search/?q={q}`, 'query-input': 'required name=q' } }];
   return page({ url: '/intel/', title: clip(`All ${BRAND} intel: every GTA 6 secret, glitch and guide`, TITLE_MAX), desc: `${M.live.length} GTA VI guides with sources and a clear status on each: glitches, cheats, rare cars, safes, secrets and fixes, checked against update ${M.latest}.`, body, ld });

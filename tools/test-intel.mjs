@@ -173,11 +173,14 @@ test('the public origin is one config value', () => {
   assert.ok(guide.includes('href="/about/"'));
 });
 
-test('the All Intel hub stuck shortcuts stay links, with All fixes last', () => {
+test('the All Intel hub stuck shortcuts stay links, with All fixes last, under the other sections', () => {
   const html = fs.readFileSync(P('dist/intel/index.html'), 'utf8');
-  const start = html.indexOf('id="stuck-h"');
-  const end = html.indexOf('id="cats-h"');
-  const block = html.slice(start, end);
+  const cats = html.indexOf('id="cats-h"');
+  const sure = html.indexOf('id="leg-h"');
+  const stuck = html.indexOf('id="stuck-h"');
+  const footer = html.indexOf('<footer>');
+  assert.ok(cats > 0 && sure > cats && stuck > sure && footer > stuck, 'I’m stuck sits after Categories and the other sections, above the footer');
+  const block = html.slice(stuck, footer);
   assert.ok(block.includes('class="stuck-row"'), 'stuck chips sit in a swipe row');
   assert.equal(block.includes('flex-wrap:wrap'), false, 'wrapping is a stylesheet choice, not an inline style');
   const labels = [...block.matchAll(/<a class="chip" href="[^"]*">([^<]*)<\/a>/g)].map((m) => m[1]);
