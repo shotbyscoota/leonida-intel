@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { validate, build, pinMedia, indexShots, SCHEMA, CATS } from './build-map.mjs';
+import { validate, build, pinMedia, indexShots, pinIndex, placeDetails, SCHEMA, CATS, splitWorld, worldFiles, lineBox, tileKm, TILE } from './build-map.mjs';
 import { loadChallenges, validate as validateChallenges } from './build-challenges.mjs';
 import { spawnSync } from 'node:child_process';
 
@@ -227,6 +227,107 @@ test('the world file is content-hashed and decoded off the page', () => {
   assert.match(readFileSync(join(root, 'netlify.toml'), 'utf8'), /\/data\/leonida\.\*\.js/);
   assert.match(html, /new Worker\('world-worker\.js'\)/);
   assert.match(readFileSync(join(root, 'dist/world-worker.js'), 'utf8'), /priority: 'low'/);
+});
+
+test('the world is split into a base layer and area files, and nothing is lost or doubled', () => {
+  const { base, tiles } = splitWorld(world);
+  for (const k of ['land', 'shallow', 'park', 'sand', 'urban', 'paved', 'rail']) assert.deepEqual(base[k], world[k], k);
+  assert.deepEqual(base.roads, { highway: world.roads.highway, main: world.roads.main });
+  for (const k of ['bld', 'blk', 'road', 'coarse']) assert.equal(base[k], undefined, k);
+  const count = (f) => tiles.reduce((n, t) => n + (f(t.data) || []).length, 0);
+  assert.equal(count((d) => d.bld), world.bld.length + world.blk.length);
+  assert.equal(count((d) => d.road), world.road.length);
+  assert.equal(count((d) => d.roads?.street), world.roads.street.length);
+  assert.equal(count((d) => d.roads?.minor), world.roads.minor.length);
+  const seen = new Set();
+  for (const t of tiles) for (const b of t.data.bld || []) { assert.ok(!seen.has(b), 'a building in two areas'); seen.add(b); }
+  const inside = (box, bb) => box[0] >= bb[0] - 1e-9 && box[1] >= bb[1] - 1e-9 && box[2] <= bb[2] + 1e-9 && box[3] <= bb[3] + 1e-9;
+  for (const t of tiles) {
+    for (const b of t.data.bld || []) assert.ok(inside(lineBox(b[1], world.q), t.bb), t.key);
+    for (const r of t.data.road || []) assert.ok(inside(lineBox(r[0], world.q), t.bb), t.key);
+    for (const a of [...(t.data.roads?.street || []), ...(t.data.roads?.minor || [])]) assert.ok(inside(lineBox(a, world.q), t.bb), t.key);
+    assert.equal(t.data.q, world.q);
+  }
+  assert.ok(tiles.length >= 9, 'split into areas, not one file');
+  assert.deepEqual(tileKm([400, 488, 400 + TILE, 488 + TILE]), [0, -TILE * 0.032, TILE * 0.032, 0].map((v) => Math.round(v * 1000) / 1000));
+});
+
+test('the page names the current base file and area index, every file exists and is cached for a year', () => {
+  const html = readFileSync(join(root, 'dist/map.html'), 'utf8');
+  const W = worldFiles(world);
+  assert.ok(html.includes(`id="world-src" href="data/${W.base}"`), 'base file named on the page');
+  const m = html.match(/<script type="application\/json" id="world-tiles">([^<]*)<\/script>/);
+  assert.ok(m, 'area index on the page');
+  const index = JSON.parse(m[1]);
+  assert.deepEqual(index, W.index);
+  assert.ok(html.indexOf('id="world-tiles"') < html.indexOf("new Worker('world-worker.js')"), 'index is read before the worker starts');
+  const toml = readFileSync(join(root, 'netlify.toml'), 'utf8');
+  const glob = toml.match(/for = "(\/data\/leonida\.\*\.js)"\s*\[headers\.values\]\s*Cache-Control = "[^"]*max-age=31536000, immutable"/);
+  assert.ok(glob, 'a year-long immutable rule for the world files');
+  const re = new RegExp('^' + glob[1].replace(/\./g, '\\.').replace(/\*/g, '.*') + '$');
+  for (const f of W.files) {
+    assert.match(f.name, /^leonida\.(x\d+y\d+\.)?[0-9a-f]{10}\.js$/);
+    assert.ok(existsSync(join(root, 'dist/data', f.name)), f.name);
+    assert.match('/data/' + f.name, re, 'covered by the cache rule');
+  }
+  for (const [url, x0, y0, x1, y1] of index) { assert.ok(url.startsWith('data/leonida.')); assert.ok(x0 <= x1 && y0 <= y1); }
+});
+
+test('the map paints from a pins index and loads the card later', () => {
+  const overrides = JSON.parse(readFileSync(join(root, 'content/intel/overrides.json'), 'utf8'));
+  const full = build(real, world, indexShots(overrides));
+  const pins = pinIndex(full);
+  const details = placeDetails(full);
+  assert.equal(pins.places.length, full.places.length);
+  assert.deepEqual(pins.world, full.world);
+  const heavy = ['summary', 'how', 'sources', 'reward', 'needs', 'mapRef', 'more', 'statusNote', 'checked', 'img', 'alt'];
+  for (const p of pins.places) {
+    for (const k of heavy) assert.equal(p[k], undefined, p.id + ' ' + k);
+    assert.ok(p.id && p.name && p.cat && p.precision && p.status);
+    assert.ok('pos' in p && 'region' in p);
+  }
+  const withAka = pinIndex(build({ ...real, places: [{ ...real.places[0], aliases: ['The Tank', '<b>nope</b>'] }] }, world));
+  assert.deepEqual(withAka.places[0].aka, ['The Tank', 'nope']);
+  assert.equal(Object.keys(details).length, full.places.length);
+  for (const p of full.places) {
+    assert.equal(details[p.id].summary, p.summary);
+    assert.deepEqual(details[p.id].sources, p.sources);
+    assert.deepEqual(details[p.id].how, p.how);
+    if (p.img) assert.equal(details[p.id].img, p.img);
+  }
+  const html = readFileSync(join(root, 'dist/map.html'), 'utf8');
+  const mapJs = readFileSync(join(root, 'dist/map.js'), 'utf8');
+  assert.match(html, /id="pins-src" src="data\/pins\.[0-9a-f]{10}\.js"/);
+  assert.match(html, /id="details-src" href="data\/details\.[0-9a-f]{10}\.js"/);
+  assert.match(html, /id="map-src" src="map\.[0-9a-f]{10}\.js"/);
+  assert.doesNotMatch(html, /<script[^>]+src="data\/feed\.js"/);
+  assert.doesNotMatch(html, /<script[^>]+src="data\/challenges\.js"/);
+  assert.doesNotMatch(html, /<script[^>]+src="data\/map\.js"/);
+  assert.match(mapJs, /LEONIDA_PINS/);
+  assert.match(mapJs, /loadDetails\(/);
+  assert.match(mapJs, /data\/feed\.js/);
+  assert.match(mapJs, /data\/challenges\.js/);
+  assert.match(mapJs, /mapped: 'exact spot'/);
+  assert.match(mapJs, /STRETCH_IN = 1\.28/);
+  assert.match(mapJs, /MOVE_WALLS = 1600/);
+  assert.match(mapJs, /FULL_BUDGET = 2600/);
+  const toml = readFileSync(join(root, 'netlify.toml'), 'utf8');
+  assert.match(toml, /for = "\/data\/pins\.\*\.js"[\s\S]*max-age=31536000, immutable/);
+  assert.match(toml, /for = "\/map\.\*\.js"[\s\S]*max-age=31536000, immutable/);
+  assert.match(toml, /for = "\/data\/details\.\*\.js"[\s\S]*max-age=31536000, immutable/);
+  const pinsFile = html.match(/data\/pins\.[0-9a-f]{10}\.js/)[0];
+  const detailsFile = html.match(/data\/details\.[0-9a-f]{10}\.js/)[0];
+  const rendererFile = html.match(/map\.[0-9a-f]{10}\.js/)[0];
+  assert.equal(existsSync(join(root, 'dist', pinsFile)), true);
+  assert.equal(existsSync(join(root, 'dist', detailsFile)), true);
+  assert.equal(existsSync(join(root, 'dist', rendererFile)), true);
+  assert.equal(readFileSync(join(root, 'dist', rendererFile), 'utf8'), mapJs);
+  const pinsJs = readFileSync(join(root, 'dist', pinsFile), 'utf8');
+  assert.match(pinsJs, /window\.LEONIDA_PINS = /);
+  assert.doesNotMatch(pinsJs, /"summary":/);
+  const list = readFileSync(join(root, 'dist/spots.html'), 'utf8');
+  assert.match(list, /src="data\/map\.js"/);
+  assert.match(readFileSync(join(root, 'dist/data/map.js'), 'utf8'), /window\.LEONIDA_MAP = /);
 });
 
 test('a place link still parses, and filters, camera and found-progress round-trip', () => {
