@@ -173,6 +173,20 @@ test('the public origin is one config value', () => {
   assert.ok(guide.includes('href="/about/"'));
 });
 
+test('the All Intel hub stuck shortcuts stay links, with All fixes last', () => {
+  const html = fs.readFileSync(P('dist/intel/index.html'), 'utf8');
+  const start = html.indexOf('id="stuck-h"');
+  const end = html.indexOf('id="cats-h"');
+  const block = html.slice(start, end);
+  assert.ok(block.includes('class="stuck-row"'), 'stuck chips sit in a swipe row');
+  assert.equal(block.includes('flex-wrap:wrap'), false, 'wrapping is a stylesheet choice, not an inline style');
+  const labels = [...block.matchAll(/<a class="chip" href="[^"]*">([^<]*)<\/a>/g)].map((m) => m[1]);
+  assert.ok(labels.length >= 8, labels.join(' | '));
+  assert.equal(labels.at(-1), 'All fixes');
+  assert.match(labels[0], /Mission/);
+  for (const label of labels) assert.equal(label, label.trim());
+});
+
 test('the build check passes', () => {
   const r = node('tools/intel/build.mjs', '--check');
   assert.equal(r.status, 0, r.stdout + r.stderr);
