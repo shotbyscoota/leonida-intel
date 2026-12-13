@@ -15120,6 +15120,291 @@
      "read": "2026-12-12"
     }
    ]
+  },
+  {
+   "id": "starlet-motel-collectible-cards",
+   "name": "Starlet Motel collectible cards (3)",
+   "region": "port-gellhorn",
+   "area": "Starlet Motel, Port Gellhorn, Kelly County",
+   "cat": "money",
+   "pos": [
+    345.3,
+    404.4
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Three collectible cards inside the Starlet Motel, your Chapter 2 safehouse: Vicki (Delights Dancers), Bryson Powers (Vice City Narcos) and Victor Maravilla (Los Santos Corkers) (GameSpot). Pin is beside our Starlet Motel pin.",
+   "how": [
+    "Vicki: in the bathroom at the reception area (GameSpot).",
+    "Bryson Powers: in the utility area with washing machines, to the left of Jason and Lucia's room (GameSpot).",
+    "Victor Maravilla: on the fridge in the motel's cafeteria; a magazine/book/comic collectible is there too (GameSpot).",
+    "Grab them while you live there in Chapter 2."
+   ],
+   "reward": "Three cards toward your sets; cards sell at pawn shops and still count (collectible card sets guide).",
+   "needs": "Chapter 2, while the motel is your safehouse.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-13"
+    }
+   ],
+   "mapRef": {
+    "id": "safehouse-003",
+    "name": "Starlet Motel"
+   }
+  },
+  {
+   "id": "thrillbilly-spectator-tower-card",
+   "name": "Collectible card: Right Wing's Truck (Thrillbilly Mud Club tower)",
+   "region": "ambrosia",
+   "area": "Thrillbilly Mud Club, Kelly County",
+   "cat": "money",
+   "pos": [
+    386.8,
+    362.6
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "The Right Wing's Truck (Red) card from the Right Wing: America's Hero set, at the top level of the spectators' tower at the Thrillbilly Mud Club (GameSpot). Pin is beside our Thrillbilly Mud Club pins.",
+   "how": [
+    "Go to the Thrillbilly Mud Club.",
+    "Climb to the top level of the spectators' tower and pick up the card (GameSpot)."
+   ],
+   "reward": "One Right Wing: America's Hero card (Right Wing's Truck, Red).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-13"
+    }
+   ],
+   "mapRef": {
+    "id": "L512",
+    "name": "Thrillbilly Mud Club"
+   }
+  },
+  {
+   "id": "pool-opponent-thirsty-wolf",
+   "name": "Pool opponent: The Thirsty Wolf",
+   "region": "ambrosia",
+   "area": "Belville, Leonard County",
+   "cat": "landmark",
+   "pos": [
+    468.5,
+    421.9
+   ],
+   "precision": "area",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents (5 needed for 100%). The Thirsty Wolf bar is on the north-west edge of Belville (PowerPyx); IGN lists it in Leonard County. Pin is only at Belville's middle.",
+   "how": [
+    "Inside The Thirsty Wolf, in the center of a side room (IGN); PowerPyx says the table is on the north side of the building.",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat 5 different opponents of the 7 for 100% (PowerPyx); beat all 7 for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "pool-opponent-kowaachobee-cafe",
+   "name": "Pool opponent: Kowaachobee Cafe & Bar",
+   "region": "port-gellhorn",
+   "area": "Buckskin Swamp, Kelly County",
+   "cat": "landmark",
+   "pos": [
+    382.8,
+    483.2
+   ],
+   "precision": "area",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents (5 needed for 100%). The Kowaachobee Cafe & Bar is just off the highway running through Buckskin Swamp (PowerPyx). Pin is only at Buckskin's middle.",
+   "how": [
+    "Inside the Kowaachobee Cafe & Bar, in the middle of the building near the bar (IGN); PowerPyx says the table is on the west side.",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat 5 different opponents of the 7 for 100% (PowerPyx); beat all 7 for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "pool-opponent-skeeters",
+   "name": "Pool opponent: Skeeter's Bar",
+   "region": "vice-city",
+   "area": "South edge of Hamlet, South Vice-Dale County",
+   "cat": "landmark",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents (5 needed for 100%), and the next closest to Key Lento after The Rusty Anchor. Skeeter's is on the south edge of Hamlet (PowerPyx). Not placed yet: Hamlet's middle already holds a pin.",
+   "how": [
+    "Inside Skeeter's, on the side of the back patio (IGN); PowerPyx says the table is on the south side of the building.",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat 5 different opponents of the 7 for 100% (PowerPyx); beat all 7 for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "pool-opponent-zoticos",
+   "name": "Pool opponent: Zotico's",
+   "region": "vice-city",
+   "area": "Western edge of Balsero, Vice City",
+   "cat": "landmark",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents (5 needed for 100%), and the only one in Vice City. Zotico's bar is on the western edge of Balsero (PowerPyx). Not placed yet: Balsero's middle already holds a pin.",
+   "how": [
+    "Inside Zotico's, in the building near the entrance (IGN); PowerPyx says the table is on the east side of the bar building.",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat 5 different opponents of the 7 for 100% (PowerPyx); beat all 7 for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "pool-opponent-jacobs-tavern",
+   "name": "Pool opponent: Jacob's Tavern",
+   "region": "mount-kalaga",
+   "area": "East side of Millport, Lummox County",
+   "cat": "landmark",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents (5 needed for 100%). Jacob's Tavern is on the east side of Millport, beside the Pay 'n' Spray (PowerPyx). Not placed yet: Millport's middle already holds a pin.",
+   "how": [
+    "Inside Jacob's Tavern, near the side entrance (IGN); PowerPyx says the table is on the north side of the building.",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat 5 different opponents of the 7 for 100% (PowerPyx); beat all 7 for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "pool-opponent-delights-cabaret",
+   "name": "Pool opponent: Delights Cabaret",
+   "region": "port-gellhorn",
+   "area": "Port Gellhorn, Kelly County",
+   "cat": "landmark",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents (5 needed for 100%), in the Delights strip club. Delights closes near the end of Chapter 2 and reopens about halfway through Chapter 3 (GameSpot), so beat it in Chapter 2 or come back then (PowerPyx). Two Delights Dancers cards are inside too. Not placed yet: no landmark of ours sits beside it.",
+   "how": [
+    "Inside Delights, in the main bar area in the center of the building (IGN, PowerPyx). Cards: Harley on a seat at the back of the restaurant area, Jason in the bathroom (GameSpot).",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat 5 different opponents of the 7 for 100% (PowerPyx); beat all 7 for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "backroom-weed-front",
+   "name": "Backroom Weed Front (Pearl House Hair Salon)",
+   "region": "port-gellhorn",
+   "area": "South Port Gellhorn, Kelly County",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "Small, low-security Chapter 2 Illegal Operation in the back room of the Pearl House Hair Salon: a no-code safe, cash and five bags of weed (IGN). Where: south Port Gellhorn, just south-east of the Pawn & Gun Ammu-Nation (IGN). Not placed yet: that store isn't on our map and Port Gellhorn's middle already holds a pin.",
+   "how": [
+    "It only shows on the map (as Robbery Opportunity) once you drive near the salon (IGN).",
+    "Skip the green door inside (sticky bombs bring the cops); go round the back and bust in the white door (IGN).",
+    "Two thugs attack on sight. Safe: left side of the room, no code. Cash and weed on the table left of the safe (IGN)."
+   ],
+   "reward": "Safe cash, loose cash and five bags of weed to sell to a fence (IGN).",
+   "needs": "Listed under Chapter 2 by IGN.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Backroom_Weed_Front",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-13"
+    }
+   ]
   }
  ]
 }
