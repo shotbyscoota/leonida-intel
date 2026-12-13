@@ -174,10 +174,12 @@ test('a pin photo is only the short img path and alt from overrides media[0]', (
   const gameplayPins = {
     'giant-crab-research-outpost': '/img/intel/howto/crab-01-boathouse.webp',
     'jewelry-stores': '/img/intel/howto/icegem-01-safe.webp',
+    'no-flushers-dr-merle': '/img/intel/howto/no-flushers-00a-qr-poster-scan.webp',
   };
   for (const [id, img] of Object.entries(gameplayPins)) assert.equal(live.places.find((p) => p.id === id).img, img, id);
-  assert.equal(withImg.length, wardrobe.length + Object.keys(gameplayPins).length, 'wardrobe photos plus the stream screenshots on those two pins');
+  assert.equal(withImg.length, wardrobe.length + Object.keys(gameplayPins).length, 'wardrobe photos plus the gameplay screenshots on those pins');
   assert.match(live.places.find((p) => p.id === 'watch-watson-bay-safehouse-quantum').img, /jason-bg-ark-royal-quantum-titanium-black\.webp$/);
+  assert.match(live.places.find((p) => p.id === 'watch-belpoint-capsized-yacht-safe').img, /jason-bg-ark-royal-ashore-steel-blue\.webp$/);
   const addedShots = {
     'watch-lake-tallaloko-cabin-ambassador-sprunk': 'jason-crowex-ambassador-sprunk-white-gold-green.webp',
     'watch-rialto-islands-gene-haute-grandeur': 'lucia-novak-laurent-haute-grandeur-platinum-lacquered-red.webp',

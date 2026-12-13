@@ -7424,12 +7424,16 @@
    "cat": "mission",
    "pos": null,
    "precision": "region",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "A conspiracy side story: join the No Flushers by text, meet Dr. Merle at night, sneak him into the sewage plant, solve a panel and flush him, then enter the chamber yourself. Where: Scan a 'Stop! Don't Flush' QR poster (best: public restroom on Corsair Key NE of Key Lento), meet Dr. Merle at Frank's Waffles in Tequesta, end at the Hamlet sewage plant.",
    "how": [
-    "Scan the QR with WAiNK (also at Nine1Nine, Dynamix Fitness, a Port Gellhorn notice board); reply TRUTH; keep code 00-00-02.",
-    "Meet Merle at Frank's Waffles at night and give the code; drive his van to the Hamlet plant.",
-    "Use Defuse, then Lie (electricians); set middle and bottom lights green and pull the lever; flush Merle, then step in."
+    "Scan the 'STOP! DON'T FLUSH #NOFLUSHERS' QR with WAiNK at the restroom next to a tent campsite. Dexerto puts that restroom on Corsair Key, NE of Key Lento. The footage does not name the island. Other posters Dexerto lists: Nine1Nine, Dynamix Fitness, and a Port Gellhorn notice board.",
+    "Reply TRUTH to the Automated Machine. It answers that it is time for the MOVEMENT. Keep code 00-00-02 (Dexerto).",
+    "Meet Dr. Merle inside Frank's Waffles at night. The prompt is CODE, and he asks if you have a coda for that. Give code 00-00-02. The clip is silent, so the digits are not on screen. Then drive his van to the Hamlet plant.",
+    "At the Hamlet sewage plant, workers in hi-vis offer TRUTH or LIE and mention the No-Flush Manifesto. Dexerto says Defuse, then Lie. The footage does not show which choice was picked.",
+    "At the control panel, set the lights and use PUSH. Dexerto says the middle and bottom lights end green. The clip shows the red and green lights and the PUSH prompt, not that final pattern.",
+    "Flush Dr. Merle. He is in the green chamber: It's happening! The fluid! I'm in the fluid!",
+    "Step in. You come out in a Towertop building lobby, and the banner reads Max stamina increased."
    ],
    "reward": "Permanent max Stamina increase.",
    "needs": "WAiNK app; night for the meeting.",
@@ -7439,7 +7443,13 @@
      "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/dont-flush-qr-code-easter-egg/",
      "read": "2026-11-25"
     }
-   ]
+   ],
+   "checked": {
+    "on": "2026-12-13",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Tested on stream through the flush and the Towertop lobby (Max stamina increased). Corsair Key, code 00-00-02, Defuse then Lie, and the light pattern are still from Dexerto."
   },
   {
    "id": "toretto-vamos-capri",
@@ -12516,11 +12526,11 @@
     522.2
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "A B&G Ark Royal Ashore (Navy) in a floor safe inside a capsized yacht. Where: The tip of the peninsula at the bay entrance on the south side of Belpoint, west of Capri.",
    "how": [
-    "Get to the capsized yacht off Belpoint and go in from the back (GameSpot).",
-    "Shine your flashlight at the safe. The code is partly covered by a painting; GTABase says it is 731997, on the left wall.",
+    "Get to the capsized yacht off Belpoint (GTABase, IGN and GameSpot) and go in from the back (GameSpot).",
+    "Open the TITANVAULT safe inside the half-sunk boat. The pickup is B&G Ark Royal Ashore (Luxury Watches, +$135). GTABase says the code is 731997, partly covered by a painting on the left wall. The digits are not readable on screen, and the code may differ per player.",
     "GameSpot adds that the code may be randomised, so read it yourself."
    ],
    "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
@@ -12545,7 +12555,13 @@
    "mapRef": {
     "id": "luxury-watch-036",
     "name": "Luxury Watch (sunken yacht safe)"
-   }
+   },
+   "checked": {
+    "on": "2026-12-13",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Tested on stream: the TITANVAULT safe and the B&G Ark Royal Ashore pickup. Belpoint and safe code 731997 are still from the guides. The digits are not readable, and the code may differ per player."
   },
   {
    "id": "watch-watson-bay-safehouse-quantum",

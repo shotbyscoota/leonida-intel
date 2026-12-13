@@ -139,6 +139,82 @@
           "h": 720
         }
       ]
+    },
+    "no-flushers-dr-merle": {
+      "1": [
+        {
+          "src": "/img/intel/howto/no-flushers-00a-qr-poster-scan.mp4",
+          "poster": "/img/intel/howto/no-flushers-00a-qr-poster-scan.jpg",
+          "caption": "Scanning the QR poster in the restroom next to a tent campsite: STOP! DON'T FLUSH #NOFLUSHERS.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "2": [
+        {
+          "src": "/img/intel/howto/no-flushers-00-reply-truth.mp4",
+          "poster": "/img/intel/howto/no-flushers-00-reply-truth.jpg",
+          "caption": "The Automated Machine asks for TRUTH. The reply is TRUTH, then the line about the MOVEMENT.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "3": [
+        {
+          "src": "/img/intel/howto/no-flushers-01-franks-waffles-meet.mp4",
+          "poster": "/img/intel/howto/no-flushers-01-franks-waffles-meet.jpg",
+          "caption": "Inside Frank's Waffles: the CODE prompt, and Dr. Merle asking if you have a coda.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "4": [
+        {
+          "src": "/img/intel/howto/no-flushers-02-electricians-manifesto.mp4",
+          "poster": "/img/intel/howto/no-flushers-02-electricians-manifesto.jpg",
+          "caption": "Sewage plant workers in hi-vis, the TRUTH / LIE choice, and the No-Flush Manifesto line.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "5": [
+        {
+          "src": "/img/intel/howto/no-flushers-03-panel-lights.mp4",
+          "poster": "/img/intel/howto/no-flushers-03-panel-lights.jpg",
+          "caption": "The control panel with red and green lights, and the PUSH prompt.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "6": [
+        {
+          "src": "/img/intel/howto/no-flushers-04-flush-merle.mp4",
+          "poster": "/img/intel/howto/no-flushers-04-flush-merle.jpg",
+          "caption": "Dr. Merle in the green chamber: It's happening! The fluid! I'm in the fluid!",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "7": [
+        {
+          "src": "/img/intel/howto/no-flushers-05-step-in-max-stamina.mp4",
+          "poster": "/img/intel/howto/no-flushers-05-step-in-max-stamina.jpg",
+          "caption": "Stepping in, then a Towertop lobby and the Max stamina increased banner.",
+          "w": 1280,
+          "h": 720
+        }
+      ]
+    },
+    "watch-belpoint-capsized-yacht-safe": {
+      "2": [
+        {
+          "src": "/img/intel/howto/watch-belpoint-capsized-yacht-01-safe-ashore.mp4",
+          "poster": "/img/intel/howto/watch-belpoint-capsized-yacht-01-safe-ashore.jpg",
+          "caption": "Opening the TITANVAULT safe inside the half-sunk boat and unlocking B&G Ark Royal Ashore (Luxury Watches, +$135).",
+          "w": 1280,
+          "h": 720
+        }
+      ]
     }
   }
 }

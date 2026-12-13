@@ -75,6 +75,20 @@
           "caption": "B&G Ark Royal Ashore (Steel Blue) in Jason's wardrobe (Accessories → Watches).",
           "w": 1600,
           "h": 1509
+        },
+        {
+          "src": "/img/intel/howto/watch-belpoint-capsized-yacht-01-safe-ashore-titanvault.webp",
+          "alt": "TITANVAULT safe inside the half-sunk boat.",
+          "caption": "The TITANVAULT safe inside the half-sunk boat.",
+          "w": 1156,
+          "h": 650
+        },
+        {
+          "src": "/img/intel/howto/watch-belpoint-capsized-yacht-01-safe-ashore-banner.webp",
+          "alt": "B&G Ark Royal Ashore unlocked from the safe, Luxury Watches, plus $135.",
+          "caption": "B&G Ark Royal Ashore unlocked (Luxury Watches, +$135).",
+          "w": 1156,
+          "h": 650
         }
       ]
     },
@@ -396,6 +410,59 @@
           "caption": "The jet ski inside the boathouse.",
           "w": 1440,
           "h": 810
+        }
+      ]
+    },
+    "no-flushers-dr-merle": {
+      "media": [
+        {
+          "src": "/img/intel/howto/no-flushers-00a-qr-poster-scan.webp",
+          "alt": "QR poster in a restroom next to a tent campsite reading STOP! DON'T FLUSH #NOFLUSHERS.",
+          "caption": "The QR poster in the restroom next to a tent campsite.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/no-flushers-00-reply-truth.webp",
+          "alt": "Automated Machine text asking to reply TRUTH.",
+          "caption": "Replying TRUTH, then the line about the MOVEMENT.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/no-flushers-01-franks-waffles-meet.webp",
+          "alt": "Dr. Merle inside Frank's Waffles with a CODE prompt.",
+          "caption": "Meeting Dr. Merle inside Frank's Waffles. The prompt is CODE.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/no-flushers-02-electricians-manifesto.webp",
+          "alt": "Sewage plant workers in hi-vis with a TRUTH or LIE choice.",
+          "caption": "The workers in hi-vis, the TRUTH / LIE choice, and the No-Flush Manifesto line.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/no-flushers-03-panel-lights.webp",
+          "alt": "Sewage plant control panel with red and green lights and a PUSH prompt.",
+          "caption": "The control panel with red and green lights, and the PUSH prompt.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/no-flushers-04-flush-merle.webp",
+          "alt": "Dr. Merle in the green chamber during the flush.",
+          "caption": "Dr. Merle in the green chamber: It's happening! The fluid! I'm in the fluid!",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/no-flushers-05-step-in-max-stamina.webp",
+          "alt": "Towertop lobby with a Max stamina increased banner.",
+          "caption": "Stepping out into a Towertop lobby. The banner reads Max stamina increased.",
+          "w": 1600,
+          "h": 900
         }
       ]
     },
