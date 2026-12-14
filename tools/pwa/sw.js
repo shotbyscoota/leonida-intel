@@ -3,11 +3,13 @@
    a new worker. HTML and the unhashed shell (feed.js, site.js, intel.js) are
    network-first with cache: "no-cache", so an online visit always revalidates.
    The copy in the cache is only for when the network fails.
-   Hashed files (pins.*.js, leonida tiles, map.*.js) and images use
+   Hashed world tiles (pins.*.js, leonida.*.js) and images use
    stale-while-revalidate, with a byte cap so a phone does not fill up.
+   The map renderer (map.<hash>.js) is network-first: a home-screen install
+   must not keep painting an old renderer after a deploy.
    Bump VERSION only when this file's behaviour changes. Old gtadropz-* caches
    are deleted on activate. sw.js itself is served Cache-Control: no-cache. */
-const VERSION = '1';
+const VERSION = '2';
 const SHELL = 'gtadropz-shell-v' + VERSION;
 const PAGES = 'gtadropz-pages-v' + VERSION;
 const MAPS = 'gtadropz-map-v' + VERSION;
@@ -50,8 +52,8 @@ const SHELL_URLS = [
 const SHELL_SET = new Set(SHELL_URLS);
 
 function assetKind(path) {
+  if (/^\/map\.[0-9a-f]{10}\.js$/.test(path)) return 'map-code';
   if (/^\/data\/(?:pins|details|leonida)\.[0-9a-z.]+\.js$/.test(path)) return 'map';
-  if (/^\/map\.[0-9a-f]{10}\.js$/.test(path)) return 'map';
   if (/^\/fonts\/[^/]+\.woff2$/.test(path)) return 'map';
   if (/^\/img\/.+\.(?:webp|avif|png|jpe?g|gif|svg)$/i.test(path)) return 'img';
   if (path === '/og.jpg') return 'img';
@@ -179,6 +181,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   const kind = assetKind(url.pathname);
+  // Renderer changes must win over a cached copy. Tiles stay stale-while-revalidate:
+  // their names already include a content hash.
+  if (kind === 'map-code') { event.respondWith(networkFirst(req, false)); return; }
   if (kind === 'map') staleWhileRevalidate(event, req, MAPS, MAP_CAP, MAP_ENTRIES);
   else if (kind === 'img') staleWhileRevalidate(event, req, IMGS, IMG_CAP, IMG_ENTRIES);
 });
