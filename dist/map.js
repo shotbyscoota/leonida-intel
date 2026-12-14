@@ -379,9 +379,19 @@ let cw = 0, ch = 0, dpr = 1, dprFull = 1;
 function applyDpr(next) {
   if (!cw || next === dpr) return;
   dpr = next;
-  pinSpr = null;
+  releasePins();
   canvas.width = Math.round(cw * dpr);
   canvas.height = Math.round(ch * dpr);
+}
+// A phone's city picture is the screen plus a 12% margin. Keep that one buffer under a
+// million pixels. A Pro Max at the full ratio makes several of them, and iOS then throws
+// away every canvas, pins included.
+function phoneBudgetDpr(want) {
+  const phone = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
+  if (!phone) return Math.min(2, want);
+  const cache = Math.max(1, cw) * Math.max(1, ch) * 1.24 * 1.24;
+  const fit = Math.sqrt(1000000 / cache);
+  return Math.max(1, Math.min(2, want, fit));
 }
 const cam = { x: (bx0 + bx1) / 2, y: (by0 + by1) / 2, dist: 30, yaw: -0.18, pitch: 0.92 };
 // 3D: tilted, buildings stand up. 2D: straight down, north up, flat like a paper map.
@@ -673,8 +683,28 @@ const clamp01 = (v) => Math.max(0, Math.min(1, v));
 // (outer glow 12, middle 6, core 1.3) and the ground dot that marks the exact spot (a bone ring around
 // the category colour, 12 x 12). Remade if the pixel ratio changes.
 let pinSpr = null, pinSprDpr = 0;
+function releaseCanvas(cv) {
+  if (cv && (cv.width || cv.height)) { cv.width = 0; cv.height = 0; }
+}
+function releasePins() {
+  if (!pinSpr) { pinSpr = null; return; }
+  for (const s of Object.values(pinSpr)) {
+    if (!s) continue;
+    if (s.width != null) releaseCanvas(s);
+    else { releaseCanvas(s.head); releaseCanvas(s.hollow); releaseCanvas(s.beam); releaseCanvas(s.dot); }
+  }
+  pinSpr = null;
+}
+function canvasHasPaint(cv) {
+  if (!cv || cv.width < 4 || cv.height < 4) return false;
+  try {
+    const p = cv.getContext('2d').getImageData(Math.floor(cv.width / 2), Math.floor(cv.height / 2), 1, 1).data;
+    return p[3] > 0 || p[0] + p[1] + p[2] > 0;
+  } catch (e) { return false; }
+}
 function pinSprites() {
-  if (pinSpr && pinSprDpr === dpr) return pinSpr;
+  if (pinSpr && pinSprDpr === dpr && canvasHasPaint(pinSpr.tick)) return pinSpr;
+  releasePins();
   pinSpr = {}; pinSprDpr = dpr;
   const cv = (w, hh) => { const c = document.createElement('canvas'); c.width = Math.ceil(w * dpr); c.height = Math.ceil(hh * dpr); const c2 = c.getContext('2d'); c2.scale(dpr, dpr); return [c, c2]; };
   const diamond = (c2, r) => { c2.beginPath(); c2.moveTo(20, 20 - r); c2.lineTo(20 + r, 20); c2.lineTo(20, 20 + r); c2.lineTo(20 - r, 20); c2.closePath(); };
@@ -849,7 +879,10 @@ const COAST_FAR = 14;
 function startJob(q, override) {
   const dest = (override && override.dest) || 'main';
   const mx = Math.round(cw * MARGIN), my = Math.round(ch * MARGIN), W = cw + 2 * mx, H = ch + 2 * my;
-  const pw = Math.round(W * dpr), ph = Math.round(H * dpr), B = dest === 'ahead' ? aheadBuf : back;
+  const pw = Math.round(W * dpr), ph = Math.round(H * dpr);
+  let B = dest === 'ahead' ? aheadBuf : back;
+  // A half-drawn snapshot has no context. It must never become the buffer we paint into.
+  if (!B || !B.c2) { B = mk(); if (dest === 'ahead') aheadBuf = B; else back = B; }
   if (B.cv.width !== pw || B.cv.height !== ph) { B.cv.width = pw; B.cv.height = ph; }
   B.c2.setTransform(1, 0, 0, 1, 0, 0); B.c2.clearRect(0, 0, pw, ph);
   B.c2.setTransform(dpr, 0, 0, dpr, mx * dpr, my * dpr);
@@ -902,7 +935,7 @@ function runJob(ms) {
     return true;
   }
   // finished: the new picture goes on show and fades in over the last one, which is kept until then
-  const spare = prev; prev = front; front = J.B; back = spare;
+  const spare = prev && prev.c2 ? prev : mk(); prev = front; front = J.B; back = spare;
   Object.assign(old, cache, { t: performance.now() });
   Object.assign(cache, { P: J.P, M: J.M, q: J.q, ok: true, d: J.d, w: J.w, h: J.h, v: J.v });
   job = null;
@@ -922,6 +955,7 @@ function feather(J) {
 // A picture drawn at a higher pixel ratio still fits a low-resolution frame (the turn animation).
 const picOk = (C) => C.ok && C.w === cw && C.h === ch && (C.d === dpr || (dpr === 1 && C.d > 0));
 function blitPic(cv, C, a) {
+  if (!cv || !cv.width || !cv.height) return;
   const [mx, my] = C.M;
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a;
   ctx.drawImage(cv, -mx, -my, C.w + 2 * mx, C.h + 2 * my);
@@ -945,6 +979,8 @@ function closerPic() {
 }
 /** The current city picture, plus the last one while it fades out. */
 function drawPics(now) {
+  // iOS can blank a canvas without an event. A finished picture is opaque in the middle.
+  if (cache.ok && !canvasHasPaint(front.cv)) { cache.ok = false; ahead.ok = false; old.ok = false; old.t = 0; }
   const k = old.t ? clamp01((now - old.t) / FADE) : 1;
   if (k < 1 && picOk(old)) { const a = cityFade * Math.min(1, 2 * (1 - k)); if (sameCam(old.P)) blitPic(prev.cv, old, a); else warpPic(prev.cv, old, a); }
   else old.t = 0;
@@ -954,13 +990,17 @@ function drawPics(now) {
   if (sameCam(C.P)) blitPic(cv, C, cityFade * k); else warpPic(cv, C, cityFade * k);
   return k < 1;
 }
-/** Puts the half-drawn city on screen so blocks show before the coast glow finishes. */
+/** Puts the half-drawn city on screen so blocks show before the coast glow finishes.
+ *  One canvas, reused. A new full-screen canvas on every zoom is what filled the phone. */
+let partialCv = null;
 function presentPartial(J) {
   if (preview || drag || J.dest === 'ahead') return;
-  const snap = document.createElement('canvas');
-  snap.width = J.B.cv.width; snap.height = J.B.cv.height;
-  snap.getContext('2d').drawImage(J.B.cv, 0, 0);
-  prev = front; front = { cv: snap, c2: null };
+  if (!partialCv) partialCv = document.createElement('canvas');
+  if (partialCv.width !== J.B.cv.width || partialCv.height !== J.B.cv.height) {
+    partialCv.width = J.B.cv.width; partialCv.height = J.B.cv.height;
+  }
+  partialCv.getContext('2d').drawImage(J.B.cv, 0, 0);
+  if (front.cv !== partialCv) { prev = front; front = { cv: partialCv, c2: null }; }
   Object.assign(old, cache, { t: performance.now() });
   Object.assign(cache, { P: J.P, M: J.M, q: 'live', ok: true, d: J.d, w: J.w, h: J.h, v: J.v });
   dirty = true;
@@ -990,6 +1030,7 @@ function cacheFits() {
 }
 /** Lays a cached city picture onto the current view, band by band from the horizon down. */
 function warpPic(cv, C, alpha) {
+  if (!cv || !cv.width || !cv.height) return;
   const P1 = pj(), P0 = C.P, [mx, my] = C.M, W = C.w + 2 * mx, H = C.h + 2 * my;
   const zoom = P0.dist / P1.dist;
   // Stretched past BLUR_AT, a picture drawn from further out turns to blurred blocks: it fades out
@@ -1256,10 +1297,10 @@ function drawRegionLabels() {
   ctx.globalAlpha = 1;
 }
 function render(t) {
-  const turning = (drag && drag.mode === 'turn') || (anim && (Math.abs(anim.to.yaw - anim.from.yaw) > 0.02 || Math.abs(anim.to.pitch - anim.from.pitch) > 0.02));
-  // A finger redraws every move. Half the pixels keeps that follow-the-finger paint inside a frame.
-  const finger = drag && drag.pointerType === 'touch';
-  applyDpr(turning || finger ? 1 : dprFull);
+  // A finger on the 3D view redraws every move, at fewer pixels. Resizing the buffer for a
+  // 2D pinch or a view change allocates another full-screen canvas, which is what iOS then drops.
+  const finger = drag && drag.pointerType === 'touch' && view === '3d';
+  applyDpr(finger ? 1 : dprFull);
   const t0 = performance.now(), live = t0 < busyUntil || !!anim || !!zoomTo || !!drag;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, cw, ch);
@@ -1512,11 +1553,11 @@ let TAGM = null, nameBoxes = [], moreHits = [];
 /* ---------- size ---------- */
 function resize() {
   const r = stageNode().getBoundingClientRect();
-  dprFull = Math.min(2, window.devicePixelRatio || 1);
-  dpr = dprFull;
   cw = r.width; ch = r.height;
+  dprFull = phoneBudgetDpr(window.devicePixelRatio || 1);
+  dpr = dprFull;
   measureFree();
-  pinSpr = null;
+  releasePins();
   canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
   clearPreview();
   draw();
@@ -2015,6 +2056,18 @@ addEventListener('hashchange', () => {
   openHashed();
 });
 if (document.fonts?.ready) document.fonts.ready.then(() => { sprites.clear(); TAGM = null; draw(); });
+function dropCityBuffers() {
+  cache.ok = false; ahead.ok = false; old.ok = false; old.t = 0;
+  releasePins();
+  for (const b of [front, back, prev, aheadBuf]) if (b) releaseCanvas(b.cv);
+  releaseCanvas(partialCv);
+  for (const sp of sprites.values()) releaseCanvas(sp.cv);
+  sprites.clear();
+}
+canvas.addEventListener('contextlost', (e) => { e.preventDefault(); dropCityBuffers(); });
+canvas.addEventListener('contextrestored', () => { ctx = canvas.getContext('2d'); draw(); });
+canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); dropCityBuffers(); });
+canvas.addEventListener('webglcontextrestored', () => { if (ctx) draw(); });
 loadWorld();
 if (boot.p || boot.q) loadDetails().then(() => { if (boot.q) refresh(); if (selected && selected.summary != null) select(selected, true, false); });
 if (boot.c) loadChallenges().then(() => { const p = challengeById.get(boot.c); if (p && (!selected || selected.id !== p.id)) select(p, !!boot.cam); refresh(); });
