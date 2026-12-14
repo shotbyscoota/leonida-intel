@@ -323,6 +323,7 @@ function sendView() {
   if (k !== sentView) { sentView = k; LW.view(v); }
 }
 function loadWorld() {
+  if (LW && LW.start) LW.start();
   if (!LW || !LW.worker) { loadWorldFallback(); return; }
   sendView();
   // a short beat so the pins and names get the first frames
@@ -379,15 +380,28 @@ let cw = 0, ch = 0, dpr = 1, dprFull = 1;
 function applyDpr(next) {
   if (!cw || next === dpr) return;
   dpr = next;
-  pinSpr = null;
+  releasePins();
   canvas.width = Math.round(cw * dpr);
   canvas.height = Math.round(ch * dpr);
+}
+function phoneBudgetDpr(want) {
+  const phone = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
+  if (!phone) return Math.min(2, want);
+  const cache = Math.max(1, cw) * Math.max(1, ch) * 1.24 * 1.24;
+  const fit = Math.sqrt(1000000 / cache);
+  return Math.max(1, Math.min(2, want, fit));
 }
 const cam = { x: (bx0 + bx1) / 2, y: (by0 + by1) / 2, dist: 30, yaw: -0.18, pitch: 0.92 };
 // 3D: tilted, buildings stand up. 2D: straight down, north up, flat like a paper map.
 const PITCH3D = 0.92, MIN_D = 0.06, MAX_D = 70;
 let view = '3d';
-try { if (localStorage.getItem('leonida-map-view') === '2d') view = '2d'; } catch (e) { /* storage blocked: start in 3D */ }
+// Phones browse the flat tile map. 3D is a choice, not the thing that has to stay alive while you pan.
+const phoneMap = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
+try {
+  const saved = localStorage.getItem('leonida-map-view');
+  if (saved === '2d' || saved === '3d') view = saved;
+  else if (phoneMap) view = '2d';
+} catch (e) { if (phoneMap) view = '2d'; }
 // The free part of the canvas: not covered by the filter panel or the open card. The camera
 // centres and fits inside it, so a selected pin is never hidden behind a panel.
 let free = { l: 0, r: 0, t: 0, b: 0 }, blocks = [], freeVer = 0;
@@ -552,10 +566,13 @@ function zoomBy(k, at) {
   const base = zoomTo ? zoomTo.dist : cam.dist;
   anim = null;
   const focal = at || [CX(), CY()];
-  if (!preview) preview = { dx: 0, dy: 0, scale: 1, rot: 0, ox: focal[0], oy: focal[1], baseDist: cam.dist };
-  else { preview.ox = focal[0]; preview.oy = focal[1]; }
   zoomTo = { dist: Math.min(MAX_D, Math.max(MIN_D, base * k)), at: focal };
   if (RM) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; clearPreview(); draw(); return; }
+  // The flat tile map is a few image copies a frame, so the zoom paints the real tiles
+  // (coarser level underneath, sharp level as it arrives) instead of stretching one bitmap.
+  if (view === '2d' && window.LEONIDA_TILES) { clearPreview(); loop(); return; }
+  if (!preview) preview = { dx: 0, dy: 0, scale: 1, rot: 0, ox: focal[0], oy: focal[1], baseDist: cam.dist };
+  else { preview.ox = focal[0]; preview.oy = focal[1]; }
   loop();
 }
 function loop() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -608,7 +625,7 @@ function scheduleView() {
 function draw() { dirty = true; loop(); scheduleView(); }
 /** While the map sits still, draw the next zoom in so a pinch finds it already sharp. */
 function maybeAhead() {
-  if (job || preview || drag || anim || zoomTo || !WORLD) return;
+  if (view === '2d' || job || preview || drag || anim || zoomTo || !WORLD) return;
   if (!cache.ok || cache.q !== 'full' || cache.v !== worldVer || cache.d !== dpr) return;
   if (cam.dist <= MIN_D * 4) return;
   const target = Math.max(MIN_D, cam.dist * 0.36);
@@ -673,8 +690,28 @@ const clamp01 = (v) => Math.max(0, Math.min(1, v));
 // (outer glow 12, middle 6, core 1.3) and the ground dot that marks the exact spot (a bone ring around
 // the category colour, 12 x 12). Remade if the pixel ratio changes.
 let pinSpr = null, pinSprDpr = 0;
+function releaseCanvas(cv) {
+  if (cv && (cv.width || cv.height)) { cv.width = 0; cv.height = 0; }
+}
+function releasePins() {
+  if (!pinSpr) return;
+  for (const s of Object.values(pinSpr)) {
+    if (!s) continue;
+    if (s.width != null) releaseCanvas(s);
+    else { releaseCanvas(s.head); releaseCanvas(s.hollow); releaseCanvas(s.beam); releaseCanvas(s.dot); }
+  }
+  pinSpr = null;
+}
+function canvasHasPaint(cv) {
+  if (!cv || cv.width < 4 || cv.height < 4) return false;
+  try {
+    const p = cv.getContext('2d').getImageData(Math.floor(cv.width / 2), Math.floor(cv.height / 2), 1, 1).data;
+    return p[3] > 0 || p[0] + p[1] + p[2] > 0;
+  } catch (e) { return false; }
+}
 function pinSprites() {
-  if (pinSpr && pinSprDpr === dpr) return pinSpr;
+  if (pinSpr && pinSprDpr === dpr && canvasHasPaint(pinSpr.tick)) return pinSpr;
+  releasePins();
   pinSpr = {}; pinSprDpr = dpr;
   const cv = (w, hh) => { const c = document.createElement('canvas'); c.width = Math.ceil(w * dpr); c.height = Math.ceil(hh * dpr); const c2 = c.getContext('2d'); c2.scale(dpr, dpr); return [c, c2]; };
   const diamond = (c2, r) => { c2.beginPath(); c2.moveTo(20, 20 - r); c2.lineTo(20 + r, 20); c2.lineTo(20, 20 + r); c2.lineTo(20 - r, 20); c2.closePath(); };
@@ -849,7 +886,9 @@ const COAST_FAR = 14;
 function startJob(q, override) {
   const dest = (override && override.dest) || 'main';
   const mx = Math.round(cw * MARGIN), my = Math.round(ch * MARGIN), W = cw + 2 * mx, H = ch + 2 * my;
-  const pw = Math.round(W * dpr), ph = Math.round(H * dpr), B = dest === 'ahead' ? aheadBuf : back;
+  const pw = Math.round(W * dpr), ph = Math.round(H * dpr);
+  let B = dest === 'ahead' ? aheadBuf : back;
+  if (!B || !B.c2) { B = mk(); if (dest === 'ahead') aheadBuf = B; else back = B; }
   if (B.cv.width !== pw || B.cv.height !== ph) { B.cv.width = pw; B.cv.height = ph; }
   B.c2.setTransform(1, 0, 0, 1, 0, 0); B.c2.clearRect(0, 0, pw, ph);
   B.c2.setTransform(dpr, 0, 0, dpr, mx * dpr, my * dpr);
@@ -902,7 +941,7 @@ function runJob(ms) {
     return true;
   }
   // finished: the new picture goes on show and fades in over the last one, which is kept until then
-  const spare = prev; prev = front; front = J.B; back = spare;
+  const spare = prev && prev.c2 ? prev : mk(); prev = front; front = J.B; back = spare;
   Object.assign(old, cache, { t: performance.now() });
   Object.assign(cache, { P: J.P, M: J.M, q: J.q, ok: true, d: J.d, w: J.w, h: J.h, v: J.v });
   job = null;
@@ -922,6 +961,7 @@ function feather(J) {
 // A picture drawn at a higher pixel ratio still fits a low-resolution frame (the turn animation).
 const picOk = (C) => C.ok && C.w === cw && C.h === ch && (C.d === dpr || (dpr === 1 && C.d > 0));
 function blitPic(cv, C, a) {
+  if (!cv || !cv.width || !cv.height) return;
   const [mx, my] = C.M;
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a;
   ctx.drawImage(cv, -mx, -my, C.w + 2 * mx, C.h + 2 * my);
@@ -945,6 +985,7 @@ function closerPic() {
 }
 /** The current city picture, plus the last one while it fades out. */
 function drawPics(now) {
+  if (cache.ok && !canvasHasPaint(front.cv)) { cache.ok = false; ahead.ok = false; old.ok = false; old.t = 0; }
   const k = old.t ? clamp01((now - old.t) / FADE) : 1;
   if (k < 1 && picOk(old)) { const a = cityFade * Math.min(1, 2 * (1 - k)); if (sameCam(old.P)) blitPic(prev.cv, old, a); else warpPic(prev.cv, old, a); }
   else old.t = 0;
@@ -954,13 +995,17 @@ function drawPics(now) {
   if (sameCam(C.P)) blitPic(cv, C, cityFade * k); else warpPic(cv, C, cityFade * k);
   return k < 1;
 }
-/** Puts the half-drawn city on screen so blocks show before the coast glow finishes. */
+/** Puts the half-drawn city on screen so blocks show before the coast glow finishes.
+ *  One canvas, reused: a new full-screen canvas on every zoom is what filled the phone until the map went black. */
+let partialCv = null;
 function presentPartial(J) {
   if (preview || drag || J.dest === 'ahead') return;
-  const snap = document.createElement('canvas');
-  snap.width = J.B.cv.width; snap.height = J.B.cv.height;
-  snap.getContext('2d').drawImage(J.B.cv, 0, 0);
-  prev = front; front = { cv: snap, c2: null };
+  if (!partialCv) partialCv = document.createElement('canvas');
+  if (partialCv.width !== J.B.cv.width || partialCv.height !== J.B.cv.height) {
+    partialCv.width = J.B.cv.width; partialCv.height = J.B.cv.height;
+  }
+  partialCv.getContext('2d').drawImage(J.B.cv, 0, 0);
+  if (front.cv !== partialCv) { prev = front; front = { cv: partialCv, c2: null }; }
   Object.assign(old, cache, { t: performance.now() });
   Object.assign(cache, { P: J.P, M: J.M, q: 'live', ok: true, d: J.d, w: J.w, h: J.h, v: J.v });
   dirty = true;
@@ -990,6 +1035,7 @@ function cacheFits() {
 }
 /** Lays a cached city picture onto the current view, band by band from the horizon down. */
 function warpPic(cv, C, alpha) {
+  if (!cv || !cv.width || !cv.height) return;
   const P1 = pj(), P0 = C.P, [mx, my] = C.M, W = C.w + 2 * mx, H = C.h + 2 * my;
   const zoom = P0.dist / P1.dist;
   // Stretched past BLUR_AT, a picture drawn from further out turns to blurred blocks: it fades out
@@ -1225,7 +1271,12 @@ function regionSprite(name, size) {
   const gr = c.createLinearGradient(bx - tw / 2, 0, bx + tw / 2, 0); gr.addColorStop(0, '#ff2e7e'); gr.addColorStop(1, '#ff8a1f');
   c.fillStyle = gr; c.fillText(name, bx, by);
   sp = { cv, w, h: hh, tw, th: asc + desc };
-  if (sprites.size > 160) sprites.delete(sprites.keys().next().value);
+  if (sprites.size > 80) {
+    const k = sprites.keys().next().value;
+    const gone = sprites.get(k);
+    if (gone && gone.cv) { gone.cv.width = 0; gone.cv.height = 0; }
+    sprites.delete(k);
+  }
   sprites.set(key, sp);
   return sp;
 }
@@ -1255,18 +1306,140 @@ function drawRegionLabels() {
   }
   ctx.globalAlpha = 1;
 }
+/* ---------- raster tiles (the phone map) ----------
+   The base map is a WebP pyramid painted by tools/build-tiles.mjs. A finger only
+   moves the camera and stamps the tiles already in view, plus one ring around them.
+   The next coarser level is drawn underneath, so a zoom is never a black hole. */
+const TILE_CAP = 48;
+const tileSlots = new Map();
+let tileTick = 0, tileGen = 0;
+function tileKey(z, x, y) { return z + '/' + x + '/' + y; }
+function tileImage(z, x, y) {
+  const T = window.LEONIDA_TILES;
+  if (!T || z < 0 || z > T.maxZ) return null;
+  const n = 1 << z;
+  if (x < 0 || y < 0 || x >= n || y >= n) return null;
+  const key = tileKey(z, x, y);
+  let slot = tileSlots.get(key);
+  if (!slot) {
+    while (tileSlots.size >= TILE_CAP) {
+      let oldest = null, oldKey = '';
+      for (const [k, s] of tileSlots) {
+        if (s.gen === tileGen || s.z <= 1) continue;
+        if (!oldest || s.last < oldest.last) { oldest = s; oldKey = k; }
+      }
+      if (!oldest) break;
+      oldest.img.onload = null; oldest.img.src = '';
+      tileSlots.delete(oldKey);
+    }
+    if (tileSlots.size >= TILE_CAP) return null;
+    const img = new Image();
+    img.decoding = 'async';
+    img.fetchPriority = z <= 1 || tileWant === 'high' ? 'high' : 'low';
+    img.src = 'tiles/' + T.v + '/' + z + '/' + x + '/' + y + '.webp';
+    img.onload = () => { if (!drag) draw(); };
+    slot = { img, last: 0, gen: 0, z };
+    tileSlots.set(key, slot);
+  }
+  slot.gen = tileGen;
+  slot.last = ++tileTick;
+  return slot.img.complete && slot.img.naturalWidth ? slot.img : null;
+}
+function prefetchMapTiles() {
+  const T = window.LEONIDA_TILES;
+  if (!T) return;
+  for (let z = 0; z <= Math.min(1, T.maxZ); z++) {
+    const n = 1 << z;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) tileImage(z, x, y);
+  }
+}
+function tileZoom() {
+  const T = window.LEONIDA_TILES;
+  const ppk = pj().f / Math.max(cam.dist, MIN_D);
+  const need = Math.log2(ppk * 0.7 * T.span / T.tile);
+  return Math.max(0, Math.min(T.maxZ, Math.ceil(need)));
+}
+function tileRange(z, ring) {
+  const T = window.LEONIDA_TILES;
+  const n = 1 << z, cell = T.span / n;
+  const corners = [[0, ch], [cw, ch], [0, 0], [cw, 0], [cw / 2, ch / 2]].map(([sx, sy]) => unproj(sx, sy)).filter(Boolean);
+  if (!corners.length) return null;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of corners) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  return {
+    cell,
+    tx0: Math.floor((x0 - T.x0) / cell) - ring, tx1: Math.floor((x1 - T.x0) / cell) + ring,
+    ty0: Math.floor((y0 - T.y0) / cell) - ring, ty1: Math.floor((y1 - T.y0) / cell) + ring,
+  };
+}
+function stampLevel(z, ring) {
+  const range = tileRange(z, ring);
+  if (!range) return;
+  const { cell, tx0, tx1, ty0, ty1 } = range;
+  const T = window.LEONIDA_TILES;
+  for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) {
+    const img = tileImage(z, tx, ty);
+    if (!img) continue;
+    const wx = T.x0 + tx * cell, wy = T.y0 + ty * cell;
+    const a = proj(wx, wy), b = proj(wx + cell, wy + cell);
+    if (!a || !b) continue;
+    const left = Math.min(a[0], b[0]), top = Math.min(a[1], b[1]);
+    ctx.drawImage(img, left, top, Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]));
+  }
+}
+function levelReady(z) {
+  const range = tileRange(z, 0);
+  if (!range) return false;
+  const n = 1 << z;
+  let need = 0, got = 0;
+  for (let ty = range.ty0; ty <= range.ty1; ty++) for (let tx = range.tx0; tx <= range.tx1; tx++) {
+    if (tx < 0 || ty < 0 || tx >= n || ty >= n) continue;
+    need++;
+    const slot = tileSlots.get(tileKey(z, tx, ty));
+    if (slot && slot.img.complete && slot.img.naturalWidth) got++;
+  }
+  return need > 0 && got === need;
+}
+let tileWant = 'auto';
+function drawRasterTiles() {
+  tileGen++;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#0b0a0c';
+  ctx.fillRect(0, 0, cw, ch);
+  const z = tileZoom();
+  // Coarser levels first, then the tiles actually on screen. The ring and the next
+  // zoom wait until those are decoded, so a 4G zoom is not stuck behind tiles the
+  // user cannot see yet. A missing sharp tile still has the level under it.
+  tileWant = 'high';
+  for (let i = 0; i < z; i++) stampLevel(i, 0);
+  stampLevel(z, 0);
+  const sharp = levelReady(z);
+  if (sharp) {
+    // The next zoom's tiles, before the off-screen ring, so a zoom-in is not queued behind them.
+    tileWant = 'high';
+    if (z < window.LEONIDA_TILES.maxZ) stampLevel(z + 1, 0);
+    tileWant = 'low';
+    stampLevel(z, 1);
+  }
+  canvas.dataset.tilez = String(z);
+  canvas.dataset.tileready = sharp ? '1' : '0';
+}
 function render(t) {
-  const turning = (drag && drag.mode === 'turn') || (anim && (Math.abs(anim.to.yaw - anim.from.yaw) > 0.02 || Math.abs(anim.to.pitch - anim.from.pitch) > 0.02));
-  // A finger redraws every move. Half the pixels keeps that follow-the-finger paint inside a frame.
-  const finger = drag && drag.pointerType === 'touch';
-  applyDpr(turning || finger ? 1 : dprFull);
+  // A 3D finger redraws at fewer pixels. Resizing for a 2D pinch or a view change
+  // allocates another full-screen canvas, which is what iOS then drops.
+  const finger = drag && drag.pointerType === 'touch' && view === '3d';
+  applyDpr(finger ? 1 : dprFull);
   const t0 = performance.now(), live = t0 < busyUntil || !!anim || !!zoomTo || !!drag;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, cw, ch);
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const zoomK = Math.min(1.6, Math.max(0.6, 16 / cam.dist));
   setViewRadius();
-
+  const useTiles = view === '2d' && window.LEONIDA_TILES && Math.abs(cam.yaw) < 0.02 && cam.pitch < 0.08;
+  if (useTiles) {
+    drawRasterTiles();
+    if (job && job.dest === 'ahead') job = null;
+  } else {
   // sea grid, 2 km. Left out while the picture is moving: it is a full-map stroke on every frame.
   if (!live) {
     ctx.globalCompositeOperation = 'lighter';
@@ -1330,6 +1503,7 @@ function render(t) {
     if (addPolys(coarse, 2, 'holes')) glow('#19e3d0', [[4.5, 0.07], [1.25, 0.62]]);
   }
   drawRoadsLive();
+  }
 
   // pins, far to near. Every pin stands on its exact point: a ground dot marks the spot and a stem rises
   // to the head. In 2D the stem is a short needle on the screen with its tip on the spot. A pin whose
@@ -1512,11 +1686,11 @@ let TAGM = null, nameBoxes = [], moreHits = [];
 /* ---------- size ---------- */
 function resize() {
   const r = stageNode().getBoundingClientRect();
-  dprFull = Math.min(2, window.devicePixelRatio || 1);
-  dpr = dprFull;
   cw = r.width; ch = r.height;
+  dprFull = phoneBudgetDpr(window.devicePixelRatio || 1);
+  dpr = dprFull;
   measureFree();
-  pinSpr = null;
+  releasePins();
   canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
   clearPreview();
   draw();
@@ -1687,6 +1861,7 @@ function setView(v, animate = true) {
   view = v;
   for (const b of document.querySelectorAll('#view button')) b.setAttribute('aria-pressed', String(b.dataset.v === v));
   try { localStorage.setItem('leonida-map-view', v); } catch (e) { /* storage blocked: the switch still works */ }
+  if (v === '3d') loadWorld();
   // Seen from far out, the flat view covers less ground than the tilted one: fit the state again.
   // Closer in, keep the same spot in the middle of the screen.
   pendingDest = null;
@@ -2015,7 +2190,36 @@ addEventListener('hashchange', () => {
   openHashed();
 });
 if (document.fonts?.ready) document.fonts.ready.then(() => { sprites.clear(); TAGM = null; draw(); });
-loadWorld();
+if (view !== '2d') loadWorld();
+else prefetchMapTiles();
+// Phones drop a canvas when the tab has used too much bitmap memory. Keep the
+// flat map: throw away tile images, and if 3D was on, come back to 2D.
+function dropCityBuffers() {
+  cache.ok = false; ahead.ok = false; old.ok = false; old.t = 0;
+  releasePins();
+  for (const b of [front, back, prev, aheadBuf]) if (b) releaseCanvas(b.cv);
+  releaseCanvas(partialCv);
+  for (const sp of sprites.values()) releaseCanvas(sp.cv);
+  sprites.clear();
+  for (const s of tileSlots.values()) { s.img.onload = null; s.img.src = ''; }
+  tileSlots.clear();
+}
+canvas.addEventListener('contextlost', (e) => {
+  e.preventDefault();
+  dropCityBuffers();
+  if (view !== '2d') setView('2d', false);
+});
+canvas.addEventListener('contextrestored', () => {
+  ctx = canvas.getContext('2d');
+  prefetchMapTiles();
+  draw();
+});
+canvas.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  dropCityBuffers();
+  if (view !== '2d') setView('2d', false);
+});
+canvas.addEventListener('webglcontextrestored', () => { if (ctx) draw(); });
 if (boot.p || boot.q) loadDetails().then(() => { if (boot.q) refresh(); if (selected && selected.summary != null) select(selected, true, false); });
 if (boot.c) loadChallenges().then(() => { const p = challengeById.get(boot.c); if (p && (!selected || selected.id !== p.id)) select(p, !!boot.cam); refresh(); });
 // Feed and exploration pins are not needed for the first picture. Load them on the next frame.

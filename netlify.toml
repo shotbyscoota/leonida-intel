@@ -32,6 +32,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Raster map tiles. The folder name is a content hash, so a year is safe.
+[[headers]]
+  for = "/tiles/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/map.*.js"
   [headers.values]

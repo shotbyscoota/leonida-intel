@@ -2,7 +2,7 @@
 //   node --test tools/test-map.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -331,6 +331,39 @@ test('the map paints from a pins index and loads the card later', () => {
   const list = readFileSync(join(root, 'dist/spots.html'), 'utf8');
   assert.match(list, /src="data\/map\.js"/);
   assert.match(readFileSync(join(root, 'dist/data/map.js'), 'utf8'), /window\.LEONIDA_MAP = /);
+});
+
+test('the phone map is a content-hashed raster tile pyramid', () => {
+  const html = readFileSync(join(root, 'dist/map.html'), 'utf8');
+  const mapJs = readFileSync(join(root, 'dist/map.js'), 'utf8');
+  assert.match(html, /src="tiles\/manifest\.js"/);
+  assert.match(html, /<!-- tile-preload:[\s\S]*tiles\/[0-9a-f]{10}\/0\/0\/0\.webp[\s\S]*<!-- \/tile-preload -->/);
+  assert.match(mapJs, /TILE_CAP = 48/);
+  assert.match(mapJs, /drawRasterTiles/);
+  assert.match(mapJs, /contextlost/);
+  const manifest = readFileSync(join(root, 'dist/tiles/manifest.js'), 'utf8');
+  const meta = JSON.parse(manifest.replace(/^[\s\S]*?window\.LEONIDA_TILES\s*=\s*/, '').replace(/;\s*$/, ''));
+  assert.equal(meta.tile, 512);
+  assert.equal(meta.maxZ, 4);
+  assert.equal(meta.span, 18.4);
+  let expect = 0;
+  for (let z = 0; z <= meta.maxZ; z++) expect += 4 ** z;
+  let found = 0;
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const p = join(dir, name);
+      if (name.endsWith('.webp')) found += 1;
+      else if (readdirSync(p).length >= 0 && !name.endsWith('.js')) {
+        try { walk(p); } catch (e) { /* a file */ }
+      }
+    }
+  };
+  walk(join(root, 'dist/tiles', meta.v));
+  assert.equal(found, expect);
+  assert.match(readFileSync(join(root, 'netlify.toml'), 'utf8'), /for = "\/tiles\/\*"[\s\S]*max-age=31536000, immutable/);
+  const sw = readFileSync(join(root, 'tools/pwa/sw.js'), 'utf8');
+  assert.match(sw, /TILE_CAP_BYTES/);
+  assert.match(sw, /kind === 'tile'/);
 });
 
 test('a place link still parses, and filters, camera and found-progress round-trip', () => {

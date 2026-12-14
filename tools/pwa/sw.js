@@ -9,7 +9,7 @@
    must not keep painting an old renderer after a deploy.
    Bump VERSION only when this file's behaviour changes. Old gtadropz-* caches
    are deleted on activate. sw.js itself is served Cache-Control: no-cache. */
-const VERSION = '2';
+const VERSION = '3';
 const SHELL = 'gtadropz-shell-v' + VERSION;
 const PAGES = 'gtadropz-pages-v' + VERSION;
 const MAPS = 'gtadropz-map-v' + VERSION;
@@ -17,6 +17,8 @@ const IMGS = 'gtadropz-img-v' + VERSION;
 const PAGE_CAP = 4 * 1024 * 1024;
 const MAP_CAP = 8 * 1024 * 1024;
 const IMG_CAP = 16 * 1024 * 1024;
+const TILE_CAP_BYTES = 24 * 1024 * 1024;
+const TILE_ENTRIES = 400;
 const MAX_ITEM = 2 * 1024 * 1024;
 const PAGE_ENTRIES = 40;
 const MAP_ENTRIES = 80;
@@ -55,6 +57,7 @@ function assetKind(path) {
   if (/^\/map\.[0-9a-f]{10}\.js$/.test(path)) return 'map-code';
   if (/^\/data\/(?:pins|details|leonida)\.[0-9a-z.]+\.js$/.test(path)) return 'map';
   if (/^\/fonts\/[^/]+\.woff2$/.test(path)) return 'map';
+  if (/^\/tiles\/.+\.webp$/.test(path)) return 'tile';
   if (/^\/img\/.+\.(?:webp|avif|png|jpe?g|gif|svg)$/i.test(path)) return 'img';
   if (path === '/og.jpg') return 'img';
   return '';
@@ -175,6 +178,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname === '/sw.js') return;
+  if (url.pathname === '/tiles/manifest.js') { event.respondWith(networkFirst(req, false)); return; }
   const navigate = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
   if (navigate || SHELL_SET.has(url.pathname)) {
     event.respondWith(networkFirst(req, navigate));
@@ -184,6 +188,7 @@ self.addEventListener('fetch', (event) => {
   // Renderer changes must win over a cached copy. Tiles stay stale-while-revalidate:
   // their names already include a content hash.
   if (kind === 'map-code') { event.respondWith(networkFirst(req, false)); return; }
-  if (kind === 'map') staleWhileRevalidate(event, req, MAPS, MAP_CAP, MAP_ENTRIES);
+  if (kind === 'tile') staleWhileRevalidate(event, req, MAPS, TILE_CAP_BYTES, TILE_ENTRIES);
+  else if (kind === 'map') staleWhileRevalidate(event, req, MAPS, MAP_CAP, MAP_ENTRIES);
   else if (kind === 'img') staleWhileRevalidate(event, req, IMGS, IMG_CAP, IMG_ENTRIES);
 });
