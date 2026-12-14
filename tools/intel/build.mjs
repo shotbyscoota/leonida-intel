@@ -578,10 +578,10 @@ function hubPage() {
   }).join('\n');
   const stuck = (site.stuck || []).map(([label, q]) => `<a class="chip" href="/intel/search/?q=${encodeURIComponent(q)}">${esc(label)}</a>`).join('');
   const legend = STATUS_ORDER.map((s) => `<div>${badge(s, false, true)}<span>${esc(STATUSES[s].means)}</span></div>`).join('');
-  const body = `<section class="hero" aria-labelledby="h1">
+  const body = `<section class="hero hub" aria-labelledby="h1">
   <div class="wrap">
     ${crumbs([HOME, HUB])}
-    <h1 id="h1" style="margin-top:18px"><span class="s">Every secret, sourced</span><span class="p">All ${esc(BRAND)} intel</span></h1>
+    <h1 id="h1" class="hub-title"><span class="s">Every secret, sourced</span><span class="p">All ${esc(BRAND)} intel</span></h1>
     <p class="lede">Glitches, cheats, rare cars, safes, secrets and fixes for GTA VI. Each guide shows where it comes from and how sure we are, from Rockstar’s own word down to a single tip.</p>
     <p class="stamp"><span>${plural(M.live.length, 'guide')}</span><span>${nVer} confirmed</span><span>${nPat} patched</span><span>Update ${esc(M.latest)}</span></p>
     ${searchBox('hq', { big: true })}
@@ -590,15 +590,15 @@ function hubPage() {
   <div class="tape" aria-hidden="true"><span class="tag">Intel</span><p><span>${M.live.length} guides</span><span>${nVer} confirmed</span><span>Real screenshots only</span><span>Every claim sourced</span><span>Unconfirmed kept apart</span><span>Checked against ${esc(M.latest)}</span></p></div>
 </section>
 <div class="wrap">
-<section class="sec" aria-labelledby="stuck-h"><div class="stuck glass"><h2 id="stuck-h">I’m stuck</h2><p>Start from the problem. These jump straight to the fix.</p><div class="chips" style="flex-wrap:wrap">${stuck}<a class="chip" href="/intel/troubleshooting/">All fixes</a></div></div></section>
 <section class="sec" id="saved" aria-labelledby="saved-h" hidden><h2 id="saved-h">Saved <small>on this device</small></h2><ul class="cards" data-saved></ul></section>
-<section class="sec" aria-labelledby="cats-h"><h2 id="cats-h">Categories <small>${liveCats.length}</small></h2><p class="lead">Categories appear once they have a guide. Nothing is padded out.</p><div class="cats">${catCards}</div></section>
+<section class="sec cats-sec" aria-labelledby="cats-h"><h2 id="cats-h">Categories <small>${liveCats.length}</small></h2><p class="lead">Categories appear once they have a guide. Nothing is padded out.</p><div class="cats">${catCards}</div></section>
 <section class="sec split">
   <div><h2 class="h2" id="rec-h">Recently checked</h2><ul class="list" aria-labelledby="rec-h">${recent.map((g) => listItem(g, niceDate(g.lastVerified))).join('')}</ul></div>
   <div><h2 class="h2" id="cov-h">Most covered</h2><ul class="list" aria-labelledby="cov-h">${covered.map((g) => listItem(g, plural(g.origins.length, 'independent source'))).join('')}</ul></div>
 </section>
 <section class="sec" aria-labelledby="leg-h"><h2 id="leg-h">How sure are we?</h2><p class="lead">Six labels, used the same way everywhere. Several sites repeating one story count as one source. <a href="/intel/how-we-verify/">Full rules</a>.</p><div class="legend">${legend}</div>
 <p><a class="btn ghost" href="/intel/unconfirmed/">See the ${nUn} unconfirmed leads</a> <a class="btn" href="/intel/submit/">Send a tip</a></p></section>
+<section class="sec stuck-sec" aria-labelledby="stuck-h"><div class="stuck glass"><h2 id="stuck-h">I’m stuck</h2><p>Start from the problem. These jump straight to the fix.</p><div class="stuck-row"><div class="chips">${stuck}<a class="chip" href="/intel/troubleshooting/">All fixes</a></div></div></div></section>
 </div>`;
   const ld = [crumbsLd([HOME, HUB]), { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND, url: SITE + '/', potentialAction: { '@type': 'SearchAction', target: `${SITE}/intel/search/?q={q}`, 'query-input': 'required name=q' } }];
   return page({ url: '/intel/', title: clip(`All ${BRAND} intel: every GTA 6 secret, glitch and guide`, TITLE_MAX), desc: `${M.live.length} GTA VI guides with sources and a clear status on each: glitches, cheats, rare cars, safes, secrets and fixes, checked against update ${M.latest}.`, body, ld });

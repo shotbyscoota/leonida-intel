@@ -337,3 +337,23 @@ else {
   const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });
   rv.forEach((el) => io.observe(el));
 }
+
+// Phone stuck row: the next chip hangs off the right edge on purpose. Keyboard
+// focus moves that chip clear of the fade. Instant, never animated. A tap does
+// not set the flag, so the row stays put under the finger.
+{
+  const row = $('.stuck .chips');
+  if (row) {
+    let fromKeys = false;
+    addEventListener('keydown', (e) => { if (e.key === 'Tab') fromKeys = true; });
+    addEventListener('pointerdown', () => { fromKeys = false; }, true);
+    row.addEventListener('focusin', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!fromKeys || !chip || row.scrollWidth <= row.clientWidth + 1) return;
+      const edge = 44;
+      const box = row.getBoundingClientRect();
+      const r = chip.getBoundingClientRect();
+      if (r.left < box.left + 1 || r.right > box.right - edge) chip.scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'auto' });
+    });
+  }
+}
