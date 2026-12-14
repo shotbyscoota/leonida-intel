@@ -292,9 +292,11 @@ function guideTitle(raw) {
   const branded = (s) => (`${s}${brand}`.length <= TITLE_MAX ? `${s}${brand}` : s);
   if (GAME_IN_TITLE.test(t)) {
     if (`${t}${brand}`.length <= TITLE_MAX) return `${t}${brand}`;
-    if (t.length <= TITLE_MAX && balancedParens(t)) return t;
-    const short = clause(t, TITLE_MAX);
-    return short.length <= TITLE_MAX ? short : clause(short, TITLE_MAX);
+    // Brand is already dropped. Keep the title up to 65 characters, the same cap
+    // as every other guide title. Cutting here at 60 would drop the tail.
+    if (t.length <= GUIDE_MAX && balancedParens(t)) return t;
+    const short = clause(t, GUIDE_MAX);
+    return short.length <= GUIDE_MAX ? short : clause(short, GUIDE_MAX);
   }
   const tagged = withGame(t);
   if (tagged) return branded(tagged);
@@ -560,7 +562,10 @@ ${un.length ? `<section class="unconf" aria-labelledby="unc-h"><h2 id="unc-h">${
 </div>`;
   const idx = ok.some((g) => g.index);
   const ld = [crumbsLd([HOME, HUB, [c.name, url]]), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${c.name} (GTA 6)`, description: c.blurb, url: SITE + url, mainEntity: { '@type': 'ItemList', itemListElement: ok.filter((g) => g.index).slice(0, 50).map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + g.url, name: g.title })) } }];
-  return page({ url, title: withBrand(`${c.name}: GTA 6 guides`), desc: clip(`${c.blurb} ${ok.length} checked guides with sources and status.`, 155), noindex: !idx, body, ld, checklist: pinGuides.length > 0 });
+  // seoTitle / seoLead are optional. The heading, the lede and the hub card stay name, q and blurb.
+  const hubTitle = c.seoTitle || `${c.name}: GTA 6 guides`;
+  const lead = c.seoLead || c.blurb;
+  return page({ url, title: withBrand(hubTitle), desc: clip(`${lead} ${ok.length} checked guides with sources and status.`, 155), noindex: !idx, body, ld, checklist: pinGuides.length > 0 });
 }
 
 // ---------- hub ----------
