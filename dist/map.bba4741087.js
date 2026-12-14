@@ -9,7 +9,10 @@
    picture, so they do not hold it up. The full city is decoded in world-worker.js, base first and then
    the area nearest the camera, so the page stays responsive.
    Every string from the data is set with textContent, never parsed as HTML.
-   Renders only when something changes (no idle animation loop), so it is light on phones. */
+   Renders only when something changes (no idle animation loop), so it is light on phones.
+   A finger drag, pinch or wheel zoom slides the current picture with a CSS transform (the compositor),
+   and the canvas is painted again when the gesture ends. Repainting it on every move event was a
+   full-screen texture upload, which is what made panning and zooming drop frames on a phone. */
 (() => {
 'use strict';
 const MAP = window.LEONIDA_PINS || window.LEONIDA_MAP;
@@ -261,14 +264,16 @@ function addArea(part, bb) {
   if (!WORLD) return;
   for (const k of WORLD_KEYS) { const add = part[k]; if (add && add.length) for (let i = 0; i < add.length; i++) WORLD[k].push(add[i]); }
   // A new picture only when the area is on screen (its shapes are drawn closer than 12 km). While other
-  // on-screen areas are still on their way, wait for them (up to 1.5 s): one new picture, not one per area.
+  // on-screen areas are still on their way, wait a short beat so they share one picture.
   if (!bb || cam.dist >= 12) return;
   setViewRadius();
   if (!nearView({ bb })) return;
   const near = (b) => Math.hypot(Math.max(b[0] - cam.x, 0, cam.x - b[2]), Math.max(b[1] - cam.y, 0, cam.y - b[3])) < Math.max(1, cam.dist);
   const waiting = (LW && LW.tiles || []).filter((t) => !tilesIn.has(t[0]) && nearView({ bb: t.slice(1, 5) }));
   if (!waiting.length) { clearTimeout(worldRedraw); worldRedraw = 0; worldVer++; draw(); }
-  else if (near(bb) && !worldRedraw) worldRedraw = setTimeout(() => { worldRedraw = 0; worldVer++; draw(); }, waiting.some((t) => near(t.slice(1, 5))) ? 1500 : 0);
+  // A short beat so a burst of area files becomes one picture. Long enough to group them, short
+  // enough that streets and blocks show up while the rest are still on the way.
+  else if (near(bb) && !worldRedraw) worldRedraw = setTimeout(() => { worldRedraw = 0; worldVer++; draw(); }, waiting.some((t) => near(t.slice(1, 5))) ? 280 : 0);
 }
 function showWorld() { try { performance.mark('map-world'); } catch (e) { /* old browser */ } cityT0 = performance.now(); cityFade = RM ? 1 : 0; draw(); }
 /** No worker (or it failed): the same files as plain scripts, the base and then each area in turn. */
@@ -369,7 +374,14 @@ function loadFeed() {
 /* ---------- camera ---------- */
 // ctx is the canvas being drawn on: the map itself, or for a moment the city cache (see below).
 const canvas = el('map'); let ctx = canvas.getContext('2d');
-let cw = 0, ch = 0, dpr = 1;
+let cw = 0, ch = 0, dpr = 1, dprFull = 1;
+function applyDpr(next) {
+  if (!cw || next === dpr) return;
+  dpr = next;
+  pinSpr = null;
+  canvas.width = Math.round(cw * dpr);
+  canvas.height = Math.round(ch * dpr);
+}
 const cam = { x: (bx0 + bx1) / 2, y: (by0 + by1) / 2, dist: 30, yaw: -0.18, pitch: 0.92 };
 // 3D: tilted, buildings stand up. 2D: straight down, north up, flat like a paper map.
 const PITCH3D = 0.92, MIN_D = 0.06, MAX_D = 70;
@@ -473,23 +485,73 @@ function fitAll(list = placed, animate = true, pitch = view === '2d' ? 0 : PITCH
 
 /* ---------- animation (only while something moves) ---------- */
 let anim = null, dirty = true, raf = 0, zoomTo = null, lastT = 0;
+// Screen-space slide of the current canvas. Set while a finger or the wheel moves the map,
+// cleared when that picture is painted for real. Null means the bitmap matches the camera.
+let preview = null;
 // While the map moves, frames trade far detail for speed; one full-detail frame follows when it stops.
 let busyUntil = 0, settleT = 0;
-function busy() { busyUntil = performance.now() + 160; clearTimeout(settleT); settleT = setTimeout(draw, 200); }
+function busy() {
+  busyUntil = performance.now() + 160;
+  clearTimeout(settleT);
+  // A preview is the bitmap sliding under the finger. A settle repaint would fight that slide.
+  if (preview) return;
+  settleT = setTimeout(draw, 200);
+}
+function showPreview() {
+  const stage = canvas.parentElement;
+  if (!preview || (preview.dx === 0 && preview.dy === 0 && preview.scale === 1 && !preview.rot)) {
+    canvas.style.transform = '';
+    stage.classList.remove('moving');
+    return;
+  }
+  stage.classList.add('moving');
+  canvas.style.transformOrigin = preview.ox + 'px ' + preview.oy + 'px';
+  const rot = preview.rot ? ` rotate(${preview.rot}rad)` : '';
+  canvas.style.transform = `translate3d(${preview.dx}px, ${preview.dy}px, 0)${rot} scale(${preview.scale})`;
+}
+function clearPreview() {
+  preview = null;
+  canvas.style.transform = '';
+  canvas.parentElement.classList.remove('moving');
+}
+/** Paint the camera into the canvas and drop any compositor slide, in this same frame. */
+function bakeNow() {
+  if (zoomTo) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; }
+  if (anim) { Object.assign(cam, anim.to); anim = null; }
+  clearPreview();
+  dirty = false;
+  render(performance.now());
+  scheduleView();
+  loop();
+}
+/** The sharper picture is ready mid-gesture: show it, and keep the finger's delta from there. */
+function rebaseGesture() {
+  const mode = drag && drag.mode, last = drag && drag.last && drag.last.slice(), mid = drag && drag.mid && drag.mid.slice();
+  clearPreview();
+  dirty = false;
+  render(performance.now());
+  if (!drag) return;
+  if (mode === 'pinch' && mid) { drag.baseDist = cam.dist; drag.baseYaw = cam.yaw; drag.baseMid = mid; }
+  else if (last) { drag.down = last; drag.baseDist = cam.dist; }
+}
 function fly(to, animate = true) {
   zoomTo = null;
+  clearPreview();
   if (!animate || RM) { Object.assign(cam, to); anim = null; if (hashWrite) noteView(); draw(); return; }
   const from = { ...cam }, dest = { ...cam, ...to };
   anim = { from, to: dest, t0: performance.now(), dur: Math.min(1200, 600 + 70 * Math.abs(Math.log2(dest.dist / from.dist))) };
   loop();
 }
-/** Wheel and keys: the zoom eases toward a target instead of jumping a step per notch. */
+/** Wheel and keys: the zoom eases toward a target. The picture scales on the compositor until it lands. */
 function zoomBy(k, at) {
   const base = zoomTo ? zoomTo.dist : cam.dist;
   anim = null;
-  zoomTo = { dist: Math.min(MAX_D, Math.max(MIN_D, base * k)), at: at || [CX(), CY()] };
-  if (RM) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; draw(); return; }
-  busy(); loop();
+  const focal = at || [CX(), CY()];
+  if (!preview) preview = { dx: 0, dy: 0, scale: 1, rot: 0, ox: focal[0], oy: focal[1], baseDist: cam.dist };
+  else { preview.ox = focal[0]; preview.oy = focal[1]; }
+  zoomTo = { dist: Math.min(MAX_D, Math.max(MIN_D, base * k)), at: focal };
+  if (RM) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; clearPreview(); draw(); return; }
+  loop();
 }
 function loop() { if (!raf) raf = requestAnimationFrame(frame); }
 function frame(t) {
@@ -509,17 +571,46 @@ function frame(t) {
   }
   if (zoomTo) {
     const left = Math.log(zoomTo.dist / cam.dist);
-    if (Math.abs(left) < 0.004) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; noteView(); }
-    else zoomAt(zoomTo.at, Math.exp(left * (1 - Math.exp(-dt / 70))));
-    dirty = true;
+    if (Math.abs(left) < 0.004) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; noteView(); clearPreview(); dirty = true; }
+    else {
+      zoomAt(zoomTo.at, Math.exp(left * (1 - Math.exp(-dt / 70))));
+      if (preview) { preview.scale = preview.baseDist / cam.dist; showPreview(); scheduleView(); }
+      else dirty = true;
+    }
   }
   if (WORLD && cityFade < 1) { cityFade = Math.min(1, (performance.now() - cityT0) / 700); dirty = true; }
-  if (job && runJob(7)) dirty = true;
-  if (dirty) { dirty = false; render(t); }
-  if (anim || zoomTo || job || dirty || (WORLD && cityFade < 1)) loop(); else lastT = 0;
+  // A finger is down: the picture slides on the compositor. A zoom also builds the closer
+  // picture in short slices, and swaps it in once, instead of repainting on every move.
+  const sliding = preview && !anim;
+  if (sliding && preview.scale > 1.12 && !job && cityDetailOn() && !(cache.ok && cacheFits() && cache.v === worldVer) && !closerPic()) startJob('live');
+  if (job && !(sliding && job.dest === 'ahead')) {
+    const dest = job.dest;
+    const zooming = sliding && preview.scale > 1.12 && dest !== 'ahead';
+    if (runJob(zooming ? 4 : dest === 'ahead' ? 10 : 8)) {
+      if (zooming) rebaseGesture();
+      else if (dest !== 'ahead') dirty = true;
+    }
+  }
+  if (dirty && !sliding) { dirty = false; render(t); }
+  if (!sliding && !anim && !zoomTo && !drag) maybeAhead();
+  if (anim || zoomTo || (job && !sliding) || drag || dirty || (WORLD && cityFade < 1)) loop(); else lastT = 0;
 }
 let viewT = 0;
-function draw() { dirty = true; loop(); if (!viewT) viewT = setTimeout(() => { viewT = 0; sendView(); }, 250); }
+function scheduleView() {
+  if (viewT) return;
+  viewT = requestAnimationFrame(() => { viewT = 0; sendView(); });
+}
+function draw() { dirty = true; loop(); scheduleView(); }
+/** While the map sits still, draw the next zoom in so a pinch finds it already sharp. */
+function maybeAhead() {
+  if (job || preview || drag || anim || zoomTo || !WORLD) return;
+  if (!cache.ok || cache.q !== 'full' || cache.v !== worldVer || cache.d !== dpr) return;
+  if (cam.dist <= MIN_D * 4) return;
+  const target = Math.max(MIN_D, cam.dist * 0.36);
+  if (ahead.ok && ahead.v === worldVer && ahead.d === dpr && ahead.P && Math.abs(ahead.P.dist - target) < target * 0.12 && Math.hypot(ahead.P.x - cam.x, ahead.P.y - cam.y) < cam.dist * 0.2 && Math.abs(ahead.P.yaw - cam.yaw) < 0.05) return;
+  startJob('full', { dist: target, dest: 'ahead' });
+  loop();
+}
 
 /* ---------- filters ---------- */
 const state = { cats: new Set(MAP_CATS), region: '', q: '', hideFound: false, showChallenges: true };
@@ -549,8 +640,10 @@ function fillPolys(list, color, a, thin = 1) {
   ctx.beginPath();
   if (addPolys(list, thin)) { ctx.globalAlpha = a; ctx.fillStyle = color; ctx.fill('nonzero'); ctx.globalAlpha = 1; }
 }
+// Coast, road and stem lights. 0.75 is a softer neon (about a quarter less glow) without a new palette.
+const NEON = 0.75;
 function glow(color, widths) {
-  for (const [w, a] of widths) { if (a < 0.012) continue; ctx.globalAlpha = a; ctx.lineWidth = w; ctx.strokeStyle = color; ctx.stroke(); }
+  for (const [w, a] of widths) { const aa = a * NEON; if (aa < 0.012) continue; ctx.globalAlpha = aa; ctx.lineWidth = w; ctx.strokeStyle = color; ctx.stroke(); }
   ctx.globalAlpha = 1;
 }
 // thin: skip a point closer than this (squared, in px) to the last one drawn. Water, parks, streets and
@@ -585,17 +678,17 @@ function pinSprites() {
     // Two halo rings and a bright core, drawn once per category. No blur on the live frame.
     // Challenge pins are circles. Every other category stays a diamond.
     const mark = (g, r, fill) => { g.beginPath(); if (id === 'challenge') g.arc(20, 20, r, 0, Math.PI * 2); else diamond(g, r); if (fill) g.fill(); else g.stroke(); };
-    h2.globalAlpha = 0.12; h2.beginPath(); h2.arc(20, 20, 19.2, 0, Math.PI * 2); h2.fill();
-    h2.globalAlpha = 0.25; h2.beginPath(); h2.arc(20, 20, 12.4, 0, Math.PI * 2); h2.fill();
+    h2.globalAlpha = 0.09; h2.beginPath(); h2.arc(20, 20, 19.2, 0, Math.PI * 2); h2.fill();
+    h2.globalAlpha = 0.19; h2.beginPath(); h2.arc(20, 20, 12.4, 0, Math.PI * 2); h2.fill();
     h2.globalAlpha = 1; mark(h2, 8, true);
     h2.fillStyle = '#fff6ee'; h2.globalAlpha = 0.92; mark(h2, 3.1, true);
     const [hollow, o2] = cv(40, 40); o2.fillStyle = c.color; o2.strokeStyle = c.color;
-    o2.globalAlpha = 0.1; o2.beginPath(); o2.arc(20, 20, 19.2, 0, Math.PI * 2); o2.fill();
-    o2.globalAlpha = 0.22; o2.beginPath(); o2.arc(20, 20, 12.4, 0, Math.PI * 2); o2.fill();
+    o2.globalAlpha = 0.08; o2.beginPath(); o2.arc(20, 20, 19.2, 0, Math.PI * 2); o2.fill();
+    o2.globalAlpha = 0.16; o2.beginPath(); o2.arc(20, 20, 12.4, 0, Math.PI * 2); o2.fill();
     o2.globalAlpha = 1; o2.lineWidth = 2.2; mark(o2, 7, false);
     o2.strokeStyle = '#fff6ee'; o2.globalAlpha = 0.85; o2.lineWidth = 1.3; mark(o2, 3.1, false);
     const [beam, b2] = cv(16, 4); b2.fillStyle = c.color;
-    for (const [w, a] of [[14, 0.12], [7, 0.28], [1.6, 0.95]]) { b2.globalAlpha = a; b2.fillRect(8 - w / 2, 0, w, 4); }
+    for (const [w, a] of [[14, 0.09], [7, 0.21], [1.6, 0.95]]) { b2.globalAlpha = a; b2.fillRect(8 - w / 2, 0, w, 4); }
     const [dot, d2] = cv(12, 12);
     d2.fillStyle = 'rgba(11,10,12,0.85)'; d2.beginPath(); d2.arc(6, 6, 5.6, 0, Math.PI * 2); d2.fill();
     d2.fillStyle = '#fff3e4'; d2.beginPath(); d2.arc(6, 6, 4.4, 0, Math.PI * 2); d2.fill();
@@ -675,7 +768,7 @@ function drawRoadsLive() {
 // each), so a frame never has to carry all of it: shallow water, beaches, parks, built-up ground,
 // runways, rails, main roads, streets and lanes. The current path carries over between steps: only the
 // job draws on that canvas.
-function worldSteps(S) {
+function worldSteps(S, later) {
   const d = cam.dist, zk = Math.min(3, Math.max(0.7, 2.4 / d));
   const setup = (op) => { setViewRadius(); ctx.lineJoin = 'bevel'; ctx.lineCap = 'butt'; ctx.globalCompositeOperation = op; };
   // a few dozen polygons per step: one path holding every shape forces the browser to tessellate
@@ -704,13 +797,15 @@ function worldSteps(S) {
       S.push(heavy(2, () => { setup('source-over'); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; strokeLines(part, ROAD, w, clamp01((w - 2.2) / 3)); }));
     }
   }
-  // the detailed coast (pink) and inland water (teal), one glow pass per step; the path carries over
+  // The coast glow is thousands of corners, three times over. It goes after the buildings (see
+  // runJob) so a zoomed-in picture shows blocks and streets before that pass finishes.
+  const coast = later || S;
   if (d < COAST_FAR) {
     let any = false, anyH = false;
-    S.push(heavy(2, () => { setup('lighter'); ctx.beginPath(); any = addPolys(WORLD.land, 1, 'outer'); }));
-    for (const [w, a] of [[8, 0.055], [3.6, 0.16], [1.45, 0.95]]) S.push(heavy(2, () => { if (any) { setup('lighter'); glow('#ff2e7e', [[w, a]]); } }));
-    S.push(heavy(2, () => { setup('lighter'); ctx.beginPath(); anyH = addPolys(WORLD.land, 1, 'holes'); if (anyH) glow('#19e3d0', [[4.5, 0.07]]); }));
-    S.push(heavy(2, () => { if (anyH) { setup('lighter'); glow('#19e3d0', [[1.25, 0.62]]); } }));
+    coast.push(heavy(2, () => { setup('lighter'); ctx.beginPath(); any = addPolys(WORLD.land, 1, 'outer'); }));
+    for (const [w, a] of [[8, 0.055], [3.6, 0.16], [1.45, 0.95]]) coast.push(heavy(2, () => { if (any) { setup('lighter'); glow('#ff2e7e', [[w, a]]); } }));
+    coast.push(heavy(2, () => { setup('lighter'); ctx.beginPath(); anyH = addPolys(WORLD.land, 1, 'holes'); if (anyH) glow('#19e3d0', [[4.5, 0.07]]); }));
+    coast.push(heavy(2, () => { if (anyH) { setup('lighter'); glow('#19e3d0', [[1.25, 0.62]]); } }));
   }
   S.push(() => { setup('lighter'); strokeLines(WORLD.rail, '#19e3d0', Math.max(0.8, zk * 0.6), 0.3 * clamp01((16 - d) / 8)); });
   S.push(heavy(2, () => { setup('lighter'); const w = Math.max(1.05, zk * 1.05); strokeLines(WORLD.main, '#fff3e4', w, 0.5 * clamp01((24 - d) / 10), true, Math.max(3.2, w * 3)); }));
@@ -731,20 +826,25 @@ function worldSteps(S) {
 // picture's spare margin fades to nothing at its outer edge, so zooming out shows the city thinning
 // at the edges instead of a hard-edged slab.
 const mk = () => { const cv = document.createElement('canvas'); return { cv, c2: cv.getContext('2d') }; };
-let front = mk(), back = mk(), prev = mk(), job = null;
+let front = mk(), back = mk(), prev = mk(), aheadBuf = mk(), job = null;
 const FADE = 220, MARGIN = 0.12;
 /** Marks a step as costly to paint (a frame takes at most three units). */
 const heavy = (w, fn) => Object.assign(fn, { w });
 const cache = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0, v: 0 };   // v: the world areas it was drawn with
 const old = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0, t: 0 };   // the picture fading out
+// A second picture, drawn while nothing is moving, at a closer zoom. Pinching in can use it
+// straight away instead of stretching the current one until a new picture finishes.
+const ahead = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0, v: 0 };
 let VIEW = { x0: 0, y0: 0, x1: 0, y1: 0 };
 const cityDetailOn = () => !!WORLD;
 // Closer than this (km) the detailed coast is drawn in the picture; further out the light outline glows live.
 const COAST_FAR = 14;
-/** Starts a fresh city picture for the current camera ('full' at rest, 'live' = quicker, while moving). */
-function startJob(q) {
+/** Starts a fresh city picture for the current camera ('full' at rest, 'live' = quicker, while moving).
+ *  override.dest 'ahead' draws a closer zoom into its own canvas and does not replace the one on screen. */
+function startJob(q, override) {
+  const dest = (override && override.dest) || 'main';
   const mx = Math.round(cw * MARGIN), my = Math.round(ch * MARGIN), W = cw + 2 * mx, H = ch + 2 * my;
-  const pw = Math.round(W * dpr), ph = Math.round(H * dpr), B = back;
+  const pw = Math.round(W * dpr), ph = Math.round(H * dpr), B = dest === 'ahead' ? aheadBuf : back;
   if (B.cv.width !== pw || B.cv.height !== ph) { B.cv.width = pw; B.cv.height = ph; }
   B.c2.setTransform(1, 0, 0, 1, 0, 0); B.c2.clearRect(0, 0, pw, ph);
   B.c2.setTransform(dpr, 0, 0, dpr, mx * dpr, my * dpr);
@@ -752,20 +852,31 @@ function startJob(q) {
   // While the wheel eases toward a known zoom, the quick picture is drawn for where the camera is going,
   // so it still fits when it is finished a few hundred milliseconds later.
   let jc = { x: cam.x, y: cam.y, dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch }, P = { ...pj() };
-  if (q === 'live' && zoomTo) {
+  if (override && override.dist) {
+    jc = { ...jc, dist: override.dist };
+    const save = { x: cam.x, y: cam.y, dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch };
+    Object.assign(cam, jc); PJ.x = NaN; P = { ...pj() }; Object.assign(cam, save); PJ.x = NaN;
+  } else if (q === 'live' && zoomTo && !preview) {
     zoomAt(zoomTo.at, zoomTo.dist / cam.dist);
     const tc = { x: cam.x, y: cam.y, dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch }, tP = { ...pj() };
     Object.assign(cam, jc); jc = tc; P = tP;
   }
-  job = { B, cam: jc, P, q, M: [mx, my], v: worldVer,
-    view: { x0: -mx, y0: -my, x1: cw + mx, y1: ch + my }, steps: null, i: 0, d: dpr, w: cw, h: ch };
+  job = { B, cam: jc, P, q, dest, M: [mx, my], v: worldVer,
+    view: { x0: -mx, y0: -my, x1: cw + mx, y1: ch + my }, steps: null, i: 0, d: dpr, w: cw, h: ch, snap: false };
 }
 /** Draws the next steps of the hidden picture for up to `ms` milliseconds; true when it is finished. */
 function runJob(ms) {
   const J = job, t = performance.now(), save = { x: cam.x, y: cam.y, dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch }, main = ctx, view = VIEW;
   Object.assign(cam, J.cam); PJ_OVR = J.P; ctx = J.B.c2; VIEW = J.view; EXH = hk();
   try {
-    if (!J.steps) { J.steps = []; setViewRadius(); worldSteps(J.steps); planBuildings(J); }
+    if (!J.steps) {
+      J.steps = [];
+      const later = [];
+      setViewRadius();
+      worldSteps(J.steps, later);
+      planBuildings(J);
+      if (later.length) J.steps.push(...later);
+    }
     let u = 0;
     while (J.i < J.steps.length) {
       const w = J.steps[J.i].w || 1;
@@ -779,6 +890,12 @@ function runJob(ms) {
   // for speed checks (Lighthouse user timings): the first finished map picture, and the first with buildings in it
   if (!performance.getEntriesByName('map-picture').length) try { performance.mark('map-picture'); } catch (e) { /* old browser */ }
   if (J.nb && !performance.getEntriesByName('map-buildings').length) try { performance.mark('map-buildings'); } catch (e) { /* old browser */ }
+  if (J.dest === 'ahead') {
+    Object.assign(ahead, { P: J.P, M: J.M, q: 'full', ok: true, d: J.d, w: J.w, h: J.h, v: J.v });
+    try { performance.mark('map-ahead'); } catch (e) { /* old browser */ }
+    job = null;
+    return true;
+  }
   // finished: the new picture goes on show and fades in over the last one, which is kept until then
   const spare = prev; prev = front; front = J.B; back = spare;
   Object.assign(old, cache, { t: performance.now() });
@@ -797,21 +914,51 @@ function feather(J) {
   c.fillStyle = g(0, h + my, 0, h); c.fillRect(0, h, w, my);
   c.restore();
 }
-const picOk = (C) => C.ok && C.d === dpr && C.w === cw && C.h === ch;
+// A picture drawn at a higher pixel ratio still fits a low-resolution frame (the turn animation).
+const picOk = (C) => C.ok && C.w === cw && C.h === ch && (C.d === dpr || (dpr === 1 && C.d > 0));
 function blitPic(cv, C, a) {
   const [mx, my] = C.M;
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a;
   ctx.drawImage(cv, -mx, -my, C.w + 2 * mx, C.h + 2 * my);
   ctx.globalAlpha = 1;
 }
+/** The closer picture, when the camera has zoomed in toward it and it still covers this view. */
+function closerPic() {
+  if (!ahead.ok || !ahead.P || ahead.v !== worldVer || ahead.w !== cw || ahead.h !== ch) return null;
+  if (!(ahead.d === dpr || (dpr === 1 && ahead.d > 0))) return null;
+  const z = ahead.P.dist / cam.dist;
+  const mainZ = cache.P ? cache.P.dist / cam.dist : Infinity;
+  const shift = Math.hypot(ahead.P.x - cam.x, ahead.P.y - cam.y);
+  // Drawn at about a third of the distance, so a pinch of two to four times lands on it.
+  // Past 1.8 it is soft enough that it is no longer worth preferring.
+  if (z > 1.8 || z < 0.48 || z >= mainZ - 0.05) return null;
+  // A pinch keeps the spot under the fingers still, so the camera centre moves. The closer
+  // picture still covers that as long as the centre has not travelled off its margin.
+  if (shift > cam.dist * 1.25) return null;
+  if (Math.abs(ahead.P.pitch - cam.pitch) > 0.25 || Math.abs(ahead.P.yaw - cam.yaw) > 0.6) return null;
+  return { cv: aheadBuf.cv, C: ahead };
+}
 /** The current city picture, plus the last one while it fades out. */
 function drawPics(now) {
   const k = old.t ? clamp01((now - old.t) / FADE) : 1;
   if (k < 1 && picOk(old)) { const a = cityFade * Math.min(1, 2 * (1 - k)); if (sameCam(old.P)) blitPic(prev.cv, old, a); else warpPic(prev.cv, old, a); }
   else old.t = 0;
-  if (!picOk(cache)) return false;
-  if (sameCam(cache.P)) blitPic(front.cv, cache, cityFade * k); else warpPic(front.cv, cache, cityFade * k);
+  const near = closerPic();
+  const cv = near ? near.cv : front.cv, C = near ? near.C : cache;
+  if (!picOk(C)) return false;
+  if (sameCam(C.P)) blitPic(cv, C, cityFade * k); else warpPic(cv, C, cityFade * k);
   return k < 1;
+}
+/** Puts the half-drawn city on screen so blocks show before the coast glow finishes. */
+function presentPartial(J) {
+  if (preview || drag || J.dest === 'ahead') return;
+  const snap = document.createElement('canvas');
+  snap.width = J.B.cv.width; snap.height = J.B.cv.height;
+  snap.getContext('2d').drawImage(J.B.cv, 0, 0);
+  prev = front; front = { cv: snap, c2: null };
+  Object.assign(old, cache, { t: performance.now() });
+  Object.assign(cache, { P: J.P, M: J.M, q: 'live', ok: true, d: J.d, w: J.w, h: J.h, v: J.v });
+  dirty = true;
 }
 /** Ground point → screen, through a saved camera (the one the cache was drawn with). */
 function projP(P, x, y) {
@@ -823,7 +970,7 @@ function projP(P, x, y) {
 const sameCam = (A) => A.x === cam.x && A.y === cam.y && A.dist === cam.dist && A.yaw === cam.yaw && A.pitch === cam.pitch && A.fv === freeVer;
 // Zooming in stretches the cached picture. Past STRETCH_IN it is already soft, so a crisp picture
 // starts immediately instead of riding a blurry slab out to 2x. BLUR_AT is where that slab fades.
-const STRETCH_IN = 1.28, BLUR_AT = 1.35, BLUR_GONE = 1.9;
+const STRETCH_IN = 1.28, BLUR_AT = 1.35, BLUR_GONE = 3.4;
 /** Is the cached picture still close enough to lay onto the current view? */
 function cacheFits() {
   const P0 = cache.P, P1 = pj(), zoom = P0.dist / P1.dist;
@@ -936,7 +1083,9 @@ function planBuildings(J) {
     if (big.length > lim) { for (let i = lim; i < big.length; i++) small[big[i].cls].push(big[i]); big.length = lim; }
     // One batch per frame (heavy). A bigger batch is a long task, which is what raised TBT when the
     // area files triggered a second picture.
-    const chunks = (list, n, fn) => { for (let i = 0; i < list.length; i += n) { const part = list.slice(i, i + n); S.push(heavy(3, () => fn(part))); } };
+    // Splice in front of whatever is still queued (the coast glow), so blocks are on screen first.
+    const drawSteps = [];
+    const chunks = (list, n, fn) => { for (let i = 0; i < list.length; i += n) { const part = list.slice(i, i + n); drawSteps.push(heavy(3, () => fn(part))); } };
     // tiny and far: a dot of the edge colour, one fill per batch (an outline would be wider than the roof).
     // line(..., true) already returns to the first corner; closePath() on a path this big is very slow in Chrome.
     for (let k = 0; k < 3; k++) chunks(tiny[k], 220, (part) => {
@@ -959,8 +1108,10 @@ function planBuildings(J) {
       ctx.globalAlpha = 1; ctx.lineJoin = 'round'; ctx.miterLimit = 10;
     });
     // near: lit walls and a roof, far to near, in batches from the far end
-    const per = live ? 24 : 32;   // one short step per frame; a bigger batch is a long task
-    for (let e = big.length; e > 0; e -= per) { const part = big.slice(Math.max(0, e - per), e); S.push(heavy(3, () => drawBlocks(part, fade, live))); }
+    const per = live ? 10 : 16;   // one short step per frame; a bigger batch is a long task on a phone
+    for (let e = big.length; e > 0; e -= per) { const part = big.slice(Math.max(0, e - per), e); drawSteps.push(heavy(3, () => drawBlocks(part, fade, live))); }
+    if (drawSteps.length && J.dest !== 'ahead' && !J.snap) { J.snap = true; drawSteps.push(() => presentPartial(J)); }
+    if (drawSteps.length) J.steps.splice(J.i, 0, ...drawSteps);
   });
 }
 /** Ground shadows for a batch, one path: per block, the outline around its footprint and the same
@@ -1063,7 +1214,7 @@ function regionSprite(name, size) {
   const c = cv.getContext('2d'); c.scale(dpr, dpr);
   c.font = font; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
   const bx = w / 2, by = pad + asc;
-  c.shadowColor = 'rgba(255,46,126,0.8)'; c.shadowBlur = Math.max(6, size * 0.45);
+  c.shadowColor = 'rgba(255,46,126,0.6)'; c.shadowBlur = Math.max(4, size * 0.34);
   c.lineWidth = Math.max(3, size * 0.14); c.strokeStyle = 'rgba(11,10,12,0.92)'; c.strokeText(name, bx, by);
   c.shadowBlur = 0;
   const gr = c.createLinearGradient(bx - tw / 2, 0, bx + tw / 2, 0); gr.addColorStop(0, '#ff2e7e'); gr.addColorStop(1, '#ff8a1f');
@@ -1100,6 +1251,8 @@ function drawRegionLabels() {
   ctx.globalAlpha = 1;
 }
 function render(t) {
+  const turning = (drag && drag.mode === 'turn') || (anim && (Math.abs(anim.to.yaw - anim.from.yaw) > 0.02 || Math.abs(anim.to.pitch - anim.from.pitch) > 0.02));
+  applyDpr(turning ? 1 : dprFull);
   const t0 = performance.now(), live = t0 < busyUntil || !!anim || !!zoomTo || !!drag;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, cw, ch);
@@ -1107,14 +1260,16 @@ function render(t) {
   const zoomK = Math.min(1.6, Math.max(0.6, 16 / cam.dist));
   setViewRadius();
 
-  // sea grid, 2 km
-  ctx.globalCompositeOperation = 'lighter';
-  ctx.strokeStyle = 'rgba(25,227,208,0.06)'; ctx.lineWidth = 1;
-  const g0x = Math.floor((bx0 - 10) / 2) * 2, g1x = bx1 + 10, g0y = Math.floor((by0 - 8) / 2) * 2, g1y = by1 + 8;
-  ctx.beginPath();
-  for (let x = g0x; x <= g1x; x += 2) for (let y = g0y; y < g1y; y += 2) { const a = proj(x, y), b = proj(x, y + 2); if (a && b) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } }
-  for (let y = g0y; y <= g1y; y += 2) for (let x = g0x; x < g1x; x += 2) { const a = proj(x, y), b = proj(x + 2, y); if (a && b) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } }
-  ctx.stroke();
+  // sea grid, 2 km. Left out while the picture is moving: it is a full-map stroke on every frame.
+  if (!live) {
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(25,227,208,0.045)'; ctx.lineWidth = 1;
+    const g0x = Math.floor((bx0 - 10) / 2) * 2, g1x = bx1 + 10, g0y = Math.floor((by0 - 8) / 2) * 2, g1y = by1 + 8;
+    ctx.beginPath();
+    for (let x = g0x; x <= g1x; x += 2) for (let y = g0y; y < g1y; y += 2) { const a = proj(x, y), b = proj(x, y + 2); if (a && b) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } }
+    for (let y = g0y; y <= g1y; y += 2) for (let x = g0x; x < g1x; x += 2) { const a = proj(x, y), b = proj(x + 2, y); if (a && b) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } }
+    ctx.stroke();
+  }
 
   // land: a solid night fill (lakes cut out), in 3D a faint "floor" outline below sea level with struts,
   // then the neon coast. The light outline until the full map arrives, and when zoomed far out.
@@ -1129,7 +1284,7 @@ function render(t) {
   if (addPolys(shore, thinF, 'holes')) { ctx.fillStyle = '#0c2a33'; ctx.fill('nonzero'); }
   ctx.globalCompositeOperation = 'lighter';
   const tilt = clamp01((cam.pitch - 0.25) / 0.4);
-  if (tilt > 0) {
+  if (tilt > 0 && !live) {
     const wall = 0.16;
     ctx.beginPath(); let anyW = false;
     for (const poly of coarse) { if (!nearView(poly[0])) continue; if (line(poly[0], -wall, true, 2)) anyW = true; }
@@ -1146,9 +1301,16 @@ function render(t) {
     // Moving: a quick one as soon as the cached slab would stretch past STRETCH_IN.
     if (!live) {
       const current = exact && cache.q === 'full' && cache.v === worldVer;
-      const painting = job && job.q === 'full' && job.d === dpr && sameCam(job.P) && job.v === worldVer;
-      if (!current && !painting) { if (job) job = null; startJob('full'); }
-    } else if (!job && !(valid && cacheFits() && cache.v === worldVer)) startJob('live');
+      const painting = job && job.dest !== 'ahead' && job.q === 'full' && job.d === dpr && sameCam(job.P) && job.v === worldVer;
+      // A picture that has already started is allowed to finish. Throwing it away when the next
+      // area file arrives is what kept the zoomed-in blocks from ever showing up on a slow phone.
+      if (!current && !painting) {
+        if (!(job && job.dest !== 'ahead' && job.q === 'full' && job.steps && job.i > 0)) {
+          if (job) job = null;
+          startJob('full');
+        }
+      }
+    } else if (!preview && !job && !(valid && cacheFits() && cache.v === worldVer) && !closerPic()) startJob('live');
   } else job = null;
   setViewRadius();
   // far out: the light outline's coast glows live (the picture has none at that distance)
@@ -1265,7 +1427,7 @@ function render(t) {
     if (p.cat === 'challenge') ctx.arc(top[0], top[1], core, 0, Math.PI * 2);
     else { ctx.moveTo(top[0], top[1] - core); ctx.lineTo(top[0] + core, top[1]); ctx.lineTo(top[0], top[1] + core); ctx.lineTo(top[0] - core, top[1]); ctx.closePath(); }
     ctx.globalAlpha = 0.9; if (exact) { ctx.fillStyle = '#fff6ee'; ctx.fill(); } else { ctx.strokeStyle = '#fff6ee'; ctx.lineWidth = 1.3; ctx.stroke(); }
-    ctx.beginPath(); ctx.arc(top[0], top[1], r * 2.2, 0, Math.PI * 2); ctx.fillStyle = col; ctx.globalAlpha = isSel ? 0.28 : 0.16; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.arc(top[0], top[1], r * 2.2, 0, Math.PI * 2); ctx.fillStyle = col; ctx.globalAlpha = isSel ? 0.21 : 0.12; ctx.fill(); ctx.globalAlpha = 1;
     if (found.has(p.id)) { ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(PS.tick, top[0] + r * 0.3, top[1] + r * 0.3, r * 0.9, r * 0.9); ctx.globalCompositeOperation = 'lighter'; }
     if (exact) { ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(PS[p.cat].dot, base[0] - 7, base[1] - 7, 14, 14); ctx.globalCompositeOperation = 'lighter'; }
   }
@@ -1342,11 +1504,14 @@ let TAGM = null, nameBoxes = [], moreHits = [];
 
 /* ---------- size ---------- */
 function resize() {
-  const r = canvas.getBoundingClientRect();
-  dpr = Math.min(2, window.devicePixelRatio || 1);
+  const r = canvas.parentElement.getBoundingClientRect();
+  dprFull = Math.min(2, window.devicePixelRatio || 1);
+  dpr = dprFull;
   cw = r.width; ch = r.height;
   measureFree();
+  pinSpr = null;
   canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+  clearPreview();
   draw();
 }
 new ResizeObserver(resize).observe(canvas);
@@ -1363,17 +1528,23 @@ function pick(sx, sy) {
 /* ---------- pointer: drag pans, right-drag / shift-drag turns, wheel and pinch zoom ---------- */
 const pointers = new Map();
 let drag = null, moved = 0;
-const local = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+// Layout box, not the transformed box: a CSS slide must not move the coordinate space under the finger.
+const local = (e) => { const r = canvas.parentElement.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 canvas.addEventListener('pointerdown', (e) => {
+  if (preview || zoomTo || anim) bakeNow();
   canvas.setPointerCapture(e.pointerId);
-  pointers.set(e.pointerId, local(e));
+  const pt = local(e);
+  pointers.set(e.pointerId, pt);
   moved = 0; anim = null; zoomTo = null;
-  drag = { mode: (e.button === 2 || e.shiftKey) ? 'turn' : 'pan', last: local(e) };
-  if (pointers.size === 2) drag = { mode: 'pinch', ...pinchInfo() };
+  drag = { mode: (e.button === 2 || e.shiftKey) ? 'turn' : 'pan', last: pt, down: pt.slice(), baseDist: cam.dist, baseYaw: cam.yaw, baseMid: pt.slice() };
+  if (pointers.size === 2) {
+    const info = pinchInfo();
+    drag = { mode: 'pinch', ...info, down: info.mid.slice(), baseDist: cam.dist, baseYaw: cam.yaw, baseMid: info.mid.slice() };
+  }
   canvas.classList.add('dragging');
   el('hint').hidden = true;
-});
+}, { passive: true });
 function pinchInfo() { const [a, b] = [...pointers.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]), ang: Math.atan2(b[1] - a[1], b[0] - a[0]), mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; }
 canvas.addEventListener('pointermove', (e) => {
   const pt = local(e);
@@ -1384,27 +1555,44 @@ canvas.addEventListener('pointermove', (e) => {
     zoomAt(now.mid, drag.d / Math.max(1, now.d));
     cam.yaw -= now.ang - drag.ang;
     panBy(drag.mid, now.mid);
-    Object.assign(drag, now); moved += 10; busy(); draw(); return;
+    preview = {
+      dx: now.mid[0] - drag.baseMid[0], dy: now.mid[1] - drag.baseMid[1],
+      scale: drag.baseDist / cam.dist, rot: cam.yaw - drag.baseYaw,
+      ox: drag.baseMid[0], oy: drag.baseMid[1], baseDist: drag.baseDist,
+    };
+    drag.d = now.d; drag.ang = now.ang; drag.mid = now.mid;
+    moved += 10; showPreview(); scheduleView(); return;
   }
   const [lx, ly] = drag.last;
   moved += Math.abs(pt[0] - lx) + Math.abs(pt[1] - ly);
   if (drag.mode === 'turn') {
     cam.yaw += (pt[0] - lx) * 0.006;
     if (view === '3d') cam.pitch = Math.min(1.12, Math.max(0.35, cam.pitch + (pt[1] - ly) * 0.004));
-  } else panBy([lx, ly], pt);
-  drag.last = pt; busy(); draw();
-});
+    drag.last = pt; busy(); draw(); return;
+  }
+  panBy([lx, ly], pt);
+  drag.last = pt;
+  preview = { dx: pt[0] - drag.down[0], dy: pt[1] - drag.down[1], scale: 1, rot: 0, ox: drag.down[0], oy: drag.down[1], baseDist: cam.dist };
+  showPreview(); scheduleView();
+}, { passive: true });
 function endPointer(e) {
   pointers.delete(e.pointerId);
-  if (pointers.size === 1) { drag = { mode: 'pan', last: [...pointers.values()][0] }; return; }
+  if (pointers.size === 1) {
+    if (preview) bakeNow();
+    const pt = [...pointers.values()][0];
+    drag = { mode: 'pan', last: pt.slice(), down: pt.slice(), baseDist: cam.dist, baseYaw: cam.yaw, baseMid: pt.slice() };
+    return;
+  }
   if (pointers.size) return;
   canvas.classList.remove('dragging');
-  if (drag && moved < 6 && e.type === 'pointerup') { const p = pick(...local(e)); select(p, true); }
-  else if (moved >= 6) noteView();
+  const click = drag && moved < 6 && e.type === 'pointerup' && !preview;
+  const movedIt = moved >= 6 || !!preview;
   drag = null;
+  if (click) { clearPreview(); const p = pick(...local(e)); select(p, true); }
+  else if (movedIt) { noteView(); bakeNow(); }
 }
-canvas.addEventListener('pointerup', endPointer);
-canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('pointerup', endPointer, { passive: true });
+canvas.addEventListener('pointercancel', endPointer, { passive: true });
 canvas.addEventListener('pointerleave', () => { if (!drag && hover) { hover = null; showTip(null); draw(); } });
 function panBy(from, to) {
   const a = unproj(...from), b = unproj(...to);
