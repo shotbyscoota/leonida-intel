@@ -104,9 +104,12 @@ const manifest = `/* written by tools/build-tiles.mjs */\nwindow.LEONIDA_TILES=$
   v, tile: TILE, maxZ: MAX_Z, x0: BOUNDS.x0, y0: BOUNDS.y0, span: BOUNDS.span,
 })};\n`;
 writeFileSync(join(dist, 'tiles', 'manifest.js'), manifest);
-const preload = ['<!-- tile-preload: the zoomed-out map, so a phone paints the island before the script finishes. tools/build-tiles.mjs rewrites this block. -->'];
-preload.push(`<link rel="preload" as="image" href="tiles/${v}/0/0/0.webp" fetchpriority="high">`);
-for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) preload.push(`<link rel="preload" as="image" href="tiles/${v}/1/${x}/${y}.webp">`);
+// The zoomed-out tiles, preloaded only on the canvas map (the head script in map.html adds the links when
+// the browser has no WebGL2); the GPU map draws vector tiles instead and must not wait behind these.
+const first = [`tiles/${v}/0/0/0.webp`];
+for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) first.push(`tiles/${v}/1/${x}/${y}.webp`);
+const preload = ['<!-- tile-preload: the zoomed-out map, so a phone on the canvas map paints the island before the script finishes. tools/build-tiles.mjs rewrites this block. -->'];
+preload.push(`<script type="application/json" id="tile-preload">${JSON.stringify(first)}</script>`);
 preload.push('<!-- /tile-preload -->');
 const htmlPath = join(dist, 'map.html');
 const html = readFileSync(htmlPath, 'utf8').replace(/<!-- tile-preload:[\s\S]*?<!-- \/tile-preload -->/, preload.join('\n'));

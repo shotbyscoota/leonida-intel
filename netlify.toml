@@ -43,6 +43,17 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# The GPU map: its content-hashed renderer, and the map engine in a folder named for its version
+[[headers]]
+  for = "/map-gl.*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Self-hosted font files. The filename is the face and the weight; they do not change in place.
 [[headers]]
   for = "/fonts/*"

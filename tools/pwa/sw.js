@@ -5,11 +5,13 @@
    The copy in the cache is only for when the network fails.
    Hashed world tiles (pins.*.js, leonida.*.js) and images use
    stale-while-revalidate, with a byte cap so a phone does not fill up.
-   The map renderer (map.<hash>.js) is network-first: a home-screen install
-   must not keep painting an old renderer after a deploy.
+   The map renderers (map.<hash>.js, map-gl.<hash>.js) are network-first: a
+   home-screen install must not keep painting an old renderer after a deploy.
+   The GPU map's vector tiles (tiles/v<hash>/z/x/y.pbf) share the tile cache;
+   its engine (vendor/maplibre-gl-<version>/) is versioned, so it is cached like data.
    Bump VERSION only when this file's behaviour changes. Old gtadropz-* caches
    are deleted on activate. sw.js itself is served Cache-Control: no-cache. */
-const VERSION = '3';
+const VERSION = '4';
 const SHELL = 'gtadropz-shell-v' + VERSION;
 const PAGES = 'gtadropz-pages-v' + VERSION;
 const MAPS = 'gtadropz-map-v' + VERSION;
@@ -54,10 +56,11 @@ const SHELL_URLS = [
 const SHELL_SET = new Set(SHELL_URLS);
 
 function assetKind(path) {
-  if (/^\/map\.[0-9a-f]{10}\.js$/.test(path)) return 'map-code';
+  if (/^\/map(?:-gl)?\.[0-9a-f]{10}\.js$/.test(path)) return 'map-code';
+  if (/^\/vendor\/maplibre-gl-[0-9.]+\/[a-z-]+\.(?:mjs|css)$/.test(path)) return 'map';
   if (/^\/data\/(?:pins|details|leonida)\.[0-9a-z.]+\.js$/.test(path)) return 'map';
   if (/^\/fonts\/[^/]+\.woff2$/.test(path)) return 'map';
-  if (/^\/tiles\/.+\.webp$/.test(path)) return 'tile';
+  if (/^\/tiles\/.+\.(?:webp|pbf)$/.test(path)) return 'tile';
   if (/^\/img\/.+\.(?:webp|avif|png|jpe?g|gif|svg)$/i.test(path)) return 'img';
   if (path === '/og.jpg') return 'img';
   return '';
