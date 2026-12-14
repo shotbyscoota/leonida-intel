@@ -302,7 +302,7 @@ test('the map paints from a pins index and loads the card later', () => {
   const mapJs = readFileSync(join(root, 'dist/map.js'), 'utf8');
   assert.match(html, /id="pins-src" src="data\/pins\.[0-9a-f]{10}\.js"/);
   assert.match(html, /id="details-src" href="data\/details\.[0-9a-f]{10}\.js"/);
-  assert.match(html, /id="map-src" src="map\.[0-9a-f]{10}\.js"/);
+  assert.match(html, /id="map-src" href="map\.[0-9a-f]{10}\.js"/);
   assert.doesNotMatch(html, /<script[^>]+src="data\/feed\.js"/);
   assert.doesNotMatch(html, /<script[^>]+src="data\/challenges\.js"/);
   assert.doesNotMatch(html, /<script[^>]+src="data\/map\.js"/);

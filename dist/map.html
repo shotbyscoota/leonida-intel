@@ -21,16 +21,42 @@
 <meta name="twitter:image" content="https://gtadropz.com/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<!-- tile-preload: the zoomed-out map, so a phone paints the island before the script finishes. tools/build-tiles.mjs rewrites this block. -->
-<link rel="preload" as="image" href="tiles/93ac416631/0/0/0.webp" fetchpriority="high">
-<link rel="preload" as="image" href="tiles/93ac416631/1/0/0.webp">
-<link rel="preload" as="image" href="tiles/93ac416631/1/0/1.webp">
-<link rel="preload" as="image" href="tiles/93ac416631/1/1/0.webp">
-<link rel="preload" as="image" href="tiles/93ac416631/1/1/1.webp">
+<!-- tile-preload: the zoomed-out map, so a phone on the canvas map paints the island before the script finishes. tools/build-tiles.mjs rewrites this block. -->
+<script type="application/json" id="tile-preload">["tiles/93ac416631/0/0/0.webp","tiles/93ac416631/1/0/0.webp","tiles/93ac416631/1/0/1.webp","tiles/93ac416631/1/1/0.webp","tiles/93ac416631/1/1/1.webp"]</script>
 <!-- /tile-preload -->
 <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link id="world-src" href="data/leonida.26a8d6ced5.js">
 <script type="application/json" id="world-tiles">[["data/leonida.x5y3.5a8b3b06dd.js",-0.69,7.408,-0.515,7.675],["data/leonida.x6y3.a0cf4ec4cd.js",-0.535,7.398,0.839,8.136],["data/leonida.x5y4.690372ef27.js",-2.195,5.177,-0.326,7.4],["data/leonida.x6y4.cef5be1863.js",-0.768,5.362,1.734,7.485],["data/leonida.x7y4.69c46b56a1.js",1.438,5.303,3.237,7.213],["data/leonida.x8y4.e0a8a01877.js",4.095,5.467,4.232,5.728],["data/leonida.x3y5.acd975a225.js",-4.828,4.057,-4.695,4.18],["data/leonida.x4y5.12e488b755.js",-4.767,3.184,-2.49,4.744],["data/leonida.x5y5.60de17f4fc.js",-2.59,3.214,-0.351,5.563],["data/leonida.x6y5.4d58ebfbf4.js",-0.938,3.072,1.876,5.552],["data/leonida.x7y5.168dc2c851.js",1.502,3.072,3.618,5.41],["data/leonida.x8y5.236aedf80a.js",3.416,3.072,4.088,5.122],["data/leonida.x3y6.a019056a72.js",-4.99,1.408,-4.789,1.674],["data/leonida.x4y6.0e4c96203c.js",-4.046,1.24,-2.477,3.399],["data/leonida.x5y6.2bd91e0001.js",-2.711,1.186,-0.438,3.48],["data/leonida.x6y6.6d31ff4f38.js",-0.938,1.152,1.616,3.382],["data/leonida.x7y6.c196c5ccdb.js",1.433,1.024,3.742,3.352],["data/leonida.x8y6.831bb3b948.js",3.532,1.024,5.717,3.369],["data/leonida.x3y7.d1e9d03f54.js",-5.23,-0.771,-4.855,1.266],["data/leonida.x4y7.58ea42c751.js",-4.098,-1.024,-2.474,1.312],["data/leonida.x5y7.39d43ef86a.js",-2.631,-0.776,-0.382,1.378],["data/leonida.x6y7.6ebce1ed9f.js",-0.558,-1.024,1.792,1.47],["data/leonida.x7y7.5c384b8621.js",1.326,-1.024,3.6,1.383],["data/leonida.x8y7.d0beb7e520.js",3.49,-1.024,5.69,1.312],["data/leonida.x9y7.f79f773fe8.js",5.601,-1.024,6.018,1.122],["data/leonida.x3y8.c226f1da73.js",-5.086,-1.324,-4.575,-0.742],["data/leonida.x4y8.e04f85613a.js",-4.567,-2.544,-2.477,-0.742],["data/leonida.x5y8.d2691c102d.js",-2.692,-2.805,-0.256,-0.663],["data/leonida.x6y8.6fd62096f9.js",-0.602,-2.937,1.792,-0.617],["data/leonida.x7y8.5ec372d8e5.js",1.483,-3.072,3.893,-0.611],["data/leonida.x8y8.03e419c694.js",3.576,-2.833,5.663,-0.746],["data/leonida.x9y8.95378d5743.js",5.64,-2.032,5.735,-0.739],["data/leonida.x5y9.926f48004c.js",-3.033,-4.534,-0.409,-1.958],["data/leonida.x6y9.721be76733.js",-0.64,-4.873,1.624,-2.755],["data/leonida.x7y9.e47f027a30.js",1.41,-4.854,3.579,-2.568],["data/leonida.x8y9.07b76b17cb.js",3.872,-2.894,4.352,-2.805],["data/leonida.x4y10.5f96240a62.js",-3.844,-7.168,-2.866,-6.491],["data/leonida.x6y10.474e33d62e.js",-0.389,-6.918,1.564,-4.81],["data/leonida.x7y10.fe0a9f6396.js",1.203,-6.426,2.546,-5.001],["data/leonida.x4y11.07e7aafba5.js",-4.563,-7.995,-2.498,-6.856],["data/leonida.x5y11.e77a0b87a7.js",-2.598,-8.152,-0.442,-7.519],["data/leonida.x6y11.1a8dff676d.js",-0.073,-7.741,1.189,-6.686]]</script>
+<script type="application/json" id="vtiles">{"dir":"tiles/v8c3a5c6bf1","minzoom":8,"maxzoom":16,"bounds":[-0.054244,-0.078606,0.054387,0.078419],"K":111.32,"vendor":"vendor/maplibre-gl-6.22.0"}</script>
+<script>
+/* Which map: the GPU map (map-gl.js, MapLibre on vector tiles) on any browser with WebGL2, the canvas
+   map (map.js) otherwise or with ?map=legacy. The GPU map's engine and styles start loading right here,
+   so they come down while the page itself is still parsing. */
+(function () {
+  var gl = false;
+  try {
+    var legacy = /[?&]map=legacy\b/.test(location.search);
+    if (!legacy && window.WebGL2RenderingContext) {
+      var c = document.createElement('canvas'), x = c.getContext('webgl2');
+      gl = !!x;
+      var lose = x && x.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+    }
+  } catch (err) { gl = false; }
+  window.__leonidaGL = gl;
+  var vt = null;
+  try { vt = JSON.parse(document.getElementById('vtiles').textContent); } catch (err) { vt = null; }
+  if (gl && vt && vt.vendor) {
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = vt.vendor + '/maplibre-gl.css'; document.head.appendChild(css);
+    var mod = document.createElement('link'); mod.rel = 'modulepreload'; mod.href = vt.vendor + '/maplibre-gl.mjs'; document.head.appendChild(mod);
+    document.documentElement.classList.add('gl');
+  } else {
+    var list = [];
+    try { list = JSON.parse(document.getElementById('tile-preload').textContent) || []; } catch (err) { list = []; }
+    for (var i = 0; i < list.length; i++) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = list[i]; if (!i) l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); }
+  }
+})();
+</script>
 <script>
 /* The worker fetches the world files, at low priority, and decodes them off the main thread: first the
    base (land, water, parks, highways), then the area files (buildings, streets), nearest the camera first.
@@ -51,6 +77,7 @@
       w.postMessage({ base: src.getAttribute('href'), tiles: tiles });
     } catch (err) { w = null; }
   }
+  if (window.__leonidaGL) return;   // the GPU map loads vector tiles instead
   window.__leonidaWorld = {
     get worker() { return !!w; }, base: src.getAttribute('href'), tiles: tiles, start: start,
     listen: function (f) { fn = f; var list = got; got = []; for (var i = 0; i < list.length; i++) f(list[i]); },
@@ -109,6 +136,10 @@ button,input,select{font:inherit;color:inherit}
 .stage.moving::after{opacity:0}
 .stage.moving .hud{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,10,12,.94)}
 #map-slide{position:absolute;inset:0;z-index:1;touch-action:none}
+.gl-map{position:absolute;inset:0}
+.gl-map .maplibregl-canvas{outline:none}
+.gl-map .maplibregl-canvas:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+.stage.gl.moving::after{opacity:1}
 canvas#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas#map.dragging{cursor:grabbing}
 canvas#map.over{cursor:pointer}
@@ -411,7 +442,9 @@ html.standalone .pwa-hint{display:none}
 <link id="details-src" href="data/details.6070fda59a.js">
 <script type="module" src="/found.mjs"></script>
 <script src="tiles/manifest.js"></script>
-<script id="map-src" src="map.aec8dce315.js" defer></script>
+<link id="map-src" href="map.aec8dce315.js">
+<script id="map-gl-src" type="module" src="map-gl.9f484fc4b3.js"></script>
+<script>if (!window.__leonidaGL) document.addEventListener('DOMContentLoaded', function () { var s = document.createElement('script'); s.src = document.getElementById('map-src').getAttribute('href'); document.body.appendChild(s); });</script>
 <script>document.querySelector('.top nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });</script>
 <!-- Visitor counter (GoatCounter). See tools/lib/analytics.mjs. -->
 <script>(function(){if(location.hostname!=='gtadropz.com'&&location.hostname!=='www.gtadropz.com')return;
