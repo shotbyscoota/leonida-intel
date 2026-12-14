@@ -368,3 +368,61 @@ test('Back to top button is on every page except the full-screen map', async () 
   assert.match(home, /<button class="btt" type="button" aria-label="Back to top" hidden>/);
   assert.match(home, /prefers-reduced-motion: reduce/);
 });
+
+test('every page is installable and the worker stays out of the way of new deploys', async () => {
+  const fs = await import('node:fs'); const path = await import('node:path');
+  const root = path.resolve(new URL('.', import.meta.url).pathname, '..');
+  const dist = path.join(root, 'dist');
+  const manifest = JSON.parse(fs.readFileSync(path.join(dist, 'manifest.webmanifest'), 'utf8'));
+  assert.equal(manifest.name, 'GTADROPZ');
+  assert.equal(manifest.short_name, 'GTADROPZ');
+  assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.scope, '/');
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.background_color, '#0b0a0c');
+  assert.equal(manifest.theme_color, '#0b0a0c');
+  assert.deepEqual(manifest.shortcuts.map((s) => [s.name, s.url]), [['Map', '/map'], ['All Intel', '/intel/']]);
+  const pngSize = (file) => {
+    const buf = fs.readFileSync(path.join(dist, file));
+    assert.equal(buf.subarray(1, 4).toString(), 'PNG');
+    return buf.readUInt32BE(16);
+  };
+  assert.equal(pngSize('icon-192.png'), 192);
+  assert.equal(pngSize('icon-512.png'), 512);
+  assert.equal(pngSize('icon-512-maskable.png'), 512);
+  assert.equal(pngSize('apple-touch-icon.png'), 180);
+  assert.equal(manifest.icons.find((i) => i.purpose === 'maskable').sizes, '512x512');
+  const sw = fs.readFileSync(path.join(dist, 'sw.js'), 'utf8');
+  assert.equal(sw, fs.readFileSync(path.join(root, 'tools/pwa/sw.js'), 'utf8'));
+  assert.match(sw, /cache: 'no-cache'/);
+  assert.match(sw, /redirect: 'manual'/);
+  assert.match(sw, /offline\.html/);
+  assert.match(sw, /caches\.delete/);
+  assert.match(sw, /IMG_CAP = 16 \* 1024 \* 1024/);
+  const headers = fs.readFileSync(path.join(dist, '_headers'), 'utf8');
+  assert.match(headers, /\/sw\.js\n {2}Cache-Control: no-cache/);
+  assert.match(headers, /\/manifest\.webmanifest\n {2}Content-Type: application\/manifest\+json/);
+  const all = [];
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (f.endsWith('.html')) all.push(path.relative(dist, f)); } };
+  walk(dist);
+  const need = [
+    'rel="manifest" href="/manifest.webmanifest"',
+    'name="theme-color" content="#0b0a0c"',
+    'rel="apple-touch-icon"',
+    'name="apple-mobile-web-app-capable" content="yes"',
+    'name="mobile-web-app-capable" content="yes"',
+    'name="apple-mobile-web-app-status-bar-style" content="black-translucent"',
+    'name="apple-mobile-web-app-title" content="GTADROPZ"',
+    'serviceWorker.register("/sw.js"',
+  ];
+  const skip = new Set(['google4ebf8ca134bd1447.html']);
+  for (const k of all) {
+    if (skip.has(k)) continue;
+    const html = fs.readFileSync(path.join(dist, k), 'utf8');
+    for (const bit of need) assert.ok(html.includes(bit), `${k} missing ${bit}`);
+    assert.equal((html.match(/<!-- PWA boot/g) || []).length, 1, k);
+    assert.match(html, /viewport-fit=cover/);
+  }
+  assert.match(fs.readFileSync(path.join(dist, 'map.html'), 'utf8'), /html\.standalone \.stage\{[^}]*100dvh/);
+  assert.match(fs.readFileSync(path.join(dist, 'offline.html'), 'utf8'), /You are offline/);
+});

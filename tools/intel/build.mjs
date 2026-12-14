@@ -12,6 +12,7 @@ import { withBackToTop } from '../lib/backtotop.mjs';
 import { alertsForm, alertsCss, withAlerts } from '../lib/alerts.mjs';
 import { prerenderHome, readFeed, longDate } from '../lib/home.mjs';
 import { CAT_NOUN, foundSentence } from '../lib/found.mjs';
+import { pwaHead, pwaBoot, withPwa, manifestText, offlineHtml, serviceWorkerText } from '../lib/pwa.mjs';
 
 const CHECK = process.argv.includes('--check');
 const src = loadSources();
@@ -206,6 +207,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">\n' : '<meta name="rob
 <meta name="twitter:url" content="${SITE}${url}">
 <meta name="twitter:image" content="${SITE}/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${pwaHead()}
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/intel/intel.css">
@@ -234,6 +236,7 @@ ${body}
 </footer>
 <div class="toast" role="status" aria-live="polite" hidden></div>
 ${analyticsSnippet()}
+${pwaBoot()}
 </body>
 </html>
 `;
@@ -901,6 +904,9 @@ const tomlRedirects = redirectLines(nf);
 out.set('_redirects', `# Made by tools/intel/build.mjs from netlify.toml and content/intel/paths.json. Do not edit by hand.\n${tomlRedirects.length ? `${tomlRedirects.join('\n')}\n` : ''}${redirects.length ? `\n# Old guide URLs keep working.\n${redirects.join('\n')}\n` : ''}`);
 out.set('_headers', headersFile(nf));
 
+out.set('manifest.webmanifest', manifestText());
+out.set('sw.js', serviceWorkerText());
+out.set('offline.html', offlineHtml());
 out.set('found.mjs', fs.readFileSync(P('tools/lib/found.mjs'), 'utf8'));
 out.set('data/found-sets.js', foundSetsFile());
 
@@ -971,7 +977,7 @@ const stale = existing.filter((f) => !want.has(path.normalize(f)) && !(path.dirn
   const all = [];
   const walkAll = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walkAll(f); else if (f.endsWith('.html')) all.push(path.relative(P('dist'), f)); } };
   walkAll(P('dist'));
-  for (const k of all) if (out.has(k)) out.set(k, withBackToTop(out.get(k), k));
+  for (const k of all) if (out.has(k)) out.set(k, withPwa(withBackToTop(out.get(k), k)));
 }
 for (const [k, v] of out) { const f = P('dist', k); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== v) { changed++; if (!CHECK) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, v); } } }
 // Hand pages keep their own markup. The origin in their canonical, Open Graph and Twitter tags follows siteUrl.
@@ -985,6 +991,7 @@ for (const name of ['index.html', 'map.html', 'howto.html', 'spots.html', '404.h
   if (name === 'index.html') next = prerenderHome(next, FEED, { checked: factsDay });
   next = withAnalytics(next);
   next = withBackToTop(next, name);
+  next = withPwa(next);
   if (next !== cur) { changed++; if (!CHECK) fs.writeFileSync(P('dist', name), next); }
 }
 if (!CHECK) {
