@@ -89,11 +89,12 @@ button,input,select{font:inherit;color:inherit}
 .top nav a[aria-current="page"]{color:var(--ink);background:var(--yellow)}
 
 /* the map stage */
-.stage{position:relative;height:calc(100svh - var(--top));min-height:560px;max-height:1100px;background:radial-gradient(ellipse at 60% 120%,rgba(255,46,126,.21),transparent 55%),radial-gradient(ellipse at 10% -10%,rgba(25,227,208,.1),transparent 50%),linear-gradient(180deg,#0e0a16 0%,#0b0a0c 70%);overflow:hidden;isolation:isolate}
+.stage{position:relative;height:calc(100svh - var(--top));min-height:560px;max-height:1100px;background:radial-gradient(ellipse at 60% 120%,rgba(255,46,126,.21),transparent 55%),radial-gradient(ellipse at 10% -10%,rgba(25,227,208,.1),transparent 50%),linear-gradient(180deg,#0e0a16 0%,#0b0a0c 70%);overflow:hidden;isolation:isolate;touch-action:none}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);z-index:2}
 .stage.moving::after{opacity:0}
 .stage.moving .hud{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,10,12,.94)}
-canvas#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;will-change:transform}
+#map-slide{position:absolute;inset:0;z-index:1;touch-action:none}
+canvas#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas#map.dragging{cursor:grabbing}
 canvas#map.over{cursor:pointer}
 .noscript{position:absolute;inset:auto 20px 20px;z-index:5;background:var(--ink-2);padding:14px;border:2px solid var(--line)}
@@ -285,7 +286,7 @@ html.standalone .pwa-hint{display:none}
 
 <main id="main">
 <section class="stage" aria-label="Interactive map of Leonida">
-  <canvas id="map" tabindex="0" role="img" aria-label="Map of Leonida, in 3D or 2D, with pins for weapons, vehicles, secrets and money spots on their in-game locations. Drag to move, scroll or pinch to zoom, right-drag to turn, V to switch between 3D and 2D. Every pin is also in the list below the map."></canvas>
+  <div id="map-slide"><canvas id="map" tabindex="0" role="img" aria-label="Map of Leonida, in 3D or 2D, with pins for weapons, vehicles, secrets and money spots on their in-game locations. Drag to move, scroll or pinch to zoom, right-drag to turn, V to switch between 3D and 2D. Every pin is also in the list below the map."></canvas></div>
   <noscript><p class="noscript">The map needs JavaScript. Every place is listed below the map.</p></noscript>
 
   <div class="hud" id="hud">
@@ -394,7 +395,7 @@ html.standalone .pwa-hint{display:none}
 <script id="pins-src" src="data/pins.625b34f96e.js" defer></script>
 <link id="details-src" href="data/details.6070fda59a.js">
 <script type="module" src="/found.mjs"></script>
-<script id="map-src" src="map.bba4741087.js" defer></script>
+<script id="map-src" src="map.096229ab3f.js" defer></script>
 <script>document.querySelector('.top nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });</script>
 <!-- Visitor counter (GoatCounter). See tools/lib/analytics.mjs. -->
 <script>(function(){if(location.hostname!=='gtadropz.com'&&location.hostname!=='www.gtadropz.com')return;

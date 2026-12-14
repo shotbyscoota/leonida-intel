@@ -10,9 +10,10 @@
    the area nearest the camera, so the page stays responsive.
    Every string from the data is set with textContent, never parsed as HTML.
    Renders only when something changes (no idle animation loop), so it is light on phones.
-   A finger drag, pinch or wheel zoom slides the current picture with a CSS transform (the compositor),
-   and the canvas is painted again when the gesture ends. Repainting it on every move event was a
-   full-screen texture upload, which is what made panning and zooming drop frames on a phone. */
+   A mouse or trackpad drag slides the current picture with a CSS transform on a wrapper (never on the
+   canvas itself: Safari drops the bitmap when the canvas element is transformed, which hid every pin).
+   A finger redraws the 3D view, at a lower pixel ratio while it is down, so the world and the pins
+   follow the finger. The full-resolution picture is painted when the finger lifts. */
 (() => {
 'use strict';
 const MAP = window.LEONIDA_PINS || window.LEONIDA_MAP;
@@ -497,23 +498,27 @@ function busy() {
   if (preview) return;
   settleT = setTimeout(draw, 200);
 }
+const stageNode = () => canvas.closest('.stage');
+// The slide is a wrapper. Transforming the canvas element itself blanks it on iOS.
+const slideNode = () => document.getElementById('map-slide') || canvas;
 function showPreview() {
-  const stage = canvas.parentElement;
+  const stage = stageNode(), slide = slideNode();
   if (!preview || (preview.dx === 0 && preview.dy === 0 && preview.scale === 1 && !preview.rot)) {
-    canvas.style.transform = '';
+    slide.style.transform = '';
     stage.classList.remove('moving');
     return;
   }
   stage.classList.add('moving');
-  canvas.style.transformOrigin = preview.ox + 'px ' + preview.oy + 'px';
+  slide.style.transformOrigin = preview.ox + 'px ' + preview.oy + 'px';
   const rot = preview.rot ? ` rotate(${preview.rot}rad)` : '';
-  canvas.style.transform = `translate3d(${preview.dx}px, ${preview.dy}px, 0)${rot} scale(${preview.scale})`;
+  slide.style.transform = `translate3d(${preview.dx}px, ${preview.dy}px, 0)${rot} scale(${preview.scale})`;
 }
 function clearPreview() {
   preview = null;
-  canvas.style.transform = '';
-  canvas.parentElement.classList.remove('moving');
+  slideNode().style.transform = '';
+  stageNode().classList.remove('moving');
 }
+function markMoving(on) { stageNode().classList.toggle('moving', !!on); }
 /** Paint the camera into the canvas and drop any compositor slide, in this same frame. */
 function bakeNow() {
   if (zoomTo) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; }
@@ -1252,7 +1257,9 @@ function drawRegionLabels() {
 }
 function render(t) {
   const turning = (drag && drag.mode === 'turn') || (anim && (Math.abs(anim.to.yaw - anim.from.yaw) > 0.02 || Math.abs(anim.to.pitch - anim.from.pitch) > 0.02));
-  applyDpr(turning ? 1 : dprFull);
+  // A finger redraws every move. Half the pixels keeps that follow-the-finger paint inside a frame.
+  const finger = drag && drag.pointerType === 'touch';
+  applyDpr(turning || finger ? 1 : dprFull);
   const t0 = performance.now(), live = t0 < busyUntil || !!anim || !!zoomTo || !!drag;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, cw, ch);
@@ -1504,7 +1511,7 @@ let TAGM = null, nameBoxes = [], moreHits = [];
 
 /* ---------- size ---------- */
 function resize() {
-  const r = canvas.parentElement.getBoundingClientRect();
+  const r = stageNode().getBoundingClientRect();
   dprFull = Math.min(2, window.devicePixelRatio || 1);
   dpr = dprFull;
   cw = r.width; ch = r.height;
@@ -1528,20 +1535,29 @@ function pick(sx, sy) {
 /* ---------- pointer: drag pans, right-drag / shift-drag turns, wheel and pinch zoom ---------- */
 const pointers = new Map();
 let drag = null, moved = 0;
-// Layout box, not the transformed box: a CSS slide must not move the coordinate space under the finger.
-const local = (e) => { const r = canvas.parentElement.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+// Layout box of the stage, not a transformed wrapper: a CSS slide must not move the coordinate space.
+const local = (e) => { const r = stageNode().getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const pointOf = (e) => {
+  if (!e) return [CX(), CY()];
+  if (typeof e.clientX === 'number' && (e.clientX || e.clientY)) return local(e);
+  const t = e.changedTouches && e.changedTouches[0];
+  return t ? local(t) : [CX(), CY()];
+};
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 canvas.addEventListener('pointerdown', (e) => {
   if (preview || zoomTo || anim) bakeNow();
-  canvas.setPointerCapture(e.pointerId);
+  // iOS standalone throws if capture is refused. The drag still has to start.
+  try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* keep the gesture */ }
   const pt = local(e);
   pointers.set(e.pointerId, pt);
   moved = 0; anim = null; zoomTo = null;
-  drag = { mode: (e.button === 2 || e.shiftKey) ? 'turn' : 'pan', last: pt, down: pt.slice(), baseDist: cam.dist, baseYaw: cam.yaw, baseMid: pt.slice() };
+  const pointerType = e.pointerType || 'mouse';
+  drag = { mode: (e.button === 2 || e.shiftKey) ? 'turn' : 'pan', last: pt, down: pt.slice(), baseDist: cam.dist, baseYaw: cam.yaw, baseMid: pt.slice(), pointerType };
   if (pointers.size === 2) {
     const info = pinchInfo();
-    drag = { mode: 'pinch', ...info, down: info.mid.slice(), baseDist: cam.dist, baseYaw: cam.yaw, baseMid: info.mid.slice() };
+    drag = { mode: 'pinch', ...info, down: info.mid.slice(), baseDist: cam.dist, baseYaw: cam.yaw, baseMid: info.mid.slice(), pointerType };
   }
+  if (pointerType === 'touch') markMoving(true);
   canvas.classList.add('dragging');
   el('hint').hidden = true;
 }, { passive: true });
@@ -1555,13 +1571,16 @@ canvas.addEventListener('pointermove', (e) => {
     zoomAt(now.mid, drag.d / Math.max(1, now.d));
     cam.yaw -= now.ang - drag.ang;
     panBy(drag.mid, now.mid);
+    drag.d = now.d; drag.ang = now.ang; drag.mid = now.mid;
+    moved += 10;
+    // A finger has to move the 3D camera. A flat slide hides the pins and leaves a hole.
+    if (drag.pointerType === 'touch') { markMoving(true); busy(); draw(); return; }
     preview = {
       dx: now.mid[0] - drag.baseMid[0], dy: now.mid[1] - drag.baseMid[1],
       scale: drag.baseDist / cam.dist, rot: cam.yaw - drag.baseYaw,
       ox: drag.baseMid[0], oy: drag.baseMid[1], baseDist: drag.baseDist,
     };
-    drag.d = now.d; drag.ang = now.ang; drag.mid = now.mid;
-    moved += 10; showPreview(); scheduleView(); return;
+    showPreview(); scheduleView(); return;
   }
   const [lx, ly] = drag.last;
   moved += Math.abs(pt[0] - lx) + Math.abs(pt[1] - ly);
@@ -1572,27 +1591,49 @@ canvas.addEventListener('pointermove', (e) => {
   }
   panBy([lx, ly], pt);
   drag.last = pt;
+  if (drag.pointerType === 'touch' || e.pointerType === 'touch') {
+    drag.pointerType = 'touch';
+    markMoving(true); busy(); draw(); return;
+  }
   preview = { dx: pt[0] - drag.down[0], dy: pt[1] - drag.down[1], scale: 1, rot: 0, ox: drag.down[0], oy: drag.down[1], baseDist: cam.dist };
   showPreview(); scheduleView();
 }, { passive: true });
+// iOS will scroll the installed app unless the touch is cancelled. touch-action is not enough there.
+canvas.addEventListener('touchmove', (e) => { if (drag) e.preventDefault(); }, { passive: false });
 function endPointer(e) {
-  pointers.delete(e.pointerId);
-  if (pointers.size === 1) {
+  if (e && e.pointerId != null) pointers.delete(e.pointerId);
+  if (pointers.size === 1 && drag) {
     if (preview) bakeNow();
     const pt = [...pointers.values()][0];
-    drag = { mode: 'pan', last: pt.slice(), down: pt.slice(), baseDist: cam.dist, baseYaw: cam.yaw, baseMid: pt.slice() };
+    drag = { mode: 'pan', last: pt.slice(), down: pt.slice(), baseDist: cam.dist, baseYaw: cam.yaw, baseMid: pt.slice(), pointerType: drag.pointerType };
+    if (drag.pointerType === 'touch') markMoving(true);
     return;
   }
   if (pointers.size) return;
+  if (!drag && !preview) { canvas.classList.remove('dragging'); return; }
   canvas.classList.remove('dragging');
-  const click = drag && moved < 6 && e.type === 'pointerup' && !preview;
-  const movedIt = moved >= 6 || !!preview;
+  const kind = e && e.type;
+  const click = drag && moved < 6 && !preview && (kind === 'pointerup' || kind === 'touchend');
+  const movedIt = moved >= 6 || !!preview || !!(drag && moved >= 6);
+  const hadDrag = !!drag;
   drag = null;
-  if (click) { clearPreview(); const p = pick(...local(e)); select(p, true); }
-  else if (movedIt) { noteView(); bakeNow(); }
+  moved = 0;
+  if (click) { clearPreview(); const p = pick(...pointOf(e)); select(p, true); }
+  else if (movedIt || hadDrag) { noteView(); bakeNow(); }
+  else clearPreview();
 }
 canvas.addEventListener('pointerup', endPointer, { passive: true });
 canvas.addEventListener('pointercancel', endPointer, { passive: true });
+// Standalone iOS often delivers the lift to the document, or only as touchend, and never to the canvas.
+function endIfLost(e) {
+  if (!drag && !preview) return;
+  if (e && e.target === canvas) return;
+  endPointer(e);
+}
+addEventListener('pointerup', endIfLost, { passive: true });
+addEventListener('pointercancel', endIfLost, { passive: true });
+addEventListener('touchend', (e) => { if (drag || preview) endPointer(e); }, { passive: true });
+addEventListener('touchcancel', (e) => { if (drag || preview) endPointer(e); }, { passive: true });
 canvas.addEventListener('pointerleave', () => { if (!drag && hover) { hover = null; showTip(null); draw(); } });
 function panBy(from, to) {
   const a = unproj(...from), b = unproj(...to);
