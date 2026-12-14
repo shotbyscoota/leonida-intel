@@ -172,6 +172,7 @@ test('a pin photo is only the short img path and alt from overrides media[0]', (
   assert.equal(wardrobe.length, 27, 'the 27 matched wardrobe photos');
   assert.ok(wardrobe.every((p) => p.alt && /^\/img\/intel\/watches\/[a-z0-9-]+\.webp$/.test(p.img)));
   const gameplayPins = {
+    'andrew-node-thrax': '/img/intel/howto/andrew-node-10-pay-n-spray-register-70k.webp',
     'giant-crab-research-outpost': '/img/intel/howto/crab-01-boathouse.webp',
     'jewelry-stores': '/img/intel/howto/icegem-01-safe.webp',
     'no-flushers-dr-merle': '/img/intel/howto/no-flushers-00a-qr-poster-scan.webp',

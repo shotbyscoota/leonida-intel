@@ -408,9 +408,10 @@ function guidePage(g) {
 
   // pictures: real captures only, never generated; a missing picture is a capture task.
   // One photo on a placed guide sits beside the location facts. A long catalog (the watches
-  // guide) is a thumbnail grid that links each matched photo to its own page.
+  // guide, 31 photos) is a thumbnail grid that links each matched photo to its own page.
+  // A how-to's own screenshots stay full size under that cutoff.
   const media = g.media || [];
-  const gallery = media.length >= 8;
+  const gallery = media.length >= 24;
   const beside = !gallery && media.length === 1 && !!g.location;
   const shotImg = (m, loading) => `<img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${+m.w || ''}" height="${+m.h || ''}" loading="${loading}" decoding="async">`;
   const shots = media.map((m, i) => {
