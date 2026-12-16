@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-13",
+ "updated": "2026-12-16",
  "regions": [
   {
    "id": "vice-city",
@@ -13826,10 +13826,13 @@
    "region": "vice-city",
    "area": "NE 15th St, Stockyard",
    "cat": "service",
-   "pos": null,
-   "precision": "region",
+   "pos": [
+    501.5,
+    456.8
+   ],
+   "precision": "mapped",
    "status": "Reported",
-   "summary": "Ultimate Edition streetwear shop and the one shop sources agree sells ski masks. Open from Chapter 1. Where: NE 15th St, Stockyard (pin is at the Stockyard's middle).",
+   "summary": "Ultimate Edition streetwear shop and the one shop sources agree sells ski masks. Open from Chapter 1. Where: NE 15th St, Stockyard, on the Open GTA 6 Map record for this store.",
    "how": [
     "Open the map, Style, Casual & Street, and mark Stock 305 (Push Square, our ski mask guide).",
     "Buy a ski mask (VICE), then wear it from the Items wheel, Neckwear slot."
@@ -13852,7 +13855,11 @@
      "url": "https://www.vice.com/en/article/gta-6-where-to-buy-masks/",
      "read": "2026-12-08"
     }
-   ]
+   ],
+   "mapRef": {
+    "id": "clothing-001",
+    "name": "Stock 305"
+   }
   },
   {
    "id": "electric-fang-tattoo",
@@ -15403,6 +15410,285 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
      "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "iron-oak",
+   "name": "Iron & Oak (masks and bandanas)",
+   "region": "vice-city",
+   "area": "Stockyard, Vice City",
+   "cat": "service",
+   "pos": [
+    504,
+    454.3
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "Expanded Ammu-Nation in Stockyard. It sells patterned bandanas you can pull up over your face. VICE photographed the counter; KeenGamer lists American Angels, Gun Paisley and other bandanas at $23. Where: Stockyard, Vice City, on the Open GTA 6 Map record for Iron & Oak.",
+   "how": [
+    "Open the map index under Weapons and set a destination on Iron & Oak in Stockyard (VICE).",
+    "Inside, buy a bandana from the clothing or neckwear display (VICE, KeenGamer).",
+    "Put it on from the Items wheel: hold L1 or LB, press R1 or RB, then the neckwear slot (VICE)."
+   ],
+   "reward": "Patterned bandanas that cover the face.",
+   "needs": "Cash. Vice City has to be open.",
+   "sources": [
+    {
+     "publisher": "VICE",
+     "url": "https://www.vice.com/en/article/gta-6-where-to-buy-masks/",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-mask-locations-and-where-to-buy-masks/",
+     "read": "2026-12-16"
+    }
+   ],
+   "mapRef": {
+    "id": "ammu-nation-004",
+    "name": "Iron & Oak"
+   }
+  },
+  {
+   "id": "big-shots-masks",
+   "name": "Big Shots (Hamlet masks)",
+   "region": "vice-city",
+   "area": "Hamlet, Vice City",
+   "cat": "service",
+   "pos": [
+    439.8,
+    618.3
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "Expanded gun store in Hamlet. Its neckwear display sells masks and gaiters: Beebom counts six options, and KeenGamer and GTABase list neck gaiters. Where: Hamlet, on the Open GTA 6 Map record for Big Shots.",
+   "how": [
+    "Open the map index under Weapons and mark Big Shots in Hamlet (Beebom).",
+    "Inside, use the Neckwear display for gaiters and masks (Beebom, GTABase)."
+   ],
+   "reward": "Neck gaiters and other face coverings.",
+   "needs": "Cash. Hamlet is in south Vice-Dale County.",
+   "sources": [
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-mask-location-buy-equip/",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-mask-locations-and-where-to-buy-masks/",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "GTABase",
+     "url": "https://www.gtabase.com/gta-6/articles/where-to-buy-masks-in-gta-6-and-how-to-equip-them-for-robberies",
+     "read": "2026-12-16"
+    }
+   ],
+   "statusNote": "Beebom, KeenGamer and GTABase put masks at Big Shots in Hamlet. No named outlet we opened shows the shelf, so this stays Unverified.",
+   "mapRef": {
+    "id": "ammu-nation-010",
+    "name": "Big Shots"
+   }
+  },
+  {
+   "id": "sirens-chest",
+   "name": "The Siren's Chest (Lucia's necklace)",
+   "region": "leonida-keys",
+   "area": "South Key Lento, beside Barnacle Beauties",
+   "cat": "service",
+   "pos": [
+    412.8,
+    720.3
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "Jason orders Lucia a custom necklace here for $475 before she leaves prison. GamesRadar says that necklace is the only item the clerk sells. Where: south Key Lento, the Open GTA 6 Map record for The Siren's Chest, beside Barnacle Beauties.",
+   "how": [
+    "Finish Feng Shui, then open Story, Optional, and set Buy Lucia a Necklace (Game8).",
+    "The shop is the end of a red-roofed row in south Key Lento, across from the barbershop used in Get the Chop (GTA BOOM).",
+    "Hold L2 or LT on the clerk, choose Necklace, then Order Necklace for $475. It is sent to Jason's house (GTA BOOM)."
+   ],
+   "reward": "A $475 necklace for Lucia, delivered to the house, and a relationship boost.",
+   "needs": "Chapter 1, after Feng Shui, and $475 cash on Jason. The errand closes once Coming Home starts.",
+   "sources": [
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/i-cant-believe-i-let-jason-spend-usd475-on-a-gold-plated-piece-of-tin-in-gta-6-but-its-such-a-boy-move-that-i-cant-even-be-angry/",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "Game8",
+     "url": "https://game8.co/games/GTA-6/archives/638632",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "GTA BOOM",
+     "url": "https://www.gtaboom.com/gta-6-buy-lucia-a-necklace-walkthrough-1936",
+     "read": "2026-12-16"
+    }
+   ],
+   "statusNote": "GamesRadar calls this shop Siren's Cove and says the $475 necklace is the only item. Game8 and GTA BOOM call it The Siren's Chest in south Key Lento, beside the barbershop. The pin is that map record.",
+   "mapRef": {
+    "id": "smash-n-grab-001",
+    "name": "The Siren\u2019s Chest"
+   }
+  },
+  {
+   "id": "fishing-shacks",
+   "name": "Fishing Shacks (Kingfishers Illegal Operation)",
+   "region": "grassrivers",
+   "area": "Wetman Bay, Pelican Valley (Mariana County)",
+   "cat": "money",
+   "pos": [
+    372.4,
+    651.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "An early, high-security Kingfishers Illegal Operation on an island in Wetman Bay, west of Cottonmouth Lake and north-west of Key Lento (IGN). One Key Valuable: the silenced Kingfishers W-22 rifle in the big house on the dock. Pinned beside our Kingfishers W-22 pin, which is in that house.",
+   "how": [
+    "It starts as a Robbery Opportunity once Donnie mentions a Kingfishers operation on the island. If the icon isn't on your map, get close and it appears (IGN).",
+    "Boat or jet ski only. Bring a long gun. Come in from the south-west and stay outside the yellow circle so you aren't spotted (IGN).",
+    "Two Kingfishers shoot at an alligator on the south shore; then 4 or 5 more at the bar, and the rest behind the house on the dock. Watch for alligators along the shore (IGN).",
+    "Key Valuable: in the big house on the dock, the rifle case on the left kitchen counter, across from the wooden chair (IGN). Also grab the cocaine bricks in the small red shack opposite the bar and the cocaine and cash on the table in the big house (IGN)."
+   ],
+   "reward": "Kingfishers W-22 Small Game Rifle with a silencer, plus about $1,920 in cocaine to sell, and loose cash (IGN).",
+   "needs": "A boat or jet ski. Donnie's tip starts it.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Fishing_Shacks",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-16"
+    }
+   ],
+   "mapRef": {
+    "id": "weapon-spawn-014",
+    "name": "Kingfishers W-22 (Legendary)"
+   }
+  },
+  {
+   "id": "gas-station-meth-front",
+   "name": "Gas Station Meth Front (Emerald Springs)",
+   "region": "port-gellhorn",
+   "area": "North-east Emerald Springs, Kelly County",
+   "cat": "money",
+   "pos": [
+    385.5,
+    446.8
+   ],
+   "precision": "area",
+   "status": "Reported",
+   "summary": "A small, low-security Illegal Operation in a back room of a gas station in north-east Emerald Springs, south-east of the Starlet Motel (IGN). One no-code safe. Pin is only at Emerald Springs' middle.",
+   "how": [
+    "It can come up as one of Dunk's Robbery Tips, or shows as a Robbery Opportunity when you're near (IGN).",
+    "Go round the back of the gas station (the east side), break open the closed door and turn right: the white door marked Storage (IGN).",
+    "The safe sits on a filing cabinet on the left side of the small room. No code: pop it open (IGN).",
+    "Take the pills and cash on the table in front of the safe too (IGN)."
+   ],
+   "reward": "Safe cash, plus pills to sell to a fence and loose cash (IGN).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Gas_Station_Meth_Front",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "walker-farm",
+   "name": "Walker Farm (Frogswater)",
+   "region": "port-gellhorn",
+   "area": "Frogswater, Kelly County",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "A high-security Illegal Operation at a fenced farm compound in Frogswater, north-east of the Starlet Motel (IGN). One no-code safe in the barn, plus shrooms to sell. Not placed yet: Frogswater isn't one of our area middles and no landmark on our map is right beside the farm.",
+   "how": [
+    "Shows as a Robbery Opportunity after armed criminals confront you there (IGN).",
+    "From the main road that runs up to the farm from the south, go to the far left corner of the compound: there's a gap in the fence (IGN).",
+    "The safe is at the back of the barn in the middle of the compound, next to some computers. No code (IGN).",
+    "Shrooms on the tables in the middle of the barn, in the room to the right of the safe, and in the room down the small stairs opposite the safe (IGN)."
+   ],
+   "reward": "Safe cash, plus shrooms to sell to a fence (IGN).",
+   "needs": "Heavy guard: come armed.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Walker_Farm",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "wild-hog-point-airfield-cards",
+   "name": "Wild Hog Point airfield collectible cards (2)",
+   "region": "port-gellhorn",
+   "area": "Wild Hog Point, Kelly County",
+   "cat": "money",
+   "pos": [
+    275.7,
+    409.6
+   ],
+   "precision": "area",
+   "status": "Reported",
+   "summary": "Two collectible cards on the Wild Hog Point airfield: Julia (Bronze, Nine1Nine Dancers) and Shovel (Backyard Wrestling) (GameSpot). Pin is only at Wild Hog Point's middle.",
+   "how": [
+    "Julia: in the shed below the air traffic control tower at Wild Hog Point (GameSpot).",
+    "Shovel: drive all the way to the end of the tarmac. There's a yellow and brown house; the card is on a table in the living room (GameSpot)."
+   ],
+   "reward": "2 collectible cards toward their sets.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "manifest-canyon-treehouse-card",
+   "name": "Collectible card: Blood Smith (Manifest Canyon treehouses)",
+   "region": "port-gellhorn",
+   "area": "Southern Manifest Canyon, Kelly County",
+   "cat": "money",
+   "pos": [
+    356.1,
+    351.8
+   ],
+   "precision": "area",
+   "status": "Reported",
+   "summary": "The Blood Smith card (Backyard Wrestling) is in a cluster of treehouses by the river in southern Manifest Canyon (GameSpot). Pin is only at Manifest Canyon's middle.",
+   "how": [
+    "Follow the river through the southern part of Manifest Canyon until you see a cluster of treehouses (GameSpot).",
+    "The card is in one of the treehouses (GameSpot does not say which one)."
+   ],
+   "reward": "1 collectible card (Backyard Wrestling set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-16"
     }
    ]
   }
