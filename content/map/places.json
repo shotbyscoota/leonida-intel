@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-13",
+ "updated": "2026-12-16",
  "regions": [
   {
    "id": "vice-city",
@@ -13826,10 +13826,13 @@
    "region": "vice-city",
    "area": "NE 15th St, Stockyard",
    "cat": "service",
-   "pos": null,
-   "precision": "region",
+   "pos": [
+    501.5,
+    456.8
+   ],
+   "precision": "mapped",
    "status": "Reported",
-   "summary": "Ultimate Edition streetwear shop and the one shop sources agree sells ski masks. Open from Chapter 1. Where: NE 15th St, Stockyard (pin is at the Stockyard's middle).",
+   "summary": "Ultimate Edition streetwear shop and the one shop sources agree sells ski masks. Open from Chapter 1. Where: NE 15th St, Stockyard, on the Open GTA 6 Map record for this store.",
    "how": [
     "Open the map, Style, Casual & Street, and mark Stock 305 (Push Square, our ski mask guide).",
     "Buy a ski mask (VICE), then wear it from the Items wheel, Neckwear slot."
@@ -13852,7 +13855,11 @@
      "url": "https://www.vice.com/en/article/gta-6-where-to-buy-masks/",
      "read": "2026-12-08"
     }
-   ]
+   ],
+   "mapRef": {
+    "id": "clothing-001",
+    "name": "Stock 305"
+   }
   },
   {
    "id": "electric-fang-tattoo",
@@ -15405,6 +15412,128 @@
      "read": "2026-12-13"
     }
    ]
+  },
+  {
+   "id": "iron-oak",
+   "name": "Iron & Oak (masks and bandanas)",
+   "region": "vice-city",
+   "area": "Stockyard, Vice City",
+   "cat": "service",
+   "pos": [
+    504,
+    454.3
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "Expanded Ammu-Nation in Stockyard. It sells patterned bandanas you can pull up over your face. VICE photographed the counter; KeenGamer lists American Angels, Gun Paisley and other bandanas at $23. Where: Stockyard, Vice City, on the Open GTA 6 Map record for Iron & Oak.",
+   "how": [
+    "Open the map index under Weapons and set a destination on Iron & Oak in Stockyard (VICE).",
+    "Inside, buy a bandana from the clothing or neckwear display (VICE, KeenGamer).",
+    "Put it on from the Items wheel: hold L1 or LB, press R1 or RB, then the neckwear slot (VICE)."
+   ],
+   "reward": "Patterned bandanas that cover the face.",
+   "needs": "Cash. Vice City has to be open.",
+   "sources": [
+    {
+     "publisher": "VICE",
+     "url": "https://www.vice.com/en/article/gta-6-where-to-buy-masks/",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-mask-locations-and-where-to-buy-masks/",
+     "read": "2026-12-16"
+    }
+   ],
+   "mapRef": {
+    "id": "ammu-nation-004",
+    "name": "Iron & Oak"
+   }
+  },
+  {
+   "id": "big-shots-masks",
+   "name": "Big Shots (Hamlet masks)",
+   "region": "vice-city",
+   "area": "Hamlet, Vice City",
+   "cat": "service",
+   "pos": [
+    439.8,
+    618.3
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "Expanded gun store in Hamlet. Its neckwear display sells masks and gaiters: Beebom counts six options, and KeenGamer and GTABase list neck gaiters. Where: Hamlet, on the Open GTA 6 Map record for Big Shots.",
+   "how": [
+    "Open the map index under Weapons and mark Big Shots in Hamlet (Beebom).",
+    "Inside, use the Neckwear display for gaiters and masks (Beebom, GTABase)."
+   ],
+   "reward": "Neck gaiters and other face coverings.",
+   "needs": "Cash. Hamlet is in south Vice-Dale County.",
+   "sources": [
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-mask-location-buy-equip/",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-mask-locations-and-where-to-buy-masks/",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "GTABase",
+     "url": "https://www.gtabase.com/gta-6/articles/where-to-buy-masks-in-gta-6-and-how-to-equip-them-for-robberies",
+     "read": "2026-12-16"
+    }
+   ],
+   "statusNote": "Beebom, KeenGamer and GTABase put masks at Big Shots in Hamlet. No named outlet we opened shows the shelf, so this stays Unverified.",
+   "mapRef": {
+    "id": "ammu-nation-010",
+    "name": "Big Shots"
+   }
+  },
+  {
+   "id": "sirens-chest",
+   "name": "The Siren's Chest (Lucia's necklace)",
+   "region": "leonida-keys",
+   "area": "South Key Lento, beside Barnacle Beauties",
+   "cat": "service",
+   "pos": [
+    412.8,
+    720.3
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "Jason orders Lucia a custom necklace here for $475 before she leaves prison. GamesRadar says that necklace is the only item the clerk sells. Where: south Key Lento, the Open GTA 6 Map record for The Siren's Chest, beside Barnacle Beauties.",
+   "how": [
+    "Finish Feng Shui, then open Story, Optional, and set Buy Lucia a Necklace (Game8).",
+    "The shop is the end of a red-roofed row in south Key Lento, across from the barbershop used in Get the Chop (GTA BOOM).",
+    "Hold L2 or LT on the clerk, choose Necklace, then Order Necklace for $475. It is sent to Jason's house (GTA BOOM)."
+   ],
+   "reward": "A $475 necklace for Lucia, delivered to the house, and a relationship boost.",
+   "needs": "Chapter 1, after Feng Shui, and $475 cash on Jason. The errand closes once Coming Home starts.",
+   "sources": [
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/i-cant-believe-i-let-jason-spend-usd475-on-a-gold-plated-piece-of-tin-in-gta-6-but-its-such-a-boy-move-that-i-cant-even-be-angry/",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "Game8",
+     "url": "https://game8.co/games/GTA-6/archives/638632",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "GTA BOOM",
+     "url": "https://www.gtaboom.com/gta-6-buy-lucia-a-necklace-walkthrough-1936",
+     "read": "2026-12-16"
+    }
+   ],
+   "statusNote": "GamesRadar calls this shop Siren's Cove and says the $475 necklace is the only item. Game8 and GTA BOOM call it The Siren's Chest in south Key Lento, beside the barbershop. The pin is that map record.",
+   "mapRef": {
+    "id": "smash-n-grab-001",
+    "name": "The Siren\u2019s Chest"
+   }
   }
  ]
 }
