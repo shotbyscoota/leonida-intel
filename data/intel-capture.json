@@ -1,7 +1,7 @@
 {
   "_help": "Capture tasks: guides with no real screenshot. Take the shot in game, then add it in the admin (Pictures). Never use a made-up or AI image.",
-  "made": "2026-12-10",
-  "count": 401,
+  "made": "2026-12-17",
+  "count": 403,
   "tasks": [
     {
       "id": "ascot-paragon-banana-hole",
@@ -28,19 +28,11 @@
       "priority": 9
     },
     {
-      "id": "bravado-banshee-capri",
-      "title": "Bravado Banshee (Sweetbay Inn)",
-      "url": "/intel/rare-vehicles/bravado-banshee-capri/",
-      "status": "gameplay",
-      "what": "In game at East Buckley Drive, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 9
-    },
-    {
       "id": "carbonizzare-north-capri",
       "title": "Grotti Carbonizzare (North Capri car parks)",
       "url": "/intel/rare-vehicles/carbonizzare-north-capri/",
       "status": "gameplay",
-      "what": "In game at North Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at North Capri, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 9
     },
     {
@@ -144,7 +136,7 @@
       "title": "Pfister Neon (Capri driveway)",
       "url": "/intel/rare-vehicles/neon-capri-driveway/",
       "status": "gameplay",
-      "what": "In game at North Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at North Capri, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 9
     },
     {
@@ -260,6 +252,14 @@
       "priority": 9
     },
     {
+      "id": "aichi-condominiums-outdoor-gym",
+      "title": "Aichi Condominiums Outdoor Gym",
+      "url": "/intel/properties-businesses/aichi-condominiums-outdoor-gym/",
+      "status": "corroborated",
+      "what": "In game at North Washington Beach (Aichi Condominiums), Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "alien-rescue-black-site",
       "title": "Alien rescue: the place in the orb",
       "url": "/intel/mysteries/alien-rescue-black-site/",
@@ -273,14 +273,6 @@
       "url": "/intel/money-making/ambrosia-raceway/",
       "status": "corroborated",
       "what": "In game at Ambrosia Raceway Park, Ambrosia, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "andrew-node-thrax",
-      "title": "Andrew Node's Thrax",
-      "url": "/intel/rare-vehicles/andrew-node-thrax/",
-      "status": "corroborated",
-      "what": "In game at Starfish Island, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
     },
     {
@@ -332,6 +324,14 @@
       "priority": 8
     },
     {
+      "id": "bravado-banshee-capri",
+      "title": "Bravado Banshee (Sweetbay Inn)",
+      "url": "/intel/rare-vehicles/bravado-banshee-capri/",
+      "status": "corroborated",
+      "what": "In game at Sweetbay Inn, East Buckley Drive, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "bret-hunting",
       "title": "Bret Vogel (Killtelligence hunting)",
       "url": "/intel/side-missions/bret-hunting/",
@@ -360,7 +360,7 @@
       "title": "Seaspray Emerus (north-west Capri garage)",
       "url": "/intel/rare-vehicles/capri-garage/",
       "status": "corroborated",
-      "what": "In game at Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at Capri, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
     },
     {
@@ -468,14 +468,6 @@
       "priority": 8
     },
     {
-      "id": "giant-crab-research-outpost",
-      "title": "Giant crab research outpost",
-      "url": "/intel/mysteries/giant-crab-research-outpost/",
-      "status": "corroborated",
-      "what": "In game at Gullet Marsh / Pelican Valley, Grassrivers, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
       "id": "grassrivers-trailer",
       "title": "Trailer south of Grassrivers",
       "url": "/intel/money-making/grassrivers-trailer/",
@@ -524,11 +516,27 @@
       "priority": 8
     },
     {
+      "id": "inkomplete-tattoo-co",
+      "title": "Inkomplete Tattoo Co.",
+      "url": "/intel/properties-businesses/inkomplete-tattoo-co/",
+      "status": "corroborated",
+      "what": "In game at Rockridge, Vice City (Vice-Dale County), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "iron-building-supply",
       "title": "Iron Building Supply (Final Chapter hideout)",
       "url": "/intel/money-making/iron-building-supply/",
       "status": "corroborated",
       "what": "In game at Western Ambrosia, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "iron-oak",
+      "title": "Iron & Oak (masks and bandanas)",
+      "url": "/intel/properties-businesses/iron-oak/",
+      "status": "corroborated",
+      "what": "In game at Stockyard, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
     },
     {
@@ -844,6 +852,14 @@
       "priority": 8
     },
     {
+      "id": "sirens-chest",
+      "title": "The Siren's Chest (Lucia's necklace)",
+      "url": "/intel/properties-businesses/sirens-chest/",
+      "status": "corroborated",
+      "what": "In game at South Key Lento, beside Barnacle Beauties, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "skunk-ape-sighting",
       "title": "Skunk Ape: swamp encounter",
       "url": "/intel/mysteries/skunk-ape-sighting/",
@@ -860,6 +876,14 @@
       "priority": 8
     },
     {
+      "id": "stock-305",
+      "title": "Stock 305 (Ultimate Edition clothes shop)",
+      "url": "/intel/properties-businesses/stock-305/",
+      "status": "corroborated",
+      "what": "In game at NE 15th St, Stockyard, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "suburban-downtown",
       "title": "Suburban (streetwear and masks)",
       "url": "/intel/properties-businesses/suburban-downtown/",
@@ -873,6 +897,14 @@
       "url": "/intel/weapons-equipment/swamp-bait-akulus/",
       "status": "corroborated",
       "what": "In game at Hunter's cabin in the Pelican Valley marsh, south-west of Hamlet, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "top-fun-drones-port-gellhorn",
+      "title": "Top Fun Drones van: Port Gellhorn (Manifest Canyon)",
+      "url": "/intel/money-making/top-fun-drones-port-gellhorn/",
+      "status": "corroborated",
+      "what": "In game at Manifest Canyon, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
     },
     {
@@ -948,110 +980,6 @@
       "priority": 8
     },
     {
-      "id": "watch-balsero-domestobot-submerge",
-      "title": "Watch: Crowex Submerge (Domestobot storage unit, Balsero)",
-      "url": "/intel/collectibles/watch-balsero-domestobot-submerge/",
-      "status": "corroborated",
-      "what": "In game at NW 17th St storage unit, Balsero, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-belpoint-capsized-yacht-safe",
-      "title": "Watch: B&G Ark Royal Ashore (capsized yacht safe, Belpoint)",
-      "url": "/intel/collectibles/watch-belpoint-capsized-yacht-safe/",
-      "status": "corroborated",
-      "what": "In game at Belpoint, west of Capri: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-capri-clovis-way-argonaut",
-      "title": "Watch: Novak Laurent Argonaut (Clovis Way, Capri)",
-      "url": "/intel/collectibles/watch-capri-clovis-way-argonaut/",
-      "status": "corroborated",
-      "what": "In game at Clovis Way, north Capri, Mariana County: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-capri-coconut-cove-tv-stand",
-      "title": "Watch: Crowex Ambassador (Coconut Cove Ct, Capri)",
-      "url": "/intel/collectibles/watch-capri-coconut-cove-tv-stand/",
-      "status": "corroborated",
-      "what": "In game at Coconut Cove Ct, west Capri, Mariana County: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-casa-guardia-ambassador",
-      "title": "Watch: Crowex Ambassador (Casa Guardia)",
-      "url": "/intel/collectibles/watch-casa-guardia-ambassador/",
-      "status": "corroborated",
-      "what": "In game at Casa Guardia, Little Cuba, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-casanova-island-octane-kaleidoscope",
-      "title": "Watch: Crowex Octane Kaleidoscope (Casanova Island villa)",
-      "url": "/intel/collectibles/watch-casanova-island-octane-kaleidoscope/",
-      "status": "corroborated",
-      "what": "In game at Casanova Island, Rialto Islands, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-catalan-key-manor-argonaut",
-      "title": "Watch: Novak Laurent Argonaut (Catalan Key manor balcony)",
-      "url": "/intel/collectibles/watch-catalan-key-manor-argonaut/",
-      "status": "corroborated",
-      "what": "In game at South Catalan Key, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-dalton-island-beach-ashore",
-      "title": "Watch: B&G Ark Royal Ashore (beach stash, south Dalton Island)",
-      "url": "/intel/collectibles/watch-dalton-island-beach-ashore/",
-      "status": "corroborated",
-      "what": "In game at South Dalton Island, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-kamar-devon-community-center-argonaut",
-      "title": "Watch: Novak Laurent Argonaut (Kamar Devon Community Center)",
-      "url": "/intel/collectibles/watch-kamar-devon-community-center-argonaut/",
-      "status": "corroborated",
-      "what": "In game at Kamar Devon Community Center, Southside, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-key-lento-alcazar-party-house",
-      "title": "Watch: Novak Laurent Alcázar (Dolphin Dr party house)",
-      "url": "/intel/collectibles/watch-key-lento-alcazar-party-house/",
-      "status": "corroborated",
-      "what": "In game at Dolphin Dr, Key Lento, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-key-lento-vr-gamer-safe",
-      "title": "Watch: Quantum in the Dolphin Dr VR house safe",
-      "url": "/intel/collectibles/watch-key-lento-vr-gamer-safe/",
-      "status": "corroborated",
-      "what": "In game at Dolphin Dr, Key Lento, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-kingpin-bowling-octane-orca",
-      "title": "Watch: Crowex Octane Orca (Kingpin Bowling)",
-      "url": "/intel/collectibles/watch-kingpin-bowling-octane-orca/",
-      "status": "corroborated",
-      "what": "In game at Kingpin Bowling, Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-lake-tallaloko-cabin-ambassador-sprunk",
-      "title": "Watch: Crowex Ambassador Sprunk (Lake Tallaloko cabin)",
-      "url": "/intel/collectibles/watch-lake-tallaloko-cabin-ambassador-sprunk/",
-      "status": "corroborated",
-      "what": "In game at Lake Tallaloko, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
       "id": "watch-leaf-links-garage-quantum",
       "title": "Watch: B&G Ark Royal Quantum (Leaf Links mansion garage)",
       "url": "/intel/collectibles/watch-leaf-links-garage-quantum/",
@@ -1060,115 +988,11 @@
       "priority": 8
     },
     {
-      "id": "watch-leonida-carrier-warehouse-octane-midas",
-      "title": "Watch: Crowex Octane Midas (Leonida Carrier Warehouse)",
-      "url": "/intel/collectibles/watch-leonida-carrier-warehouse-octane-midas/",
-      "status": "corroborated",
-      "what": "In game at Leonida Carrier Warehouse, Balsero, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-marbelle-hotel-ambassador-breakfast",
-      "title": "Watch: Crowex Ambassador Breakfast (Marbelle Hotel safe)",
-      "url": "/intel/collectibles/watch-marbelle-hotel-ambassador-breakfast/",
-      "status": "corroborated",
-      "what": "In game at Marbelle Hotel, NW 8th St, Crosstown, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-millport-scoop-container-haute-grandeur",
-      "title": "Watch: Novak Laurent Haute Grandeur (Millport container stack)",
-      "url": "/intel/collectibles/watch-millport-scoop-container-haute-grandeur/",
-      "status": "corroborated",
-      "what": "In game at Millport docks, Lummox County, Mount Kalaga: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-ocean-beach-condatis-haute-grandeur",
-      "title": "Watch: Novak Laurent Haute Grandeur (Condatis rooftop)",
-      "url": "/intel/collectibles/watch-ocean-beach-condatis-haute-grandeur/",
-      "status": "corroborated",
-      "what": "In game at Condatis building, Ocean Beach, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-ocean-beach-ratface-penthouse",
-      "title": "Watch: Crowex Submerge Ratface (Ocean Beach penthouse)",
-      "url": "/intel/collectibles/watch-ocean-beach-ratface-penthouse/",
-      "status": "corroborated",
-      "what": "In game at Ocean Beach, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-palmer-fishing-warehouse-octane-elite",
-      "title": "Watch: Crowex Octane Elite (Palmer Fishing Warehouse)",
-      "url": "/intel/collectibles/watch-palmer-fishing-warehouse-octane-elite/",
-      "status": "corroborated",
-      "what": "In game at Palmer Fishing Warehouse, west of Watson Bay, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-park-apartments-octane-plutus",
-      "title": "Watch: Crowex Octane Plutus (Park Apartments)",
-      "url": "/intel/collectibles/watch-park-apartments-octane-plutus/",
-      "status": "corroborated",
-      "what": "In game at Park Apartments, El Joven Blvd, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-saber-shipping-facility-ashore",
-      "title": "Watch: B&G Ark Royal Ashore (Saber Shipping Facility)",
-      "url": "/intel/collectibles/watch-saber-shipping-facility-ashore/",
-      "status": "corroborated",
-      "what": "In game at Saber Shipping Facility, Balsero and Rockridge border, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
       "id": "watch-southside-trap-house-ashore",
       "title": "Watch: B&G Ark Royal Ashore (Southside Trap House)",
       "url": "/intel/collectibles/watch-southside-trap-house-ashore/",
       "status": "corroborated",
       "what": "In game at Southside Trap House, SW 3rd Ave, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-vcia-lost-and-found-ashore",
-      "title": "Watch: B&G Ark Royal Ashore (VCIA Lost and Found)",
-      "url": "/intel/collectibles/watch-vcia-lost-and-found-ashore/",
-      "status": "corroborated",
-      "what": "In game at Vice City International Airport, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-vespucci-island-north-ambassador",
-      "title": "Watch: Crowex Ambassador (north Vespucci Island house)",
-      "url": "/intel/collectibles/watch-vespucci-island-north-ambassador/",
-      "status": "corroborated",
-      "what": "In game at Vespucci Island, Rialto Islands, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-vespucci-island-south-ashore-chrono",
-      "title": "Watch: B&G Ark Royal Ashore Chrono (south Vespucci Island villa)",
-      "url": "/intel/collectibles/watch-vespucci-island-south-ashore-chrono/",
-      "status": "corroborated",
-      "what": "In game at Vespucci Island, Rialto Islands, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-waning-sands-mamey-circle-ashore",
-      "title": "Watch: B&G Ark Royal Ashore (Mamey Cir villa, Waning Sands)",
-      "url": "/intel/collectibles/watch-waning-sands-mamey-circle-ashore/",
-      "status": "corroborated",
-      "what": "In game at Mamey Cir, Waning Sands, Leonard County, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
-      "priority": 8
-    },
-    {
-      "id": "watch-watson-bay-safehouse-quantum",
-      "title": "Watch: B&G Ark Royal Quantum (Watson Bay Safe House)",
-      "url": "/intel/collectibles/watch-watson-bay-safehouse-quantum/",
-      "status": "corroborated",
-      "what": "In game at Watson Bay Safe House, Mariana County, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
     },
     {
@@ -1194,6 +1018,14 @@
       "status": "corroborated",
       "what": "In game at La Perle, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
+    },
+    {
+      "id": "ajax-gym",
+      "title": "Ajax Gym (Lawton Theater)",
+      "url": "/intel/properties-businesses/ajax-gym/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1.",
+      "priority": 7
     },
     {
       "id": "buyable-garages",
@@ -1244,6 +1076,14 @@
       "priority": 7
     },
     {
+      "id": "collectible-card-sets",
+      "title": "GTA 6 collectible cards: all 18 sets, by county and chapter",
+      "url": "/intel/collectibles/collectible-card-sets/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
       "id": "collectible-types-and-counts",
       "title": "What collectibles are in GTA 6, how many are there, and which ones do I need?",
       "url": "/intel/collectibles/collectible-types-and-counts/",
@@ -1284,6 +1124,14 @@
       "priority": 7
     },
     {
+      "id": "grand-majestic-gym",
+      "title": "Grand Majestic Gym",
+      "url": "/intel/properties-businesses/grand-majestic-gym/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1.",
+      "priority": 7
+    },
+    {
       "id": "gta-6-glitch-tracker",
       "title": "Does it still work after 1.003.000? GTA 6 glitch tracker",
       "url": "/intel/glitches-exploits/gta-6-glitch-tracker/",
@@ -1292,9 +1140,9 @@
       "priority": 7
     },
     {
-      "id": "gta-6-luxury-watches-all-locations",
-      "title": "Where are all the luxury watches in GTA 6?",
-      "url": "/intel/collectibles/gta-6-luxury-watches-all-locations/",
+      "id": "gta-6-mission-list",
+      "title": "GTA 6 mission list: every story mission by chapter",
+      "url": "/intel/main-story/gta-6-mission-list/",
       "status": "corroborated",
       "what": "One shot of the moment in step 1 and one of the last step.",
       "priority": 7
@@ -1516,17 +1364,17 @@
       "priority": 7
     },
     {
-      "id": "stock-305",
-      "title": "Stock 305 (Ultimate Edition clothes shop)",
-      "url": "/intel/properties-businesses/stock-305/",
-      "status": "corroborated",
-      "what": "One shot of the moment in step 1.",
-      "priority": 7
-    },
-    {
       "id": "stunt-jumps-all-130",
       "title": "All 130 stunt jumps",
       "url": "/intel/collectibles/stunt-jumps-all-130/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "sunrise-premium-autos-banshee",
+      "title": "Bravado Banshee (Sunrise Premium Autos)",
+      "url": "/intel/rare-vehicles/sunrise-premium-autos-banshee/",
       "status": "corroborated",
       "what": "One shot of the moment in step 1 and one of the last step.",
       "priority": 7
@@ -1540,11 +1388,19 @@
       "priority": 7
     },
     {
-      "id": "watch-rialto-islands-gene-haute-grandeur",
-      "title": "Watch: Novak Laurent Haute Grandeur (Gene stranger event)",
-      "url": "/intel/collectibles/watch-rialto-islands-gene-haute-grandeur/",
+      "id": "the-inked-mermaid",
+      "title": "The Inked Mermaid (tattoo parlor)",
+      "url": "/intel/properties-businesses/the-inked-mermaid/",
       "status": "corroborated",
-      "what": "One shot of the moment in step 1 and one of the last step.",
+      "what": "One shot of the moment in step 1.",
+      "priority": 7
+    },
+    {
+      "id": "venus-fitness",
+      "title": "Venus Fitness (gym)",
+      "url": "/intel/properties-businesses/venus-fitness/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1.",
       "priority": 7
     },
     {
@@ -1569,6 +1425,14 @@
       "url": "/intel/side-missions/wyman-classic-car-wrecks/",
       "status": "corroborated",
       "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
+      "id": "zenith-gym",
+      "title": "Zenith (gym)",
+      "url": "/intel/properties-businesses/zenith-gym/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1.",
       "priority": 7
     },
     {
@@ -1660,6 +1524,14 @@
       "priority": 3
     },
     {
+      "id": "big-shots-masks",
+      "title": "Big Shots (Hamlet masks)",
+      "url": "/intel/properties-businesses/big-shots-masks/",
+      "status": "unverified",
+      "what": "In game at Hamlet, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
       "id": "biker-hideout-bar",
       "title": "Biker Hideout bar",
       "url": "/intel/money-making/biker-hideout-bar/",
@@ -1708,6 +1580,14 @@
       "priority": 3
     },
     {
+      "id": "boone-speedway-races",
+      "title": "Boone Speedway (races and Speedway Trial)",
+      "url": "/intel/money-making/boone-speedway-races/",
+      "status": "unverified",
+      "what": "In game at Hamlet, South Vice-Dale County, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
       "id": "booty-fcr-1000",
       "title": "Booty FCR 1000",
       "url": "/intel/rare-vehicles/booty-fcr-1000/",
@@ -1720,7 +1600,7 @@
       "title": "Breaking Bad fumigation tent (Leonida Pest Control)",
       "url": "/intel/easter-eggs/breaking-bad-pest-control-capri/",
       "status": "unverified",
-      "what": "In game at Eastern Capri (Mariana County): one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at Eastern Capri (Mariana County), Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -1744,7 +1624,7 @@
       "title": "Capri warehouse demon ritual",
       "url": "/intel/mysteries/capri-warehouse-ritual/",
       "status": "unverified",
-      "what": "In game at Northern Capri, by Tortoise Lake (Mariana County): one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at Northern Capri, by Tortoise Lake (Mariana County), Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -1952,7 +1832,7 @@
       "title": "Enforcer Coquette",
       "url": "/intel/rare-vehicles/enforcer-coquette/",
       "status": "unverified",
-      "what": "In game at Police HQ, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at Police HQ, Capri, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -1980,11 +1860,19 @@
       "priority": 3
     },
     {
+      "id": "fishing-shacks",
+      "title": "Fishing Shacks (Kingfishers Illegal Operation)",
+      "url": "/intel/money-making/fishing-shacks/",
+      "status": "unverified",
+      "what": "In game at Wetman Bay, Pelican Valley (Mariana County), Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
       "id": "fountain-of-youth",
       "title": "Fountain of Youth",
       "url": "/intel/mysteries/fountain-of-youth/",
       "status": "unverified",
-      "what": "In game at Capri (a gazebo, per community map data): one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at Capri (a gazebo, per community map data), Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -2001,6 +1889,22 @@
       "url": "/intel/side-missions/freddie-doomsday-compound/",
       "status": "unverified",
       "what": "In game at North shore of Lake Leonida, North Leonard County, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "gas-station-meth-front",
+      "title": "Gas Station Meth Front (Emerald Springs)",
+      "url": "/intel/money-making/gas-station-meth-front/",
+      "status": "unverified",
+      "what": "In game at North-east Emerald Springs, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "gellhorn-raceway-races",
+      "title": "Gellhorn Raceway (races and racing challenges)",
+      "url": "/intel/money-making/gellhorn-raceway-races/",
+      "status": "unverified",
+      "what": "In game at Gellhorn Raceway, South Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -2204,6 +2108,14 @@
       "priority": 3
     },
     {
+      "id": "manifest-canyon-treehouse-card",
+      "title": "Collectible card: Blood Smith (Manifest Canyon treehouses)",
+      "url": "/intel/money-making/manifest-canyon-treehouse-card/",
+      "status": "unverified",
+      "what": "In game at Southern Manifest Canyon, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
       "id": "mercenary-lmg-6",
       "title": "Mercenary LMG 6 (Port Vice City container)",
       "url": "/intel/weapons-equipment/mercenary-lmg-6/",
@@ -2328,7 +2240,7 @@
       "title": "Annis Pixel Elegy",
       "url": "/intel/rare-vehicles/pixel-elegy/",
       "status": "unverified",
-      "what": "In game at Capri Construction Yard, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at Capri Construction Yard, Capri, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -2344,7 +2256,7 @@
       "title": "Red Hot Hustler",
       "url": "/intel/rare-vehicles/red-hot-hustler/",
       "status": "unverified",
-      "what": "In game at Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at Capri, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -2441,6 +2353,14 @@
       "url": "/intel/easter-eggs/spongebob-pineapple-house/",
       "status": "unverified",
       "what": "In game at Cicada Avenue, near Bluegrass, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "starlet-motel-collectible-cards",
+      "title": "Starlet Motel collectible cards (3)",
+      "url": "/intel/money-making/starlet-motel-collectible-cards/",
+      "status": "unverified",
+      "what": "In game at Starlet Motel, Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -2604,6 +2524,22 @@
       "priority": 3
     },
     {
+      "id": "thrillbilly-mud-club-races",
+      "title": "Thrillbilly Mud Club (races and racing challenges)",
+      "url": "/intel/money-making/thrillbilly-mud-club-races/",
+      "status": "unverified",
+      "what": "In game at Thrillbilly Mud Club, Frogswater (near North Kelly County), Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "thrillbilly-spectator-tower-card",
+      "title": "Collectible card: Right Wing's Truck (Thrillbilly Mud Club tower)",
+      "url": "/intel/money-making/thrillbilly-spectator-tower-card/",
+      "status": "unverified",
+      "what": "In game at Thrillbilly Mud Club, Kelly County, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
       "id": "tiki-touchdown-key-lento",
       "title": "Tiki Touchdown nudist bar (Key Lento)",
       "url": "/intel/hidden-locations/tiki-touchdown-key-lento/",
@@ -2656,7 +2592,7 @@
       "title": "Watch: Second-floor bedroom side table (Capri)",
       "url": "/intel/collectibles/watch-capri-bedroom-side-table/",
       "status": "unverified",
-      "what": "In game at West Capri, Mariana County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at West Capri, Mariana County, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -2664,7 +2600,7 @@
       "title": "Watch: Novak Argonaut (upstairs bedroom, Capri)",
       "url": "/intel/collectibles/watch-capri-upstairs-argonaut/",
       "status": "unverified",
-      "what": "In game at West Capri, Mariana County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at West Capri, Mariana County, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -2672,7 +2608,7 @@
       "title": "Watch: B&G Ark Royal Ashore (upstairs bedroom, south Capri)",
       "url": "/intel/collectibles/watch-capri-upstairs-bedroom-ashore/",
       "status": "unverified",
-      "what": "In game at South Capri, Mariana County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at South Capri, Mariana County, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -2680,7 +2616,7 @@
       "title": "Watch: Capri VR house safe (Quantum)",
       "url": "/intel/collectibles/watch-capri-vr-gamer-safe/",
       "status": "unverified",
-      "what": "In game at Capri, Mariana County: one wide shot that shows where it is, one close shot of the thing itself.",
+      "what": "In game at Capri, Mariana County, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -2748,6 +2684,14 @@
       "priority": 3
     },
     {
+      "id": "wild-hog-point-airfield-cards",
+      "title": "Wild Hog Point airfield collectible cards (2)",
+      "url": "/intel/money-making/wild-hog-point-airfield-cards/",
+      "status": "unverified",
+      "what": "In game at Wild Hog Point, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
       "id": "willies-service",
       "title": "Willie's Service Center",
       "url": "/intel/rare-vehicles/willies-service/",
@@ -2804,11 +2748,27 @@
       "priority": 2
     },
     {
+      "id": "backroom-weed-front",
+      "title": "Backroom Weed Front (Pearl House Hair Salon)",
+      "url": "/intel/money-making/backroom-weed-front/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
       "id": "bank-vault",
       "title": "Open a bank vault (you can't; the guard can)",
       "url": "/intel/vaults-safes/bank-vault/",
       "status": "unverified",
       "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "black-spot-tattoo",
+      "title": "Black Spot Tattoo (tattoo parlor)",
+      "url": "/intel/properties-businesses/black-spot-tattoo/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1.",
       "priority": 2
     },
     {
@@ -2860,6 +2820,22 @@
       "priority": 2
     },
     {
+      "id": "cigar-import-front",
+      "title": "Cigar Import Front (Palmis Liquor)",
+      "url": "/intel/money-making/cigar-import-front/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "dominion-ink",
+      "title": "Dominion Ink (tattoo parlor)",
+      "url": "/intel/properties-businesses/dominion-ink/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1.",
+      "priority": 2
+    },
+    {
       "id": "easy-mode",
       "title": "Make it easier without cheats",
       "url": "/intel/troubleshooting/easy-mode/",
@@ -2892,6 +2868,14 @@
       "priority": 2
     },
     {
+      "id": "hamlet-bmx-stunt-run",
+      "title": "Hamlet BMX Stunt Run (racing challenge)",
+      "url": "/intel/easter-eggs/hamlet-bmx-stunt-run/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1.",
+      "priority": 2
+    },
+    {
       "id": "hdr",
       "title": "Game too dark? Fix the HDR settings",
       "url": "/intel/troubleshooting/hdr/",
@@ -2908,9 +2892,25 @@
       "priority": 2
     },
     {
-      "id": "jewelry-stores",
-      "title": "Jewelry store robberies (20 stores)",
-      "url": "/intel/money-making/jewelry-stores/",
+      "id": "hyper-ink",
+      "title": "Hyper Ink (tattoo parlor)",
+      "url": "/intel/properties-businesses/hyper-ink/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1.",
+      "priority": 2
+    },
+    {
+      "id": "industrial-weed-grow",
+      "title": "Industrial Weed Grow",
+      "url": "/intel/money-making/industrial-weed-grow/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "june-warehouse",
+      "title": "June Warehouse (Kolt & Associates)",
+      "url": "/intel/money-making/june-warehouse/",
       "status": "unverified",
       "what": "One shot of the moment in step 1 and one of the last step.",
       "priority": 2
@@ -2956,6 +2956,14 @@
       "priority": 2
     },
     {
+      "id": "m7-weed-grow",
+      "title": "Weed Grow (M7)",
+      "url": "/intel/money-making/m7-weed-grow/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
       "id": "malibu-zombie-bobber",
       "title": "Malibu Zombie Bobber (Tommy Vercetti's bike)",
       "url": "/intel/rare-vehicles/malibu-zombie-bobber/",
@@ -2988,9 +2996,9 @@
       "priority": 2
     },
     {
-      "id": "no-flushers-dr-merle",
-      "title": "#NoFlushers and Dr. Merle",
-      "url": "/intel/side-missions/no-flushers-dr-merle/",
+      "id": "ocean-beach-lab",
+      "title": "Ocean Beach Lab",
+      "url": "/intel/money-making/ocean-beach-lab/",
       "status": "unverified",
       "what": "One shot of the moment in step 1 and one of the last step.",
       "priority": 2
@@ -3164,11 +3172,27 @@
       "priority": 2
     },
     {
+      "id": "walker-farm",
+      "title": "Walker Farm (Frogswater)",
+      "url": "/intel/money-making/walker-farm/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 2
+    },
+    {
+      "id": "waning-sands-motocross-stunt-run",
+      "title": "Waning Sands Motocross Stunt Run (racing challenge)",
+      "url": "/intel/easter-eggs/waning-sands-motocross-stunt-run/",
+      "status": "unverified",
+      "what": "One shot of the moment in step 1.",
+      "priority": 2
+    },
+    {
       "id": "wyman-deviant",
       "title": "'72 Deviant (Wyman finale)",
       "url": "/intel/rare-vehicles/wyman-deviant/",
       "status": "unverified",
-      "what": "One shot of the moment in step 1 and one of the last step.",
+      "what": "One shot of the moment in step 1.",
       "priority": 2
     },
     {
@@ -3199,14 +3223,6 @@
       "id": "gta6-trophy-list-and-platinum",
       "title": "How many trophies and achievements does GTA VI have, and is anything missable?",
       "url": "/intel/achievements-trophies/gta6-trophy-list-and-platinum/",
-      "status": "disputed",
-      "what": "One shot of the moment in step 1 and one of the last step.",
-      "priority": 1
-    },
-    {
-      "id": "how-to-open-safes",
-      "title": "How do I open safes in GTA 6, and which ones have fixed codes?",
-      "url": "/intel/vaults-safes/how-to-open-safes/",
       "status": "disputed",
       "what": "One shot of the moment in step 1 and one of the last step.",
       "priority": 1
