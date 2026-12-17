@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "regions": [
   {
    "id": "vice-city",
@@ -15689,6 +15689,301 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
      "read": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "palmer-fishing-warehouse",
+   "name": "Palmer Fishing Warehouse (La Polilla Negra Illegal Operation)",
+   "region": "grassrivers",
+   "area": "South-east Bobcat Key, south-west of Grassrivers (Mariana County)",
+   "cat": "money",
+   "pos": [
+    344.2,
+    609.7
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A high-security La Polilla Negra Illegal Operation in the south-east of Bobcat Key, south-west of Grassrivers (IGN). Three Key Valuables, all in the upstairs office of the big rusted building in the middle of the compound: a unique KZ-59 rifle, the Crowex Octane 'Elite' watch and a safe. Pinned beside our Octane Elite watch pin, which is in that same office.",
+   "how": [
+    "It starts as a Robbery Opportunity after you run into hostile criminals here (IGN). Any way in works; the main entrance is on the north side.",
+    "Once you're spotted, a white SABER SHIPPING truck tries to drive off down the road between the two big buildings. Stop it and open the back for cocaine bricks. If you stay hidden it is parked outside the big building to the east (IGN).",
+    "Key Valuables: go into the big rusted building in the middle and up the stairs to the office. The La Polilla Negra KZ-59 case is on the table on the north side, the Octane 'Elite' watch on the small table in the middle, and the safe in the south corner (IGN).",
+    "Safe code: on the PC email at the desk directly under the stairs, one floor down. Sticky Bombs also open it (IGN). Six more cocaine bricks sit on a table in the other big building to the east (IGN)."
+   ],
+   "reward": "La Polilla Negra KZ-59 assault rifle, Crowex Octane 'Elite' watch, cash from the safe, plus cocaine bricks to sell to a fence (IGN).",
+   "needs": "High security. Bring a safe code or Sticky Bombs for the safe.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Palmer_Fishing_Warehouse",
+     "read": "2026-12-17"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-021",
+    "name": "Luxury Watch: Crowex Octane Elite"
+   }
+  },
+  {
+   "id": "la-perle-trap-house",
+   "name": "La Perle Trap House (San4San Illegal Operation)",
+   "region": "vice-city",
+   "area": "La Perle, Northern Vice City (west of the Pawn Stash pawn shop)",
+   "cat": "money",
+   "pos": [
+    488.9,
+    458
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A high-security San4San Illegal Operation: a big lot with a small house at the back, west of the Pawn Stash pawn shop in La Perle (IGN). Two Key Valuables: the Chromium W-10 SMG on the bedroom bed and the Pegassi Charred Toros in the front yard. Pinned beside our Charred Toros pin, which is in that yard.",
+   "how": [
+    "About a dozen San4San guard the front. Quietest way in is from behind: hop the fence on the fire station's side or use the gap in the fence from the side alley (IGN).",
+    "Inside, choke out the gang member in the kitchen from the alley back door, then deal with the two on the living room couches (IGN). Watch for attack dogs.",
+    "Key Valuable 1: Chromium W-10 SMG in an open gun case on the bed, through the doorway behind the dining table (IGN). Cash on the dining table, five cocaine bricks on the kitchen counter.",
+    "Key Valuable 2: the yellow-and-black Pegassi Charred Toros on the east side of the front yard, unlocked (IGN). Get in for it to count. Gang cars nearby join any firefight fast."
+   ],
+   "reward": "Chromium W-10 SMG (silenced) and the Pegassi Charred Toros (sells for about $20,950, $8,950 to register), plus cash and cocaine (IGN).",
+   "needs": "High security.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/La_Perle_Trap_House",
+     "read": "2026-12-17"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-041",
+    "name": "Pegassi Charred Toros"
+   }
+  },
+  {
+   "id": "fleeca-field-collectible-cards",
+   "name": "Fleeca Field collectible cards (3)",
+   "region": "vice-city",
+   "area": "Fleeca Field, Vice City",
+   "cat": "money",
+   "pos": [
+    462.4,
+    480.3
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Three collectible cards around Fleeca Field, the stadium in north-west Vice City: Reggie Pierce and Jacob Schneeman (Vice City Manatees) and Katie K (Backyard Wrestling) (GameSpot). Pinned beside our Fleeca Field pin.",
+   "how": [
+    "Reggie Pierce: go up to the tram station at Fleeca Field. The card is under a bench on the walkway into the stadium (GameSpot).",
+    "Katie K: south of Fleeca Field, take the elevator in the Harper Simmons Legal Services office to the roof and cross to the south side. It's on a ledge by some deck chairs (GameSpot).",
+    "Jacob Schneeman: in the multi-storey car park directly east of Fleeca Field, take the elevator to the 6th floor and check the ledge on the left (GameSpot)."
+   ],
+   "reward": "3 collectible cards toward their sets.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-003",
+    "name": "Fleeca Field"
+   }
+  },
+  {
+   "id": "sahara-arena-collectible-card",
+   "name": "Collectible card: Dylan Ezequiel Mack Jr. (Sahara Arena)",
+   "region": "vice-city",
+   "area": "Eris shop, Sahara Arena, Vice City",
+   "cat": "money",
+   "pos": [
+    503.1,
+    499.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Dylan Ezequiel Mack Jr. (Bronze, Vice City Narcos) is at the big Eris sports shop at the Sahara Arena (GameSpot). Pinned beside our Sahara Arena pin.",
+   "how": [
+    "Go to the Eris sports shop at the Sahara Arena and up to the open area on the second floor (GameSpot).",
+    "Find the sculpture of a basketball in a net and drop down beside it to reach the card (GameSpot)."
+   ],
+   "reward": "1 collectible card (Vice City Narcos set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-010",
+    "name": "Sahara Arena"
+   }
+  },
+  {
+   "id": "dock-ring-collectible-card",
+   "name": "Collectible card: iFred (Dock Ring)",
+   "region": "vice-city",
+   "area": "Dock Ring, Vice City marina",
+   "cat": "money",
+   "pos": [
+    513.6,
+    508.3
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "iFred (Blue, The Legends of Ratface) is on a roof by the Dock Ring Ferris wheel at the edge of the marina (GameSpot). Pinned beside our Dock Ring pin.",
+   "how": [
+    "Go to the Dock Ring, the Ferris wheel at the edge of the marina (GameSpot).",
+    "Climb onto the roof of the last building with the food stands. The card is up there (GameSpot)."
+   ],
+   "reward": "1 collectible card (The Legends of Ratface set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "L438",
+    "name": "Dock Ring"
+   }
+  },
+  {
+   "id": "boone-speedway-collectible-card",
+   "name": "Collectible card: Benjamin Quintana (Boone Speedway)",
+   "region": "vice-city",
+   "area": "South of Boone Speedway, Hamlet, South Vice-Dale County",
+   "cat": "money",
+   "pos": [
+    416.2,
+    623.9
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Benjamin Quintana (Los Santos Pounders) is locked in a big yellow Scoop container south of Boone Speedway in Hamlet (GameSpot). Pinned just south of our Boone Speedway pin.",
+   "how": [
+    "Go to the south side of Boone Speedway and look for a large yellow Scoop container (GameSpot).",
+    "Boxes and crates block it: push them away with a vehicle (GameSpot).",
+    "Open the container with your tool and take the card (GameSpot)."
+   ],
+   "reward": "1 collectible card (Los Santos Pounders set).",
+   "needs": "A vehicle to clear the crates.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "vehicle-spawn-060",
+    "name": "Truffade Thrax"
+   }
+  },
+  {
+   "id": "kalaga-tower-collectible-card",
+   "name": "Collectible card: Malena (Kalaga Tower)",
+   "region": "mount-kalaga",
+   "area": "Kalaga Tower, Mount Kalaga National Park, Lummox County",
+   "cat": "money",
+   "pos": [
+    416.9,
+    289.3
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Malena (Pink, Jack of Hearts Dancers) is at the top of Kalaga Tower, near the Jutting Cliff meditation spot (GameSpot). Pinned beside our Jutting Cliff meditation pin. A second card, Right Wing (White), is on the bulletin board at Redshaw's Gas & General Store across the highway to the south-west.",
+   "how": [
+    "Head to Kalaga Tower near the Jutting Cliff meditation spot and climb to the top for Malena (GameSpot).",
+    "From the tower, cross the highway to the south-west to Redshaw's Gas & General Store. Right Wing (White) is on the bulletin board out front (GameSpot)."
+   ],
+   "reward": "2 collectible cards (Jack of Hearts Dancers, Right Wing: America's Hero).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-lummox-county/",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-007",
+    "name": "Jutting Cliff Meditation"
+   }
+  },
+  {
+   "id": "wonder-whale-collectible-card",
+   "name": "Collectible card: Wokester (Wonder Whale)",
+   "region": "leonida-keys",
+   "area": "Wonder Whale, Key Lento",
+   "cat": "money",
+   "pos": [
+    420.9,
+    713.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Wokester (Blue, The Legends of Ratface) is inside the Wonder Whale shop in Key Lento, one of the first shops you visit (GameSpot). Pinned beside our Wonder Whale pin.",
+   "how": [
+    "Go into the Wonder Whale in Key Lento (GameSpot).",
+    "Check the right-hand wall, the one painted with a sun, flowers and a peace sign. The card is lying there (GameSpot)."
+   ],
+   "reward": "1 collectible card (The Legends of Ratface set).",
+   "needs": "None. Reachable from the start of the game.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-027",
+    "name": "Wonder Whale"
+   }
+  },
+  {
+   "id": "hit-n-run-vc-salton",
+   "name": "Hit 'N' Run VC street races: Salton (Shoreline, Freeway Run, Airport Run)",
+   "region": "vice-city",
+   "area": "Salton, Vice City",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "The three cheapest street races, for cars rated 500-780: Shoreline ($1,500 top payout), Freeway Run ($1,900) and Airport Run ($2,250), 6 racers each (IGN). All three start at one meet about 200 m south of the Vice River, close to where Join a Street Race begins (LootMapped). Not placed yet: Salton's middle already holds another pin.",
+   "how": [
+    "Unlocks in Chapter 3: after Dealer's Choice, Manuel invites Jason to a race. Win the optional Join a Street Race in Salton, near the edge of Little Cuba (switch to Jason if you don't see it) and the other Hit 'N' Run VC races open (LootMapped).",
+    "Buy-in from $150; renting a car costs from $150 (IGN). Bring a car rated 500-780.",
+    "Race starts show as a blue icon within about 100 m; filter the game map by Activities > Racing (LootMapped).",
+    "Do these first: lowest buy-in and rating cap of the 9 races (LootMapped). Only a win counts toward the race trophy and 100%."
+   ],
+   "reward": "Up to $1,500 (Shoreline), $1,900 (Freeway Run) and $2,250 (Airport Run) for first place (IGN).",
+   "needs": "Chapter 3 street-race unlock; $150+ buy-in.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Hit_N_Run_VC_Races",
+     "read": "2026-12-17"
+    },
+    {
+     "publisher": "LootMapped (fan site)",
+     "url": "https://lootmapped.com/gta-6/activities/street-races/",
+     "read": "2026-12-17"
     }
    ]
   }
