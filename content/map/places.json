@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "regions": [
   {
    "id": "vice-city",
@@ -15986,6 +15986,194 @@
      "read": "2026-12-17"
     }
    ]
+  },
+  {
+   "region": "vice-city",
+   "cat": "money",
+   "precision": "near",
+   "status": "Reported",
+   "needs": "None listed.",
+   "id": "sunrise-motel-garage-card",
+   "name": "Collectible card: Anthony Herndon (Sunrise Motel garage)",
+   "area": "Sunrise Motel, Bayside Drive, Tequesta, Vice City",
+   "pos": [
+    483.1,
+    541.5
+   ],
+   "summary": "Anthony Herndon (Gold, Los Santos Corkers) is in a safe in the same Sunrise Motel garage as the Cockroach Xtreme 556 (GameSpot). Pinned beside our Cockroach Xtreme 556 pin.",
+   "how": [
+    "Find the Sunrise Motel on Bayside Drive in Tequesta and break into its garage (GameSpot).",
+    "Kick or push over the stacked tissue paper bundles at the back to reach the loot (GameSpot).",
+    "The card is in a safe on a shelf on the left. No passcode needed (GameSpot). The same stash has the Cockroach Xtreme 556, a GLR40 grenade launcher, body armor and explosives."
+   ],
+   "reward": "1 collectible card (Los Santos Corkers set), plus the weapons stash in the same garage.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-18"
+    }
+   ],
+   "mapRef": {
+    "id": "cockroach-xtreme-556",
+    "name": "Cockroach Xtreme 556 (Sunrise Motel)"
+   }
+  },
+  {
+   "region": "vice-city",
+   "cat": "money",
+   "precision": "near",
+   "status": "Reported",
+   "needs": "None listed.",
+   "id": "little-cuba-yasmani-staff-room-card",
+   "name": "Collectible card: Julian Cruz (next to Yasmani's, Little Cuba)",
+   "area": "NW 4th Avenue, Little Cuba, Vice City",
+   "pos": [
+    474.9,
+    509.6
+   ],
+   "summary": "Julian Cruz (Gold, Vice City Flamingos) is in a staff room in the building next to Yasmani's office and gun store on NW 4th Avenue (GameSpot). Pinned beside our Yasmani pin.",
+   "how": [
+    "Go to Yasmani's office and gun store on NW 4th Avenue in Little Cuba (GameSpot).",
+    "Enter the building right next to it and find the staff room; the card is inside (GameSpot)."
+   ],
+   "reward": "1 collectible card (Vice City Flamingos set).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-18"
+    }
+   ],
+   "mapRef": {
+    "id": "yasmani-fence",
+    "name": "Yasmani (jewelry and bills fence)"
+   }
+  },
+  {
+   "region": "vice-city",
+   "cat": "money",
+   "precision": "near",
+   "status": "Reported",
+   "needs": "None listed.",
+   "id": "griffin-range-crane-card",
+   "name": "Collectible card: Perla (rail crane north of Griffin Shooting Range)",
+   "area": "Railway north of Griffin Shooting Range, Balsero, Vice City",
+   "pos": [
+    437.6,
+    474.1
+   ],
+   "summary": "Perla (Delights Dancers) is on top of a cargo crane at the railway just north of Griffin Shooting Range (GameSpot). Pinned just north of our Griffin Shooting Range pin.",
+   "how": [
+    "From Griffin Shooting Range in Balsero, head just north to the cargo crane at the railway (GameSpot).",
+    "Climb to the top and go to the far side of the control deck, by the circuit breaker (GameSpot)."
+   ],
+   "reward": "1 collectible card (Delights Dancers set).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-18"
+    }
+   ],
+   "mapRef": {
+    "id": "griffin-shooting-range",
+    "name": "Griffin Shooting Range"
+   }
+  },
+  {
+   "region": "leonida-keys",
+   "cat": "money",
+   "precision": "near",
+   "status": "Reported",
+   "needs": "None listed.",
+   "id": "rusty-anchor-trailer-card",
+   "name": "Collectible card: Lupin Juarez (red trailer across from The Rusty Anchor)",
+   "area": "Across the street from The Rusty Anchor, Key Lento",
+   "pos": [
+    442.4,
+    676.9
+   ],
+   "summary": "Lupin Juarez (Vice City Club de Futbol) is in the red trailer-type home just across the street from The Rusty Anchor (GameSpot). Not in our Key Lento cards entry. Pinned beside our Rusty Anchor pin.",
+   "how": [
+    "Stand at The Rusty Anchor in Key Lento and cross the street to the red trailer-type home (GameSpot).",
+    "The card is on the shelf under the TV. The bedroom also has a Magazine Style (GameSpot)."
+   ],
+   "reward": "1 collectible card (Vice City Club de Futbol set), plus a Magazine Style in the bedroom.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-18"
+    }
+   ],
+   "mapRef": {
+    "id": "the-rusty-anchor",
+    "name": "The Rusty Anchor"
+   }
+  },
+  {
+   "region": "mount-kalaga",
+   "cat": "money",
+   "precision": "near",
+   "status": "Reported",
+   "needs": "None listed.",
+   "id": "grayson-vamos-garage-card",
+   "name": "Collectible card: Lionel Taber (Declasse Vamos garage, Grayson)",
+   "area": "Rockledge Rd, Grayson, South West Lummox County",
+   "pos": [
+    354.3,
+    291.5
+   ],
+   "summary": "A Lionel Taber card (Los Santos Pounders) sits in a toolbox behind the Declasse Vamos in the garage you open while stealing it for Moses (GameSpot). This is a second copy: our Key Lento entry lists the party house one. Pinned beside our Declasse Vamos pin.",
+   "how": [
+    "Unlock: you'll likely get it during the job where you steal the Declasse Vamos for Moses (GameSpot).",
+    "At the marked location, deal with the hostiles, then enter 2-7-2-7 to open the garage door (GameSpot).",
+    "The card is in a toolbox just behind the Vamos (GameSpot)."
+   ],
+   "reward": "1 collectible card (Los Santos Pounders set).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-lummox-county/",
+     "read": "2026-12-18"
+    }
+   ],
+   "mapRef": {
+    "id": "declasse-vamos",
+    "name": "Declasse Vamos (Moses)"
+   }
+  },
+  {
+   "region": "mount-kalaga",
+   "cat": "money",
+   "precision": "near",
+   "status": "Reported",
+   "needs": "None listed.",
+   "id": "water-wheel-train-cars-card",
+   "name": "Collectible card: Lavinia Purple (jumbled train cars east of the Water Wheel)",
+   "area": "River east of the Water Wheel meditation spot, south Moreau, Lummox County",
+   "pos": [
+    386.1,
+    280.4
+   ],
+   "summary": "Lavinia (Purple, Nine1Nine Dancers) is inside a red train car in a pile of jumbled train cars decorated with mannequins and floats, found by following the river east from the Water Wheel Meditation Spot (GameSpot). GameSpot gives no distance, so the pin only marks the start: follow the river east.",
+   "how": [
+    "Start at the Water Wheel Meditation Spot and follow the river east until you reach a pile of jumbled train cars with mannequins and flotation devices (GameSpot).",
+    "Climb onto the red train car's roof and nudge the barrels so they knock away the wooden boards, then drop in for the card (GameSpot)."
+   ],
+   "reward": "1 collectible card (Nine1Nine Dancers set).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-lummox-county/",
+     "read": "2026-12-18"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-water-wheel",
+    "name": "Water Wheel meditation"
+   }
   }
  ]
 }
