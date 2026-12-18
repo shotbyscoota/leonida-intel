@@ -1,7 +1,7 @@
 /* written by tools/update-feed.mjs; do not edit by hand */
 window.LEONIDA_FEED = {
- "updated": "2026-12-15T13:02:06.982Z",
- "checked": "2026-12-15T13:02:06.982Z",
+ "updated": "2026-12-18T17:53:58.013Z",
+ "checked": "2026-12-18T17:53:58.013Z",
  "channel": {
   "name": "SX Exclusive",
   "handle": "@SXExclusive",
@@ -83,76 +83,76 @@ window.LEONIDA_FEED = {
  ],
  "news": [
   {
-   "title": "GTA 6: How to Get Lucia and Jason’s 2022 Leak Outfits",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQZ1B4MEIxYVh6M1h6V1luSUM2N2NXRm5RNGdBRk9yNlpJNnlTcTBQUHdpcGhxSVZUYnNKbHlVTEdWM0tSSXVtV0dyV1FKWHNtMnN6X19rZXN0SldEbkVhX2ZieFhWWkJNV2VSLV85d1A2UXFEYUt5bXVFalNWak54d2VVLTNqdm8xeUE?oc=5",
-   "source": "DualShockers",
-   "date": "2026-12-15T12:56:37.000Z"
+   "title": "Grand Theft Auto VI sweeps PlayStation Blog Game of the Year 2026 Awards with nine Platinum trophies",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNNFV1bkRLdnBWWTdIanE0YkhneWtMRzJFWDMxdThSUS02OU54SzlHYS1NbXRWODREUndqd21hdm5haWpxVE1VVTd2OFRlS3E1ZTNwWmFqUUdTQ01fQUpIbVFTTFpVeFk5ZGc2SUYweFFNZUtmSzRLNllRc0VaLW5xTGd4SHhfbFhUYVgtM1E5VEwtdjJFNFB6ZTI0N2RuMm1DS1BqT2tMTzJKTVFaSGNSNGJ5cFJsU3pPWVAyelVKNWw3eHptWGZXdzZxS2NzNjdxVkx3dWZ4aHlsRWc?oc=5",
+   "source": "Inven Global",
+   "date": "2026-12-18T17:28:08.000Z"
   },
   {
-   "title": "Epic Exec Says No ‘GTA 6’ Features Are ‘Out Of Reach Of AI’",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNWtkMEpvQVlKWWVlVUY1QnhJMEs2d2l0cWdIS3JabkUyQ015WU1ob3pJUlVxSlFtMUdKS2lWY25FbEZjbGFxMHdqaUdxNGJCbGM4TXAzNzJnc3lldFVHc2lMNncxcTVZanVfTW1oWTV4OHh5NlpHQ2l0cllCYzdjaXVZTFFPR1FXM1I5RUtpci1rU3R0cTNHRmllanlldWk0SG15cHN0MkgtUQ?oc=5",
-   "source": "Forbes",
-   "date": "2026-12-15T12:55:22.000Z"
+   "title": "GTA 6 Players Are Getting Very Serious About Their Mafia Role-Playing",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTkJyVFZYeVFTT3ZNUnNhQW9CbG4xMGVPZVAzSEM2NEpvNHM3WG5hblVzSjdqOW5HUDJFcS04X1ZBbnRoakdrYUhQY2NFSklwWkRRWFZWV2ZhdnVjdFNnSHNQb3A1SHNvazlxMEpka1YwMVZQcXdhRGc2Y0h0VV9RUExSXzlIZEFwdjVYTjdYTDREdDh5a1NZY1cyUkszRENWR3dOVE5Maw?oc=5",
+   "source": "GameSpot",
+   "date": "2026-12-18T17:12:40.000Z"
   },
   {
-   "title": "Bryson City native brings dozens of 'Grand Theft Auto VI' characters to life",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNkE0Y3UyUDZtV1cxaWtyV01MR2wyWExiUXgyS1o4b3g4MFNWRDJ4WWU4aV9EMGk4WHhmandhSjlaUEhXX0ZaWExMUnlFWGFFVWdzUkN3Njh0TjF4ZmRaRkdtZkNEaURiOHBJWklJMVVFaXBNS0t2Zkw3X3Yxd1NaLUwzMHZlU3VMTDdvRW02bURfZVFjQXV4RV9qcXBfMUxSTlpsZzVQVE5rNjJWX2VuRTUzSnhvT2M?oc=5",
-   "source": "WLOS",
-   "date": "2026-12-15T12:41:14.000Z"
+   "title": "GTA 6 Company Cars walkthrough",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA5UGVoc0NnekNkSEl4Q1RHZThhenA0QzY3dUlNVXhkcFozRFM5cnhsbVJfc1Rpckh6VXlROF9uVmxVTGo0Und0Q3VMVTY4ZG50SFNNX1pEYnlzZEZ4RzA1OWx2OXhxWW8?oc=5",
+   "source": "Eurogamer.net",
+   "date": "2026-12-18T17:00:50.000Z"
   },
   {
-   "title": "GTA 6: The 73 best Easter eggs and secrets found in Leonida so far",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1fSW95Y215RXFSVThiSWFOdDViMGdtb29CcVhuS3l5eV8tb3h4X2hTaTdDWVlqQ3RnT25yekJfR2dCVXltdTl5SENsR3lmczJVbm9HUmRaaHo4X09WYTJJLVJXSXlQWm5lWHJqRGJJUWwxdUhLY0E?oc=5",
-   "source": "Indy100",
-   "date": "2026-12-15T12:35:52.000Z"
+   "title": "Who Plays Dre'Quan Priest In GTA 6?",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBCYXVoMlhnTjFIaFhCV0FtLVROY3ZwRUNaZVZVRldQUm9seFp3RGlYQk5uVlJHLXQzb1owN3ZoQnBPM25HUmdFbTN6aHlzSWtYTmhLOE5Ud3I0dExXZ0tMZUxsZVNBdVVkT3F4NWVkemhNeVFHeHVLNFhwQnU?oc=5",
+   "source": "SVG",
+   "date": "2026-12-18T17:00:00.000Z"
   },
   {
-   "title": "Modder plays GTA Vice City Stories inside GTA VI, using Jason’s home console",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbjRzcHVCTjJlZTh5YjBWQzRRTmhQYUFwM2pxMlVBRTZ0TXVIMHMxMkZhalR2a1o0N3FIdUdCbm9OWktGbVdGSU01dWZfNDNRNUxleUcyYkdab3RIU3lLYjNDaU95WHE2anBJNGc5QmFvS2FNX09TRWNnSE5TSEM1Zl9vSmJhNGpsWEw0a1FJV2JONDhqNHpjQUFrdzlLTkVm?oc=5",
-   "source": "Club386",
-   "date": "2026-12-15T12:23:17.000Z"
+   "title": "GTA 6 Exploit Lets Players Register Tanks, Boats, and More",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE92MzVVRVF1aDNObjJ4eG8wcUk5V2dYSUh5RzU0ZWIzYmVuVngtR3Q3NWtYdG0yRG9oX2p4VHFMZnZza3N5Z2MzdnFEOG9zelNkcXBGcEhWRHZaSnBjM1Atd2NWSzVjTDBKYm03MHAwWnBpRkZX?oc=5",
+   "source": "Polygon.com",
+   "date": "2026-12-18T16:58:50.000Z"
   },
   {
-   "title": "Sick of Running Away From the Cops in GTA 6? Just Spray Everyone With Poop",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdWtQQUh3NkdkNk9yS1ppUEZRR0ZibTZBbWlzWF9oaXhOWkRCOGZNa2IyNkZHelB2Z3ZCSjB5eG5ZNzZsTDRaTEluVHJ4bGZLV0R4R0dkc2M4T0lhSTY2RHBOeHd0V0I1dzJwOU1USDNiWXFFdlQySC12a0RfdzkydXNNN1IzUkJzVEhoanhtR0JiOGtwVmlETWJLeUQtYklCY1AzQg?oc=5",
-   "source": "IGN",
-   "date": "2026-12-15T12:22:52.000Z"
+   "title": "GTA 6 is now the biggest gaming launch in US history",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOS1dCXzExeEt6Wk1qdVZPMUpCUGpHWGtoSFllZ3pLbXMwWG5JLVZjSng0ejhPaDBsS21ucGFTSFFSVnNDOVFJNGRzZjZ5NjVJblpaNEtrR0FGZkhHOEpZaXN0ZDNIMnVJMnltRVJrcXgwZHd5cVczTklUSGNuUVBNNlpGQW9KTnBhX1BqaExOdjlLeGZ4eGg5R3YwSENZUEk?oc=5",
+   "source": "Android Headlines",
+   "date": "2026-12-18T16:56:34.000Z"
   },
   {
-   "title": "GTA 6 modder brings 20-year-old Vice City Stories back to life on Jason’s in-game TV",
-   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPR0VjWTk2Z3VudzZURURRTHQzMEk2UnBFdno1ZDdfSFRQby15clFVU2U3NmVhZ0lrR2V3M1pTZ2E4ZWhuN3ZuZ3JGdFJnLS1BNXo2Y2RXOHFIcy1Yak1PUHpZNWZFRHpDdl9Ea0ZOOWNjOGxDSG5PZVVOQ3JsbUxrR1JZLS1zTTMtRUwxTUhDc3VTWGZ1b3IydkV2OE52d0g0bFZ3czJOZ0drOGdQNVRyNURwU2NNTEpqWi10YjExRGNfdEJyTkpHcQ?oc=5",
-   "source": "Notebookcheck",
-   "date": "2026-12-15T12:11:00.000Z"
+   "title": "GTA 5 Voice Actor Believes GTA 6 Has the Superior Story",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUXlBVzIzX29fQTN1VC1PTlc2VlRDdUFiY2NHc3gtY0ZVWFJRb0hBaVo3Mlh1UU5fdkR2akh0cXZjQXU2djhmVVdGVW5oS19WeVc2UWJLWG45YkJnTXZTNE41SWJURDVCdmhUUGdmRjFsdVNjaDJ1dVBQbHhjR0ROamJNWDE?oc=5",
+   "source": "GamingBolt",
+   "date": "2026-12-18T16:33:34.000Z"
   },
   {
-   "title": "GTA 6 Manure Spreader Location – How to Rob Stores With Dookie",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNnlMZzJFQk8yVE1ydDNWUmpYMzFCUHp2VzlBVlA3ZnA1aUpIdFcxRkJnOVdoTjVwalM1SFo4bmdvLTNXX3AwQjZ3N24zdE5NelM3RmdndmNIVElLN3FpMmcxUjI1dy1zTEExS0JaajBfNWdxb3d4dXEzaUN0VHZicVVmdDlhWEsy?oc=5",
-   "source": "VICE",
-   "date": "2026-12-15T12:06:46.000Z"
+   "title": "GTA 6 Lawyer Up walkthrough",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBsaXQyWXV1MTRWRzFmaFZtVHpnUVdITjlJbE1Gb2Q1VVFtYWU5dE9ibHhuTGVqUk9hWjluN3FFQjF5U3lNR1FveGxHTWs2aWpHcUVVbGwtT2ljOU1OckMyXzI4UQ?oc=5",
+   "source": "Eurogamer.net",
+   "date": "2026-12-18T16:31:30.000Z"
   },
   {
-   "title": "GTA 6’s viral DeLorean videos are fake, but I’ve found the next best thing",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSFpqb21LT3Rna3c1WTJKd2FyUEYxTl94azkxUkI1dFpic1NZa1NFZjBJVmM2MThwaktxcjJ6SlBuTGp3V1YyeENfbzQwZTlNTlM4azh3N3ZkX0pPVV9KeTVsdUJwYVRsaGdWcktRYm95c1JmbjhiMDE3N0VHQ2NlRlozMUYtNzZ0a2hwMVpQRVRhTUowNVVYTlVGODRwOGRTQ1Y3VA?oc=5",
-   "source": "GAMINGbible",
-   "date": "2026-12-15T12:06:10.000Z"
+   "title": "GTA 6 Has a New Infinite Money Glitch That’s the Easiest Yet – Here’s How You Do It",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVzBZWURYc0R0UUZVcWZpa08yMnRBR3dWcjRxOUQ0d0xDRjdXZ2NENXZCU0F0alVNZFEzUjZaRUZEcmFlZHBxNDYxZU1zZ3Y2dlpjTGEwOTRxOTJYNGpGM1hWcm9ZcVNYSVRxWU9nZU05RTF4QzhZSGJyeFZMU2tIcHcwOWVheXJGSFg1M181QUZVdlpW?oc=5",
+   "source": "ComicBook.com",
+   "date": "2026-12-18T16:16:03.000Z"
   },
   {
-   "title": "The Wines of GTA 6: Pétrus, Champagne a Vice City",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNRDdOYWRYbi03bXl0aURaNGpRQ1l3czF4QndwcG8xVDZ6NmVqdlRuNjBQV0RhckJPd3VQT1RZb0tQMlFJVTFHallBYld4Tkk5MHhEN1NNSWhBbVVFTjVpSzZFcmVyMTBvbTdXYzBJN3N4aUFWd3pIQTBHRVYtZlJHSHA5Q0hhb3p4NDVuenhIcTE?oc=5",
-   "source": "Wine-Searcher",
-   "date": "2026-12-15T12:02:17.000Z"
+   "title": "GTA 6 Ocean Beach and Another Life walkthrough",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5ZbVh3ZWljQ0o1UjBmU0c5UDdCcnJVcjJrTE94bS1rX18xNFV6VHJCNFU0bG9lQUdOLXFxUEVGckVCZUNkOHdxMGhfdFBadXBzZmxhdVFkdW1WLTRGTUR0UVFPR3dzbXRlVk5uQVU1c1VkZU53X2Vv?oc=5",
+   "source": "Eurogamer.net",
+   "date": "2026-12-18T16:15:30.000Z"
   },
   {
-   "title": "\"Human Validation Of Fun\" Would Be A GTA VI Like Game Made With AI's Only Choke Point, Says Epic COO",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQR1V3dk9lcTR1OXdoMXdObEJkV0c1b0pQWlZiYWFjejZsa0dSREgzVmx3VGh5TzdmV3lFYlFlTzJETkZEYjZ5SW1ZRC1nLXRKVVRYS1FhSU9oeDJCbkIyem16NXhQNFFmcmFqX0RLNlotZDhvOHMzdnNULWNNalZHZHZlbDdmYkdiTVFv?oc=5",
-   "source": "PSX Extreme",
-   "date": "2026-12-15T12:01:50.000Z"
+   "title": "How to get a GTA 6 Truffade Thrax for Randy and yourself",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9NLW1rSUxCZ1ZYaF8zNnJyejhwaXU1ZzBBRmMyUkRPTkVsQ2oyeS1MZmFOSXBvcFVscTMtbXBQeGJUWkFVbDlFSHNFcWljVTUyU3BuSnNVRHpET2drRlplaGlrREhuaWpVUDBNM09feFhsSWtDTEh2cUpxZw?oc=5",
+   "source": "GamesRadar+",
+   "date": "2026-12-18T16:14:05.000Z"
   },
   {
-   "title": "A GTA 6-style game built with AI in months? Epic sparks heated debate",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNYjdFbjNyZUR4dndKU2Nuc3BOS0VzOTB3ZlZyZ3ZLRDh0R2oxMHYxdjJWcm1fdDA5eGt4N3BEdWFlcFk2bVE4ZE9OcVRPSkpRbW14ZlNzcFlzMmFYXzZKREFyZmhtbGNJeTBHZHd2U1JidE92RTdpdXM1ekJoUkR4NHRxTWhLazR6R1oyZ1lrSzZCb1ZMSExvbnBkTU5rX2xaNkhCRlh3VVNMOWxLR0JUQnFqTQ?oc=5",
-   "source": "Notebookcheck",
-   "date": "2026-12-15T11:47:00.000Z"
+   "title": "GTA 6 Wishing Well location",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE52LTl4d0g3NG1WTWR5SW9xaTJydzEtd1RUWjYtSGxaRFV3UjBqLVNpR0dCYjdwTENDaHVPeUE0emR5bHJoOXN5OXFWT25BeTdoTlRVUWtQR0lMV0VOR0NndlNwZw?oc=5",
+   "source": "Eurogamer.net",
+   "date": "2026-12-18T16:12:50.000Z"
   }
  ],
  "drops": [
@@ -206,7 +206,7 @@ window.LEONIDA_FEED = {
    "platform": "",
    "version": "",
    "firstSeen": "2026-12-11T20:09:48.628Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "gn:CBMi0gFBVV95cUxQemZBbDEzUS0wVER1S1ZWTHVRMmVuZUtTSlZlUDBzTFNnRnZSUzFvc0xDRXBpS3N2WE5FV0NwMHlCQVBYSUhHa05LcE0zc0puc0NyYUhRUUpySW53NTRaazdWYU90Z0JkYTl2OFBvbFltWElRTFpDbE9OUzI4SXlvaGM4dEpXMXVFaklseDJ1N3JTYWRrSEE4OEFMUXUzeE0zUHBpNmpIUjdNbzlnbHFRUFNYa1pqMldweGhVWGhCTERQZG9rV0FscXV3ZTRUUUFnWmc",
@@ -221,7 +221,7 @@ window.LEONIDA_FEED = {
    "platform": "",
    "version": "",
    "firstSeen": "2026-12-07T04:37:30.327Z",
-   "lastChecked": "2026-12-13T09:39:56.443Z"
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "gn:CBMitAFBVV95cUxOVDRaNFZnbXhCTlc5WmczY0YzbWtpeHRQWmFoNndKY0puMDRmdE9tcFZNUmZkY29zRzVTdHNORk0ta1I2RjAweTJCcUllSmRKMVIyVFB3OFlud19JV1NNN21kUl9fWDlsV0NGbHR0c0NsR1JiNmNzTDdCSEFjOU5CZjVLMzFteGY2YXExSF9QSkNqWWZzakRBWkc5ZFlxU0hMZW9jalBHMmt1Tmh5N2FOc3U5aU8",
@@ -236,7 +236,7 @@ window.LEONIDA_FEED = {
    "platform": "",
    "version": "",
    "firstSeen": "2026-12-05T01:46:54.465Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "gn:CBMizAFBVV95cUxQazVETWw0VjNFTlVNY2djRzcxSWlrTmZuVzBMNXQwTGpBZ2taZlFoQWo1MGQ2WFBocjQ2Z1o5TjZrZUpCOEh5cmJ2Nk1rczR1MzdLWUVzRUY5TF9fbmtOMHVROGdCYjFjWV9XdHBZR2VBa290MEVVWC1tV3dHeURHZmx1VXhoVWhMb3Nibmp6UjJtanM3SEVxWFNRalVRSGs2NXN0eVVZaTVMeXJPSWZzVVE1aDRqRzFLRmFrUVhmOGZDM09hLVpzbi05ejI",
@@ -266,7 +266,7 @@ window.LEONIDA_FEED = {
    "platform": "",
    "version": "",
    "firstSeen": "2026-11-25T14:48:01.885Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "gn:CBMirAFBVV95cUxOc0l3anRyZGRGYUlTa016VXEyTGJyM3FjVXEyQWRIRlUyS0RQWFgtLWhPTHN4RWtET1BKWF8zaDR1blBVRFB2NWdLOWtEY1Mza1IzU1JXX2Qta1oxcVB3b0xMZlpOYzJFaGZnY3ZhaWY1NjN3YmFZSHNYSFktR0V2THRUdFpmbFlFZkVSdm0yR1NXeGxoQTBOUkdkajZQeEJGX3RoNWdtRFJTM09w",
@@ -281,7 +281,7 @@ window.LEONIDA_FEED = {
    "platform": "",
    "version": "",
    "firstSeen": "2026-11-25T14:34:00.110Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "gn:CBMivwFBVV95cUxPdTFfWVJ1X0x3VlNCR0o3OUM3YVJveDZGdjUyV0Vfb3B2Z1lmNlFiZHB3amMwUVAxUERYT1EzaGFhc2VhR3o2RnNDMm90RWNEQlROcFJ2dE9HWFJ6dkU2aUlDNjBOOU9XQS1VZ2tTeU1uallVMDBLLVdYZ1l4WGhhVlZ5WDAxdEJmQ243aU5wYnhEQlZuWUtpclRmTVJWZUxSWDBRVDNRdk42TVNmRjliY1ZGMkhlVWJob3d4OWlFcw",
@@ -296,7 +296,7 @@ window.LEONIDA_FEED = {
    "platform": "",
    "version": "",
    "firstSeen": "2026-11-30T00:07:40.224Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "gn:CBMirgFBVV95cUxPT01xalhDekxObHVkTm5VTFc3Vmc1Q3VrbGZvTFllYWE1VXc1ZlJlekJvWS1LWVN4eG4zdTRoci1JX1ZUdTJzX1ZTcW9YeXFUZm5odzRsd1MzNlBSZkUya1dBdl9FdDBabHRpS3dpYmozTGFtSVg1ZzBIZjNwZjNpUHpjZ3J5UEZhVV9HTWw4eURIa2E0NS1LRTBiNHF6Q1lDUGNqV0VYa05qd0h4SVE",
@@ -311,7 +311,7 @@ window.LEONIDA_FEED = {
    "platform": "",
    "version": "",
    "firstSeen": "2026-11-30T15:19:47.568Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "desk:patch-1-003-000",
@@ -380,7 +380,22 @@ window.LEONIDA_FEED = {
    "platform": "PS5 + Xbox Series X|S",
    "version": "",
    "firstSeen": "2026-11-25T14:34:00.110Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "lastChecked": "2026-12-18T17:53:58.013Z"
+  },
+  {
+   "id": "gn:CBMiywFBVV95cUxQUEg0WjFybmdCSEp0emFsVGpsUDJ0V1Y5NDlodEptVDdwU3huclpCTnpHc0w2RmE5Umo1SEVhbVN2bFlaV2pFTTFWSVhjM1JHSlFfZ292emp2blNJeGlsaGFRcWpWUWE3c2ZtYUp0bjNBekNWNXpQVU8xSkpURVZZVWhlcUpYM215WjdNTHZBZGRYUExUSkc5QjB6dmQ5YXFCd1p4UTY0U29laGNzbHBFc2U5TklpblhCWldzR1RIZjRicnoxZUJiVE5FTQ",
+   "cat": "patch",
+   "status": "Reported",
+   "title": "GTA 6 unofficial PC port gets a new update claiming up to 13% better performance and 92% fewer stutters",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUEg0WjFybmdCSEp0emFsVGpsUDJ0V1Y5NDlodEptVDdwU3huclpCTnpHc0w2RmE5Umo1SEVhbVN2bFlaV2pFTTFWSVhjM1JHSlFfZ292emp2blNJeGlsaGFRcWpWUWE3c2ZtYUp0bjNBekNWNXpQVU8xSkpURVZZVWhlcUpYM215WjdNTHZBZGRYUExUSkc5QjB6dmQ5YXFCd1p4UTY0U29laGNzbHBFc2U5TklpblhCWldzR1RIZjRicnoxZUJiVE5FTQ?oc=5",
+   "publisher": "PC Guide",
+   "via": "Search: patches",
+   "kind": "search",
+   "date": "2026-12-17T16:27:25.000Z",
+   "platform": "",
+   "version": "",
+   "firstSeen": "2026-12-17T16:56:41.765Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "gn:CBMimAFBVV95cUxQOGI5eWUxNHR0Vlg3aUlMVmttMFRfekVKdFYyVVhGNDFXZzBYZFV0S1ZtNjVZQm9qRGF2OWZlLWlFNHJkWkRfMUV5RGNVTzRMX2MyX0UzRTV0ODdqdEE4akNrVVhfVTVvem5Zd0hvQzZkbkNtSU9BWlA1VHpxMkJZS2IwV1hmLW54dGlNdVFnUFpwU1o4SHo0SQ",
@@ -428,64 +443,49 @@ window.LEONIDA_FEED = {
    "lastChecked": "2026-12-15T13:02:06.982Z"
   },
   {
-   "id": "gn:CBMi0gFBVV95cUxQWFZtSllRb2NrdFpSc3JUV3JwZU5xQ0RWRUs5NXZacERVdWRVOTZKdFExS3JsUVhuQkx3bUVuWHFXbnlIX1dicTU5a09WdmpmazIwMUtHcFJKRGtyRkwzYk5NVnBPUlJtLWhXRVlZNDV3OGZHNWgwWWpEZmpvSWk2d3VsNEc2ZEVDWlZ1SGNPZVhKTlUtVmxXekJuNG1QRVhHWFBIWXRKSkJQM083QThCZ3d1QUpESTA4RmY0NFVDZGoydmhweGx5US1JdDVVbU9wN0E",
+   "id": "gn:CBMitwFBVV95cUxPMGh5VHJ1d1ZtV2J6emNzQVRSMlFOR3hjdFplZms3OWpwVFhuVTBldjAyeVZtd3B6cTQ1Z2ktTVEtaFRWd2ZpT3VWRnJ1QmlxckY4WVVJWmNfZ0cxRmFNVXR2cG01MWpFZ0szRnRKLVByLUVDY19hLWJta2dpbjJTdE9KdHhScGl1R3g1TW80cjI5MmhkN2N6V0xWNWNYT0NHcnpTOG85NXp6bWdFemxZdXVrS3BPS1E",
    "cat": "patch",
-   "status": "Reported",
-   "title": "New GTA 6 update fixes 3 more broken missions, graphical defects, and displayed languages",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQWFZtSllRb2NrdFpSc3JUV3JwZU5xQ0RWRUs5NXZacERVdWRVOTZKdFExS3JsUVhuQkx3bUVuWHFXbnlIX1dicTU5a09WdmpmazIwMUtHcFJKRGtyRkwzYk5NVnBPUlJtLWhXRVlZNDV3OGZHNWgwWWpEZmpvSWk2d3VsNEc2ZEVDWlZ1SGNPZVhKTlUtVmxXekJuNG1QRVhHWFBIWXRKSkJQM083QThCZ3d1QUpESTA4RmY0NFVDZGoydmhweGx5US1JdDVVbU9wN0E?oc=5",
-   "publisher": "TweakTown",
+   "status": "Unverified",
+   "title": "GTA VI on PC has received the VODKA v0.7.7 patch with video memory optimization for 8 GB. GPU",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPMGh5VHJ1d1ZtV2J6emNzQVRSMlFOR3hjdFplZms3OWpwVFhuVTBldjAyeVZtd3B6cTQ1Z2ktTVEtaFRWd2ZpT3VWRnJ1QmlxckY4WVVJWmNfZ0cxRmFNVXR2cG01MWpFZ0szRnRKLVByLUVDY19hLWJta2dpbjJTdE9KdHhScGl1R3g1TW80cjI5MmhkN2N6V0xWNWNYT0NHcnpTOG85NXp6bWdFemxZdXVrS3BPS1E?oc=5",
+   "publisher": "GameGPU",
    "via": "Search: patches",
    "kind": "search",
-   "date": "2026-12-08T13:11:11.000Z",
+   "date": "2026-12-17T09:31:07.000Z",
    "platform": "",
    "version": "",
-   "firstSeen": "2026-12-08T17:12:01.539Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "firstSeen": "2026-12-17T16:56:41.765Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
-   "id": "gn:CBMiZEFVX3lxTFB2cXdoekUwQVFGWUFVQ3pvSXMzTXlVbng2Q3hHdXphUTJxRE9hTk9RZUhWRDlPS1V0YUVmTlU3OEhfS3hQWFh1Y3d6T0JYVnl6VHVIYzc2UERCc0NGNFBWZXROS3I",
+   "id": "gn:CBMiX0FVX3lxTE1OZXRqYkJrOWpwT20yYlhVNE9oMlZnQnZ6dUxOX3VnZXNteWZxN3Bxbzk4SzJxZHFiME1wd0lmVDZQdlNRd0xVeHBtUk9PRFVhN3FXelZJOHZ4WlJwbE5z",
    "cat": "patch",
    "status": "Unverified",
-   "title": "Xbox Fixes GTA VI Achievement Suspension Bug",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB2cXdoekUwQVFGWUFVQ3pvSXMzTXlVbng2Q3hHdXphUTJxRE9hTk9RZUhWRDlPS1V0YUVmTlU3OEhfS3hQWFh1Y3d6T0JYVnl6VHVIYzc2UERCc0NGNFBWZXROS3I?oc=5",
-   "publisher": "Demokratis.co.id",
-   "via": "Search: glitches",
-   "kind": "search",
-   "date": "2026-12-15T06:59:02.000Z",
-   "platform": "Xbox Series X|S",
-   "version": "",
-   "firstSeen": "2026-12-15T13:02:06.982Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
-  },
-  {
-   "id": "gn:CBMiuAFBVV95cUxQeEtfYW5wbFN2TnJsTlRwNkoxMWtjRUJJckpvbmJRQ1ZlcDVPdHlJSG9nVGI2T08wQ1JEazBnTDdaQS1DSlpzdUVKVlJtcEZNencwRlM1VTM0NTI3dnZIMXVnMHIzUnlRUFRLU1lDbVM2ZHZJZmo1VUhReG9KZWxFTkVpX09tcGZ2UDRobVlUbk1nQkdGbXB0aXQxRkNEdEVETlFfSlNxY2pJbGlSRThxRkhjSEJYeUhl",
-   "cat": "patch",
-   "status": "Unverified",
-   "title": "How to Do the New GTA 6 Money Duplication Glitch After Patch (Crouch Method)",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeEtfYW5wbFN2TnJsTlRwNkoxMWtjRUJJckpvbmJRQ1ZlcDVPdHlJSG9nVGI2T08wQ1JEazBnTDdaQS1DSlpzdUVKVlJtcEZNencwRlM1VTM0NTI3dnZIMXVnMHIzUnlRUFRLU1lDbVM2ZHZJZmo1VUhReG9KZWxFTkVpX09tcGZ2UDRobVlUbk1nQkdGbXB0aXQxRkNEdEVETlFfSlNxY2pJbGlSRThxRkhjSEJYeUhl?oc=5",
-   "publisher": "KeenGamer",
+   "title": "Topless Lucia Is Back: New GTA 6 Glitches Beat Rockstar’s Patches",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1OZXRqYkJrOWpwT20yYlhVNE9oMlZnQnZ6dUxOX3VnZXNteWZxN3Bxbzk4SzJxZHFiME1wd0lmVDZQdlNRd0xVeHBtUk9PRFVhN3FXelZJOHZ4WlJwbE5z?oc=5",
+   "publisher": "Cosmic Book News",
    "via": "Search: patches",
    "kind": "search",
-   "date": "2026-12-15T01:58:22.000Z",
+   "date": "2026-12-16T21:43:13.000Z",
    "platform": "",
    "version": "",
-   "firstSeen": "2026-12-15T13:02:06.982Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "firstSeen": "2026-12-16T23:35:21.640Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
-   "id": "gn:CBMingFBVV95cUxOLUtKZGNXa1dqM1VFWE43YXBONXgxa254WG01QW5KMExrX0FOcFNRbDBaQW5JQW5YNC1yOFVhQm96dmxPbWd6YmkyN2VGZFA4Nkxnal92VU1jeXZMd1RBV0E0anpNQlgzeUF2MTdyY09TWFUxSlhKQ1V2RnhXX0dsQm1kT3JabkN3QWt2a3RmU2REQlhOZy11dW1sVUY0dw",
+   "id": "gn:CBMilwFBVV95cUxObHh3NGRuMU4xYUozT1loUjhzamZ1UzF3YWZGamdRcjBremRKSWJFNkh4TVBCakttZkc3d2tmLWNVMk1mc0tmLVZ3d0lUWnNTYW8xRG9tTTJDVHV3dmsyY1RsSGV6bU42R3M0N09LRlFqYjdGTDJxak51WHBQcFZLN0h1S1RvMWVwU1B2b2dLVEF3Zi1UTFo4",
    "cat": "patch",
    "status": "Unverified",
-   "title": "Xbox Fixes GTA 6 Suspension Bug After Auto Sharing a Story Achievement",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOLUtKZGNXa1dqM1VFWE43YXBONXgxa254WG01QW5KMExrX0FOcFNRbDBaQW5JQW5YNC1yOFVhQm96dmxPbWd6YmkyN2VGZFA4Nkxnal92VU1jeXZMd1RBV0E0anpNQlgzeUF2MTdyY09TWFUxSlhKQ1V2RnhXX0dsQm1kT3JabkN3QWt2a3RmU2REQlhOZy11dW1sVUY0dw?oc=5",
-   "publisher": "GTA BOOM",
-   "via": "Search: cheats",
+   "title": "GTA 6 Achievement Ban Is Back on Xbox, a Day After Microsoft Said It Fixed It",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObHh3NGRuMU4xYUozT1loUjhzamZ1UzF3YWZGamdRcjBremRKSWJFNkh4TVBCakttZkc3d2tmLWNVMk1mc0tmLVZ3d0lUWnNTYW8xRG9tTTJDVHV3dmsyY1RsSGV6bU42R3M0N09LRlFqYjdGTDJxak51WHBQcFZLN0h1S1RvMWVwU1B2b2dLVEF3Zi1UTFo4?oc=5",
+   "publisher": "Martin Cid Magazine",
+   "via": "Search: patches",
    "kind": "search",
-   "date": "2026-12-14T15:42:05.000Z",
+   "date": "2026-12-16T13:41:27.000Z",
    "platform": "Xbox Series X|S",
    "version": "",
-   "firstSeen": "2026-12-14T18:44:45.320Z",
-   "lastChecked": "2026-12-14T18:44:45.320Z"
+   "firstSeen": "2026-12-16T23:35:21.640Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "desk:cheats-unlock-rule",
@@ -536,7 +536,7 @@ window.LEONIDA_FEED = {
    "platform": "",
    "version": "",
    "firstSeen": "2026-12-15T13:02:06.982Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "gn:CBMiT0FVX3lxTE5scUs1akZtLWNBdFVaanZLR21oeTUwY3djYXhjbXNSWThRSy04SXF6Q252cm9aRGNHS25lbDkzcm0zZDg1Xzd4amM5OW5UbWc",
@@ -596,7 +596,7 @@ window.LEONIDA_FEED = {
    "platform": "",
    "version": "",
    "firstSeen": "2026-11-25T14:34:00.110Z",
-   "lastChecked": "2026-12-10T22:34:54.916Z"
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "gn:CBMibkFVX3lxTE41SlhFbFNFN2ZRQ3pGbFBLejZWaHZ5MnFNZjk1S2VTanNQc25yaTY2bmIwdXE1eTJReFcyQjBnMnFrRnFrRWpHYndaWVJGMGU1WjVRM2pGU3o2V2V3LVRnbXlGVTVsVkJBcG9uckpB",
@@ -614,6 +614,36 @@ window.LEONIDA_FEED = {
    "lastChecked": "2026-12-04T17:00:37.766Z"
   },
   {
+   "id": "gn:CBMikgFBVV95cUxNc051QUFia1pFZUU1NWpDcWhFVnpRZkxkM0VJbndMTjczeEJFTU1zU3JINUNOR0p6UE55MXdWdFdISFRsUmVFdndmUG1ILTNzMUlBR2lMNng4clNRSEgtQng1NWlWLU0wTjhmTWxBM1VoVEluMGtISHM5YTFFNUp5MmpyVk0zVXp1dlVPdEVXQWxjdw",
+   "cat": "cheat",
+   "status": "Unverified",
+   "title": "GTA 6 Complete Cheat Code List (And the Catch You Need to Know)",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNc051QUFia1pFZUU1NWpDcWhFVnpRZkxkM0VJbndMTjczeEJFTU1zU3JINUNOR0p6UE55MXdWdFdISFRsUmVFdndmUG1ILTNzMUlBR2lMNng4clNRSEgtQng1NWlWLU0wTjhmTWxBM1VoVEluMGtISHM5YTFFNUp5MmpyVk0zVXp1dlVPdEVXQWxjdw?oc=5",
+   "publisher": "Vocal",
+   "via": "Search: cheats",
+   "kind": "search",
+   "date": "2026-12-17T21:36:40.000Z",
+   "platform": "",
+   "version": "",
+   "firstSeen": "2026-12-18T00:31:51.831Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
+  },
+  {
+   "id": "gn:CBMivgFBVV95cUxPOWZCZkdTSWdOQkc3MEtGRXFwQWtRQ282T1cyLXNYNGdtb0tab3IyYUx6WEdaaHZsTzNWbDJvd1RJVjBjOHZtMVd1TGFzRENMSlJGTzIyLVJKV1J4ZUl2ZExwZzBmc0xnWFM0V1NOdHpFTFdyLWdZblV6VENRd2xmZFZ0VVdPTnpfMGg4SXJxQTZUUFR4QXJiTy1ZMmpoNEh0TzhjcGxNTEUzWnZ6OFJEcDh6UWd6RVktN0tyS3RB",
+   "cat": "cheat",
+   "status": "Unverified",
+   "title": "There's a GTA 6 cheat code that gives you $250k and lets you wreak havoc without consequences",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPOWZCZkdTSWdOQkc3MEtGRXFwQWtRQ282T1cyLXNYNGdtb0tab3IyYUx6WEdaaHZsTzNWbDJvd1RJVjBjOHZtMVd1TGFzRENMSlJGTzIyLVJKV1J4ZUl2ZExwZzBmc0xnWFM0V1NOdHpFTFdyLWdZblV6VENRd2xmZFZ0VVdPTnpfMGg4SXJxQTZUUFR4QXJiTy1ZMmpoNEh0TzhjcGxNTEUzWnZ6OFJEcDh6UWd6RVktN0tyS3RB?oc=5",
+   "publisher": "The Tab",
+   "via": "Search: glitches",
+   "kind": "search",
+   "date": "2026-12-15T16:09:56.000Z",
+   "platform": "",
+   "version": "",
+   "firstSeen": "2026-12-16T06:32:50.689Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
+  },
+  {
    "id": "gn:CBMisgFBVV95cUxQRHdTZnBWMXlvaThWa1BKeUxlSW5SbENvVC13bnVLNXprNnhSdkJnMkZsTXRhbGpPOGROcE5YSU51eHZJTUFVZDBtVExBbW9wMUE3b050WVRSWjlLZkpSSUR5dFIwMTBZYmVUcFpSdkdzVGRZVmxTaDF0VGhDdVVmU3VGeUc5YWtjUUswbW5fUGwtcWV6SHo0ZFdyUnBWNFhEN0ZNYjFvVmRrU0hNN0E0emJ3",
    "cat": "cheat",
    "status": "Unverified",
@@ -626,37 +656,7 @@ window.LEONIDA_FEED = {
    "platform": "",
    "version": "",
    "firstSeen": "2026-12-12T02:07:43.853Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
-  },
-  {
-   "id": "gn:CBMiXEFVX3lxTFB6RmFWZ0NERkRweE12X3NEd3E0V0JDelZIRno4dTR0VmJFWjgxMEZLVTh0NlJKR2hsaU9fNS0zMFNQdjVkd25BUFE1QTVIdzhHS1dyOEZlR01xQUVQ0gFiQVVfeXFMTWhxc2cwTlFVNVhLNjBzYV96c3IzOTRvd0gwNzQyT0ZXa2tvdjZsc3ZxZU1NUFFWR01jTlRaYjNLbjZraG1QeWtGT2VPZ3BieDFKNWhnMU1VRl9DcDNDN3VITXc",
-   "cat": "cheat",
-   "status": "Unverified",
-   "title": "How to Unlock God Mode in GTA 6 Without Cheats",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB6RmFWZ0NERkRweE12X3NEd3E0V0JDelZIRno4dTR0VmJFWjgxMEZLVTh0NlJKR2hsaU9fNS0zMFNQdjVkd25BUFE1QTVIdzhHS1dyOEZlR01xQUVQ0gFiQVVfeXFMTWhxc2cwTlFVNVhLNjBzYV96c3IzOTRvd0gwNzQyT0ZXa2tvdjZsc3ZxZU1NUFFWR01jTlRaYjNLbjZraG1QeWtGT2VPZ3BieDFKNWhnMU1VRl9DcDNDN3VITXc?oc=5",
-   "publisher": "Beebom",
-   "via": "Search: glitches",
-   "kind": "search",
-   "date": "2026-12-09T17:10:29.000Z",
-   "platform": "",
-   "version": "",
-   "firstSeen": "2026-12-13T08:28:25.217Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
-  },
-  {
-   "id": "gn:CBMiU0FVX3lxTFBBV2M2a3VOY1JISXNOMWV4WGpBLXBCR3EwTU5ZZXhNZ2EwcktVMS1oMWxmOF9WMzNzYmpFcGRzSGt5enQ4eVR6RE9CTWV5RVZla1hJ",
-   "cat": "cheat",
-   "status": "Unverified",
-   "title": "All 62 GTA 6 Cheats for PS5 and Xbox",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBBV2M2a3VOY1JISXNOMWV4WGpBLXBCR3EwTU5ZZXhNZ2EwcktVMS1oMWxmOF9WMzNzYmpFcGRzSGt5enQ4eVR6RE9CTWV5RVZla1hJ?oc=5",
-   "publisher": "GTA BOOM",
-   "via": "Search: glitches",
-   "kind": "search",
-   "date": "2026-12-09T08:00:00.000Z",
-   "platform": "PS5 + Xbox Series X|S",
-   "version": "",
-   "firstSeen": "2026-12-13T16:11:05.552Z",
-   "lastChecked": "2026-12-14T18:44:45.320Z"
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "desk:raul-plan-softlock",
@@ -828,34 +828,34 @@ window.LEONIDA_FEED = {
    }
   },
   {
-   "id": "gn:CBMikgFBVV95cUxONXhaM1dXcEZ3YWdqZGRYaml0bUk2eXJ6Nk5ZdDRIRjFmYkFVdVRuVHR6cXo2UjlhSFhEZ0RMMm1oRTFPaHdCZU1ja1dIRnVoQjhyZHcwLXc3Y2RhN1VKdlotZnFJOUk0Yk1HZGlIbFpSR2hLRVdmUmdWRkFVTlZrWWdqTTZZX1FCWXoycjNfbkVWUQ",
+   "id": "gn:CBMilAFBVV95cUxPVzBZWURYc0R0UUZVcWZpa08yMnRBR3dWcjRxOUQ0d0xDRjdXZ2NENXZCU0F0alVNZFEzUjZaRUZEcmFlZHBxNDYxZU1zZ3Y2dlpjTGEwOTRxOTJYNGpGM1hWcm9ZcVNYSVRxWU9nZU05RTF4QzhZSGJyeFZMU2tIcHcwOWVheXJGSFg1M181QUZVdlpW",
    "cat": "glitch",
    "status": "Unverified",
-   "title": "GTA 6 Exploit Lets Players Farm Rare Collectible Cards",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxONXhaM1dXcEZ3YWdqZGRYaml0bUk2eXJ6Nk5ZdDRIRjFmYkFVdVRuVHR6cXo2UjlhSFhEZ0RMMm1oRTFPaHdCZU1ja1dIRnVoQjhyZHcwLXc3Y2RhN1VKdlotZnFJOUk0Yk1HZGlIbFpSR2hLRVdmUmdWRkFVTlZrWWdqTTZZX1FCWXoycjNfbkVWUQ?oc=5",
-   "publisher": "OpenCritic",
+   "title": "GTA 6 Has a New Infinite Money Glitch That’s the Easiest Yet – Here’s How You Do It",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVzBZWURYc0R0UUZVcWZpa08yMnRBR3dWcjRxOUQ0d0xDRjdXZ2NENXZCU0F0alVNZFEzUjZaRUZEcmFlZHBxNDYxZU1zZ3Y2dlpjTGEwOTRxOTJYNGpGM1hWcm9ZcVNYSVRxWU9nZU05RTF4QzhZSGJyeFZMU2tIcHcwOWVheXJGSFg1M181QUZVdlpW?oc=5",
+   "publisher": "ComicBook.com",
    "via": "Search: glitches",
    "kind": "search",
-   "date": "2026-12-14T22:19:12.000Z",
+   "date": "2026-12-18T16:16:03.000Z",
    "platform": "",
    "version": "",
-   "firstSeen": "2026-12-15T13:02:06.982Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "firstSeen": "2026-12-18T17:53:58.013Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
-   "id": "gn:CBMiowFBVV95cUxNS0NzSUhNR2kzNUlWbmphWWVJcFpYWlBsd3BkOVlLSTAzdEc5dmdnenlhNEFMV2ItTU5FeFlhLURhQmJTYWMxYTI1bzRuX3JBOW1QVkJXaENENFNIVkJoN2U5TWRhM3ozOHpBdU1TcWxzWmNmZVVydWw3eXVfSDFOS3ZpTm9jbFp2WVVYckRLdmtRdWdLSU51bG5Gd09SSDk4N09n",
+   "id": "gn:CBMikwFBVV95cUxNYXVYNFlES3VCWHk5ZktXSklJV0dNb2xSVFg4YWtaOEFEUDhFVEtCNnN3dWpjaElPQWZUZHlIZUQwQ3pTQW9CSU41cDg3VzBRa2F2VGVnWWxrUk5HRWVQVXMySFFuT1NRcWV2bFN0VWROc2ktcHR5aTAtTVBPNHRBZjg0TkpINzBnOWpiQ004c3laQXc",
    "cat": "glitch",
    "status": "Unverified",
-   "title": "GTA VI Players Discover a New Glitch That Sends Them Flying Across the Map",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNS0NzSUhNR2kzNUlWbmphWWVJcFpYWlBsd3BkOVlLSTAzdEc5dmdnenlhNEFMV2ItTU5FeFlhLURhQmJTYWMxYTI1bzRuX3JBOW1QVkJXaENENFNIVkJoN2U5TWRhM3ozOHpBdU1TcWxzWmNmZVVydWw3eXVfSDFOS3ZpTm9jbFp2WVVYckRLdmtRdWdLSU51bG5Gd09SSDk4N09n?oc=5",
-   "publisher": "RockstarINTEL",
+   "title": "GTA 6: New Exploit Lets Players Register Tanks, Military Vehicles and Monster Trucks",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNYXVYNFlES3VCWHk5ZktXSklJV0dNb2xSVFg4YWtaOEFEUDhFVEtCNnN3dWpjaElPQWZUZHlIZUQwQ3pTQW9CSU41cDg3VzBRa2F2VGVnWWxrUk5HRWVQVXMySFFuT1NRcWV2bFN0VWROc2ktcHR5aTAtTVBPNHRBZjg0TkpINzBnOWpiQ004c3laQXc?oc=5",
+   "publisher": "FandomWire",
    "via": "Search: glitches",
    "kind": "search",
-   "date": "2026-12-14T17:57:57.000Z",
+   "date": "2026-12-18T15:43:24.000Z",
    "platform": "",
    "version": "",
-   "firstSeen": "2026-12-14T18:44:45.320Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "firstSeen": "2026-12-18T17:53:58.013Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
    "id": "desk:permanent-stat-boosts",
@@ -894,139 +894,139 @@ window.LEONIDA_FEED = {
    "lastChecked": "2026-11-28T23:59:00.000Z"
   },
   {
-   "id": "gn:CBMimwFBVV95cUxNMGIyTmx6N1hWV2ZPdy00RWNHZEVVUjJFSkRBQTFLcDJIMEljUEtpSnM2WmhjTDZ2MjVQUUQxMFFTQlBJUVNaUU9FUVpPZ1Z3aGp0TDBMUmVZeTNQUzV6SzNPcVowb2tuQWk3YWFTUURrR2ViV1gzZ29fV0xEcGVoYWI2YVJpVTljZnRvdDNVV1JQWE5HZTF3UThUOA",
+   "id": "gn:CBMijwFBVV95cUxONzhIanlxclFfUnk2TDlFSlltNnJ6MmNnWmxCUTBkeDlFQkJiV0UtXzBtc0h3NnhwclVSb3cxYmhVRzU0UkFGS3EwSklyVlZrTUZUWGRfSG1pSDgtRkdoV2h2LWVCajlQLXdELUFlRUI2Smlsd1B6Ni1SUms2NEVrUHh1MFhyUVFfdzlCRlN6SQ",
    "cat": "secret",
    "status": "Reported",
-   "title": "GTA 6 players discover abandoned car hiding a stash that could make you a small fortune",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMGIyTmx6N1hWV2ZPdy00RWNHZEVVUjJFSkRBQTFLcDJIMEljUEtpSnM2WmhjTDZ2MjVQUUQxMFFTQlBJUVNaUU9FUVpPZ1Z3aGp0TDBMUmVZeTNQUzV6SzNPcVowb2tuQWk3YWFTUURrR2ViV1gzZ29fV0xEcGVoYWI2YVJpVTljZnRvdDNVV1JQWE5HZTF3UThUOA?oc=5",
-   "publisher": "GAMINGbible",
+   "title": "All unlockable hairstyle magazine locations in GTA 6",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxONzhIanlxclFfUnk2TDlFSlltNnJ6MmNnWmxCUTBkeDlFQkJiV0UtXzBtc0h3NnhwclVSb3cxYmhVRzU0UkFGS3EwSklyVlZrTUZUWGRfSG1pSDgtRkdoV2h2LWVCajlQLXdELUFlRUI2Smlsd1B6Ni1SUms2NEVrUHh1MFhyUVFfdzlCRlN6SQ?oc=5",
+   "publisher": "Polygon.com",
    "via": "Search: secrets",
    "kind": "search",
-   "date": "2026-12-14T22:00:02.000Z",
+   "date": "2026-12-18T15:54:27.000Z",
    "platform": "",
    "version": "",
-   "firstSeen": "2026-12-15T13:02:06.982Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "firstSeen": "2026-12-18T17:53:58.013Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
-   "id": "gn:CBMikgFBVV95cUxQVmw0REhldjE3dnlNaGdkaWRyVTl4RjMtR00tbTFRc2VITjVKVmxSU2JwMXVnZFJXZHZZUjhBMC1Bdjcyb2NFMWlFTkhIR0R5X1pleFVSZmNHUHFBYjRIcWRuaEpWU3lFcUU2ZXBJdVMwdExhaEZSVmdmTFhyLVFWbEJTM0FyTlI4dWdibDM1Ymx5QQ",
+   "id": "gn:CBMiY0FVX3lxTFBuMklUa0tYMzlCT3ZhUklvcG5uR21OWGd4MmZ1THMyaFNXYjZNcXhuZXZPNmM4Y0h5UjVlVzlWdm96UXRxSnJ2UTBnaF9ZcDh0ZlZ0QWJQOWxkdUJGYTFSUDVPMA",
    "cat": "secret",
    "status": "Reported",
-   "title": "GTA 6 players can rob jewellery stores without getting a wanted level using disgusting hidden method",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVmw0REhldjE3dnlNaGdkaWRyVTl4RjMtR00tbTFRc2VITjVKVmxSU2JwMXVnZFJXZHZZUjhBMC1Bdjcyb2NFMWlFTkhIR0R5X1pleFVSZmNHUHFBYjRIcWRuaEpWU3lFcUU2ZXBJdVMwdExhaEZSVmdmTFhyLVFWbEJTM0FyTlI4dWdibDM1Ymx5QQ?oc=5",
-   "publisher": "GAMINGbible",
-   "via": "Search: secrets",
+   "title": "Phone Apps and Social Media - GTA 6 Guide",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBuMklUa0tYMzlCT3ZhUklvcG5uR21OWGd4MmZ1THMyaFNXYjZNcXhuZXZPNmM4Y0h5UjVlVzlWdm96UXRxSnJ2UTBnaF9ZcDh0ZlZ0QWJQOWxkdUJGYTFSUDVPMA?oc=5",
+   "publisher": "IGN",
+   "via": "Search: patches",
    "kind": "search",
-   "date": "2026-12-14T17:00:01.000Z",
+   "date": "2026-12-18T15:12:20.000Z",
    "platform": "",
    "version": "",
-   "firstSeen": "2026-12-14T18:44:45.320Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "firstSeen": "2026-12-18T17:53:58.013Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
-   "id": "gn:CBMiZ0FVX3lxTE9aYTRDTGd4VXBWbUxTbXV1bDdhMUtRQ2IxZnd6c09TdVlxc0pKaDhPYk5nSHJ6cGZvRzlJMXAxLTVkSUxtLURPRHRZZVc4bFRfSE11UEwwbFVWbjNoX01iRy1YaUcwTkk",
+   "id": "url:https://videogameschronicle.com/guide/gta-6-gallivanter-baller-st-d-vehicle-location",
    "cat": "secret",
    "status": "Reported",
-   "title": "GTA 6 TMNT easter egg location",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9aYTRDTGd4VXBWbUxTbXV1bDdhMUtRQ2IxZnd6c09TdVlxc0pKaDhPYk5nSHJ6cGZvRzlJMXAxLTVkSUxtLURPRHRZZVc4bFRfSE11UEwwbFVWbjNoX01iRy1YaUcwTkk?oc=5",
-   "publisher": "Eurogamer.net",
-   "via": "Search: secrets",
-   "kind": "search",
-   "date": "2026-12-14T16:37:30.000Z",
-   "platform": "",
-   "version": "",
-   "firstSeen": "2026-12-14T18:44:45.320Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
-  },
-  {
-   "id": "gn:CBMiugFBVV95cUxQMFhUZkxleU9GQ0tTQXdteWxzOXYyeU5zenBHRVF3M2hCcUJHTlFUSzlfdnpUZ01lN2ZmLUdsOFRhcENjLWJJX3BabWlPS2NwcU9TeDFNb000NFJQdk1qazBvZnBDQVp1NWZIZldHVTB0Rmt6SXRKWmtfT3dGaGNzdWtOWHNBRDBiLVVWdjF1UEM3VDlleEJEaVJfVktUNTl2c0pyY1plVDFvbkNGdzhONXNoQXQ0ajJ4Tnc",
-   "cat": "secret",
-   "status": "Reported",
-   "title": "When And How Do You Get The Key Cloner In GTA 6 So You Can Start Stealing Expensive Cars?",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMFhUZkxleU9GQ0tTQXdteWxzOXYyeU5zenBHRVF3M2hCcUJHTlFUSzlfdnpUZ01lN2ZmLUdsOFRhcENjLWJJX3BabWlPS2NwcU9TeDFNb000NFJQdk1qazBvZnBDQVp1NWZIZldHVTB0Rmt6SXRKWmtfT3dGaGNzdWtOWHNBRDBiLVVWdjF1UEM3VDlleEJEaVJfVktUNTl2c0pyY1plVDFvbkNGdzhONXNoQXQ0ajJ4Tnc?oc=5",
-   "publisher": "Kotaku",
-   "via": "Search: secrets",
-   "kind": "search",
-   "date": "2026-12-14T15:00:25.000Z",
-   "platform": "",
-   "version": "",
-   "firstSeen": "2026-12-15T13:02:06.982Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
-  },
-  {
-   "id": "url:https://videogameschronicle.com/guide/gta-6-spin-on-this-walkthrough-tyrones-final-kitty-litter-mission",
-   "cat": "secret",
-   "status": "Reported",
-   "title": "GTA 6 Spin On This walkthrough: Tyrone’s final Kitty Litter mission",
-   "url": "https://videogameschronicle.com/guide/gta-6-spin-on-this-walkthrough-tyrones-final-kitty-litter-mission",
+   "title": "GTA 6: Gallivanter Baller ST-D vehicle location",
+   "url": "https://videogameschronicle.com/guide/gta-6-gallivanter-baller-st-d-vehicle-location",
    "publisher": "VGC",
    "via": "VGC",
    "kind": "outlet",
-   "date": "2026-12-14T01:06:28.000Z",
+   "date": "2026-12-18T14:55:53.000Z",
    "platform": "",
    "version": "",
-   "firstSeen": "2026-12-14T01:21:55.634Z",
-   "lastChecked": "2026-12-14T18:44:45.320Z"
+   "firstSeen": "2026-12-18T17:53:58.013Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
-   "id": "gn:CBMirAFBVV95cUxQQl96Ulhpa2dpZHBUN2ZuV3g0RjNlNkhvWEpDdW5nVDhZc1g3emh1RmJRVG5BM2VrNmZYbFlXQTMtOGVITklvNDBCSi1BZDBpbWtTUFZWQkNBa1djNng3eTRxZGVFQld1SnZVUE4xLXFvcHF2cS1GTDFkdjhESS0tS0NUWlZGX2hYVXJuZFU1dk01al9oSUZ2ZTN0THZFOURqS0h6MnRMMzBMaUUz",
+   "id": "url:https://videogameschronicle.com/guide/gta-6-all-1010-mural-locations-secret-mission-walkthrough",
    "cat": "secret",
    "status": "Reported",
-   "title": "GTA 6 Spin On This Walkthrough: Complete Tyrone’s final Mission",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQl96Ulhpa2dpZHBUN2ZuV3g0RjNlNkhvWEpDdW5nVDhZc1g3emh1RmJRVG5BM2VrNmZYbFlXQTMtOGVITklvNDBCSi1BZDBpbWtTUFZWQkNBa1djNng3eTRxZGVFQld1SnZVUE4xLXFvcHF2cS1GTDFkdjhESS0tS0NUWlZGX2hYVXJuZFU1dk01al9oSUZ2ZTN0THZFOURqS0h6MnRMMzBMaUUz?oc=5",
-   "publisher": "Video Games Chronicle",
-   "via": "Search: cheats",
-   "kind": "search",
-   "date": "2026-12-14T01:06:28.000Z",
+   "title": "GTA 6: All 1010 Mural locations, secret mission walkthrough",
+   "url": "https://videogameschronicle.com/guide/gta-6-all-1010-mural-locations-secret-mission-walkthrough",
+   "publisher": "VGC",
+   "via": "VGC",
+   "kind": "outlet",
+   "date": "2026-12-18T14:29:45.000Z",
    "platform": "",
    "version": "",
-   "firstSeen": "2026-12-14T02:37:21.962Z",
-   "lastChecked": "2026-12-14T03:58:52.364Z"
+   "firstSeen": "2026-12-18T17:53:58.013Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
-   "id": "gn:CBMifkFVX3lxTE5wQnZjSGdnbE4wN3V4UVFzdk1LZFZobDN2M3gzRnlTLUc0anFkc01ZTmtJaThGbXBYTlpUZ0lQNk9zZlFJaHBoLVdaTHZHZi1GNzZzcE9BWDhUM3c1MEhRa2FWNF9nbTRuX1NwUm9lNG9KT0tCVk1Nc3ppWXM3UQ",
+   "id": "gn:CBMigAFBVV95cUxNUFhvTFIyUWh6MVFvQ3hYY24wNVlJZmpQRUdOTHpzUGtQcTZjMnZzaUZETTFmZFNVUFExQWlVUUc1eDcxQ21yNE1RdWxRai1HZGIybk1za1ZYUnA1MmNoemR5d04wOWttcmxGS2VFSGoxeVJMY2FsVUhMTnpBNVp1Zg",
    "cat": "secret",
-   "status": "Unverified",
-   "title": "How to Keep Your Cash and Avoid Missing Rewards in GTA 6 Story Mode",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5wQnZjSGdnbE4wN3V4UVFzdk1LZFZobDN2M3gzRnlTLUc0anFkc01ZTmtJaThGbXBYTlpUZ0lQNk9zZlFJaHBoLVdaTHZHZi1GNzZzcE9BWDhUM3c1MEhRa2FWNF9nbTRuX1NwUm9lNG9KT0tCVk1Nc3ppWXM3UQ?oc=5",
-   "publisher": "GTA BOOM",
-   "via": "Search: cheats",
+   "status": "Reported",
+   "title": "All GTA 6 illegal operations locations and rewards",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUFhvTFIyUWh6MVFvQ3hYY24wNVlJZmpQRUdOTHpzUGtQcTZjMnZzaUZETTFmZFNVUFExQWlVUUc1eDcxQ21yNE1RdWxRai1HZGIybk1za1ZYUnA1MmNoemR5d04wOWttcmxGS2VFSGoxeVJMY2FsVUhMTnpBNVp1Zg?oc=5",
+   "publisher": "GamesRadar+",
+   "via": "Search: secrets",
    "kind": "search",
-   "date": "2026-12-15T02:27:48.000Z",
+   "date": "2026-12-18T12:28:11.000Z",
    "platform": "",
    "version": "",
-   "firstSeen": "2026-12-15T13:02:06.982Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "firstSeen": "2026-12-18T17:53:58.013Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
-   "id": "gn:CBMic0FVX3lxTE9rZFVham1jcE9iUFJNUzNoZER3Q1cyX0E3a1dnRkVERlBJYVpCcG8tZEh6cTd1Y2xfTllrek1UWUVfMFhabjdTaGtoTFl3V0ZiOWVULTNDeWNiUGlwYi1IMTFlSEpyY3lvZldUMlhpQkg0SzQ",
+   "id": "url:https://videogameschronicle.com/guide/gta-6-fastest-car-fathom-fr36-vehicle-location",
    "cat": "secret",
-   "status": "Unverified",
-   "title": "How to Start No Flushers and Put Frank’s Waffles on Your Map in GTA 6",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9rZFVham1jcE9iUFJNUzNoZER3Q1cyX0E3a1dnRkVERlBJYVpCcG8tZEh6cTd1Y2xfTllrek1UWUVfMFhabjdTaGtoTFl3V0ZiOWVULTNDeWNiUGlwYi1IMTFlSEpyY3lvZldUMlhpQkg0SzQ?oc=5",
-   "publisher": "GTA BOOM",
-   "via": "Search: cheats",
-   "kind": "search",
-   "date": "2026-12-15T02:07:43.000Z",
+   "status": "Reported",
+   "title": "GTA 6 New Fastest Car: Fathom FR36 vehicle location",
+   "url": "https://videogameschronicle.com/guide/gta-6-fastest-car-fathom-fr36-vehicle-location",
+   "publisher": "VGC",
+   "via": "VGC",
+   "kind": "outlet",
+   "date": "2026-12-18T11:39:15.000Z",
    "platform": "",
    "version": "",
-   "firstSeen": "2026-12-15T13:02:06.982Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "firstSeen": "2026-12-18T12:39:27.143Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   },
   {
-   "id": "gn:CBMid0FVX3lxTE45QTFLaC1jRThfSXlQYkdDa01KQmZQOEdGdl9TWU8xcHVsOE40bWtBd0oxWXJSemlTVzh1U3VQUFFaRjhrb09IdlBMUC1vaUpXLUJXSXV1NF91eXJwRzB5TGhFWXlPU1lUMklVMUdYRG1sckVwd3E0",
+   "id": "gn:CBMimwFBVV95cUxPSVhsdFVWSnRWSDQ2cW56LVNnNXM0LWFZbWpmZVpOZFhkeHVuS1JMZFhWS1VGRmlYcXcxUlZtTXdMNGR1ZkR2UzJxODdLNEY0QzdwVm5icm5wUXN6ZWdmSnphcm04WnhVcGwwT2dTdnFUOWxwVzI4MS1MVGJOV29aNEtnek4temNvYl9MVUFPWTNyYUh0czRfVFpnaw",
    "cat": "secret",
    "status": "Unverified",
-   "title": "How to Find All 3 Sniper Rifles in the GTA 6 Alien Abduction Easter Egg",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE45QTFLaC1jRThfSXlQYkdDa01KQmZQOEdGdl9TWU8xcHVsOE40bWtBd0oxWXJSemlTVzh1U3VQUFFaRjhrb09IdlBMUC1vaUpXLUJXSXV1NF91eXJwRzB5TGhFWXlPU1lUMklVMUdYRG1sckVwd3E0?oc=5",
-   "publisher": "GTA BOOM",
-   "via": "Search: cheats",
+   "title": "An adorable list of 11 rare and unique pets you can meet in GTA 6",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPSVhsdFVWSnRWSDQ2cW56LVNnNXM0LWFZbWpmZVpOZFhkeHVuS1JMZFhWS1VGRmlYcXcxUlZtTXdMNGR1ZkR2UzJxODdLNEY0QzdwVm5icm5wUXN6ZWdmSnphcm04WnhVcGwwT2dTdnFUOWxwVzI4MS1MVGJOV29aNEtnek4temNvYl9MVUFPWTNyYUh0czRfVFpnaw?oc=5",
+   "publisher": "The Tab",
+   "via": "Search: glitches",
    "kind": "search",
-   "date": "2026-12-15T02:07:42.000Z",
+   "date": "2026-12-18T11:51:46.000Z",
    "platform": "",
    "version": "",
-   "firstSeen": "2026-12-15T13:02:06.982Z",
-   "lastChecked": "2026-12-15T13:02:06.982Z"
+   "firstSeen": "2026-12-18T12:39:27.143Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
+  },
+  {
+   "id": "gn:CBMiYEFVX3lxTFBONWFLcXFBcXdoZndhVXRacnNkS0dzYzhwU0xkaUEwVmZsYjJPYXE1OU02V1RuVzRsZy10d2tYb2wzaHZMX3V0MV9pU0F0aUlMTktiUkk4OVJGcVVFYURKUA",
+   "cat": "secret",
+   "status": "Unverified",
+   "title": "Got GTA 6 for Christmas? 15 Essential Tips to Get You Started",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBONWFLcXFBcXdoZndhVXRacnNkS0dzYzhwU0xkaUEwVmZsYjJPYXE1OU02V1RuVzRsZy10d2tYb2wzaHZMX3V0MV9pU0F0aUlMTktiUkk4OVJGcVVFYURKUA?oc=5",
+   "publisher": "PlayDayOne",
+   "via": "Search: secrets",
+   "kind": "search",
+   "date": "2026-12-18T10:07:11.000Z",
+   "platform": "",
+   "version": "",
+   "firstSeen": "2026-12-18T17:53:58.013Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
+  },
+  {
+   "id": "gn:CBMipAFBVV95cUxPUURCVXB6VWJubkdjTFA3eFlpLWtoT3lTOVlsbVFiZ0piZ2Y3UTZvZVRJdlBRR2VaQ2hMS3k1T00zQVowb0lHMUZnSW0yNWNJdDZrdkQ2amZqNWNaUVB0R2U5ejQzUmhuQ3RYYVNWeER3WlBHS2tCYzJHUXB0ZE9oZ2trUHItUDV4dHNUNGxZZWNkWE5Pc2VDOGtBOE1PNzFHM0FXaA",
+   "cat": "secret",
+   "status": "Unverified",
+   "title": "GTA 6 Endings Guide: All Endings and How to Get the Best One",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUURCVXB6VWJubkdjTFA3eFlpLWtoT3lTOVlsbVFiZ0piZ2Y3UTZvZVRJdlBRR2VaQ2hMS3k1T00zQVowb0lHMUZnSW0yNWNJdDZrdkQ2amZqNWNaUVB0R2U5ejQzUmhuQ3RYYVNWeER3WlBHS2tCYzJHUXB0ZE9oZ2trUHItUDV4dHNUNGxZZWNkWE5Pc2VDOGtBOE1PNzFHM0FXaA?oc=5",
+   "publisher": "KeenGamer",
+   "via": "Search: patches",
+   "kind": "search",
+   "date": "2026-12-17T18:13:34.000Z",
+   "platform": "",
+   "version": "",
+   "firstSeen": "2026-12-18T12:39:27.143Z",
+   "lastChecked": "2026-12-18T17:53:58.013Z"
   }
  ],
  "patches": [
@@ -1093,97 +1093,97 @@ window.LEONIDA_FEED = {
    "name": "Rockstar Newswire + Support",
    "kind": "official",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "Rockstar Support",
    "kind": "official",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "GameSpot",
    "kind": "outlet",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "IGN",
    "kind": "outlet",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "Eurogamer",
    "kind": "outlet",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "PC Gamer",
    "kind": "outlet",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "VGC",
    "kind": "outlet",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "Push Square",
    "kind": "outlet",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "Pure Xbox",
    "kind": "outlet",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "Search: patches",
    "kind": "search",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "Search: cheats",
    "kind": "search",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "Search: glitches",
    "kind": "search",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "Search: secrets",
    "kind": "search",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "YouTube: SX Exclusive",
    "kind": "video",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "YouTube: Rockstar Games",
    "kind": "video",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   },
   {
    "name": "Google News: The Wire",
    "kind": "search",
    "ok": true,
-   "lastOk": "2026-12-15T13:02:06.982Z"
+   "lastOk": "2026-12-18T17:53:58.013Z"
   }
  ],
  "health": {
