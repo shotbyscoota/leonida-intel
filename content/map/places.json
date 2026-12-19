@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "regions": [
   {
    "id": "vice-city",
@@ -16173,6 +16173,184 @@
    "mapRef": {
     "id": "meditation-water-wheel",
     "name": "Water Wheel meditation"
+   }
+  },
+  {
+   "id": "illegal-goods-store",
+   "name": "Illegal Goods Store (PTT Youngin$ Illegal Operation, Ultimate Edition)",
+   "region": "vice-city",
+   "area": "Northern Southside, Vice City (next to the Kamar Devon Community Center)",
+   "cat": "money",
+   "pos": [
+    458.3,
+    569.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "The PTT Youngin$ compound: a fenced warehouse at the northern end of Southside, an Illegal Operation only for Ultimate Edition owners (IGN, GTA Xtreme). Three Key Valuables: the Eris Fresh DSG SMG, the office safe and the Maibatsu Tropical Manchez (Eurogamer). Pinned beside our Tropical Manchez pin, which is inside this warehouse.",
+   "how": [
+    "Ultimate Edition only. Visit Southside once and the compound becomes available; on the map go to Robberies, then Illegal Operations (GTA Xtreme). It sits next to the Kamar Devon Community Center, with the Ron Stop 'N' Snack next door and Marlin Motors just to the north (GTA Xtreme).",
+    "Quiet way in: climb the ladder on the side facing the Ron Stop 'N' Snack, go right on the roof and drop through the open hatch, behind the drying weed plants (Eurogamer, GTA Xtreme).",
+    "Key Valuables 1 and 2: the Eris Fresh DSG SMG on the office table, and the safe by the office door, which needs no code (Eurogamer).",
+    "Key Valuable 3: the Maibatsu Tropical Manchez parked beside the office. Ride it out through the roll-up door; there's a jump ramp in front (Eurogamer, GTA Xtreme).",
+    "Also: weed packages by the plants, cash in the office counting machine and jewelry in the office (Eurogamer)."
+   ],
+   "reward": "Eris Fresh DSG SMG, office safe cash, Maibatsu Tropical Manchez, plus weed, cash and jewelry (Eurogamer).",
+   "needs": "Ultimate Edition. Doesn't count for the gang tracker or 100%; only the Kamar Devon Community Center and Southside Trap House do (GTA Xtreme).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-19"
+    },
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-illegal-goods-store-walkthrough",
+     "read": "2026-12-19"
+    },
+    {
+     "publisher": "GTA Xtreme (fan site)",
+     "url": "https://www.gta-xtreme.com/en/gta-6-ptt-youngins-location",
+     "read": "2026-12-19"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-064",
+    "name": "Maibatsu Tropical Manchez"
+   }
+  },
+  {
+   "id": "rusty-anchor-bathroom-card",
+   "name": "Collectible card: Aimie (The Rusty Anchor bathroom)",
+   "region": "leonida-keys",
+   "area": "The Rusty Anchor, Key Lento, Mariana County",
+   "cat": "money",
+   "pos": [
+    440.8,
+    676.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Aimie (Pink, Nine1Nine Dancers), a collectible card in the bathroom stall of The Rusty Anchor in Key Lento. You're likely to find it during the main mission where Jason and Lucia celebrate there, when Jason goes to the bathroom (GameSpot). Pinned beside our Rusty Anchor pin.",
+   "how": [
+    "Go to The Rusty Anchor in Key Lento.",
+    "Open the bathroom stall; the card is inside (GameSpot). Our Key Lento cards entry calls this the Captain's Log Room toilet stall."
+   ],
+   "reward": "1 collectible card (Nine1Nine Dancers set).",
+   "needs": "Easiest during the story visit to The Rusty Anchor (GameSpot).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-19"
+    }
+   ],
+   "mapRef": {
+    "id": "food-and-drink-002",
+    "name": "The Rusty Anchor"
+   }
+  },
+  {
+   "id": "dolphin-dr-party-house-card",
+   "name": "Collectible card: Lionel Taber (Dolphin Dr party house)",
+   "region": "leonida-keys",
+   "area": "Dolphin Dr party house, north-east Key Lento, Mariana County",
+   "cat": "money",
+   "pos": [
+    448,
+    689.9
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Lionel Taber (Los Santos Pounders), a collectible card in the bathroom of the Airbnb party house in the northern part of Dolphin Drive, Key Lento. The same house has a luxury watch and a magazine/book collectible (GameSpot). Pinned beside our party house watch pin.",
+   "how": [
+    "Find the two-storey party house in the northern part of Dolphin Drive, with a green walrus statue out front (GameSpot; our watch pin).",
+    "The card is in the bathroom (GameSpot). The Novak Laurent Alcázar watch is in a bedroom."
+   ],
+   "reward": "1 collectible card (Los Santos Pounders set), plus the watch and magazine in the same house.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-19"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-038",
+    "name": "Luxury Watch (party house)"
+   }
+  },
+  {
+   "id": "vespucci-north-manor-card",
+   "name": "Collectible card: Jesenia (north-west Vespucci Island manor)",
+   "region": "vice-city",
+   "area": "North-west Vespucci Island, Rialto Islands, Vice City",
+   "cat": "money",
+   "pos": [
+    524.5,
+    468
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Jesenia (Gold, Nine1Nine Dancers), a collectible card in the gaming lounge of a manor in the north-western part of Vespucci Island, a house that also has the Endowed magazine (GameSpot). Likely the same large north Vespucci house where GameSpot's watches guide puts a card, a magazine and the Crowex Ambassador watch. Pinned beside our north Vespucci Island watch pin.",
+   "how": [
+    "Go to the large house in the northern part of Vespucci Island, which holds a card, a magazine and a luxury watch (GameSpot watches guide).",
+    "The Jesenia card is in the gaming lounge of the north-west Vespucci manor that also has the Endowed magazine (GameSpot cards guide)."
+   ],
+   "reward": "1 collectible card (Nine1Nine Dancers set), plus a magazine and the Crowex Ambassador watch if it's the same house.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-19"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-19"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-013",
+    "name": "Luxury Watch: Crowex Ambassador"
+   }
+  },
+  {
+   "id": "casanova-north-manor-card",
+   "name": "Collectible card: Laki Maivia (north Casanova Island manor)",
+   "region": "vice-city",
+   "area": "North Casanova Island, Rialto Islands, Vice City",
+   "cat": "money",
+   "pos": [
+    537.7,
+    468.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Laki Maivia (Gold, Los Santos Pounders), a collectible card in the recreational/pilates room of a manor in the northern part of Casanova Island, a house that also has a luxury watch (GameSpot). Likely the large north-west Casanova house where GameSpot's watches guide puts the Crowex Octane Kaleidoscope. Pinned beside our Kaleidoscope watch pin.",
+   "how": [
+    "Go to the large house in the north-western part of Casanova Island (GameSpot watches guide).",
+    "Look in the recreational/pilates room of the north Casanova manor for the card (GameSpot cards guide)."
+   ],
+   "reward": "1 collectible card (Los Santos Pounders set), plus the luxury watch if it's the same house.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-19"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-19"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-010",
+    "name": "Kaleidoscope"
    }
   }
  ]
