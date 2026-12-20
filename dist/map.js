@@ -1,15 +1,23 @@
 /* Leonida Intel · The map.
    Leonida's real geography (coast, water, roads, rails and buildings from the Open GTA 6 Map data,
    CC BY 4.0) drawn in neon on a plain 2D canvas, in 3D or flat 2D: no libraries, no CDN, no WebGL, so it
-   keeps working for years in any browser. Data: window.LEONIDA_MAP (data/map.js, built from content/map/
-   by tools/build-map.mjs) and, optionally, window.LEONIDA_FEED (data/feed.js) for the latest patch
-   and fresh leads. The full city is decoded in world-worker.js so the page stays responsive.
+   keeps working for years in any browser. First paint reads window.LEONIDA_PINS (data/pins.<hash>.js,
+   built from content/map/ by tools/build-map.mjs): pin fields, filters and the light outline. Place
+   cards (steps, sources, summary, photos) load from data/details.<hash>.js when a pin opens.
+   window.LEONIDA_MAP (data/map.js) is the full file /list and the home page still read. The latest
+   patch and fresh leads (data/feed.js) and exploration pins (data/challenges.js) load after the first
+   picture, so they do not hold it up. The full city is decoded in world-worker.js, base first and then
+   the area nearest the camera, so the page stays responsive.
    Every string from the data is set with textContent, never parsed as HTML.
-   Renders only when something changes (no idle animation loop), so it is light on phones. */
+   Renders only when something changes (no idle animation loop), so it is light on phones.
+   A mouse or trackpad drag slides the current picture with a CSS transform on a wrapper (never on the
+   canvas itself: Safari drops the bitmap when the canvas element is transformed, which hid every pin).
+   A finger redraws the 3D view, at a lower pixel ratio while it is down, so the world and the pins
+   follow the finger. The full-resolution picture is painted when the finger lifts. */
 (() => {
 'use strict';
-const MAP = window.LEONIDA_MAP;
-const FEED = window.LEONIDA_FEED || {};
+const MAP = window.LEONIDA_PINS || window.LEONIDA_MAP;
+let FEED = window.LEONIDA_FEED || {};
 const $ = (s, r = document) => r.querySelector(s);
 const el = (id) => document.getElementById(id);
 const h = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (v == null || v === false) continue; if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else if (k === 'style') n.style.cssText = v; else n.setAttribute(k, v); } n.append(...kids.filter((x) => x != null && x !== false)); return n; };
@@ -137,6 +145,7 @@ const coarse = decodePolys(MAP.world.coarse);
 const [mbx0, mby0, mbx1, mby1] = MAP.world.bbox;
 const bx0 = (mbx0 - MX0) * U, bx1 = (mbx1 - MX0) * U, by0 = (MY0 - mby1) * U, by1 = (MY0 - mby0) * U;
 const places = MAP.places.map((p) => ({ ...p, w: p.pos ? W(p.pos) : null, mw: (p.more || []).map((m) => ({ label: m.label, w: W(m.pos) })) }));
+const hay = (p) => [p.name, p.area, ...(p.aka || []), p.summary, p.reward, p.challengeName, REG[p.region]?.name].filter(Boolean).join(' ').toLowerCase();
 const placed = places.filter((p) => p.w);
 const byId = new Map(places.map((p) => [p.id, p]));
 const FOUND_KEY = 'leonida-found-v1';
@@ -163,24 +172,31 @@ function saveFound() {
 }
 let found = loadFound();
 const EXACT = { spot: 1, mapped: 1 };
-// Exploration pins from content/challenges/, built by tools/build-challenges.mjs. Missing data just means no layer.
-const CHAL = window.LEONIDA_CHALLENGES || { challenges: [] };
+// Exploration pins from content/challenges/, built by tools/build-challenges.mjs. The file loads after
+// the first picture (see loadChallenges). Missing data just means no layer yet.
 const challengePins = [];
-for (const ch of CHAL.challenges || []) {
-  for (const loc of ch.locations || []) {
-    if (!loc.pos) continue;
-    challengePins.push({
-      id: loc.id, name: loc.name, layer: 'challenge', cat: 'challenge', region: loc.region || null, area: loc.area || '',
-      w: W(loc.pos), precision: loc.precision || 'mapped', status: 'Reported', summary: loc.note || ch.description,
-      how: ch.how || [], reward: '', needs: '', sources: loc.sources?.length ? loc.sources : (ch.sources || []),
-      mapRef: loc.mapRef || null, mw: [], image: loc.image || ch.image || '', challengeName: ch.name,
-    });
+const challengeById = new Map();
+function ingestChallenges() {
+  const CHAL = window.LEONIDA_CHALLENGES;
+  if (!CHAL || challengePins.length) return;
+  for (const ch of CHAL.challenges || []) {
+    for (const loc of ch.locations || []) {
+      if (!loc.pos) continue;
+      const pin = {
+        id: loc.id, name: loc.name, layer: 'challenge', cat: 'challenge', region: loc.region || null, area: loc.area || '',
+        w: W(loc.pos), precision: loc.precision || 'mapped', status: 'Reported', summary: loc.note || ch.description,
+        how: ch.how || [], reward: '', needs: '', sources: loc.sources?.length ? loc.sources : (ch.sources || []),
+        mapRef: loc.mapRef || null, mw: [], image: loc.image || ch.image || '', challengeName: ch.name,
+      };
+      challengePins.push(pin);
+      challengeById.set(pin.id, pin);
+    }
   }
 }
-const challengeById = new Map(challengePins.map((p) => [p.id, p]));
 
 /* ---------- the full map: land, water, roads, rails and buildings, loaded after first paint ---------- */
-// data/leonida.js is about 2 MB, so the light outline draws first and the full map fades in.
+// The full map is a base file plus one file per area (tools/build-map.mjs). The light outline draws first,
+// the base fades in, then buildings and streets area by area, nearest the camera first.
 let WORLD = null, cityFade = 0, cityT0 = 0;
 function decodeWorld(c) {
   const L = (list) => (list || []).map(decodeLine);
@@ -238,38 +254,154 @@ function unpackWorld(msg) {
   for (const k of ['hw', 'main', 'st', 'minor', 'rail']) world[k] = unpackLines(msg.lines[k]);
   return world;
 }
-let worldAsked = false;
-function showWorld() { cityT0 = performance.now(); cityFade = RM ? 1 : 0; draw(); }
-function loadWorldFallback() {
-  if (worldAsked || WORLD) return;
-  worldAsked = true;
-  const href = document.getElementById('world-src')?.getAttribute('href') || 'data/leonida.js';
-  const s = document.createElement('script');
-  s.src = href; s.async = true;
-  s.onload = () => { if (window.LEONIDA_WORLD && !WORLD) { WORLD = decodeWorld(window.LEONIDA_WORLD); window.LEONIDA_WORLD = null; showWorld(); } };
-  document.body.append(s);
+// The world comes in pieces (see world-worker.js): the base first, then one area at a time. Each area's
+// shapes are appended to WORLD. A new picture is drawn once per batch of areas that are actually on
+// screen, not once per file, so the second pass does not pile long tasks onto the main thread.
+const WORLD_KEYS = ['land', 'shallow', 'park', 'sand', 'urban', 'paved', 'road', 'hw', 'main', 'st', 'minor', 'rail', 'bld'];
+const LW = window.__leonidaWorld || null;
+let worldAsked = false, worldRedraw = 0, worldVer = 0;
+const tilesIn = new Set();   // area files that have arrived (or failed for good)
+function addArea(part, bb) {
+  if (!WORLD) return;
+  for (const k of WORLD_KEYS) { const add = part[k]; if (add && add.length) for (let i = 0; i < add.length; i++) WORLD[k].push(add[i]); }
+  // A new picture only when the area is on screen (its shapes are drawn closer than 12 km). While other
+  // on-screen areas are still on their way, wait a short beat so they share one picture.
+  if (!bb || cam.dist >= 12) return;
+  setViewRadius();
+  if (!nearView({ bb })) return;
+  const near = (b) => Math.hypot(Math.max(b[0] - cam.x, 0, cam.x - b[2]), Math.max(b[1] - cam.y, 0, cam.y - b[3])) < Math.max(1, cam.dist);
+  const waiting = (LW && LW.tiles || []).filter((t) => !tilesIn.has(t[0]) && nearView({ bb: t.slice(1, 5) }));
+  if (!waiting.length) { clearTimeout(worldRedraw); worldRedraw = 0; worldVer++; draw(); }
+  // A short beat so a burst of area files becomes one picture. Long enough to group them, short
+  // enough that streets and blocks show up while the rest are still on the way.
+  else if (near(bb) && !worldRedraw) worldRedraw = setTimeout(() => { worldRedraw = 0; worldVer++; draw(); }, waiting.some((t) => near(t.slice(1, 5))) ? 280 : 0);
 }
-function applyPacked(msg) {
-  if (!msg || !msg.ok || WORLD) { if (!WORLD) loadWorldFallback(); return; }
+function showWorld() { try { performance.mark('map-world'); } catch (e) { /* old browser */ } cityT0 = performance.now(); cityFade = RM ? 1 : 0; draw(); }
+/** No worker (or it failed): the same files as plain scripts, the base and then each area in turn. */
+function loadWorldFallback() {
+  if (worldAsked) return;
+  worldAsked = true;
+  if (LW) LW.stop();
+  const href = document.getElementById('world-src')?.getAttribute('href');
+  if (!href) return;
+  let tiles = (LW && LW.tiles) || [];
+  const script = (src, done) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = done; s.onerror = done; document.body.append(s); };
+  const next = () => {
+    const t = tiles.find((x) => !tilesIn.has(x[0]));
+    if (!t) return;
+    script(t[0], () => { const c = window.LEONIDA_TILE; window.LEONIDA_TILE = null; tilesIn.add(t[0]); if (c) addArea(decodeWorld(c), t.slice(1, 5)); next(); });
+  };
+  if (WORLD) { next(); return; }
+  script(href, () => {
+    if (!window.LEONIDA_WORLD || WORLD) return;
+    WORLD = decodeWorld(window.LEONIDA_WORLD); window.LEONIDA_WORLD = null; showWorld();
+    tiles = tiles.slice().sort((a, b) => Math.hypot((a[1] + a[3]) / 2 - cam.x, (a[2] + a[4]) / 2 - cam.y) - Math.hypot((b[1] + b[3]) / 2 - cam.x, (b[2] + b[4]) / 2 - cam.y));
+    next();
+  });
+}
+function onWorldMsg(msg) {
+  if (!msg) return;
+  if (msg.kind === 'tile') {
+    if (worldAsked) return;
+    tilesIn.add(msg.url);
+    if (!msg.ok) return;   // a missing area just stays empty; the rest of the map still works
+    try { addArea(unpackWorld(msg), msg.bb); } catch (e) { /* a broken area file: leave it out */ }
+    return;
+  }
+  if (msg.kind === 'done') { if (LW) LW.stop(); return; }
+  if (!msg.ok) { loadWorldFallback(); return; }
+  if (WORLD) return;
   try { WORLD = unpackWorld(msg); } catch (e) { WORLD = null; loadWorldFallback(); return; }
   showWorld();
 }
+// The worker re-orders the areas still waiting by the camera (centre and a radius that covers the view).
+let sentView = '';
+function sendView() {
+  if (!LW || !LW.worker || worldAsked) return;
+  const v = [Math.round(cam.x * 100) / 100, Math.round(cam.y * 100) / 100, Math.round(Math.max(1.5, cam.dist * 1.5) * 100) / 100];
+  const k = v.join();
+  if (k !== sentView) { sentView = k; LW.view(v); }
+}
 function loadWorld() {
-  const pending = window.__leonidaWorld;
-  if (!pending || !pending.then) { loadWorldFallback(); return; }
-  const beat = new Promise((r) => setTimeout(r, 60));
-  Promise.all([pending, beat]).then(([msg]) => applyPacked(msg)).catch(() => loadWorldFallback());
+  if (LW && LW.start) LW.start();
+  if (!LW || !LW.worker) { loadWorldFallback(); return; }
+  sendView();
+  // a short beat so the pins and names get the first frames
+  const held = [];
+  let ready = false;
+  LW.listen((m) => { if (ready) onWorldMsg(m); else held.push(m); });
+  setTimeout(() => { ready = true; for (const m of held.splice(0)) onWorldMsg(m); }, 60);
+}
+
+/* ---------- pins first, details and the other lists after ---------- */
+function loadScript(src) {
+  return new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = () => resolve(true);
+    s.onerror = () => resolve(false);
+    document.body.append(s);
+  });
+}
+function applyDetails(bag) {
+  if (!bag) return;
+  for (const p of places) {
+    const d = bag[p.id];
+    if (!d) continue;
+    Object.assign(p, d);
+    if (d.more) p.mw = d.more.map((m) => ({ label: m.label, w: W(m.pos) }));
+  }
+}
+let detailsP = null, chalP = null;
+function loadDetails() {
+  if (places.length && places.every((p) => p.summary != null)) return Promise.resolve();
+  if (window.LEONIDA_DETAILS) { applyDetails(window.LEONIDA_DETAILS); window.LEONIDA_DETAILS = null; return Promise.resolve(); }
+  if (detailsP) return detailsP;
+  const href = document.getElementById('details-src')?.getAttribute('href');
+  if (!href) return Promise.resolve();
+  detailsP = loadScript(href).then(() => { applyDetails(window.LEONIDA_DETAILS); window.LEONIDA_DETAILS = null; });
+  return detailsP;
+}
+function loadChallenges() {
+  if (window.LEONIDA_CHALLENGES) { ingestChallenges(); return Promise.resolve(); }
+  if (chalP) return chalP;
+  chalP = loadScript('data/challenges.js').then(() => ingestChallenges());
+  return chalP;
+}
+function loadFeed() {
+  if (window.LEONIDA_FEED) { paintLeads(); return Promise.resolve(); }
+  return loadScript('data/feed.js').then(() => paintLeads());
 }
 
 /* ---------- camera ---------- */
 // ctx is the canvas being drawn on: the map itself, or for a moment the city cache (see below).
 const canvas = el('map'); let ctx = canvas.getContext('2d');
-let cw = 0, ch = 0, dpr = 1;
+let cw = 0, ch = 0, dpr = 1, dprFull = 1;
+function applyDpr(next) {
+  if (!cw || next === dpr) return;
+  dpr = next;
+  releasePins();
+  canvas.width = Math.round(cw * dpr);
+  canvas.height = Math.round(ch * dpr);
+}
+function phoneBudgetDpr(want) {
+  const phone = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
+  if (!phone) return Math.min(2, want);
+  const cache = Math.max(1, cw) * Math.max(1, ch) * 1.24 * 1.24;
+  const fit = Math.sqrt(1000000 / cache);
+  return Math.max(1, Math.min(2, want, fit));
+}
 const cam = { x: (bx0 + bx1) / 2, y: (by0 + by1) / 2, dist: 30, yaw: -0.18, pitch: 0.92 };
 // 3D: tilted, buildings stand up. 2D: straight down, north up, flat like a paper map.
 const PITCH3D = 0.92, MIN_D = 0.06, MAX_D = 70;
 let view = '3d';
-try { if (localStorage.getItem('leonida-map-view') === '2d') view = '2d'; } catch (e) { /* storage blocked: start in 3D */ }
+// Phones browse the flat tile map. 3D is a choice, not the thing that has to stay alive while you pan.
+const phoneMap = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
+try {
+  const saved = localStorage.getItem('leonida-map-view');
+  if (saved === '2d' || saved === '3d') view = saved;
+  else if (phoneMap) view = '2d';
+} catch (e) { if (phoneMap) view = '2d'; }
 // The free part of the canvas: not covered by the filter panel or the open card. The camera
 // centres and fits inside it, so a selected pin is never hidden behind a panel.
 let free = { l: 0, r: 0, t: 0, b: 0 }, blocks = [], freeVer = 0;
@@ -368,23 +500,80 @@ function fitAll(list = placed, animate = true, pitch = view === '2d' ? 0 : PITCH
 
 /* ---------- animation (only while something moves) ---------- */
 let anim = null, dirty = true, raf = 0, zoomTo = null, lastT = 0;
+// Screen-space slide of the current canvas. Set while a finger or the wheel moves the map,
+// cleared when that picture is painted for real. Null means the bitmap matches the camera.
+let preview = null;
 // While the map moves, frames trade far detail for speed; one full-detail frame follows when it stops.
 let busyUntil = 0, settleT = 0;
-function busy() { busyUntil = performance.now() + 160; clearTimeout(settleT); settleT = setTimeout(draw, 200); }
+function busy() {
+  busyUntil = performance.now() + 160;
+  clearTimeout(settleT);
+  // A preview is the bitmap sliding under the finger. A settle repaint would fight that slide.
+  if (preview) return;
+  settleT = setTimeout(draw, 200);
+}
+const stageNode = () => canvas.closest('.stage');
+// The slide is a wrapper. Transforming the canvas element itself blanks it on iOS.
+const slideNode = () => document.getElementById('map-slide') || canvas;
+function showPreview() {
+  const stage = stageNode(), slide = slideNode();
+  if (!preview || (preview.dx === 0 && preview.dy === 0 && preview.scale === 1 && !preview.rot)) {
+    slide.style.transform = '';
+    stage.classList.remove('moving');
+    return;
+  }
+  stage.classList.add('moving');
+  slide.style.transformOrigin = preview.ox + 'px ' + preview.oy + 'px';
+  const rot = preview.rot ? ` rotate(${preview.rot}rad)` : '';
+  slide.style.transform = `translate3d(${preview.dx}px, ${preview.dy}px, 0)${rot} scale(${preview.scale})`;
+}
+function clearPreview() {
+  preview = null;
+  slideNode().style.transform = '';
+  stageNode().classList.remove('moving');
+}
+function markMoving(on) { stageNode().classList.toggle('moving', !!on); }
+/** Paint the camera into the canvas and drop any compositor slide, in this same frame. */
+function bakeNow() {
+  if (zoomTo) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; }
+  if (anim) { Object.assign(cam, anim.to); anim = null; }
+  clearPreview();
+  dirty = false;
+  render(performance.now());
+  scheduleView();
+  loop();
+}
+/** The sharper picture is ready mid-gesture: show it, and keep the finger's delta from there. */
+function rebaseGesture() {
+  const mode = drag && drag.mode, last = drag && drag.last && drag.last.slice(), mid = drag && drag.mid && drag.mid.slice();
+  clearPreview();
+  dirty = false;
+  render(performance.now());
+  if (!drag) return;
+  if (mode === 'pinch' && mid) { drag.baseDist = cam.dist; drag.baseYaw = cam.yaw; drag.baseMid = mid; }
+  else if (last) { drag.down = last; drag.baseDist = cam.dist; }
+}
 function fly(to, animate = true) {
   zoomTo = null;
+  clearPreview();
   if (!animate || RM) { Object.assign(cam, to); anim = null; if (hashWrite) noteView(); draw(); return; }
   const from = { ...cam }, dest = { ...cam, ...to };
   anim = { from, to: dest, t0: performance.now(), dur: Math.min(1200, 600 + 70 * Math.abs(Math.log2(dest.dist / from.dist))) };
   loop();
 }
-/** Wheel and keys: the zoom eases toward a target instead of jumping a step per notch. */
+/** Wheel and keys: the zoom eases toward a target. The picture scales on the compositor until it lands. */
 function zoomBy(k, at) {
   const base = zoomTo ? zoomTo.dist : cam.dist;
   anim = null;
-  zoomTo = { dist: Math.min(MAX_D, Math.max(MIN_D, base * k)), at: at || [CX(), CY()] };
-  if (RM) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; draw(); return; }
-  busy(); loop();
+  const focal = at || [CX(), CY()];
+  zoomTo = { dist: Math.min(MAX_D, Math.max(MIN_D, base * k)), at: focal };
+  if (RM) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; clearPreview(); draw(); return; }
+  // The flat tile map is a few image copies a frame, so the zoom paints the real tiles
+  // (coarser level underneath, sharp level as it arrives) instead of stretching one bitmap.
+  if (view === '2d' && window.LEONIDA_TILES) { clearPreview(); loop(); return; }
+  if (!preview) preview = { dx: 0, dy: 0, scale: 1, rot: 0, ox: focal[0], oy: focal[1], baseDist: cam.dist };
+  else { preview.ox = focal[0]; preview.oy = focal[1]; }
+  loop();
 }
 function loop() { if (!raf) raf = requestAnimationFrame(frame); }
 function frame(t) {
@@ -404,25 +593,55 @@ function frame(t) {
   }
   if (zoomTo) {
     const left = Math.log(zoomTo.dist / cam.dist);
-    if (Math.abs(left) < 0.004) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; noteView(); }
-    else zoomAt(zoomTo.at, Math.exp(left * (1 - Math.exp(-dt / 70))));
-    dirty = true;
+    if (Math.abs(left) < 0.004) { zoomAt(zoomTo.at, zoomTo.dist / cam.dist); zoomTo = null; noteView(); clearPreview(); dirty = true; }
+    else {
+      zoomAt(zoomTo.at, Math.exp(left * (1 - Math.exp(-dt / 70))));
+      if (preview) { preview.scale = preview.baseDist / cam.dist; showPreview(); scheduleView(); }
+      else dirty = true;
+    }
   }
   if (WORLD && cityFade < 1) { cityFade = Math.min(1, (performance.now() - cityT0) / 700); dirty = true; }
-  if (job && runJob(7)) dirty = true;
-  if (dirty) { dirty = false; render(t); }
-  if (anim || zoomTo || job || dirty || (WORLD && cityFade < 1)) loop(); else lastT = 0;
+  // A finger is down: the picture slides on the compositor. A zoom also builds the closer
+  // picture in short slices, and swaps it in once, instead of repainting on every move.
+  const sliding = preview && !anim;
+  if (sliding && preview.scale > 1.12 && !job && cityDetailOn() && !(cache.ok && cacheFits() && cache.v === worldVer) && !closerPic()) startJob('live');
+  if (job && !(sliding && job.dest === 'ahead')) {
+    const dest = job.dest;
+    const zooming = sliding && preview.scale > 1.12 && dest !== 'ahead';
+    if (runJob(zooming ? 4 : dest === 'ahead' ? 10 : 8)) {
+      if (zooming) rebaseGesture();
+      else if (dest !== 'ahead') dirty = true;
+    }
+  }
+  if (dirty && !sliding) { dirty = false; render(t); }
+  if (!sliding && !anim && !zoomTo && !drag) maybeAhead();
+  if (anim || zoomTo || (job && !sliding) || drag || dirty || (WORLD && cityFade < 1)) loop(); else lastT = 0;
 }
-function draw() { dirty = true; loop(); }
+let viewT = 0;
+function scheduleView() {
+  if (viewT) return;
+  viewT = requestAnimationFrame(() => { viewT = 0; sendView(); });
+}
+function draw() { dirty = true; loop(); scheduleView(); }
+/** While the map sits still, draw the next zoom in so a pinch finds it already sharp. */
+function maybeAhead() {
+  if (view === '2d' || job || preview || drag || anim || zoomTo || !WORLD) return;
+  if (!cache.ok || cache.q !== 'full' || cache.v !== worldVer || cache.d !== dpr) return;
+  if (cam.dist <= MIN_D * 4) return;
+  const target = Math.max(MIN_D, cam.dist * 0.36);
+  if (ahead.ok && ahead.v === worldVer && ahead.d === dpr && ahead.P && Math.abs(ahead.P.dist - target) < target * 0.12 && Math.hypot(ahead.P.x - cam.x, ahead.P.y - cam.y) < cam.dist * 0.2 && Math.abs(ahead.P.yaw - cam.yaw) < 0.05) return;
+  startJob('full', { dist: target, dest: 'ahead' });
+  loop();
+}
 
 /* ---------- filters ---------- */
 const state = { cats: new Set(MAP_CATS), region: '', q: '', hideFound: false, showChallenges: true };
 const challengeOn = (p) => state.showChallenges && (!state.region || p.region === state.region) &&
-  (!state.q || (p.name + ' ' + (p.area || '') + ' ' + (p.summary || '') + ' ' + (p.challengeName || '')).toLowerCase().includes(state.q));
+  (!state.q || hay(p).includes(state.q));
 const shown = (p) => p.layer === 'challenge' ? challengeOn(p) : visible(p);
 let shareCam = false, hashWrite = false, pendingDest = null;
 const visible = (p) => state.cats.has(p.cat) && (!state.region || p.region === state.region) &&
-  (!state.q || (p.name + ' ' + p.area + ' ' + p.summary + ' ' + (p.reward || '') + ' ' + (REG[p.region]?.name || '')).toLowerCase().includes(state.q)) &&
+  (!state.q || hay(p).includes(state.q)) &&
   (!state.hideFound || !found.has(p.id));
 
 /* ---------- render ---------- */
@@ -443,8 +662,10 @@ function fillPolys(list, color, a, thin = 1) {
   ctx.beginPath();
   if (addPolys(list, thin)) { ctx.globalAlpha = a; ctx.fillStyle = color; ctx.fill('nonzero'); ctx.globalAlpha = 1; }
 }
+// Coast, road and stem lights. 0.75 is a softer neon (about a quarter less glow) without a new palette.
+const NEON = 0.75;
 function glow(color, widths) {
-  for (const [w, a] of widths) { if (a < 0.012) continue; ctx.globalAlpha = a; ctx.lineWidth = w; ctx.strokeStyle = color; ctx.stroke(); }
+  for (const [w, a] of widths) { const aa = a * NEON; if (aa < 0.012) continue; ctx.globalAlpha = aa; ctx.lineWidth = w; ctx.strokeStyle = color; ctx.stroke(); }
   ctx.globalAlpha = 1;
 }
 // thin: skip a point closer than this (squared, in px) to the last one drawn. Water, parks, streets and
@@ -469,8 +690,28 @@ const clamp01 = (v) => Math.max(0, Math.min(1, v));
 // (outer glow 12, middle 6, core 1.3) and the ground dot that marks the exact spot (a bone ring around
 // the category colour, 12 x 12). Remade if the pixel ratio changes.
 let pinSpr = null, pinSprDpr = 0;
+function releaseCanvas(cv) {
+  if (cv && (cv.width || cv.height)) { cv.width = 0; cv.height = 0; }
+}
+function releasePins() {
+  if (!pinSpr) return;
+  for (const s of Object.values(pinSpr)) {
+    if (!s) continue;
+    if (s.width != null) releaseCanvas(s);
+    else { releaseCanvas(s.head); releaseCanvas(s.hollow); releaseCanvas(s.beam); releaseCanvas(s.dot); }
+  }
+  pinSpr = null;
+}
+function canvasHasPaint(cv) {
+  if (!cv || cv.width < 4 || cv.height < 4) return false;
+  try {
+    const p = cv.getContext('2d').getImageData(Math.floor(cv.width / 2), Math.floor(cv.height / 2), 1, 1).data;
+    return p[3] > 0 || p[0] + p[1] + p[2] > 0;
+  } catch (e) { return false; }
+}
 function pinSprites() {
-  if (pinSpr && pinSprDpr === dpr) return pinSpr;
+  if (pinSpr && pinSprDpr === dpr && canvasHasPaint(pinSpr.tick)) return pinSpr;
+  releasePins();
   pinSpr = {}; pinSprDpr = dpr;
   const cv = (w, hh) => { const c = document.createElement('canvas'); c.width = Math.ceil(w * dpr); c.height = Math.ceil(hh * dpr); const c2 = c.getContext('2d'); c2.scale(dpr, dpr); return [c, c2]; };
   const diamond = (c2, r) => { c2.beginPath(); c2.moveTo(20, 20 - r); c2.lineTo(20 + r, 20); c2.lineTo(20, 20 + r); c2.lineTo(20 - r, 20); c2.closePath(); };
@@ -479,17 +720,17 @@ function pinSprites() {
     // Two halo rings and a bright core, drawn once per category. No blur on the live frame.
     // Challenge pins are circles. Every other category stays a diamond.
     const mark = (g, r, fill) => { g.beginPath(); if (id === 'challenge') g.arc(20, 20, r, 0, Math.PI * 2); else diamond(g, r); if (fill) g.fill(); else g.stroke(); };
-    h2.globalAlpha = 0.12; h2.beginPath(); h2.arc(20, 20, 19.2, 0, Math.PI * 2); h2.fill();
-    h2.globalAlpha = 0.25; h2.beginPath(); h2.arc(20, 20, 12.4, 0, Math.PI * 2); h2.fill();
+    h2.globalAlpha = 0.09; h2.beginPath(); h2.arc(20, 20, 19.2, 0, Math.PI * 2); h2.fill();
+    h2.globalAlpha = 0.19; h2.beginPath(); h2.arc(20, 20, 12.4, 0, Math.PI * 2); h2.fill();
     h2.globalAlpha = 1; mark(h2, 8, true);
     h2.fillStyle = '#fff6ee'; h2.globalAlpha = 0.92; mark(h2, 3.1, true);
     const [hollow, o2] = cv(40, 40); o2.fillStyle = c.color; o2.strokeStyle = c.color;
-    o2.globalAlpha = 0.1; o2.beginPath(); o2.arc(20, 20, 19.2, 0, Math.PI * 2); o2.fill();
-    o2.globalAlpha = 0.22; o2.beginPath(); o2.arc(20, 20, 12.4, 0, Math.PI * 2); o2.fill();
+    o2.globalAlpha = 0.08; o2.beginPath(); o2.arc(20, 20, 19.2, 0, Math.PI * 2); o2.fill();
+    o2.globalAlpha = 0.16; o2.beginPath(); o2.arc(20, 20, 12.4, 0, Math.PI * 2); o2.fill();
     o2.globalAlpha = 1; o2.lineWidth = 2.2; mark(o2, 7, false);
     o2.strokeStyle = '#fff6ee'; o2.globalAlpha = 0.85; o2.lineWidth = 1.3; mark(o2, 3.1, false);
     const [beam, b2] = cv(16, 4); b2.fillStyle = c.color;
-    for (const [w, a] of [[14, 0.12], [7, 0.28], [1.6, 0.95]]) { b2.globalAlpha = a; b2.fillRect(8 - w / 2, 0, w, 4); }
+    for (const [w, a] of [[14, 0.09], [7, 0.21], [1.6, 0.95]]) { b2.globalAlpha = a; b2.fillRect(8 - w / 2, 0, w, 4); }
     const [dot, d2] = cv(12, 12);
     d2.fillStyle = 'rgba(11,10,12,0.85)'; d2.beginPath(); d2.arc(6, 6, 5.6, 0, Math.PI * 2); d2.fill();
     d2.fillStyle = '#fff3e4'; d2.beginPath(); d2.arc(6, 6, 4.4, 0, Math.PI * 2); d2.fill();
@@ -569,7 +810,7 @@ function drawRoadsLive() {
 // each), so a frame never has to carry all of it: shallow water, beaches, parks, built-up ground,
 // runways, rails, main roads, streets and lanes. The current path carries over between steps: only the
 // job draws on that canvas.
-function worldSteps(S) {
+function worldSteps(S, later) {
   const d = cam.dist, zk = Math.min(3, Math.max(0.7, 2.4 / d));
   const setup = (op) => { setViewRadius(); ctx.lineJoin = 'bevel'; ctx.lineCap = 'butt'; ctx.globalCompositeOperation = op; };
   // a few dozen polygons per step: one path holding every shape forces the browser to tessellate
@@ -598,13 +839,15 @@ function worldSteps(S) {
       S.push(heavy(2, () => { setup('source-over'); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; strokeLines(part, ROAD, w, clamp01((w - 2.2) / 3)); }));
     }
   }
-  // the detailed coast (pink) and inland water (teal), one glow pass per step; the path carries over
+  // The coast glow is thousands of corners, three times over. It goes after the buildings (see
+  // runJob) so a zoomed-in picture shows blocks and streets before that pass finishes.
+  const coast = later || S;
   if (d < COAST_FAR) {
     let any = false, anyH = false;
-    S.push(heavy(2, () => { setup('lighter'); ctx.beginPath(); any = addPolys(WORLD.land, 1, 'outer'); }));
-    for (const [w, a] of [[8, 0.055], [3.6, 0.16], [1.45, 0.95]]) S.push(heavy(2, () => { if (any) { setup('lighter'); glow('#ff2e7e', [[w, a]]); } }));
-    S.push(heavy(2, () => { setup('lighter'); ctx.beginPath(); anyH = addPolys(WORLD.land, 1, 'holes'); if (anyH) glow('#19e3d0', [[4.5, 0.07]]); }));
-    S.push(heavy(2, () => { if (anyH) { setup('lighter'); glow('#19e3d0', [[1.25, 0.62]]); } }));
+    coast.push(heavy(2, () => { setup('lighter'); ctx.beginPath(); any = addPolys(WORLD.land, 1, 'outer'); }));
+    for (const [w, a] of [[8, 0.055], [3.6, 0.16], [1.45, 0.95]]) coast.push(heavy(2, () => { if (any) { setup('lighter'); glow('#ff2e7e', [[w, a]]); } }));
+    coast.push(heavy(2, () => { setup('lighter'); ctx.beginPath(); anyH = addPolys(WORLD.land, 1, 'holes'); if (anyH) glow('#19e3d0', [[4.5, 0.07]]); }));
+    coast.push(heavy(2, () => { if (anyH) { setup('lighter'); glow('#19e3d0', [[1.25, 0.62]]); } }));
   }
   S.push(() => { setup('lighter'); strokeLines(WORLD.rail, '#19e3d0', Math.max(0.8, zk * 0.6), 0.3 * clamp01((16 - d) / 8)); });
   S.push(heavy(2, () => { setup('lighter'); const w = Math.max(1.05, zk * 1.05); strokeLines(WORLD.main, '#fff3e4', w, 0.5 * clamp01((24 - d) / 10), true, Math.max(3.2, w * 3)); }));
@@ -625,20 +868,27 @@ function worldSteps(S) {
 // picture's spare margin fades to nothing at its outer edge, so zooming out shows the city thinning
 // at the edges instead of a hard-edged slab.
 const mk = () => { const cv = document.createElement('canvas'); return { cv, c2: cv.getContext('2d') }; };
-let front = mk(), back = mk(), prev = mk(), job = null;
+let front = mk(), back = mk(), prev = mk(), aheadBuf = mk(), job = null;
 const FADE = 220, MARGIN = 0.12;
 /** Marks a step as costly to paint (a frame takes at most three units). */
 const heavy = (w, fn) => Object.assign(fn, { w });
-const cache = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0 };
+const cache = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0, v: 0 };   // v: the world areas it was drawn with
 const old = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0, t: 0 };   // the picture fading out
+// A second picture, drawn while nothing is moving, at a closer zoom. Pinching in can use it
+// straight away instead of stretching the current one until a new picture finishes.
+const ahead = { P: null, M: [0, 0], q: '', ok: false, d: 0, w: 0, h: 0, v: 0 };
 let VIEW = { x0: 0, y0: 0, x1: 0, y1: 0 };
 const cityDetailOn = () => !!WORLD;
 // Closer than this (km) the detailed coast is drawn in the picture; further out the light outline glows live.
 const COAST_FAR = 14;
-/** Starts a fresh city picture for the current camera ('full' at rest, 'live' = quicker, while moving). */
-function startJob(q) {
+/** Starts a fresh city picture for the current camera ('full' at rest, 'live' = quicker, while moving).
+ *  override.dest 'ahead' draws a closer zoom into its own canvas and does not replace the one on screen. */
+function startJob(q, override) {
+  const dest = (override && override.dest) || 'main';
   const mx = Math.round(cw * MARGIN), my = Math.round(ch * MARGIN), W = cw + 2 * mx, H = ch + 2 * my;
-  const pw = Math.round(W * dpr), ph = Math.round(H * dpr), B = back;
+  const pw = Math.round(W * dpr), ph = Math.round(H * dpr);
+  let B = dest === 'ahead' ? aheadBuf : back;
+  if (!B || !B.c2) { B = mk(); if (dest === 'ahead') aheadBuf = B; else back = B; }
   if (B.cv.width !== pw || B.cv.height !== ph) { B.cv.width = pw; B.cv.height = ph; }
   B.c2.setTransform(1, 0, 0, 1, 0, 0); B.c2.clearRect(0, 0, pw, ph);
   B.c2.setTransform(dpr, 0, 0, dpr, mx * dpr, my * dpr);
@@ -646,20 +896,31 @@ function startJob(q) {
   // While the wheel eases toward a known zoom, the quick picture is drawn for where the camera is going,
   // so it still fits when it is finished a few hundred milliseconds later.
   let jc = { x: cam.x, y: cam.y, dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch }, P = { ...pj() };
-  if (q === 'live' && zoomTo) {
+  if (override && override.dist) {
+    jc = { ...jc, dist: override.dist };
+    const save = { x: cam.x, y: cam.y, dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch };
+    Object.assign(cam, jc); PJ.x = NaN; P = { ...pj() }; Object.assign(cam, save); PJ.x = NaN;
+  } else if (q === 'live' && zoomTo && !preview) {
     zoomAt(zoomTo.at, zoomTo.dist / cam.dist);
     const tc = { x: cam.x, y: cam.y, dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch }, tP = { ...pj() };
     Object.assign(cam, jc); jc = tc; P = tP;
   }
-  job = { B, cam: jc, P, q, M: [mx, my],
-    view: { x0: -mx, y0: -my, x1: cw + mx, y1: ch + my }, steps: null, i: 0, d: dpr, w: cw, h: ch };
+  job = { B, cam: jc, P, q, dest, M: [mx, my], v: worldVer,
+    view: { x0: -mx, y0: -my, x1: cw + mx, y1: ch + my }, steps: null, i: 0, d: dpr, w: cw, h: ch, snap: false };
 }
 /** Draws the next steps of the hidden picture for up to `ms` milliseconds; true when it is finished. */
 function runJob(ms) {
   const J = job, t = performance.now(), save = { x: cam.x, y: cam.y, dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch }, main = ctx, view = VIEW;
   Object.assign(cam, J.cam); PJ_OVR = J.P; ctx = J.B.c2; VIEW = J.view; EXH = hk();
   try {
-    if (!J.steps) { J.steps = []; setViewRadius(); worldSteps(J.steps); planBuildings(J); }
+    if (!J.steps) {
+      J.steps = [];
+      const later = [];
+      setViewRadius();
+      worldSteps(J.steps, later);
+      planBuildings(J);
+      if (later.length) J.steps.push(...later);
+    }
     let u = 0;
     while (J.i < J.steps.length) {
       const w = J.steps[J.i].w || 1;
@@ -670,10 +931,19 @@ function runJob(ms) {
   } finally { Object.assign(cam, save); PJ_OVR = null; ctx = main; VIEW = view; }
   if (J.i < J.steps.length) return false;
   feather(J);
+  // for speed checks (Lighthouse user timings): the first finished map picture, and the first with buildings in it
+  if (!performance.getEntriesByName('map-picture').length) try { performance.mark('map-picture'); } catch (e) { /* old browser */ }
+  if (J.nb && !performance.getEntriesByName('map-buildings').length) try { performance.mark('map-buildings'); } catch (e) { /* old browser */ }
+  if (J.dest === 'ahead') {
+    Object.assign(ahead, { P: J.P, M: J.M, q: 'full', ok: true, d: J.d, w: J.w, h: J.h, v: J.v });
+    try { performance.mark('map-ahead'); } catch (e) { /* old browser */ }
+    job = null;
+    return true;
+  }
   // finished: the new picture goes on show and fades in over the last one, which is kept until then
-  const spare = prev; prev = front; front = J.B; back = spare;
+  const spare = prev && prev.c2 ? prev : mk(); prev = front; front = J.B; back = spare;
   Object.assign(old, cache, { t: performance.now() });
-  Object.assign(cache, { P: J.P, M: J.M, q: J.q, ok: true, d: J.d, w: J.w, h: J.h });
+  Object.assign(cache, { P: J.P, M: J.M, q: J.q, ok: true, d: J.d, w: J.w, h: J.h, v: J.v });
   job = null;
   return true;
 }
@@ -688,21 +958,57 @@ function feather(J) {
   c.fillStyle = g(0, h + my, 0, h); c.fillRect(0, h, w, my);
   c.restore();
 }
-const picOk = (C) => C.ok && C.d === dpr && C.w === cw && C.h === ch;
+// A picture drawn at a higher pixel ratio still fits a low-resolution frame (the turn animation).
+const picOk = (C) => C.ok && C.w === cw && C.h === ch && (C.d === dpr || (dpr === 1 && C.d > 0));
 function blitPic(cv, C, a) {
+  if (!cv || !cv.width || !cv.height) return;
   const [mx, my] = C.M;
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a;
   ctx.drawImage(cv, -mx, -my, C.w + 2 * mx, C.h + 2 * my);
   ctx.globalAlpha = 1;
 }
+/** The closer picture, when the camera has zoomed in toward it and it still covers this view. */
+function closerPic() {
+  if (!ahead.ok || !ahead.P || ahead.v !== worldVer || ahead.w !== cw || ahead.h !== ch) return null;
+  if (!(ahead.d === dpr || (dpr === 1 && ahead.d > 0))) return null;
+  const z = ahead.P.dist / cam.dist;
+  const mainZ = cache.P ? cache.P.dist / cam.dist : Infinity;
+  const shift = Math.hypot(ahead.P.x - cam.x, ahead.P.y - cam.y);
+  // Drawn at about a third of the distance, so a pinch of two to four times lands on it.
+  // Past 1.8 it is soft enough that it is no longer worth preferring.
+  if (z > 1.8 || z < 0.48 || z >= mainZ - 0.05) return null;
+  // A pinch keeps the spot under the fingers still, so the camera centre moves. The closer
+  // picture still covers that as long as the centre has not travelled off its margin.
+  if (shift > cam.dist * 1.25) return null;
+  if (Math.abs(ahead.P.pitch - cam.pitch) > 0.25 || Math.abs(ahead.P.yaw - cam.yaw) > 0.6) return null;
+  return { cv: aheadBuf.cv, C: ahead };
+}
 /** The current city picture, plus the last one while it fades out. */
 function drawPics(now) {
+  if (cache.ok && !canvasHasPaint(front.cv)) { cache.ok = false; ahead.ok = false; old.ok = false; old.t = 0; }
   const k = old.t ? clamp01((now - old.t) / FADE) : 1;
   if (k < 1 && picOk(old)) { const a = cityFade * Math.min(1, 2 * (1 - k)); if (sameCam(old.P)) blitPic(prev.cv, old, a); else warpPic(prev.cv, old, a); }
   else old.t = 0;
-  if (!picOk(cache)) return false;
-  if (sameCam(cache.P)) blitPic(front.cv, cache, cityFade * k); else warpPic(front.cv, cache, cityFade * k);
+  const near = closerPic();
+  const cv = near ? near.cv : front.cv, C = near ? near.C : cache;
+  if (!picOk(C)) return false;
+  if (sameCam(C.P)) blitPic(cv, C, cityFade * k); else warpPic(cv, C, cityFade * k);
   return k < 1;
+}
+/** Puts the half-drawn city on screen so blocks show before the coast glow finishes.
+ *  One canvas, reused: a new full-screen canvas on every zoom is what filled the phone until the map went black. */
+let partialCv = null;
+function presentPartial(J) {
+  if (preview || drag || J.dest === 'ahead') return;
+  if (!partialCv) partialCv = document.createElement('canvas');
+  if (partialCv.width !== J.B.cv.width || partialCv.height !== J.B.cv.height) {
+    partialCv.width = J.B.cv.width; partialCv.height = J.B.cv.height;
+  }
+  partialCv.getContext('2d').drawImage(J.B.cv, 0, 0);
+  if (front.cv !== partialCv) { prev = front; front = { cv: partialCv, c2: null }; }
+  Object.assign(old, cache, { t: performance.now() });
+  Object.assign(cache, { P: J.P, M: J.M, q: 'live', ok: true, d: J.d, w: J.w, h: J.h, v: J.v });
+  dirty = true;
 }
 /** Ground point → screen, through a saved camera (the one the cache was drawn with). */
 function projP(P, x, y) {
@@ -712,10 +1018,13 @@ function projP(P, x, y) {
   return [P.cx + xr * f, P.cy - yr * P.cp * f];
 }
 const sameCam = (A) => A.x === cam.x && A.y === cam.y && A.dist === cam.dist && A.yaw === cam.yaw && A.pitch === cam.pitch && A.fv === freeVer;
+// Zooming in stretches the cached picture. Past STRETCH_IN it is already soft, so a crisp picture
+// starts immediately instead of riding a blurry slab out to 2x. BLUR_AT is where that slab fades.
+const STRETCH_IN = 1.28, BLUR_AT = 1.35, BLUR_GONE = 3.4;
 /** Is the cached picture still close enough to lay onto the current view? */
 function cacheFits() {
   const P0 = cache.P, P1 = pj(), zoom = P0.dist / P1.dist;
-  if (zoom > 1.7 || zoom < 0.8 || Math.abs(P0.pitch - P1.pitch) > 0.2) return false;
+  if (zoom > STRETCH_IN || zoom < 0.8 || Math.abs(P0.pitch - P1.pitch) > 0.2) return false;
   const [mx, my] = cache.M;
   for (const [sx, sy] of [[0, ch], [cw, ch], [cw / 2, ch * 0.6]]) {
     const g = unproj(sx, sy); if (!g) return false;
@@ -726,11 +1035,12 @@ function cacheFits() {
 }
 /** Lays a cached city picture onto the current view, band by band from the horizon down. */
 function warpPic(cv, C, alpha) {
+  if (!cv || !cv.width || !cv.height) return;
   const P1 = pj(), P0 = C.P, [mx, my] = C.M, W = C.w + 2 * mx, H = C.h + 2 * my;
   const zoom = P0.dist / P1.dist;
-  // Stretched past 2x, a picture drawn from further out turns to blurred blocks: it fades out instead,
-  // and the fresh picture fades in when it is ready (usually within a few frames).
-  if (zoom > 2) alpha *= clamp01((3.2 - zoom) / 1.2);
+  // Stretched past BLUR_AT, a picture drawn from further out turns to blurred blocks: it fades out
+  // straight away, and the fresh picture (started at STRETCH_IN) fades in when it is ready.
+  if (zoom > BLUR_AT) alpha *= clamp01((BLUR_GONE - zoom) / (BLUR_GONE - BLUR_AT));
   if (zoom > 6 || zoom < 0.2 || alpha <= 0.01) return;
   let top = 0;
   if (P1.sp > 0.02) top = Math.max(0, P1.cy - ((P1.cp - 0.04) / P1.sp) * P1.f);   // no ground above the horizon
@@ -776,28 +1086,42 @@ const SH = [-LIGHT[0] * 0.5, -LIGHT[1] * 0.5];
 // Window rows: a faint lit line along each floor of a tall wall, warm or cool by the block's class.
 const WIN = ['rgba(255,214,150,', 'rgba(140,240,255,', 'rgba(255,150,200,'];
 const FULL_BUDGET = 2600;
+// While the map is moving, keep far more lit walls than the old 600 cap. The gap between 600 and
+// 2,600 is what made blocks vanish and then pop back when the camera settled.
+const MOVE_WALLS = 1600;
 // Height scale: a little taller than life in 3D, so blocks read from above; nothing in 2D (flat footprints).
 const hk = () => 1.5 * clamp01((cam.pitch - 0.1) / 0.5);
 let EXH = 1.5;
 let BX = new Float32Array(64), BY = new Float32Array(64), RX = new Float32Array(64), RY = new Float32Array(64);
+/** Footprint plus the rise of the walls, so a tower just off the edge of the view is not dropped. */
+function bldNear(b) {
+  const box = b.pts && b.pts.bb;
+  if (!box) return true;
+  const pad = b.h * 1.6 + 0.04;
+  return nearView({ bb: [box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad] });
+}
 function planBuildings(J) {
   if (!WORLD || cam.dist > 7) return;
   const fade = clamp01((7 - cam.dist) / 2.5), live = J.q === 'live';
   if (fade < 0.02) return;
-  const minR = live ? 1.3 : 0.6, big = [], small = [[], [], []], tiny = [[], [], []], S = J.steps, all = WORLD.bld;
-  // sort into tiers, a batch of buildings per step
-  const sortN = live ? 15000 : 6000;
+  // The moving picture used to skip anything under 1.3 px and then the rest picture drew it. That
+  // gap is what made blocks pop. Keep the cutoff close to the rest picture.
+  const minR = live ? 0.75 : 0.6, big = [], small = [[], [], []], tiny = [[], [], []], S = J.steps, all = WORLD.bld;
+  // A few hundred buildings per step, and a box test before any projection, so one frame stays short
+  // even when every area file has arrived and the second picture draws the city.
+  const sortN = 400;
   for (let i0 = 0; i0 < all.length; i0 += sortN) S.push(() => {
     setViewRadius();
     const P = pj();
     for (let i = i0, i1 = Math.min(all.length, i0 + sortN); i < i1; i++) {
-      const b = all[i], dx = b.cx - P.x, dy = b.cy - P.y;
-      if (dx * dx + dy * dy > VR2) continue;
+      const b = all[i];
+      if (!bldNear(b)) continue;
+      const dx = b.cx - P.x, dy = b.cy - P.y;
       const xr = dx * P.c - dy * P.s, yr = dx * P.s + dy * P.c, depth = P.dist + yr * P.sp;
       if (depth < P.near * 2) continue;
       const f = P.f / depth, x = P.cx + xr * f, y = P.cy - yr * P.cp * f, rp = b.r * f, hp = b.h * EXH * f;
       if (x + rp < VIEW.x0 - 8 || x - rp > VIEW.x1 + 8 || y + rp < VIEW.y0 - 8 || y - rp - hp > VIEW.y1 + 8) continue;
-      if (rp < minR && hp < minR * 3) continue;   // the quick picture made while moving leaves out the tiniest
+      if (rp < minR && hp < minR * 3) continue;
       if (rp < 1.3 && hp < 3) tiny[b.cls].push(b);
       else if (rp < 2.2 && hp < 5) small[b.cls].push(b); else { b.dep = depth; big.push(b); }
     }
@@ -805,19 +1129,24 @@ function planBuildings(J) {
   // then queue the drawing: tiny, small, and the nearest with walls, far to near
   S.push(() => {
     big.sort((a, b) => a.dep - b.dep);
-    const lim = live ? 600 : FULL_BUDGET;
+    J.nb = big.length + tiny[0].length + tiny[1].length + tiny[2].length + small[0].length + small[1].length + small[2].length;
+    const lim = live ? MOVE_WALLS : FULL_BUDGET;
     if (big.length > lim) { for (let i = lim; i < big.length; i++) small[big[i].cls].push(big[i]); big.length = lim; }
-    const chunks = (list, n, fn) => { for (let i = 0; i < list.length; i += n) { const part = list.slice(i, i + n); S.push(() => fn(part)); } };
+    // One batch per frame (heavy). A bigger batch is a long task, which is what raised TBT when the
+    // area files triggered a second picture.
+    // Splice in front of whatever is still queued (the coast glow), so blocks are on screen first.
+    const drawSteps = [];
+    const chunks = (list, n, fn) => { for (let i = 0; i < list.length; i += n) { const part = list.slice(i, i + n); drawSteps.push(heavy(3, () => fn(part))); } };
     // tiny and far: a dot of the edge colour, one fill per batch (an outline would be wider than the roof).
     // line(..., true) already returns to the first corner; closePath() on a path this big is very slow in Chrome.
-    for (let k = 0; k < 3; k++) chunks(tiny[k], 650, (part) => {
+    for (let k = 0; k < 3; k++) chunks(tiny[k], 220, (part) => {
       ctx.globalCompositeOperation = 'source-over'; ctx.beginPath();
       for (const b of part) line(b.pts, b.h * EXH, true);
       ctx.globalAlpha = fade * (k ? 0.75 : 0.42); ctx.fillStyle = EDGE[k]; ctx.fill(); ctx.globalAlpha = 1;
     });
     // small: a dark footprint on the ground under a lit roof, so even a small block stands up off the
     // street; one path for the footprints and one for the roofs per batch
-    for (let k = 0; k < 3; k++) chunks(small[k], 320, (part) => {
+    for (let k = 0; k < 3; k++) chunks(small[k], 120, (part) => {
       ctx.globalCompositeOperation = 'source-over'; ctx.lineJoin = 'miter'; ctx.beginPath();
       for (const b of part) line(b.pts, 0, true);
       ctx.globalAlpha = fade * 0.9; ctx.fillStyle = BASE_SMALL; ctx.fill();
@@ -830,8 +1159,10 @@ function planBuildings(J) {
       ctx.globalAlpha = 1; ctx.lineJoin = 'round'; ctx.miterLimit = 10;
     });
     // near: lit walls and a roof, far to near, in batches from the far end
-    const per = 80;   // a bigger batch is more GPU work in one frame (measured: more dropped frames)
-    for (let e = big.length; e > 0; e -= per) { const part = big.slice(Math.max(0, e - per), e); S.push(() => drawBlocks(part, fade, live)); }
+    const per = live ? 10 : 16;   // one short step per frame; a bigger batch is a long task on a phone
+    for (let e = big.length; e > 0; e -= per) { const part = big.slice(Math.max(0, e - per), e); drawSteps.push(heavy(3, () => drawBlocks(part, fade, live))); }
+    if (drawSteps.length && J.dest !== 'ahead' && !J.snap) { J.snap = true; drawSteps.push(() => presentPartial(J)); }
+    if (drawSteps.length) J.steps.splice(J.i, 0, ...drawSteps);
   });
 }
 /** Ground shadows for a batch, one path: per block, the outline around its footprint and the same
@@ -934,13 +1265,18 @@ function regionSprite(name, size) {
   const c = cv.getContext('2d'); c.scale(dpr, dpr);
   c.font = font; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
   const bx = w / 2, by = pad + asc;
-  c.shadowColor = 'rgba(255,46,126,0.8)'; c.shadowBlur = Math.max(6, size * 0.45);
+  c.shadowColor = 'rgba(255,46,126,0.6)'; c.shadowBlur = Math.max(4, size * 0.34);
   c.lineWidth = Math.max(3, size * 0.14); c.strokeStyle = 'rgba(11,10,12,0.92)'; c.strokeText(name, bx, by);
   c.shadowBlur = 0;
   const gr = c.createLinearGradient(bx - tw / 2, 0, bx + tw / 2, 0); gr.addColorStop(0, '#ff2e7e'); gr.addColorStop(1, '#ff8a1f');
   c.fillStyle = gr; c.fillText(name, bx, by);
   sp = { cv, w, h: hh, tw, th: asc + desc };
-  if (sprites.size > 160) sprites.delete(sprites.keys().next().value);
+  if (sprites.size > 80) {
+    const k = sprites.keys().next().value;
+    const gone = sprites.get(k);
+    if (gone && gone.cv) { gone.cv.width = 0; gone.cv.height = 0; }
+    sprites.delete(k);
+  }
   sprites.set(key, sp);
   return sp;
 }
@@ -970,22 +1306,150 @@ function drawRegionLabels() {
   }
   ctx.globalAlpha = 1;
 }
+/* ---------- raster tiles (the phone map) ----------
+   The base map is a WebP pyramid painted by tools/build-tiles.mjs. A finger only
+   moves the camera and stamps the tiles already in view, plus one ring around them.
+   The next coarser level is drawn underneath, so a zoom is never a black hole. */
+const TILE_CAP = 48;
+const tileSlots = new Map();
+let tileTick = 0, tileGen = 0;
+function tileKey(z, x, y) { return z + '/' + x + '/' + y; }
+function tileImage(z, x, y) {
+  const T = window.LEONIDA_TILES;
+  if (!T || z < 0 || z > T.maxZ) return null;
+  const n = 1 << z;
+  if (x < 0 || y < 0 || x >= n || y >= n) return null;
+  const key = tileKey(z, x, y);
+  let slot = tileSlots.get(key);
+  if (!slot) {
+    while (tileSlots.size >= TILE_CAP) {
+      let oldest = null, oldKey = '';
+      for (const [k, s] of tileSlots) {
+        if (s.gen === tileGen || s.z <= 1) continue;
+        if (!oldest || s.last < oldest.last) { oldest = s; oldKey = k; }
+      }
+      if (!oldest) break;
+      oldest.img.onload = null; oldest.img.src = '';
+      tileSlots.delete(oldKey);
+    }
+    if (tileSlots.size >= TILE_CAP) return null;
+    const img = new Image();
+    img.decoding = 'async';
+    img.fetchPriority = z <= 1 || tileWant === 'high' ? 'high' : 'low';
+    img.src = 'tiles/' + T.v + '/' + z + '/' + x + '/' + y + '.webp';
+    img.onload = () => { if (!drag) draw(); };
+    slot = { img, last: 0, gen: 0, z };
+    tileSlots.set(key, slot);
+  }
+  slot.gen = tileGen;
+  slot.last = ++tileTick;
+  return slot.img.complete && slot.img.naturalWidth ? slot.img : null;
+}
+function prefetchMapTiles() {
+  const T = window.LEONIDA_TILES;
+  if (!T) return;
+  for (let z = 0; z <= Math.min(1, T.maxZ); z++) {
+    const n = 1 << z;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) tileImage(z, x, y);
+  }
+}
+function tileZoom() {
+  const T = window.LEONIDA_TILES;
+  const ppk = pj().f / Math.max(cam.dist, MIN_D);
+  const need = Math.log2(ppk * 0.7 * T.span / T.tile);
+  return Math.max(0, Math.min(T.maxZ, Math.ceil(need)));
+}
+function tileRange(z, ring) {
+  const T = window.LEONIDA_TILES;
+  const n = 1 << z, cell = T.span / n;
+  const corners = [[0, ch], [cw, ch], [0, 0], [cw, 0], [cw / 2, ch / 2]].map(([sx, sy]) => unproj(sx, sy)).filter(Boolean);
+  if (!corners.length) return null;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of corners) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  return {
+    cell,
+    tx0: Math.floor((x0 - T.x0) / cell) - ring, tx1: Math.floor((x1 - T.x0) / cell) + ring,
+    ty0: Math.floor((y0 - T.y0) / cell) - ring, ty1: Math.floor((y1 - T.y0) / cell) + ring,
+  };
+}
+function stampLevel(z, ring) {
+  const range = tileRange(z, ring);
+  if (!range) return;
+  const { cell, tx0, tx1, ty0, ty1 } = range;
+  const T = window.LEONIDA_TILES;
+  for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) {
+    const img = tileImage(z, tx, ty);
+    if (!img) continue;
+    const wx = T.x0 + tx * cell, wy = T.y0 + ty * cell;
+    const a = proj(wx, wy), b = proj(wx + cell, wy + cell);
+    if (!a || !b) continue;
+    const left = Math.min(a[0], b[0]), top = Math.min(a[1], b[1]);
+    ctx.drawImage(img, left, top, Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]));
+  }
+}
+function levelReady(z) {
+  const range = tileRange(z, 0);
+  if (!range) return false;
+  const n = 1 << z;
+  let need = 0, got = 0;
+  for (let ty = range.ty0; ty <= range.ty1; ty++) for (let tx = range.tx0; tx <= range.tx1; tx++) {
+    if (tx < 0 || ty < 0 || tx >= n || ty >= n) continue;
+    need++;
+    const slot = tileSlots.get(tileKey(z, tx, ty));
+    if (slot && slot.img.complete && slot.img.naturalWidth) got++;
+  }
+  return need > 0 && got === need;
+}
+let tileWant = 'auto';
+function drawRasterTiles() {
+  tileGen++;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#0b0a0c';
+  ctx.fillRect(0, 0, cw, ch);
+  const z = tileZoom();
+  // Coarser levels first, then the tiles actually on screen. The ring and the next
+  // zoom wait until those are decoded, so a 4G zoom is not stuck behind tiles the
+  // user cannot see yet. A missing sharp tile still has the level under it.
+  tileWant = 'high';
+  for (let i = 0; i < z; i++) stampLevel(i, 0);
+  stampLevel(z, 0);
+  const sharp = levelReady(z);
+  if (sharp) {
+    // The next zoom's tiles, before the off-screen ring, so a zoom-in is not queued behind them.
+    tileWant = 'high';
+    if (z < window.LEONIDA_TILES.maxZ) stampLevel(z + 1, 0);
+    tileWant = 'low';
+    stampLevel(z, 1);
+  }
+  canvas.dataset.tilez = String(z);
+  canvas.dataset.tileready = sharp ? '1' : '0';
+}
 function render(t) {
+  // A 3D finger redraws at fewer pixels. Resizing for a 2D pinch or a view change
+  // allocates another full-screen canvas, which is what iOS then drops.
+  const finger = drag && drag.pointerType === 'touch' && view === '3d';
+  applyDpr(finger ? 1 : dprFull);
   const t0 = performance.now(), live = t0 < busyUntil || !!anim || !!zoomTo || !!drag;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, cw, ch);
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const zoomK = Math.min(1.6, Math.max(0.6, 16 / cam.dist));
   setViewRadius();
-
-  // sea grid, 2 km
-  ctx.globalCompositeOperation = 'lighter';
-  ctx.strokeStyle = 'rgba(25,227,208,0.06)'; ctx.lineWidth = 1;
-  const g0x = Math.floor((bx0 - 10) / 2) * 2, g1x = bx1 + 10, g0y = Math.floor((by0 - 8) / 2) * 2, g1y = by1 + 8;
-  ctx.beginPath();
-  for (let x = g0x; x <= g1x; x += 2) for (let y = g0y; y < g1y; y += 2) { const a = proj(x, y), b = proj(x, y + 2); if (a && b) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } }
-  for (let y = g0y; y <= g1y; y += 2) for (let x = g0x; x < g1x; x += 2) { const a = proj(x, y), b = proj(x + 2, y); if (a && b) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } }
-  ctx.stroke();
+  const useTiles = view === '2d' && window.LEONIDA_TILES && Math.abs(cam.yaw) < 0.02 && cam.pitch < 0.08;
+  if (useTiles) {
+    drawRasterTiles();
+    if (job && job.dest === 'ahead') job = null;
+  } else {
+  // sea grid, 2 km. Left out while the picture is moving: it is a full-map stroke on every frame.
+  if (!live) {
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(25,227,208,0.045)'; ctx.lineWidth = 1;
+    const g0x = Math.floor((bx0 - 10) / 2) * 2, g1x = bx1 + 10, g0y = Math.floor((by0 - 8) / 2) * 2, g1y = by1 + 8;
+    ctx.beginPath();
+    for (let x = g0x; x <= g1x; x += 2) for (let y = g0y; y < g1y; y += 2) { const a = proj(x, y), b = proj(x, y + 2); if (a && b) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } }
+    for (let y = g0y; y <= g1y; y += 2) for (let x = g0x; x < g1x; x += 2) { const a = proj(x, y), b = proj(x + 2, y); if (a && b) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } }
+    ctx.stroke();
+  }
 
   // land: a solid night fill (lakes cut out), in 3D a faint "floor" outline below sea level with struts,
   // then the neon coast. The light outline until the full map arrives, and when zoomed far out.
@@ -1000,7 +1464,7 @@ function render(t) {
   if (addPolys(shore, thinF, 'holes')) { ctx.fillStyle = '#0c2a33'; ctx.fill('nonzero'); }
   ctx.globalCompositeOperation = 'lighter';
   const tilt = clamp01((cam.pitch - 0.25) / 0.4);
-  if (tilt > 0) {
+  if (tilt > 0 && !live) {
     const wall = 0.16;
     ctx.beginPath(); let anyW = false;
     for (const poly of coarse) { if (!nearView(poly[0])) continue; if (line(poly[0], -wall, true, 2)) anyW = true; }
@@ -1013,9 +1477,20 @@ function render(t) {
     pj();
     const valid = picOk(cache), exact = valid && sameCam(cache.P);
     if (drawPics(t0)) dirty = true;
-    // At rest: a full-detail picture for this exact view. Moving: a quick one, only when the last no longer fits.
-    if (!live) { if (!(exact && cache.q === 'full') && !(job && job.q === 'full' && job.d === dpr && sameCam(job.P))) startJob('full'); }
-    else if (!job && !(valid && cacheFits())) startJob('live');
+    // At rest: a full-detail picture for this exact view, redrawn when new areas land in it.
+    // Moving: a quick one as soon as the cached slab would stretch past STRETCH_IN.
+    if (!live) {
+      const current = exact && cache.q === 'full' && cache.v === worldVer;
+      const painting = job && job.dest !== 'ahead' && job.q === 'full' && job.d === dpr && sameCam(job.P) && job.v === worldVer;
+      // A picture that has already started is allowed to finish. Throwing it away when the next
+      // area file arrives is what kept the zoomed-in blocks from ever showing up on a slow phone.
+      if (!current && !painting) {
+        if (!(job && job.dest !== 'ahead' && job.q === 'full' && job.steps && job.i > 0)) {
+          if (job) job = null;
+          startJob('full');
+        }
+      }
+    } else if (!preview && !job && !(valid && cacheFits() && cache.v === worldVer) && !closerPic()) startJob('live');
   } else job = null;
   setViewRadius();
   // far out: the light outline's coast glows live (the picture has none at that distance)
@@ -1028,6 +1503,7 @@ function render(t) {
     if (addPolys(coarse, 2, 'holes')) glow('#19e3d0', [[4.5, 0.07], [1.25, 0.62]]);
   }
   drawRoadsLive();
+  }
 
   // pins, far to near. Every pin stands on its exact point: a ground dot marks the spot and a stem rises
   // to the head. In 2D the stem is a short needle on the screen with its tip on the spot. A pin whose
@@ -1075,6 +1551,14 @@ function render(t) {
       ctx.setLineDash([]);
     }
     const S = PS[cat], bw = 12 * Math.max(0.45, fog);
+    // A dark plate under every head, drawn before the diamond, so a roof cannot hide the pin.
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.beginPath();
+    for (const { top, pk: k } of list) {
+      const z = 4.5 * k * zoomK / 8;
+      ctx.moveTo(top[0] + 10 * z, top[1]); ctx.arc(top[0], top[1], 10 * z, 0, Math.PI * 2);
+    }
+    ctx.fillStyle = 'rgba(11,10,12,0.9)'; ctx.globalAlpha = 0.92 * dim; ctx.fill();
     // stem: the glow strip stretched from the ground to the head
     ctx.globalAlpha = fog * dim;
     for (const { base, top } of list) {
@@ -1095,14 +1579,16 @@ function render(t) {
     }
     ctx.globalAlpha = 1;
   }
-  // the selected and hovered pins, full size and bright, on top; the selected one gets a crosshair on its spot
-  ctx.globalCompositeOperation = 'lighter';
+  // the selected and hovered pins, full size and bright, on top; the selected one gets a crosshair on its spot.
+  // The stem glows. The head is drawn solid (source-over) on a dark plate so it stays in front of any block.
   for (const { p, base, top, exact } of solo) {
     const col = CATS[p.cat].color, isSel = selected === p;
+    ctx.globalCompositeOperation = 'lighter';
     ctx.beginPath();
     if (ringRad(p) && pinRing(p)) { ctx.setLineDash(p.precision === 'region' ? [4, 5] : []); ctx.strokeStyle = col; ctx.globalAlpha = isSel ? 0.6 : 0.3; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]); }
     ctx.beginPath(); ctx.moveTo(base[0], base[1]); ctx.lineTo(top[0], top[1]);
     glow(col, isSel ? [[14, 0.1], [6, 0.28], [2, 1]] : [[8, 0.08], [3.2, 0.24], [1.45, 0.95]]);
+    ctx.globalCompositeOperation = 'source-over';
     if (isSel) {
       const r0 = 7 + (exact ? pulse * 5 : 0);
       ctx.beginPath(); ctx.arc(base[0], base[1], r0, 0, Math.PI * 2); ctx.strokeStyle = '#fff3e4'; ctx.globalAlpha = 0.9; ctx.lineWidth = 1.5; ctx.stroke();
@@ -1111,6 +1597,8 @@ function render(t) {
       ctx.stroke(); ctx.globalAlpha = 1;
     }
     const r = (isSel ? 7 + pulse * 3 : 7) * zoomK;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.beginPath(); ctx.arc(top[0], top[1], r + 3, 0, Math.PI * 2); ctx.fillStyle = 'rgba(11,10,12,0.92)'; ctx.globalAlpha = 1; ctx.fill();
     ctx.beginPath();
     if (p.cat === 'challenge') ctx.arc(top[0], top[1], r, 0, Math.PI * 2);
     else { ctx.moveTo(top[0], top[1] - r); ctx.lineTo(top[0] + r, top[1]); ctx.lineTo(top[0], top[1] + r); ctx.lineTo(top[0] - r, top[1]); ctx.closePath(); }
@@ -1120,7 +1608,7 @@ function render(t) {
     if (p.cat === 'challenge') ctx.arc(top[0], top[1], core, 0, Math.PI * 2);
     else { ctx.moveTo(top[0], top[1] - core); ctx.lineTo(top[0] + core, top[1]); ctx.lineTo(top[0], top[1] + core); ctx.lineTo(top[0] - core, top[1]); ctx.closePath(); }
     ctx.globalAlpha = 0.9; if (exact) { ctx.fillStyle = '#fff6ee'; ctx.fill(); } else { ctx.strokeStyle = '#fff6ee'; ctx.lineWidth = 1.3; ctx.stroke(); }
-    ctx.beginPath(); ctx.arc(top[0], top[1], r * 2.2, 0, Math.PI * 2); ctx.fillStyle = col; ctx.globalAlpha = isSel ? 0.28 : 0.16; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.arc(top[0], top[1], r * 2.2, 0, Math.PI * 2); ctx.fillStyle = col; ctx.globalAlpha = isSel ? 0.21 : 0.12; ctx.fill(); ctx.globalAlpha = 1;
     if (found.has(p.id)) { ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(PS.tick, top[0] + r * 0.3, top[1] + r * 0.3, r * 0.9, r * 0.9); ctx.globalCompositeOperation = 'lighter'; }
     if (exact) { ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(PS[p.cat].dot, base[0] - 7, base[1] - 7, 14, 14); ctx.globalCompositeOperation = 'lighter'; }
   }
@@ -1150,7 +1638,10 @@ function render(t) {
   const placedNames = []; nameBoxes = [];
   for (const a of AREAS_BY_RANK) {
     const lim = SHOW[a.kind] || 16; if (cam.dist > lim) continue;
+    // Close in, district and island names sit on the pin tags. Towns, parks and water stay.
+    if (cam.dist < 3.5 && (a.kind === 'district' || a.kind === 'island')) continue;
     const p = proj(...(a.w || (a.w = W(a.pos))), 0.05); if (!p || p[2] > cam.dist * 2.2 || p[0] < 0 || p[0] > cw || p[1] < 0 || p[1] > ch) continue;
+    if (hitList.some((it) => (it.x - p[0]) * (it.x - p[0]) + (it.y - p[1]) * (it.y - p[1]) < 26 * 26)) continue;
     const tw = ctx.measureText(a.name.toUpperCase()).width + 8;
     if (!roomFor(p[0] - tw / 2, p[1] - 9, tw, 18)) continue;
     if (placedNames.some((b) => Math.abs(b[0] - p[0]) < (b[2] + tw) / 2 && Math.abs(b[1] - p[1]) < 15)) continue;
@@ -1194,11 +1685,14 @@ let TAGM = null, nameBoxes = [], moreHits = [];
 
 /* ---------- size ---------- */
 function resize() {
-  const r = canvas.getBoundingClientRect();
-  dpr = Math.min(2, window.devicePixelRatio || 1);
+  const r = stageNode().getBoundingClientRect();
   cw = r.width; ch = r.height;
+  dprFull = phoneBudgetDpr(window.devicePixelRatio || 1);
+  dpr = dprFull;
   measureFree();
+  releasePins();
   canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+  clearPreview();
   draw();
 }
 new ResizeObserver(resize).observe(canvas);
@@ -1215,17 +1709,32 @@ function pick(sx, sy) {
 /* ---------- pointer: drag pans, right-drag / shift-drag turns, wheel and pinch zoom ---------- */
 const pointers = new Map();
 let drag = null, moved = 0;
-const local = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+// Layout box of the stage, not a transformed wrapper: a CSS slide must not move the coordinate space.
+const local = (e) => { const r = stageNode().getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const pointOf = (e) => {
+  if (!e) return [CX(), CY()];
+  if (typeof e.clientX === 'number' && (e.clientX || e.clientY)) return local(e);
+  const t = e.changedTouches && e.changedTouches[0];
+  return t ? local(t) : [CX(), CY()];
+};
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 canvas.addEventListener('pointerdown', (e) => {
-  canvas.setPointerCapture(e.pointerId);
-  pointers.set(e.pointerId, local(e));
+  if (preview || zoomTo || anim) bakeNow();
+  // iOS standalone throws if capture is refused. The drag still has to start.
+  try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* keep the gesture */ }
+  const pt = local(e);
+  pointers.set(e.pointerId, pt);
   moved = 0; anim = null; zoomTo = null;
-  drag = { mode: (e.button === 2 || e.shiftKey) ? 'turn' : 'pan', last: local(e) };
-  if (pointers.size === 2) drag = { mode: 'pinch', ...pinchInfo() };
+  const pointerType = e.pointerType || 'mouse';
+  drag = { mode: (e.button === 2 || e.shiftKey) ? 'turn' : 'pan', last: pt, down: pt.slice(), baseDist: cam.dist, baseYaw: cam.yaw, baseMid: pt.slice(), pointerType };
+  if (pointers.size === 2) {
+    const info = pinchInfo();
+    drag = { mode: 'pinch', ...info, down: info.mid.slice(), baseDist: cam.dist, baseYaw: cam.yaw, baseMid: info.mid.slice(), pointerType };
+  }
+  if (pointerType === 'touch') markMoving(true);
   canvas.classList.add('dragging');
   el('hint').hidden = true;
-});
+}, { passive: true });
 function pinchInfo() { const [a, b] = [...pointers.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]), ang: Math.atan2(b[1] - a[1], b[0] - a[0]), mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; }
 canvas.addEventListener('pointermove', (e) => {
   const pt = local(e);
@@ -1236,27 +1745,69 @@ canvas.addEventListener('pointermove', (e) => {
     zoomAt(now.mid, drag.d / Math.max(1, now.d));
     cam.yaw -= now.ang - drag.ang;
     panBy(drag.mid, now.mid);
-    Object.assign(drag, now); moved += 10; busy(); draw(); return;
+    drag.d = now.d; drag.ang = now.ang; drag.mid = now.mid;
+    moved += 10;
+    // A finger has to move the 3D camera. A flat slide hides the pins and leaves a hole.
+    if (drag.pointerType === 'touch') { markMoving(true); busy(); draw(); return; }
+    preview = {
+      dx: now.mid[0] - drag.baseMid[0], dy: now.mid[1] - drag.baseMid[1],
+      scale: drag.baseDist / cam.dist, rot: cam.yaw - drag.baseYaw,
+      ox: drag.baseMid[0], oy: drag.baseMid[1], baseDist: drag.baseDist,
+    };
+    showPreview(); scheduleView(); return;
   }
   const [lx, ly] = drag.last;
   moved += Math.abs(pt[0] - lx) + Math.abs(pt[1] - ly);
   if (drag.mode === 'turn') {
     cam.yaw += (pt[0] - lx) * 0.006;
     if (view === '3d') cam.pitch = Math.min(1.12, Math.max(0.35, cam.pitch + (pt[1] - ly) * 0.004));
-  } else panBy([lx, ly], pt);
-  drag.last = pt; busy(); draw();
-});
+    drag.last = pt; busy(); draw(); return;
+  }
+  panBy([lx, ly], pt);
+  drag.last = pt;
+  if (drag.pointerType === 'touch' || e.pointerType === 'touch') {
+    drag.pointerType = 'touch';
+    markMoving(true); busy(); draw(); return;
+  }
+  preview = { dx: pt[0] - drag.down[0], dy: pt[1] - drag.down[1], scale: 1, rot: 0, ox: drag.down[0], oy: drag.down[1], baseDist: cam.dist };
+  showPreview(); scheduleView();
+}, { passive: true });
+// iOS will scroll the installed app unless the touch is cancelled. touch-action is not enough there.
+canvas.addEventListener('touchmove', (e) => { if (drag) e.preventDefault(); }, { passive: false });
 function endPointer(e) {
-  pointers.delete(e.pointerId);
-  if (pointers.size === 1) { drag = { mode: 'pan', last: [...pointers.values()][0] }; return; }
+  if (e && e.pointerId != null) pointers.delete(e.pointerId);
+  if (pointers.size === 1 && drag) {
+    if (preview) bakeNow();
+    const pt = [...pointers.values()][0];
+    drag = { mode: 'pan', last: pt.slice(), down: pt.slice(), baseDist: cam.dist, baseYaw: cam.yaw, baseMid: pt.slice(), pointerType: drag.pointerType };
+    if (drag.pointerType === 'touch') markMoving(true);
+    return;
+  }
   if (pointers.size) return;
+  if (!drag && !preview) { canvas.classList.remove('dragging'); return; }
   canvas.classList.remove('dragging');
-  if (drag && moved < 6 && e.type === 'pointerup') { const p = pick(...local(e)); select(p, true); }
-  else if (moved >= 6) noteView();
+  const kind = e && e.type;
+  const click = drag && moved < 6 && !preview && (kind === 'pointerup' || kind === 'touchend');
+  const movedIt = moved >= 6 || !!preview || !!(drag && moved >= 6);
+  const hadDrag = !!drag;
   drag = null;
+  moved = 0;
+  if (click) { clearPreview(); const p = pick(...pointOf(e)); select(p, true); }
+  else if (movedIt || hadDrag) { noteView(); bakeNow(); }
+  else clearPreview();
 }
-canvas.addEventListener('pointerup', endPointer);
-canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('pointerup', endPointer, { passive: true });
+canvas.addEventListener('pointercancel', endPointer, { passive: true });
+// Standalone iOS often delivers the lift to the document, or only as touchend, and never to the canvas.
+function endIfLost(e) {
+  if (!drag && !preview) return;
+  if (e && e.target === canvas) return;
+  endPointer(e);
+}
+addEventListener('pointerup', endIfLost, { passive: true });
+addEventListener('pointercancel', endIfLost, { passive: true });
+addEventListener('touchend', (e) => { if (drag || preview) endPointer(e); }, { passive: true });
+addEventListener('touchcancel', (e) => { if (drag || preview) endPointer(e); }, { passive: true });
 canvas.addEventListener('pointerleave', () => { if (!drag && hover) { hover = null; showTip(null); draw(); } });
 function panBy(from, to) {
   const a = unproj(...from), b = unproj(...to);
@@ -1310,6 +1861,7 @@ function setView(v, animate = true) {
   view = v;
   for (const b of document.querySelectorAll('#view button')) b.setAttribute('aria-pressed', String(b.dataset.v === v));
   try { localStorage.setItem('leonida-map-view', v); } catch (e) { /* storage blocked: the switch still works */ }
+  if (v === '3d') loadWorld();
   // Seen from far out, the flat view covers less ground than the tilted one: fit the state again.
   // Closer in, keep the same spot in the middle of the screen.
   pendingDest = null;
@@ -1322,14 +1874,14 @@ canvas.addEventListener('keydown', (e) => { if (e.key === 'v' || e.key === 'V') 
 el('home').addEventListener('click', () => fitAll(placed.filter(visible), true, view === '2d' ? 0 : PITCH3D));
 
 /* ---------- latest patch, for staleness warnings ---------- */
-const latest = FEED.latestPatch && FEED.latestPatch.version ? FEED.latestPatch : null;
+let latest = FEED.latestPatch && FEED.latestPatch.version ? FEED.latestPatch : null;
 
 /* ---------- detail card ---------- */
 const card = el('card');
 const PREC = {
   spot: () => 'Position: checked on the spot.',
-  mapped: (p) => `Position: exact. Taken from the community map data (Open GTA 6 Map): "${p.mapRef.name}".`,
-  near: (p) => `Position: next to it. The pin is on "${p.mapRef.name}", right beside the spot.`,
+  mapped: (p) => p.mapRef ? `Position: exact. Taken from the community map data (Open GTA 6 Map): "${p.mapRef.name}".` : 'Position: exact spot.',
+  near: (p) => p.mapRef ? `Position: next to it. The pin is on "${p.mapRef.name}", right beside the spot.` : 'Position: next to it.',
   area: () => 'Position: approximate. Only the town or district is known, so the pin sits in its middle (the ring).',
   region: () => 'Position: rough. Only the region is known (dashed ring).',
 };
@@ -1402,7 +1954,7 @@ function select(p, fromMap = false, focus = false) {
   paintShot(p);
   el('card-found').hidden = p.layer === 'challenge';
   el('card-prec').textContent = p.w ? PREC[p.precision](p) + (p.mw.length ? ` It has ${p.mw.length + 1} spots: numbered on the map while this card is open.` : '') : 'Not on the map yet: no source says exactly where.';
-  el('card-summary').textContent = p.summary;
+  el('card-summary').textContent = p.summary || '';
   const how = el('card-how'); how.replaceChildren();
   if (p.how?.length) how.append(h('h3', { text: 'How' }), h('ol', {}, ...p.how.map((x) => h('li', { text: x }))));
   const guide = el('card-guide');
@@ -1417,8 +1969,9 @@ function select(p, fromMap = false, focus = false) {
   if (p.needs) dl.append(h('dt', { text: 'Needs' }), h('dd', { text: p.needs }));
   if (p.checked) dl.append(h('dt', { text: 'Tested' }), h('dd', { text: `${p.checked.on} on ${p.checked.platform}, v${p.checked.version}` }));
   if (p.mw.length) dl.append(h('dt', { text: 'Spots' }), h('dd', {}, h('ol', {}, ...[p.mapRef?.name || p.name, ...p.mw.map((m) => m.label)].map((x) => h('li', { text: x })))));
-  const src = el('card-src'); src.replaceChildren(...p.sources.map((s) => h('li', {}, safe(s.url) ? h('a', { href: s.url, target: '_blank', rel: 'noopener', text: s.publisher }) : s.publisher, s.read ? h('small', { text: ' · read ' + dateFmt.format(D(s.read)) }) : null)));
-  const lastRead = p.sources.map((s) => s.read).filter(Boolean).sort().pop();
+  const sources = p.sources || [];
+  const src = el('card-src'); src.replaceChildren(...sources.map((s) => h('li', {}, safe(s.url) ? h('a', { href: s.url, target: '_blank', rel: 'noopener', text: s.publisher }) : s.publisher, s.read ? h('small', { text: ' · read ' + dateFmt.format(D(s.read)) }) : null)));
+  const lastRead = sources.map((s) => s.read).filter(Boolean).sort().pop();
   let warn = p.status === 'Tested' ? '' : 'Not tested by us yet.';
   if (latest && lastRead && D(latest.date) > D(lastRead) && !(p.checked && p.checked.version === latest.version)) warn = `Read before update ${latest.version} (${dateFmt.format(D(latest.date))}). It may have changed; check in game.`;
   el('card-warn').textContent = [p.statusNote ? 'Why ' + p.status + ': ' + p.statusNote : '', warn].filter(Boolean).join(' ');
@@ -1438,6 +1991,11 @@ function select(p, fromMap = false, focus = false) {
   shareCam = true;
   syncHash(pendingDest);
   if (focus) card.focus({ preventScroll: true });
+  // Steps, sources and the photo live in the details file. The header is already up; fill the card when it arrives.
+  if (p.layer !== 'challenge' && p.summary == null) {
+    const id = p.id;
+    loadDetails().then(() => { if (selected && selected.id === id && selected.summary != null) select(selected, true, false); });
+  }
 }
 el('card-x').addEventListener('click', () => { select(null); canvas.focus(); });
 // Street level: fly right down onto the pin, tilted, so the blocks around it stand up.
@@ -1495,7 +2053,12 @@ if (state.region) regSel.value = state.region;
 regSel.addEventListener('change', () => { state.region = regSel.value; refresh(); const list = placed.filter(visible); if (list.length) fitAll(list); });
 let qt = 0;
 el('q').value = boot.q;
-el('q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); refresh(); const list = placed.filter(visible); if (state.q && list.length) fitAll(list); }, 160); });
+el('q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => {
+  state.q = e.target.value.trim().toLowerCase();
+  const run = () => { refresh(); const list = placed.filter(visible); if (state.q && list.length) fitAll(list); };
+  run();
+  if (state.q && places.some((p) => p.summary == null)) loadDetails().then(run);
+}, 160); });
 el('hide-found').setAttribute('aria-pressed', String(state.hideFound));
 el('hide-found').addEventListener('click', () => {
   state.hideFound = !state.hideFound;
@@ -1546,7 +2109,7 @@ function refresh() {
 }
 /** The list under the map follows the same search, category and region as the pins. */
 function applyList() {
-  const match = (p) => p.w ? visible(p) : (!state.q || (p.name + ' ' + p.area + ' ' + p.summary).toLowerCase().includes(state.q));
+  const match = (p) => p.w ? visible(p) : (!state.q || hay(p).includes(state.q));
   for (const b of document.querySelectorAll('#plist button[data-id], #ulist button[data-id]')) {
     const p = byId.get(b.dataset.id);
     b.parentElement.hidden = !(p && match(p));
@@ -1568,10 +2131,18 @@ for (const g of groups) if (g.items.length) plist.append(h('div', { class: 'reg'
 const unplaced = places.filter((p) => !p.w);
 const ulist = el('ulist');
 if (unplaced.length) ulist.append(h('div', { class: 'reg' }, h('ul', { class: 'plist' }, ...unplaced.map(row)))); else el('unplaced').hidden = true;
-const leads = el('leads');
-const fresh = (FEED.intel || []).filter((i) => (i.cat === 'secret' || i.cat === 'cheat') && i.status !== 'Official' && safe(i.url)).slice(0, 8);
-for (const i of fresh) leads.append(h('div', { class: 'lead' }, h('span', { class: 'lab ' + i.status, text: i.status }), ' ', h('a', { href: i.url, target: '_blank', rel: 'noopener', text: i.title }), h('small', { text: i.publisher + (i.date ? ' · ' + dateFmt.format(D(i.date)) : '') })));
-if (!fresh.length) el('fresh').hidden = true;
+function paintLeads() {
+  FEED = window.LEONIDA_FEED || FEED;
+  latest = FEED.latestPatch && FEED.latestPatch.version ? FEED.latestPatch : null;
+  const leads = el('leads');
+  if (!leads) return;
+  const fresh = (FEED.intel || []).filter((i) => (i.cat === 'secret' || i.cat === 'cheat') && i.status !== 'Official' && safe(i.url)).slice(0, 8);
+  leads.replaceChildren();
+  for (const i of fresh) leads.append(h('div', { class: 'lead' }, h('span', { class: 'lab ' + i.status, text: i.status }), ' ', h('a', { href: i.url, target: '_blank', rel: 'noopener', text: i.title }), h('small', { text: i.publisher + (i.date ? ' · ' + dateFmt.format(D(i.date)) : '') })));
+  const box = el('fresh'); if (box) box.hidden = !fresh.length;
+  if (selected && selected.sources) select(selected, true, false);
+}
+if (el('fresh')) el('fresh').hidden = true;
 
 /* ---------- start ---------- */
 resize();
@@ -1604,17 +2175,55 @@ addEventListener('hashchange', () => {
     for (const b of document.querySelectorAll('#view button')) b.setAttribute('aria-pressed', String(b.dataset.v === view));
   }
   if (s.cam) { shareCam = true; pendingDest = null; Object.assign(cam, s.cam); anim = null; zoomTo = null; }
-  const p = s.p ? places.find((x) => x.id === s.p) || null : (s.c ? challengeById.get(s.c) || null : null);
-  if (p !== selected) {
-    const write = hashWrite; hashWrite = false; select(p, !!s.cam || !p); hashWrite = write;
-  } else if (!s.cam && (s.region || s.q)) {
-    const list = placed.filter(visible);
-    if (list.length) fitAll(list);
-  }
-  refresh();
+  const openHashed = () => {
+    const p = s.p ? places.find((x) => x.id === s.p) || null : (s.c ? challengeById.get(s.c) || null : null);
+    if (p !== selected) {
+      const write = hashWrite; hashWrite = false; select(p, !!s.cam || !p); hashWrite = write;
+    } else if (!s.cam && (s.region || s.q)) {
+      const list = placed.filter(visible);
+      if (list.length) fitAll(list);
+    }
+    refresh();
+  };
+  if (s.c && !challengeById.has(s.c)) { loadChallenges().then(openHashed); return; }
+  if ((s.p || s.q) && places.some((p) => p.summary == null)) { loadDetails().then(openHashed); return; }
+  openHashed();
 });
 if (document.fonts?.ready) document.fonts.ready.then(() => { sprites.clear(); TAGM = null; draw(); });
-loadWorld();
+if (view !== '2d') loadWorld();
+else prefetchMapTiles();
+// Phones drop a canvas when the tab has used too much bitmap memory. Keep the
+// flat map: throw away tile images, and if 3D was on, come back to 2D.
+function dropCityBuffers() {
+  cache.ok = false; ahead.ok = false; old.ok = false; old.t = 0;
+  releasePins();
+  for (const b of [front, back, prev, aheadBuf]) if (b) releaseCanvas(b.cv);
+  releaseCanvas(partialCv);
+  for (const sp of sprites.values()) releaseCanvas(sp.cv);
+  sprites.clear();
+  for (const s of tileSlots.values()) { s.img.onload = null; s.img.src = ''; }
+  tileSlots.clear();
+}
+canvas.addEventListener('contextlost', (e) => {
+  e.preventDefault();
+  dropCityBuffers();
+  if (view !== '2d') setView('2d', false);
+});
+canvas.addEventListener('contextrestored', () => {
+  ctx = canvas.getContext('2d');
+  prefetchMapTiles();
+  draw();
+});
+canvas.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  dropCityBuffers();
+  if (view !== '2d') setView('2d', false);
+});
+canvas.addEventListener('webglcontextrestored', () => { if (ctx) draw(); });
+if (boot.p || boot.q) loadDetails().then(() => { if (boot.q) refresh(); if (selected && selected.summary != null) select(selected, true, false); });
+if (boot.c) loadChallenges().then(() => { const p = challengeById.get(boot.c); if (p && (!selected || selected.id !== p.id)) select(p, !!boot.cam); refresh(); });
+// Feed and exploration pins are not needed for the first picture. Load them on the next frame.
+requestAnimationFrame(() => { loadFeed(); if (!boot.c) loadChallenges().then(() => refresh()); });
 // Another tab (a guide page, or this map) writes the same leonida-found-v1 list.
 // The storage event fires here, not in the tab that wrote it.
 addEventListener('storage', (e) => {

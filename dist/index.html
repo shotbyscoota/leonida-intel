@@ -626,6 +626,29 @@ nav a,footer li a,a.link,.brand{display:inline-flex;align-items:center}
 small{font-size:max(12px,.84em)}
 #prep .steps input[type=checkbox]{width:24px;height:24px}
 </style>
+<!-- PWA. See tools/lib/pwa.mjs. -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GTADROPZ">
+<script>if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("standalone")</script>
+<style>
+html.standalone .stage{height:calc(100vh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);height:calc(100dvh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);min-height:0;max-height:none}
+@media (max-width:860px){html.standalone .stage{height:calc(100vh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);height:calc(100dvh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);min-height:0;max-height:none}}
+html.standalone .top{padding-top:env(safe-area-inset-top, 0px)}
+.pwa-hint{position:fixed;z-index:80;left:max(12px, env(safe-area-inset-left, 0px));right:max(12px, env(safe-area-inset-right, 0px));bottom:calc(12px + env(safe-area-inset-bottom, 0px));display:flex;align-items:center;gap:10px;padding:10px 12px;background:#151318;color:#fff3e4;border:2px solid #ff2e7e;box-shadow:4px 4px 0 #ff2e7e;font:700 14px/1.35 "DM Sans", system-ui, sans-serif}
+.pwa-hint[hidden]{display:none}
+.pwa-hint p{margin:0;flex:1;min-width:0}
+.pwa-hint button{font:700 12px/1 "DM Sans", system-ui, sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-height:40px}
+.pwa-hint .pwa-go{background:#ff2e7e;color:#0b0a0c;border:0;padding:0 12px}
+.pwa-hint .pwa-no{background:none;color:#fff3e4;border:2px solid #2a2630;padding:0 10px}
+.pwa-hint.on-map{right:calc(68px + env(safe-area-inset-right, 0px))}
+html.standalone .pwa-hint{display:none}
+@media print{.pwa-hint{display:none}}
+</style>
+<!-- /PWA head -->
 </head>
 <body>
 <!-- kind: gaming (unofficial fan launch desk). Deal: Vice City after dark. Palette from the stand-in night photographs: asphalt black, bone, sunset pink to orange, sodium yellow, Miami teal.
@@ -668,9 +691,8 @@ small{font-size:max(12px,.84em)}
   <input type="hidden" name="form-name" value="patch-alerts">
   <input type="hidden" name="from" value="hero">
   <p class="alerts-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-  <label class="alerts-k" for="alerts-hero">Get patch alerts the day Rockstar drops an update.</label>
+  <label class="alerts-k" for="alerts-hero">Patch alerts and big GTA 6 news when it happens, plus a short roundup every week or so. Unsubscribe anytime.</label>
   <div class="alerts-row"><input id="alerts-hero" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Your email"><button class="btn" type="submit">Get alerts</button></div>
-  <p class="alerts-fine">One email per update. Unsubscribe anytime.</p>
 </form>
 <!-- /alerts:hero -->
       </div>
@@ -746,9 +768,8 @@ small{font-size:max(12px,.84em)}
   <input type="hidden" name="form-name" value="patch-alerts">
   <input type="hidden" name="from" value="patch-log">
   <p class="alerts-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-  <label class="alerts-k" for="alerts-patch-log">Get patch alerts the day Rockstar drops an update.</label>
+  <label class="alerts-k" for="alerts-patch-log">Patch alerts and big GTA 6 news when it happens, plus a short roundup every week or so. Unsubscribe anytime.</label>
   <div class="alerts-row"><input id="alerts-patch-log" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Your email"><button class="btn" type="submit">Get alerts</button></div>
-  <p class="alerts-fine">One email per update. Unsubscribe anytime.</p>
 </form>
 <!-- /alerts:patch-log -->
     </div>
@@ -798,9 +819,9 @@ small{font-size:max(12px,.84em)}
     </div>
     <div class="paper">
       <article class="lead" id="lead">
-        <span class="stamp">Front page · destroy all fanboys!</span>
-        <h3><a id="lead-link" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPYmMyTFJJZ01rVVAxUFdLX3ppVTNGcWVsTzJYUzJ1cGNiRnRfZjFGcl95SDc0bjFSUm5oaER1eU5SVmlhRURBYTlBekViRFU4UWE4QVI4enVjTS1JRGNPM0stN3RuLWNGenNiZ3pMVWJlRzFkakloMEJJdUtld2VndjBFMEF1REtoS2ItMUZn?oc=5" target="_blank" rel="noopener">Developer Opens Invites for Real-Life GTA VI Fitness App Test</a></h3>
-        <p id="lead-body">destroy all fanboys! · 12 Dec. Picked from Google News; open the outlet for the full story.</p>
+        <span class="stamp">Front page · Polygon.com</span>
+        <h3><a id="lead-link" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE92MzVVRVF1aDNObjJ4eG8wcUk5V2dYSUh5RzU0ZWIzYmVuVngtR3Q3NWtYdG0yRG9oX2p4VHFMZnZza3N5Z2MzdnFEOG9zelNkcXBGcEhWRHZaSnBjM1Atd2NWSzVjTDBKYm03MHAwWnBpRkZX?oc=5" target="_blank" rel="noopener">GTA 6 Exploit Lets Players Register Tanks, Boats, and More</a></h3>
+        <p id="lead-body">Polygon.com · 18 Dec. Picked from Google News; open the outlet for the full story.</p>
         <div class="pic"><img src="img/bridge.webp" alt="A city skyline and a lit bridge reflected in the bay at night" loading="lazy" width="1400" height="933" data-source="stand-in"></div>
       </article>
       <div class="cols" id="stories" aria-label="Latest headlines"></div>
@@ -932,7 +953,7 @@ small{font-size:max(12px,.84em)}
         </ul>
       </div>
     </div>
-    <p class="legal">Facts last checked: <span id="facts-checked">12 December 2026</span>. Intel board: automatic, see each card. Photographs: Pexels. Videos play from YouTube only when you press play.</p>
+    <p class="legal">Facts last checked: <span id="facts-checked">19 December 2026</span>. Intel board: automatic, see each card. Photographs: Pexels. Videos play from YouTube only when you press play.</p>
   </div>
 </footer>
 
@@ -973,5 +994,66 @@ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 var t=document.querySelector('h1')||document.body;if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
 try{t.focus({preventScroll:true});}catch(e){}});})();</script>
 <!-- /Back to top -->
+<!-- PWA boot. See tools/lib/pwa.mjs. -->
+<div class="pwa-hint" role="region" aria-label="Install the app" hidden>
+  <p></p>
+  <button class="pwa-go" type="button" hidden>Install</button>
+  <button class="pwa-no" type="button">Not now</button>
+</div>
+<script>
+(function () {
+  var KEY = "gtadropz-install-dismissed";
+  function installed() {
+    return matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
+  }
+  if (installed()) document.documentElement.classList.add("standalone");
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(function () {});
+    });
+  }
+  function dismissed() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function remember() { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+  function phone() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|Tablet/i.test(ua) && !/iPhone/.test(ua)) return false;
+    if (/iPhone|iPod/.test(ua)) return true;
+    if (/Android/.test(ua) && /Mobile/.test(ua)) return true;
+    return matchMedia("(max-width: 540px) and (pointer: coarse)").matches;
+  }
+  var bar = document.querySelector(".pwa-hint");
+  if (!bar || !phone() || installed() || dismissed()) return;
+  var text = bar.querySelector("p");
+  var go = bar.querySelector(".pwa-go");
+  var no = bar.querySelector(".pwa-no");
+  if (/^\/map(\.html)?$/.test(location.pathname)) bar.classList.add("on-map");
+  function hide() { bar.hidden = true; }
+  no.addEventListener("click", function () { remember(); hide(); });
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    if (!phone() || installed() || dismissed()) return;
+    e.preventDefault();
+    deferred = e;
+    text.textContent = "Install the app";
+    go.hidden = false;
+    bar.hidden = false;
+  });
+  go.addEventListener("click", function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; remember(); hide(); });
+  });
+  var ios = /iPhone|iPod/.test(navigator.userAgent || "");
+  if (ios && !deferred) {
+    window.setTimeout(function () {
+      if (installed() || dismissed() || !bar.hidden) return;
+      text.textContent = "Share, then Add to Home Screen.";
+      go.hidden = true;
+      bar.hidden = false;
+    }, 1200);
+  }
+})();
+</script>
+<!-- /PWA boot -->
 </body>
 </html>

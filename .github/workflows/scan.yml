@@ -44,9 +44,10 @@ jobs:
           node-version: 22
       - name: Tests and content check
         run: |
-          node --test tools/test-updater.mjs tools/test-map.mjs
+          node --test tools/test-updater.mjs tools/test-map.mjs tools/test-map-gl.mjs
           node tools/update-feed.mjs --check
           node tools/build-map.mjs --check
+          node tools/map-gl/build.mjs --check
           node tools/audit-map.mjs
           node tools/intel/build.mjs --check
           node --test tools/test-intel.mjs tools/test-found.mjs

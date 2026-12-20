@@ -18,13 +18,36 @@
 <meta name="twitter:url" content="https://gtadropz.com/intel/beginner-guides/">
 <meta name="twitter:image" content="https://gtadropz.com/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- PWA. See tools/lib/pwa.mjs. -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GTADROPZ">
+<script>if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("standalone")</script>
+<style>
+html.standalone .stage{height:calc(100vh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);height:calc(100dvh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);min-height:0;max-height:none}
+@media (max-width:860px){html.standalone .stage{height:calc(100vh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);height:calc(100dvh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);min-height:0;max-height:none}}
+html.standalone .top{padding-top:env(safe-area-inset-top, 0px)}
+.pwa-hint{position:fixed;z-index:80;left:max(12px, env(safe-area-inset-left, 0px));right:max(12px, env(safe-area-inset-right, 0px));bottom:calc(12px + env(safe-area-inset-bottom, 0px));display:flex;align-items:center;gap:10px;padding:10px 12px;background:#151318;color:#fff3e4;border:2px solid #ff2e7e;box-shadow:4px 4px 0 #ff2e7e;font:700 14px/1.35 "DM Sans", system-ui, sans-serif}
+.pwa-hint[hidden]{display:none}
+.pwa-hint p{margin:0;flex:1;min-width:0}
+.pwa-hint button{font:700 12px/1 "DM Sans", system-ui, sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-height:40px}
+.pwa-hint .pwa-go{background:#ff2e7e;color:#0b0a0c;border:0;padding:0 12px}
+.pwa-hint .pwa-no{background:none;color:#fff3e4;border:2px solid #2a2630;padding:0 10px}
+.pwa-hint.on-map{right:calc(68px + env(safe-area-inset-right, 0px))}
+html.standalone .pwa-hint{display:none}
+@media print{.pwa-hint{display:none}}
+</style>
+<!-- /PWA head -->
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/intel/intel.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="module" src="/intel/intel.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTADROPZ","item":"https://gtadropz.com/"},{"@type":"ListItem","position":2,"name":"All Intel","item":"https://gtadropz.com/intel/"},{"@type":"ListItem","position":3,"name":"Beginner guides","item":"https://gtadropz.com/intel/beginner-guides/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Beginner guides (GTA 6)","description":"Controls, saving, travel and the basics the game never explains.","url":"https://gtadropz.com/intel/beginner-guides/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://gtadropz.com/intel/beginner-guides/chapter-1-end-what-you-lose/","name":"What do I lose at the end of Chapter 1 in GTA VI, and what should I do before Tourist Trap?"},{"@type":"ListItem","position":2,"url":"https://gtadropz.com/intel/beginner-guides/save/","name":"Save by hand, and why it sometimes won't let you"},{"@type":"ListItem","position":3,"url":"https://gtadropz.com/intel/beginner-guides/gta6-first-hours-tips/","name":"What should I know in my first hours of GTA 6 (cash, bank, police, scanning)?"},{"@type":"ListItem","position":4,"url":"https://gtadropz.com/intel/beginner-guides/earbuds/","name":"Listen to the radio on foot"},{"@type":"ListItem","position":5,"url":"https://gtadropz.com/intel/beginner-guides/hidden-controls/","name":"17 hidden controls, on one sheet"},{"@type":"ListItem","position":6,"url":"https://gtadropz.com/intel/beginner-guides/flip-car/","name":"Flip your car back over (or shove a boat off the beach)"},{"@type":"ListItem","position":7,"url":"https://gtadropz.com/intel/beginner-guides/classic-controls/","name":"Get GTA V's controls back"},{"@type":"ListItem","position":8,"url":"https://gtadropz.com/intel/character-abilities/relationship/","name":"Raise Jason and Lucia's relationship"},{"@type":"ListItem","position":9,"url":"https://gtadropz.com/intel/beginner-guides/replay/","name":"Want to replay a mission? Plan your saves"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Beginner guides (GTA 6)","description":"Controls, saving, travel and the basics the game never explains.","url":"https://gtadropz.com/intel/beginner-guides/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://gtadropz.com/intel/beginner-guides/chapter-1-end-what-you-lose/","name":"What do I lose at the end of Chapter 1 in GTA VI, and what should I do before Tourist Trap?"},{"@type":"ListItem","position":2,"url":"https://gtadropz.com/intel/beginner-guides/save/","name":"Save by hand, and why it sometimes won't let you"},{"@type":"ListItem","position":3,"url":"https://gtadropz.com/intel/beginner-guides/gta6-first-hours-tips/","name":"What should I know in my first hours of GTA 6 (cash, bank, police, scanning)?"},{"@type":"ListItem","position":4,"url":"https://gtadropz.com/intel/beginner-guides/earbuds/","name":"Listen to the radio on foot"},{"@type":"ListItem","position":5,"url":"https://gtadropz.com/intel/beginner-guides/hidden-controls/","name":"17 hidden controls, on one sheet"},{"@type":"ListItem","position":6,"url":"https://gtadropz.com/intel/beginner-guides/flip-car/","name":"Flip your car back over (or shove a boat off the beach)"},{"@type":"ListItem","position":7,"url":"https://gtadropz.com/intel/beginner-guides/classic-controls/","name":"Get GTA V's controls back"},{"@type":"ListItem","position":8,"url":"https://gtadropz.com/intel/beginner-guides/replay/","name":"Want to replay a mission? Plan your saves"},{"@type":"ListItem","position":9,"url":"https://gtadropz.com/intel/character-abilities/relationship/","name":"Raise Jason and Lucia's relationship"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -103,35 +126,21 @@
   <div class="ft"><span>Checked 25 Nov 2026</span><span>2 sources</span></div>
 
 </li>
-<li class="card glass rv" style="--c:#b57bff" data-id="relationship" data-st="corroborated" data-t="raise jason and lucia&#39;s relationship">
-  <div class="tp"><span>Abilities</span><span><span class="st corroborated sm">Corroborated</span> <button class="bm" type="button" data-bm="relationship" aria-pressed="false" aria-label="Save Raise Jason and Lucia&#39;s relationship"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
-  <h3><a href="/intel/character-abilities/relationship/">Raise Jason and Lucia&#39;s relationship</a></h3>
-  <p>Four levels, a heart for every kind act, and you have to play both of them.</p>
-  <div class="ft"><span>Checked 18 Nov 2026</span><span>2 sources</span></div>
-
-</li>
 <li class="card glass rv" style="--c:#19e3d0" data-id="replay" data-st="corroborated" data-t="want to replay a mission? plan your saves">
   <div class="tp"><span>Beginner</span><span><span class="st corroborated sm">Corroborated</span> <button class="bm" type="button" data-bm="replay" aria-pressed="false" aria-label="Save Want to replay a mission? Plan your saves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
   <h3><a href="/intel/beginner-guides/replay/">Want to replay a mission? Plan your saves</a></h3>
   <p>GTA VI has no mission replay. Your save slots are the replay.</p>
   <div class="ft"><span>Checked 23 Nov 2026</span><span>2 sources</span></div>
 
+</li>
+<li class="card glass rv" style="--c:#b57bff" data-id="relationship" data-st="corroborated" data-t="raise jason and lucia&#39;s relationship">
+  <div class="tp"><span>Abilities</span><span><span class="st corroborated sm">Corroborated</span> <button class="bm" type="button" data-bm="relationship" aria-pressed="false" aria-label="Save Raise Jason and Lucia&#39;s relationship"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/character-abilities/relationship/">Raise Jason and Lucia&#39;s relationship</a></h3>
+  <p>Four levels, a heart for every kind act, and you have to play both of them.</p>
+  <div class="ft"><span>Checked 18 Nov 2026</span><span>2 sources</span></div>
+
 </li></ul>
-<section class="unconf" aria-labelledby="unc-h"><h2 id="unc-h"><svg width="28" height="28" style="stroke:currentColor;fill:none;stroke-width:2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.5"/></svg>Unconfirmed</h2><p>Leads we have not been able to confirm. One source so far, or reports disagree. They are not facts and search shows them last.</p><ul class="cards"><li class="card glass rv" style="--c:#19e3d0" data-id="fast-travel" data-st="unverified" data-t="fast travel: skip the drive for $100">
-  <div class="tp"><span>Beginner</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="fast-travel" aria-pressed="false" aria-label="Save Fast travel: skip the drive for $100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
-  <h3><a href="/intel/beginner-guides/fast-travel/">Fast travel: skip the drive for $100</a></h3>
-  <p>There&#39;s no teleport menu. Taxis, the RydeMe app and buses do the job.</p>
-  <div class="ft"><span>Checked 19 Nov 2026</span><span>1 source</span></div>
-
-</li>
-<li class="card glass rv" style="--c:#7ab8ff" data-id="own-cars" data-st="unverified" data-t="keep a car for good, and get it back when it&#39;s wrecked">
-  <div class="tp"><span>Property</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="own-cars" aria-pressed="false" aria-label="Save Keep a car for good, and get it back when it&#39;s wrecked"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
-  <h3><a href="/intel/properties-businesses/own-cars/">Keep a car for good, and get it back when it&#39;s wrecked</a></h3>
-  <p>Only registered cars come back. Everything else is gone for good, trunk and all.</p>
-  <div class="ft"><span>Checked 19 Nov 2026</span><span>1 source</span></div>
-
-</li>
-<li class="card glass rv" style="--c:#19e3d0" data-id="auto-drive" data-st="unverified" data-t="let the car drive itself (auto drive)">
+<section class="unconf" aria-labelledby="unc-h"><h2 id="unc-h"><svg width="28" height="28" style="stroke:currentColor;fill:none;stroke-width:2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.5"/></svg>Unconfirmed</h2><p>Leads we have not been able to confirm. One source so far, or reports disagree. They are not facts and search shows them last.</p><ul class="cards"><li class="card glass rv" style="--c:#19e3d0" data-id="auto-drive" data-st="unverified" data-t="let the car drive itself (auto drive)">
   <div class="tp"><span>Beginner</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="auto-drive" aria-pressed="false" aria-label="Save Let the car drive itself (Auto Drive)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
   <h3><a href="/intel/beginner-guides/auto-drive/">Let the car drive itself (Auto Drive)</a></h3>
   <p>A cinematic cruise to any waypoint. It isn&#39;t fast travel: it waits in traffic.</p>
@@ -152,25 +161,11 @@
   <div class="ft"><span>Checked 25 Nov 2026</span><span>1 source</span></div>
 
 </li>
-<li class="card glass rv" style="--c:#19e3d0" data-id="pet-animals" data-st="unverified" data-t="pet the dogs (and cats)">
-  <div class="tp"><span>Beginner</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="pet-animals" aria-pressed="false" aria-label="Save Pet the dogs (and cats)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
-  <h3><a href="/intel/beginner-guides/pet-animals/">Pet the dogs (and cats)</a></h3>
-  <p>There&#39;s no prompt on screen. Praise them first, and the pet option appears.</p>
-  <div class="ft"><span>Checked 19 Nov 2026</span><span>1 source</span></div>
-
-</li>
 <li class="card glass rv" style="--c:#b57bff" data-id="get-fit" data-st="unverified" data-t="raise your strength and stamina">
   <div class="tp"><span>Abilities</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="get-fit" aria-pressed="false" aria-label="Save Raise your strength and stamina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
   <h3><a href="/intel/character-abilities/get-fit/">Raise your strength and stamina</a></h3>
   <p>Workouts hit a daily wall; protein halves the wait. One odd side quest adds max stamina.</p>
   <div class="ft"><span>Checked 21 Nov 2026</span><span>2 sources</span></div>
-
-</li>
-<li class="card glass rv" style="--c:#19e3d0" data-id="repair-refuel" data-st="unverified" data-t="repair your car at the gas pump">
-  <div class="tp"><span>Beginner</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="repair-refuel" aria-pressed="false" aria-label="Save Repair your car at the gas pump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
-  <h3><a href="/intel/beginner-guides/repair-refuel/">Repair your car at the gas pump</a></h3>
-  <p>Gas stations fix wrecks too, and most players drive straight past.</p>
-  <div class="ft"><span>Checked 19 Nov 2026</span><span>1 source</span></div>
 
 </li>
 <li class="card glass rv" style="--c:#ff2e7e" data-id="lose-heat" data-st="unverified" data-t="shake the heat: respray, mask up, change clothes">
@@ -185,6 +180,34 @@
   <h3><a href="/intel/beginner-guides/skip-time/">Skip to night (or morning)</a></h3>
   <p>Some jobs only run at certain hours. Sleep, and you pick the hour you wake up.</p>
   <div class="ft"><span>Checked 20 Nov 2026</span><span>3 sources</span></div>
+
+</li>
+<li class="card glass rv" style="--c:#19e3d0" data-id="fast-travel" data-st="unverified" data-t="fast travel: skip the drive for $100">
+  <div class="tp"><span>Beginner</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="fast-travel" aria-pressed="false" aria-label="Save Fast travel: skip the drive for $100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/beginner-guides/fast-travel/">Fast travel: skip the drive for $100</a></h3>
+  <p>There&#39;s no teleport menu. Taxis, the RydeMe app and buses do the job.</p>
+  <div class="ft"><span>Checked 19 Nov 2026</span><span>1 source</span></div>
+
+</li>
+<li class="card glass rv" style="--c:#7ab8ff" data-id="own-cars" data-st="unverified" data-t="keep a car for good, and get it back when it&#39;s wrecked">
+  <div class="tp"><span>Property</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="own-cars" aria-pressed="false" aria-label="Save Keep a car for good, and get it back when it&#39;s wrecked"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/properties-businesses/own-cars/">Keep a car for good, and get it back when it&#39;s wrecked</a></h3>
+  <p>Only registered cars come back. Everything else is gone for good, trunk and all.</p>
+  <div class="ft"><span>Checked 19 Nov 2026</span><span>1 source</span></div>
+
+</li>
+<li class="card glass rv" style="--c:#19e3d0" data-id="pet-animals" data-st="unverified" data-t="pet the dogs (and cats)">
+  <div class="tp"><span>Beginner</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="pet-animals" aria-pressed="false" aria-label="Save Pet the dogs (and cats)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/beginner-guides/pet-animals/">Pet the dogs (and cats)</a></h3>
+  <p>There&#39;s no prompt on screen. Praise them first, and the pet option appears.</p>
+  <div class="ft"><span>Checked 19 Nov 2026</span><span>1 source</span></div>
+
+</li>
+<li class="card glass rv" style="--c:#19e3d0" data-id="repair-refuel" data-st="unverified" data-t="repair your car at the gas pump">
+  <div class="tp"><span>Beginner</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="repair-refuel" aria-pressed="false" aria-label="Save Repair your car at the gas pump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/beginner-guides/repair-refuel/">Repair your car at the gas pump</a></h3>
+  <p>Gas stations fix wrecks too, and most players drive straight past.</p>
+  <div class="ft"><span>Checked 19 Nov 2026</span><span>1 source</span></div>
 
 </li></ul></section>
 </div>
@@ -205,6 +228,67 @@ if(u.host===location.host&&/^\/map(\.html)?$/.test(u.pathname))ev('map-open','Op
 else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
 document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);})();</script>
 <!-- /Visitor counter -->
+<!-- PWA boot. See tools/lib/pwa.mjs. -->
+<div class="pwa-hint" role="region" aria-label="Install the app" hidden>
+  <p></p>
+  <button class="pwa-go" type="button" hidden>Install</button>
+  <button class="pwa-no" type="button">Not now</button>
+</div>
+<script>
+(function () {
+  var KEY = "gtadropz-install-dismissed";
+  function installed() {
+    return matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
+  }
+  if (installed()) document.documentElement.classList.add("standalone");
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(function () {});
+    });
+  }
+  function dismissed() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function remember() { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+  function phone() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|Tablet/i.test(ua) && !/iPhone/.test(ua)) return false;
+    if (/iPhone|iPod/.test(ua)) return true;
+    if (/Android/.test(ua) && /Mobile/.test(ua)) return true;
+    return matchMedia("(max-width: 540px) and (pointer: coarse)").matches;
+  }
+  var bar = document.querySelector(".pwa-hint");
+  if (!bar || !phone() || installed() || dismissed()) return;
+  var text = bar.querySelector("p");
+  var go = bar.querySelector(".pwa-go");
+  var no = bar.querySelector(".pwa-no");
+  if (/^\/map(\.html)?$/.test(location.pathname)) bar.classList.add("on-map");
+  function hide() { bar.hidden = true; }
+  no.addEventListener("click", function () { remember(); hide(); });
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    if (!phone() || installed() || dismissed()) return;
+    e.preventDefault();
+    deferred = e;
+    text.textContent = "Install the app";
+    go.hidden = false;
+    bar.hidden = false;
+  });
+  go.addEventListener("click", function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; remember(); hide(); });
+  });
+  var ios = /iPhone|iPod/.test(navigator.userAgent || "");
+  if (ios && !deferred) {
+    window.setTimeout(function () {
+      if (installed() || dismissed() || !bar.hidden) return;
+      text.textContent = "Share, then Add to Home Screen.";
+      go.hidden = true;
+      bar.hidden = false;
+    }, 1200);
+  }
+})();
+</script>
+<!-- /PWA boot -->
 <!-- Back to top. See tools/lib/backtotop.mjs. -->
 <style>
 .btt{--btt-bottom:64px;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--btt-bottom) + env(safe-area-inset-bottom,0px));z-index:90;width:48px;height:48px;border-radius:50%;border:2px solid #0b0a0c;background:#ffd23f;color:#0b0a0c;box-shadow:3px 3px 0 #ff2e7e,0 0 14px rgba(255,46,126,.55);display:grid;place-items:center;padding:0;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}

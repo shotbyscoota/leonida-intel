@@ -13,10 +13,44 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# The world file's name is its content hash (leonida.<hash>.js), so a year is safe.
-# A return visit takes it from disk and does not revalidate.
+# Hashed filenames, written by tools/build-map.mjs, so a year is safe.
+# A return visit takes them from disk and does not revalidate.
+# World: the base (leonida.<hash>.js) and one file per area (leonida.x<col>y<row>.<hash>.js).
+# Map first paint: the pins index (pins.<hash>.js), place cards (details.<hash>.js) and the renderer (map.<hash>.js).
 [[headers]]
   for = "/data/leonida.*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/data/pins.*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/data/details.*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Raster map tiles. The folder name is a content hash, so a year is safe.
+[[headers]]
+  for = "/tiles/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/map.*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The GPU map: its content-hashed renderer, and the map engine in a folder named for its version
+[[headers]]
+  for = "/map-gl.*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/vendor/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
@@ -63,6 +97,19 @@
   for = "/intel/intel.*"
   [headers.values]
     Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# The worker must revalidate every visit. Page HTML is network-first inside the
+# worker, and a worker update itself has to arrive without a manual refresh.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# nosniff is set on every response, so the manifest type has to be declared.
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
 
 [[headers]]
   for = "/*"

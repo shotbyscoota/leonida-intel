@@ -18,6 +18,29 @@
 <meta name="twitter:url" content="https://gtadropz.com/intel/weapons-equipment/la-cascara-motel/">
 <meta name="twitter:image" content="https://gtadropz.com/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- PWA. See tools/lib/pwa.mjs. -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GTADROPZ">
+<script>if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("standalone")</script>
+<style>
+html.standalone .stage{height:calc(100vh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);height:calc(100dvh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);min-height:0;max-height:none}
+@media (max-width:860px){html.standalone .stage{height:calc(100vh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);height:calc(100dvh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);min-height:0;max-height:none}}
+html.standalone .top{padding-top:env(safe-area-inset-top, 0px)}
+.pwa-hint{position:fixed;z-index:80;left:max(12px, env(safe-area-inset-left, 0px));right:max(12px, env(safe-area-inset-right, 0px));bottom:calc(12px + env(safe-area-inset-bottom, 0px));display:flex;align-items:center;gap:10px;padding:10px 12px;background:#151318;color:#fff3e4;border:2px solid #ff2e7e;box-shadow:4px 4px 0 #ff2e7e;font:700 14px/1.35 "DM Sans", system-ui, sans-serif}
+.pwa-hint[hidden]{display:none}
+.pwa-hint p{margin:0;flex:1;min-width:0}
+.pwa-hint button{font:700 12px/1 "DM Sans", system-ui, sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-height:40px}
+.pwa-hint .pwa-go{background:#ff2e7e;color:#0b0a0c;border:0;padding:0 12px}
+.pwa-hint .pwa-no{background:none;color:#fff3e4;border:2px solid #2a2630;padding:0 10px}
+.pwa-hint.on-map{right:calc(68px + env(safe-area-inset-right, 0px))}
+html.standalone .pwa-hint{display:none}
+@media print{.pwa-hint{display:none}}
+</style>
+<!-- /PWA head -->
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/intel/intel.css">
@@ -51,7 +74,7 @@
 
 </header>
 <div class="g-grid">
-  <div class="g-main g-body-wrap"><div class="g-body-host"><section id="facts" aria-labelledby="facts-h"><h2 id="facts-h">At a glance</h2><dl class="facts"><div><dt>Category</dt><dd><a href="/intel/weapons-equipment/">Weapons and equipment</a></dd></div><div><dt>You need</dt><dd>Chapter 2; more than two bags of loot, so bring both characters. Safe code 6969 (GamesRadar+); some codes are randomised per player.</dd></div><div><dt>Where</dt><dd>Port Gellhorn, Port Gellhorn</dd></div><div><dt>Pin accuracy</dt><dd>Approximate area</dd></div><div><dt>Reward</dt><dd>Safe cash, Scrapper VF5C, grenade launcher, LMG, Firebug Dominator, drugs.</dd></div><div><dt>Chapter</dt><dd>2</dd></div><div><dt>Last checked</dt><dd>25 Nov 2026</dd></div></dl></section>
+  <div class="g-main g-body-wrap"><div class="g-body-host"><section id="facts" aria-labelledby="facts-h"><h2 id="facts-h">At a glance</h2><dl class="facts"><div><dt>Category</dt><dd><a href="/intel/weapons-equipment/">Weapons and equipment</a></dd></div><div><dt>You need</dt><dd>Chapter 2; more than two bags of loot, so bring both characters. Safe code 6969 (GamesRadar+); some codes are randomised per player.</dd></div><div><dt>Where</dt><dd>Port Gellhorn</dd></div><div><dt>Pin accuracy</dt><dd>Exact spot</dd></div><div><dt>Reward</dt><dd>Safe cash, Scrapper VF5C, grenade launcher, LMG, Firebug Dominator, drugs.</dd></div><div><dt>Chapter</dt><dd>2</dd></div><div><dt>Last checked</dt><dd>25 Nov 2026</dd></div></dl></section>
 <section id="pictures" aria-labelledby="pictures-h"><h2 id="pictures-h">Pictures</h2><p class="nosh"><b>No screenshot yet.</b> We only show real captures from the game, never made-up images. Took one? <a href="/intel/submit/?kind=screenshot&amp;guide=la-cascara-motel">Send it in</a> and we will mark it up.</p></section>
 <section id="steps" aria-labelledby="steps-h"><h2 id="steps-h">Step by step</h2><ol class="steps" data-steps="la-cascara-motel"><li>Use the quieter south or middle stairs and stick to the outer walkways.<button class="tick" type="button" aria-pressed="false" aria-label="Mark step 1 done"></button></li><li>On the top floor, take the Scrapper VF5C (silenced SMG) and open the safe next door.<button class="tick" type="button" aria-pressed="false" aria-label="Mark step 2 done"></button></li><li>Sweep the lower floors for weed, pills, sticky bombs and cash, then steal the Vapid Firebug Dominator out front.<button class="tick" type="button" aria-pressed="false" aria-label="Mark step 3 done"></button></li></ol></section>
 <section id="verification" aria-labelledby="verification-h"><h2 id="verification-h">How sure are we?</h2><div class="verify glass" style="--c:var(--teal)">
@@ -76,7 +99,7 @@
   <div class="sx-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" name="q" type="search" value="" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Search guides" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gq-ac"><button class="btn" type="submit">Search</button></div>
   <ul class="sx-ac glass" id="gq-ac" role="listbox" aria-label="Suggestions" hidden></ul>
 </form>
-    <div class="mapcard glass"><div class="mini" role="img" aria-label="Map preview of Port Gellhorn, Port Gellhorn"><svg viewBox="220 563 420 420" preserveAspectRatio="xMidYMid slice" focusable="false"><image href="/intel/leonida-mini.webp" width="1680" height="2340"/></svg></div><div class="in"><b>Port Gellhorn, Port Gellhorn</b><small>Approximate area</small><a class="btn sm" href="/map#p=la-cascara-motel">Open on the map</a></div></div>
+    <div class="mapcard glass"><div class="mini" role="img" aria-label="Map preview of Port Gellhorn"><svg viewBox="220 563 420 420" preserveAspectRatio="xMidYMid slice" focusable="false"><image href="/intel/leonida-mini.webp" width="1680" height="2340"/></svg></div><div class="in"><b>Port Gellhorn</b><small>Exact spot</small><a class="btn sm" href="/map#p=la-cascara-motel">Open on the map</a></div></div>
     <nav class="toc glass" aria-label="Sections"><b>On this page</b><ol><li><a href="#facts">At a glance</a></li><li><a href="#pictures">Pictures</a></li><li><a href="#steps">Step by step</a></li><li><a href="#verification">How sure are we?</a></li><li><a href="#sources">Sources</a></li><li><a href="#related">Related</a></li></ol></nav>
   </aside>
 </div>
@@ -85,9 +108,8 @@
   <input type="hidden" name="form-name" value="patch-alerts">
   <input type="hidden" name="from" value="guide">
   <p class="alerts-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-  <label class="alerts-k" for="alerts-guide">Get patch alerts the day Rockstar drops an update.</label>
+  <label class="alerts-k" for="alerts-guide">Patch alerts and big GTA 6 news when it happens, plus a short roundup every week or so. Unsubscribe anytime.</label>
   <div class="alerts-row"><input id="alerts-guide" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Your email"><button class="btn" type="submit">Get alerts</button></div>
-  <p class="alerts-fine">One email per update. Unsubscribe anytime.</p>
 </form></div>
 </div>
 </main>
@@ -107,6 +129,67 @@ if(u.host===location.host&&/^\/map(\.html)?$/.test(u.pathname))ev('map-open','Op
 else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
 document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);})();</script>
 <!-- /Visitor counter -->
+<!-- PWA boot. See tools/lib/pwa.mjs. -->
+<div class="pwa-hint" role="region" aria-label="Install the app" hidden>
+  <p></p>
+  <button class="pwa-go" type="button" hidden>Install</button>
+  <button class="pwa-no" type="button">Not now</button>
+</div>
+<script>
+(function () {
+  var KEY = "gtadropz-install-dismissed";
+  function installed() {
+    return matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
+  }
+  if (installed()) document.documentElement.classList.add("standalone");
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(function () {});
+    });
+  }
+  function dismissed() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function remember() { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+  function phone() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|Tablet/i.test(ua) && !/iPhone/.test(ua)) return false;
+    if (/iPhone|iPod/.test(ua)) return true;
+    if (/Android/.test(ua) && /Mobile/.test(ua)) return true;
+    return matchMedia("(max-width: 540px) and (pointer: coarse)").matches;
+  }
+  var bar = document.querySelector(".pwa-hint");
+  if (!bar || !phone() || installed() || dismissed()) return;
+  var text = bar.querySelector("p");
+  var go = bar.querySelector(".pwa-go");
+  var no = bar.querySelector(".pwa-no");
+  if (/^\/map(\.html)?$/.test(location.pathname)) bar.classList.add("on-map");
+  function hide() { bar.hidden = true; }
+  no.addEventListener("click", function () { remember(); hide(); });
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    if (!phone() || installed() || dismissed()) return;
+    e.preventDefault();
+    deferred = e;
+    text.textContent = "Install the app";
+    go.hidden = false;
+    bar.hidden = false;
+  });
+  go.addEventListener("click", function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; remember(); hide(); });
+  });
+  var ios = /iPhone|iPod/.test(navigator.userAgent || "");
+  if (ios && !deferred) {
+    window.setTimeout(function () {
+      if (installed() || dismissed() || !bar.hidden) return;
+      text.textContent = "Share, then Add to Home Screen.";
+      go.hidden = true;
+      bar.hidden = false;
+    }, 1200);
+  }
+})();
+</script>
+<!-- /PWA boot -->
 <!-- Back to top. See tools/lib/backtotop.mjs. -->
 <style>
 .btt{--btt-bottom:64px;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--btt-bottom) + env(safe-area-inset-bottom,0px));z-index:90;width:48px;height:48px;border-radius:50%;border:2px solid #0b0a0c;background:#ffd23f;color:#0b0a0c;box-shadow:3px 3px 0 #ff2e7e,0 0 14px rgba(255,46,126,.55);display:grid;place-items:center;padding:0;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}

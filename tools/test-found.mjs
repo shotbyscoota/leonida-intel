@@ -103,7 +103,12 @@ test('the map and the guide pages share one parser and listen for other tabs', (
   assert.match(map, /LF\.writeFound/);
   assert.match(map, /LF\.replaceKnown/);
   assert.match(map, /addEventListener\('storage'/);
-  assert.ok(html.indexOf('src="/found.mjs"') < html.indexOf('src="map.js"'), 'found.mjs runs before map.js');
+  assert.ok(html.indexOf('src="/found.mjs"') < html.indexOf('id="map-src"'), 'found.mjs runs before the map renderer');
+  // the canvas renderer is a link the page turns into a script only without WebGL2; the GPU map is a module after found.mjs
+  assert.match(html, /id="map-src" href="map\.[0-9a-f]{10}\.js"/);
+  assert.ok(html.indexOf('src="/found.mjs"') < html.indexOf('id="map-gl-src"'), 'found.mjs runs before the GPU map');
+  const gl = fs.readFileSync(P('dist/map-gl.js'), 'utf8');
+  for (const re of [/leonida-found-v1/, /window\.LeonidaFound/, /LF\.parseFound/, /LF\.writeFound/, /LF\.replaceKnown/, /addEventListener\('storage'/]) assert.match(gl, re, 'the GPU map keeps found ticks the same way');
   const intel = fs.readFileSync(P('dist/intel/intel.js'), 'utf8');
   assert.match(intel, /import\('\/found\.mjs'\)/);
   assert.match(intel, /foundFromStorageEvent/);

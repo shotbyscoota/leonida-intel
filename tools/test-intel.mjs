@@ -69,13 +69,19 @@ test('watch photos sit on their own pages, and the catalog is a thumbnail grid',
   ]) assert.ok(thumbs.includes(`/img/intel/watches/${file}`), file);
 
   const overrides = readJSON(P('content/intel/overrides.json')).guides;
-  const matched = Object.entries(overrides).filter(([, o]) => o.media?.[0]?.src);
+  const matched = Object.entries(overrides).filter(([id, o]) => id.startsWith('watch-') && o.media?.[0]?.src);
   assert.equal(matched.length, 27);
   for (const [id, o] of matched) {
     const html = fs.readFileSync(P(`dist/intel/collectibles/${id}/index.html`), 'utf8');
     const src = o.media[0].src;
     assert.ok(html.includes(`src="${src}"`), `${id} shows its photo`);
-    assert.match(html, /class="shots beside"/, `${id} photo sits with the location`);
+    if (o.media.length === 1) assert.match(html, /class="shots beside"/, `${id} photo sits with the location`);
+    else {
+      assert.match(html, /class="shots"/, `${id} photos stay in the pictures block`);
+      assert.doesNotMatch(html, /class="shots beside"/, `${id} extra shots are not the single beside photo`);
+      const first = html.indexOf(`src="${src}"`);
+      for (const extra of o.media.slice(1)) assert.ok(html.indexOf(`src="${extra.src}"`) > first, `${id} keeps the wardrobe photo first`);
+    }
     const pic = html.indexOf('id="pictures"');
     const facts = html.indexOf('id="facts"');
     assert.ok(pic > 0 && pic < facts, `${id} photo is above the location facts`);
@@ -89,6 +95,43 @@ test('watch photos sit on their own pages, and the catalog is a thumbnail grid',
   assert.doesNotMatch(cove, /emerald-pave/);
   assert.match(hub, /lucia-bg-ark-royal-ashore-white-gold-emerald-pave\.webp/);
   assert.doesNotMatch(hub, /href="[^"]*emerald-pave/);
+});
+
+test('pin labels match the map, and the phone-call steps stay at the top', () => {
+  const exact = fs.readFileSync(P('dist/intel/rare-vehicles/bravado-banshee-capri/index.html'), 'utf8');
+  assert.match(exact, /Pin accuracy<\/dt><dd>Exact spot/);
+  assert.match(exact, /<small>Exact spot<\/small>/);
+  assert.doesNotMatch(exact, /Approximate area/);
+  assert.doesNotMatch(exact, /class="st gameplay"/);
+  assert.doesNotMatch(exact, /Sources disagree/);
+  assert.match(exact, /href="\/intel\/rare-vehicles\/sunrise-premium-autos-banshee\/"/);
+  assert.match(exact, /3 AM/);
+  const rough = fs.readFileSync(P('dist/intel/rare-vehicles/sunrise-premium-autos-banshee/index.html'), 'utf8');
+  assert.match(rough, /Pin accuracy<\/dt><dd>Region only/);
+  assert.doesNotMatch(rough, /Approximate area/);
+  assert.match(rough, /Reported|Corroborated/);
+  assert.doesNotMatch(rough, /Gameplay verified|class="st gameplay"/);
+  const area = fs.readFileSync(P('dist/intel/rare-vehicles/thrax-dalton-island/index.html'), 'utf8');
+  assert.match(area, /Approximate area/);
+  assert.doesNotMatch(area, /Exact spot/);
+  assert.match(area, /wait for Randy to call/i);
+  const coquette = fs.readFileSync(P('dist/intel/rare-vehicles/coquette-d10-waxman-island/index.html'), 'utf8');
+  assert.match(coquette, /Exact spot/);
+  assert.match(coquette, /Wait for Randy to call/);
+  const andrew = fs.readFileSync(P('dist/intel/rare-vehicles/andrew-node-thrax/index.html'), 'utf8');
+  assert.match(andrew, /href="\/intel\/side-missions\/no-flushers-dr-merle\/"/);
+  assert.match(andrew, /Possibly patched shortcut/);
+  assert.doesNotMatch(andrew, /Glitch route/);
+  assert.match(andrew, /<span class="st corroborated">Corroborated<\/span>/);
+  assert.doesNotMatch(andrew, /Gameplay verified/);
+  assert.doesNotMatch(andrew, /No screenshot yet/);
+  assert.match(andrew, /class="shots"/);
+  assert.doesNotMatch(andrew, /class="shot-grid"/);
+  assert.match(andrew, /src="\/img\/intel\/howto\/andrew-node-10-pay-n-spray-register-70k\.webp"/);
+  assert.match(andrew, /src="\/img\/intel\/howto\/andrew-node-01-waink-no-flusher-tags\.mp4"/);
+  assert.match(andrew, /Clips from our own playthrough \(PS5, update 1\.003\.001, 12 Dec 2026\)\./);
+  assert.match(andrew, /no key prompt shown/);
+  assert.match(andrew, /registered at Pay &#39;N Spray for \$70,000/);
 });
 
 test('search: typos, no-answer, and a real hit', () => {
@@ -138,6 +181,23 @@ test('the public origin is one config value', () => {
   assert.ok(guide.includes('https://www.tiktok.com/@shotbyscoota'));
   assert.equal(guide.includes('gtadropz.netlify.app'), false);
   assert.ok(guide.includes('href="/about/"'));
+});
+
+test('the All Intel hub stuck shortcuts stay links, with All fixes last, under the other sections', () => {
+  const html = fs.readFileSync(P('dist/intel/index.html'), 'utf8');
+  const cats = html.indexOf('id="cats-h"');
+  const sure = html.indexOf('id="leg-h"');
+  const stuck = html.indexOf('id="stuck-h"');
+  const footer = html.indexOf('<footer>');
+  assert.ok(cats > 0 && sure > cats && stuck > sure && footer > stuck, 'I’m stuck sits after Categories and the other sections, above the footer');
+  const block = html.slice(stuck, footer);
+  assert.ok(block.includes('class="stuck-row"'), 'stuck chips sit in a swipe row');
+  assert.equal(block.includes('flex-wrap:wrap'), false, 'wrapping is a stylesheet choice, not an inline style');
+  const labels = [...block.matchAll(/<a class="chip" href="[^"]*">([^<]*)<\/a>/g)].map((m) => m[1]);
+  assert.ok(labels.length >= 8, labels.join(' | '));
+  assert.equal(labels.at(-1), 'All fixes');
+  assert.match(labels[0], /Mission/);
+  for (const label of labels) assert.equal(label, label.trim());
 });
 
 test('the build check passes', () => {
@@ -317,4 +377,62 @@ test('Back to top button is on every page except the full-screen map', async () 
   const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.match(home, /<button class="btt" type="button" aria-label="Back to top" hidden>/);
   assert.match(home, /prefers-reduced-motion: reduce/);
+});
+
+test('every page is installable and the worker stays out of the way of new deploys', async () => {
+  const fs = await import('node:fs'); const path = await import('node:path');
+  const root = path.resolve(new URL('.', import.meta.url).pathname, '..');
+  const dist = path.join(root, 'dist');
+  const manifest = JSON.parse(fs.readFileSync(path.join(dist, 'manifest.webmanifest'), 'utf8'));
+  assert.equal(manifest.name, 'GTADROPZ');
+  assert.equal(manifest.short_name, 'GTADROPZ');
+  assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.scope, '/');
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.background_color, '#0b0a0c');
+  assert.equal(manifest.theme_color, '#0b0a0c');
+  assert.deepEqual(manifest.shortcuts.map((s) => [s.name, s.url]), [['Map', '/map'], ['All Intel', '/intel/']]);
+  const pngSize = (file) => {
+    const buf = fs.readFileSync(path.join(dist, file));
+    assert.equal(buf.subarray(1, 4).toString(), 'PNG');
+    return buf.readUInt32BE(16);
+  };
+  assert.equal(pngSize('icon-192.png'), 192);
+  assert.equal(pngSize('icon-512.png'), 512);
+  assert.equal(pngSize('icon-512-maskable.png'), 512);
+  assert.equal(pngSize('apple-touch-icon.png'), 180);
+  assert.equal(manifest.icons.find((i) => i.purpose === 'maskable').sizes, '512x512');
+  const sw = fs.readFileSync(path.join(dist, 'sw.js'), 'utf8');
+  assert.equal(sw, fs.readFileSync(path.join(root, 'tools/pwa/sw.js'), 'utf8'));
+  assert.match(sw, /cache: 'no-cache'/);
+  assert.match(sw, /redirect: 'manual'/);
+  assert.match(sw, /offline\.html/);
+  assert.match(sw, /caches\.delete/);
+  assert.match(sw, /IMG_CAP = 16 \* 1024 \* 1024/);
+  const headers = fs.readFileSync(path.join(dist, '_headers'), 'utf8');
+  assert.match(headers, /\/sw\.js\n {2}Cache-Control: no-cache/);
+  assert.match(headers, /\/manifest\.webmanifest\n {2}Content-Type: application\/manifest\+json/);
+  const all = [];
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (f.endsWith('.html')) all.push(path.relative(dist, f)); } };
+  walk(dist);
+  const need = [
+    'rel="manifest" href="/manifest.webmanifest"',
+    'name="theme-color" content="#0b0a0c"',
+    'rel="apple-touch-icon"',
+    'name="apple-mobile-web-app-capable" content="yes"',
+    'name="mobile-web-app-capable" content="yes"',
+    'name="apple-mobile-web-app-status-bar-style" content="black-translucent"',
+    'name="apple-mobile-web-app-title" content="GTADROPZ"',
+    'serviceWorker.register("/sw.js"',
+  ];
+  const skip = new Set(['google4ebf8ca134bd1447.html']);
+  for (const k of all) {
+    if (skip.has(k)) continue;
+    const html = fs.readFileSync(path.join(dist, k), 'utf8');
+    for (const bit of need) assert.ok(html.includes(bit), `${k} missing ${bit}`);
+    assert.equal((html.match(/<!-- PWA boot/g) || []).length, 1, k);
+    assert.match(html, /viewport-fit=cover/);
+  }
+  assert.match(fs.readFileSync(path.join(dist, 'map.html'), 'utf8'), /html\.standalone \.stage\{[^}]*100dvh/);
+  assert.match(fs.readFileSync(path.join(dist, 'offline.html'), 'utf8'), /You are offline/);
 });

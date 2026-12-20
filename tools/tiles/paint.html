@@ -1,0 +1,202 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>tile painter</title>
+<body></body>
+<script>
+/* Paints the 2D Leonida base map into a raster tile pyramid. One row at a time so the
+   browser never holds an 8000px canvas. Called from tools/build-tiles.mjs. */
+const U = 0.032, MX0 = 400, MY0 = 488;
+function decodeLine(a, QK) {
+  const n = a.length >> 1, o = new Float32Array(n * 2);
+  let X = 0, Y = 0, x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let i = 0; i < n; i++) {
+    X += a[2 * i]; Y += a[2 * i + 1];
+    const x = (X * QK - MX0) * U, y = (MY0 - Y * QK) * U;
+    o[2 * i] = x; o[2 * i + 1] = y;
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  o.bb = [x0, y0, x1, y1];
+  return o;
+}
+function decodePolys(list, QK) {
+  return (list || []).map((poly) => {
+    const rings = poly.map((ring) => decodeLine(ring, QK));
+    rings.bb = rings[0].bb;
+    return rings;
+  });
+}
+function decodeLines(list, QK) { return (list || []).map((a) => decodeLine(a, QK)); }
+async function loadJson(url, mark) {
+  const text = await (await fetch(url)).text();
+  const at = text.indexOf(mark);
+  if (at < 0) throw new Error('missing ' + mark + ' in ' + url);
+  return JSON.parse(text.slice(at + mark.length).trim().replace(/;\s*$/, ''));
+}
+function overlaps(bb, y0, y1, pad) {
+  if (!bb) return true;
+  return bb[3] >= y0 - pad && bb[1] <= y1 + pad;
+}
+function traceRing(g, pts, to) {
+  const n = pts.length >> 1;
+  if (n < 2) return;
+  const p0 = to(pts[0], pts[1]);
+  g.moveTo(p0[0], p0[1]);
+  for (let i = 1; i < n; i++) { const p = to(pts[2 * i], pts[2 * i + 1]); g.lineTo(p[0], p[1]); }
+}
+function blob64(canvas) {
+  return new Promise((resolve) => {
+    canvas.toBlob(async (b) => {
+      const buf = await b.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      let s = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) s += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      resolve(btoa(s));
+    }, 'image/webp', 0.72);
+  });
+}
+
+let EMIT, HOLD, TILEPX;
+window.paintTiles = async function paintTiles(job) {
+  const QK = 1 / 20;
+  const base = await loadJson(job.base, 'window.LEONIDA_WORLD = ');
+  const qk = 1 / (base.q || 20);
+  const land = decodePolys(base.land, qk);
+  const shallow = decodePolys(base.shallow, qk);
+  const park = decodePolys(base.park, qk);
+  const sand = decodePolys(base.sand, qk);
+  const urban = decodePolys(base.urban, qk);
+  const paved = decodePolys(base.paved, qk);
+  const hw = decodeLines((base.roads && base.roads.highway) || [], qk);
+  const main = decodeLines((base.roads && base.roads.main) || [], qk);
+  const rail = decodeLines(base.rail, qk);
+  const bld = [], streets = [], minor = [], surf = [];
+  for (const url of job.areas) {
+    const t = await loadJson(url, 'window.LEONIDA_TILE = ');
+    const tq = 1 / (t.q || 20);
+    for (const [hm, a] of t.bld || []) {
+      const pts = decodeLine(a, tq);
+      if ((pts.length >> 1) >= 3) bld.push({ pts, cls: hm >= 120 ? 2 : hm >= 40 ? 1 : 0 });
+    }
+    for (const poly of t.road || []) surf.push(decodeLine(poly[0], tq));
+    for (const a of (t.roads && t.roads.street) || []) streets.push(decodeLine(a, tq));
+    for (const a of (t.roads && t.roads.minor) || []) minor.push(decodeLine(a, tq));
+  }
+  const B = job.bounds, TILE = job.tile, Z = job.maxZ, N = 1 << Z;
+  const cell = B.span / N;
+  const EDGE = ['#19e3d0', '#ff2e7e', '#ffb547'];
+  HOLD = { 4: null, 3: null, 2: null, 1: null };
+  TILEPX = TILE;
+  EMIT = async (z, x, y, canvas) => {
+    const b64 = await blob64(canvas);
+    await window.emitTile(z, x, y, b64);
+  };
+  function quad(nw, ne, sw, se) {
+    const c = document.createElement('canvas');
+    c.width = TILE; c.height = TILE;
+    const g = c.getContext('2d');
+    g.drawImage(nw, 0, 0, TILE / 2, TILE / 2);
+    g.drawImage(ne, TILE / 2, 0, TILE / 2, TILE / 2);
+    g.drawImage(sw, 0, TILE / 2, TILE / 2, TILE / 2);
+    g.drawImage(se, TILE / 2, TILE / 2, TILE / 2, TILE / 2);
+    return c;
+  }
+  for (let r = 0; r < N; r++) {
+    const y0 = B.y0 + r * cell, y1 = y0 + cell;
+    const row = document.createElement('canvas');
+    row.width = N * TILE; row.height = TILE;
+    const g = row.getContext('2d');
+    g.fillStyle = '#0b0a0c';
+    g.fillRect(0, 0, row.width, row.height);
+    const to = (x, y) => [(x - B.x0) / cell * TILE, (y1 - y) / cell * TILE];
+    const fillPolys = (list, color, alpha) => {
+      g.beginPath();
+      let any = false;
+      for (const poly of list) {
+        if (!overlaps(poly.bb || poly[0].bb, y0, y1, cell)) continue;
+        for (let i = 0; i < poly.length; i++) { traceRing(g, poly[i], to); g.closePath(); }
+        any = true;
+      }
+      if (!any) return;
+      g.globalAlpha = alpha; g.fillStyle = color; g.fill('nonzero'); g.globalAlpha = 1;
+    };
+    const strokeLines = (list, color, width, alpha) => {
+      g.beginPath();
+      let any = false;
+      for (const pts of list) {
+        if (!overlaps(pts.bb, y0, y1, cell * 0.2)) continue;
+        traceRing(g, pts, to); any = true;
+      }
+      if (!any) return;
+      g.strokeStyle = color; g.lineWidth = width; g.globalAlpha = alpha; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); g.globalAlpha = 1;
+    };
+    fillPolys(land, '#171021', 1);
+    fillPolys(shallow, '#0c2a33', 0.9);
+    fillPolys(sand, '#e8c98a', 0.22);
+    fillPolys(park, '#4dff88', 0.1);
+    fillPolys(urban, '#fff3e4', 0.05);
+    fillPolys(paved, '#fff3e4', 0.12);
+    g.beginPath();
+    for (const pts of surf) {
+      if (!overlaps(pts.bb, y0, y1, 0.05)) continue;
+      traceRing(g, pts, to); g.closePath();
+    }
+    g.fillStyle = '#33284a'; g.fill('nonzero');
+    strokeLines(minor, '#fff3e4', 1.1, 0.28);
+    strokeLines(streets, '#fff3e4', 1.5, 0.4);
+    strokeLines(main, '#fff3e4', 2.2, 0.62);
+    strokeLines(rail, '#19e3d0', 1.2, 0.35);
+    strokeLines(hw, '#ffb547', 3.2, 0.85);
+    g.beginPath();
+    for (const poly of land) {
+      if (!overlaps(poly.bb || poly[0].bb, y0, y1, 0.02)) continue;
+      traceRing(g, poly[0], to); g.closePath();
+    }
+    g.strokeStyle = '#ff2e7e'; g.globalAlpha = 0.55; g.lineWidth = 2.4; g.stroke();
+    g.globalAlpha = 0.85; g.lineWidth = 1.1; g.stroke(); g.globalAlpha = 1;
+    for (const b of bld) {
+      if (!overlaps(b.pts.bb, y0, y1, 0.04)) continue;
+      g.beginPath(); traceRing(g, b.pts, to); g.closePath();
+      g.fillStyle = '#3d3158'; g.fill();
+      g.strokeStyle = EDGE[b.cls]; g.globalAlpha = b.cls ? 0.9 : 0.65; g.lineWidth = 1.25; g.stroke(); g.globalAlpha = 1;
+    }
+    const tiles = [];
+    for (let c = 0; c < N; c++) {
+      const one = document.createElement('canvas');
+      one.width = TILE; one.height = TILE;
+      one.getContext('2d').drawImage(row, c * TILE, 0, TILE, TILE, 0, 0, TILE, TILE);
+      tiles.push(one);
+      await EMIT(Z, c, r, one);
+    }
+    row.width = 0; row.height = 0;
+    await fold(Z, r, tiles);
+    if (window.tileProgress) window.tileProgress(r, N);
+  }
+  return { ok: true };
+};
+async function fold(level, rowIndex, rowTiles) {
+  if (level <= 0) {
+    for (const c of rowTiles) { c.width = 0; c.height = 0; }
+    return;
+  }
+  if (rowIndex % 2 === 0) { HOLD[level] = rowTiles; return; }
+  const south = HOLD[level], north = rowTiles;
+  const parent = [];
+  const pr = rowIndex >> 1;
+  for (let c = 0; c < north.length; c += 2) {
+    const canvas = document.createElement('canvas');
+    canvas.width = TILEPX; canvas.height = TILEPX;
+    const g = canvas.getContext('2d');
+    g.drawImage(north[c], 0, 0, TILEPX / 2, TILEPX / 2);
+    g.drawImage(north[c + 1], TILEPX / 2, 0, TILEPX / 2, TILEPX / 2);
+    g.drawImage(south[c], 0, TILEPX / 2, TILEPX / 2, TILEPX / 2);
+    g.drawImage(south[c + 1], TILEPX / 2, TILEPX / 2, TILEPX / 2, TILEPX / 2);
+    parent.push(canvas);
+    await EMIT(level - 1, c >> 1, pr, canvas);
+  }
+  for (const c of south) { c.width = 0; c.height = 0; }
+  for (const c of north) { c.width = 0; c.height = 0; }
+  HOLD[level] = null;
+  await fold(level - 1, pr, parent);
+}
+</script>
