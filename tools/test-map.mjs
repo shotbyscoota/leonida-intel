@@ -2,7 +2,7 @@
 //   node --test tools/test-map.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -172,12 +172,15 @@ test('a pin photo is only the short img path and alt from overrides media[0]', (
   assert.equal(wardrobe.length, 27, 'the 27 matched wardrobe photos');
   assert.ok(wardrobe.every((p) => p.alt && /^\/img\/intel\/watches\/[a-z0-9-]+\.webp$/.test(p.img)));
   const gameplayPins = {
+    'andrew-node-thrax': '/img/intel/howto/andrew-node-10-pay-n-spray-register-70k.webp',
     'giant-crab-research-outpost': '/img/intel/howto/crab-01-boathouse.webp',
     'jewelry-stores': '/img/intel/howto/icegem-01-safe.webp',
+    'no-flushers-dr-merle': '/img/intel/howto/no-flushers-00a-qr-poster-scan.webp',
   };
   for (const [id, img] of Object.entries(gameplayPins)) assert.equal(live.places.find((p) => p.id === id).img, img, id);
-  assert.equal(withImg.length, wardrobe.length + Object.keys(gameplayPins).length, 'wardrobe photos plus the stream screenshots on those two pins');
+  assert.equal(withImg.length, wardrobe.length + Object.keys(gameplayPins).length, 'wardrobe photos plus the gameplay screenshots on those pins');
   assert.match(live.places.find((p) => p.id === 'watch-watson-bay-safehouse-quantum').img, /jason-bg-ark-royal-quantum-titanium-black\.webp$/);
+  assert.match(live.places.find((p) => p.id === 'watch-belpoint-capsized-yacht-safe').img, /jason-bg-ark-royal-ashore-steel-blue\.webp$/);
   const addedShots = {
     'watch-lake-tallaloko-cabin-ambassador-sprunk': 'jason-crowex-ambassador-sprunk-white-gold-green.webp',
     'watch-rialto-islands-gene-haute-grandeur': 'lucia-novak-laurent-haute-grandeur-platinum-lacquered-red.webp',
@@ -299,7 +302,7 @@ test('the map paints from a pins index and loads the card later', () => {
   const mapJs = readFileSync(join(root, 'dist/map.js'), 'utf8');
   assert.match(html, /id="pins-src" src="data\/pins\.[0-9a-f]{10}\.js"/);
   assert.match(html, /id="details-src" href="data\/details\.[0-9a-f]{10}\.js"/);
-  assert.match(html, /id="map-src" src="map\.[0-9a-f]{10}\.js"/);
+  assert.match(html, /id="map-src" href="map\.[0-9a-f]{10}\.js"/);
   assert.doesNotMatch(html, /<script[^>]+src="data\/feed\.js"/);
   assert.doesNotMatch(html, /<script[^>]+src="data\/challenges\.js"/);
   assert.doesNotMatch(html, /<script[^>]+src="data\/map\.js"/);
@@ -328,6 +331,39 @@ test('the map paints from a pins index and loads the card later', () => {
   const list = readFileSync(join(root, 'dist/spots.html'), 'utf8');
   assert.match(list, /src="data\/map\.js"/);
   assert.match(readFileSync(join(root, 'dist/data/map.js'), 'utf8'), /window\.LEONIDA_MAP = /);
+});
+
+test('the phone map is a content-hashed raster tile pyramid', () => {
+  const html = readFileSync(join(root, 'dist/map.html'), 'utf8');
+  const mapJs = readFileSync(join(root, 'dist/map.js'), 'utf8');
+  assert.match(html, /src="tiles\/manifest\.js"/);
+  assert.match(html, /<!-- tile-preload:[\s\S]*tiles\/[0-9a-f]{10}\/0\/0\/0\.webp[\s\S]*<!-- \/tile-preload -->/);
+  assert.match(mapJs, /TILE_CAP = 48/);
+  assert.match(mapJs, /drawRasterTiles/);
+  assert.match(mapJs, /contextlost/);
+  const manifest = readFileSync(join(root, 'dist/tiles/manifest.js'), 'utf8');
+  const meta = JSON.parse(manifest.replace(/^[\s\S]*?window\.LEONIDA_TILES\s*=\s*/, '').replace(/;\s*$/, ''));
+  assert.equal(meta.tile, 512);
+  assert.equal(meta.maxZ, 4);
+  assert.equal(meta.span, 18.4);
+  let expect = 0;
+  for (let z = 0; z <= meta.maxZ; z++) expect += 4 ** z;
+  let found = 0;
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const p = join(dir, name);
+      if (name.endsWith('.webp')) found += 1;
+      else if (readdirSync(p).length >= 0 && !name.endsWith('.js')) {
+        try { walk(p); } catch (e) { /* a file */ }
+      }
+    }
+  };
+  walk(join(root, 'dist/tiles', meta.v));
+  assert.equal(found, expect);
+  assert.match(readFileSync(join(root, 'netlify.toml'), 'utf8'), /for = "\/tiles\/\*"[\s\S]*max-age=31536000, immutable/);
+  const sw = readFileSync(join(root, 'tools/pwa/sw.js'), 'utf8');
+  assert.match(sw, /TILE_CAP_BYTES/);
+  assert.match(sw, /kind === 'tile'/);
 });
 
 test('a place link still parses, and filters, camera and found-progress round-trip', () => {

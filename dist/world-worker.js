@@ -116,8 +116,9 @@ function pack(world) {
 }
 // Low priority so the place list and the renderer use the connection first. One request per file:
 // a preload does not reach a worker, so the page must not fetch these as well.
-async function load(url, mark) {
-  const res = await fetch(new URL(url, self.location.href), { priority: 'low' });
+async function load(url, mark, priority = 'low') {
+  // Base stays priority: 'low' so the pins and the renderer use the connection first.
+  const res = await fetch(new URL(url, self.location.href), priority === 'low' ? { priority: 'low' } : { priority });
   if (!res.ok) throw new Error('world ' + res.status);
   const text = new TextDecoder().decode(await res.arrayBuffer());
   const at = text.indexOf(mark);
@@ -136,7 +137,9 @@ function pump() {
   while (busy < PARALLEL && queue.length) {
     const t = queue.shift();
     busy++;
-    const one = (tries) => load(t[0], 'window.LEONIDA_TILE = ').then((w) => {
+    // The base file stays low priority so pins and the renderer use the connection first.
+    // Area files (the zoomed-in streets and blocks) use normal priority once that is under way.
+    const one = (tries) => load(t[0], 'window.LEONIDA_TILE = ', 'auto').then((w) => {
       const msg = pack(w); msg.kind = 'tile'; msg.url = t[0]; msg.bb = t.slice(1, 5);
       send(msg);
     }).catch((err) => {

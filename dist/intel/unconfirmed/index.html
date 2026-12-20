@@ -18,6 +18,29 @@
 <meta name="twitter:url" content="https://gtadropz.com/intel/unconfirmed/">
 <meta name="twitter:image" content="https://gtadropz.com/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- PWA. See tools/lib/pwa.mjs. -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GTADROPZ">
+<script>if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("standalone")</script>
+<style>
+html.standalone .stage{height:calc(100vh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);height:calc(100dvh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);min-height:0;max-height:none}
+@media (max-width:860px){html.standalone .stage{height:calc(100vh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);height:calc(100dvh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);min-height:0;max-height:none}}
+html.standalone .top{padding-top:env(safe-area-inset-top, 0px)}
+.pwa-hint{position:fixed;z-index:80;left:max(12px, env(safe-area-inset-left, 0px));right:max(12px, env(safe-area-inset-right, 0px));bottom:calc(12px + env(safe-area-inset-bottom, 0px));display:flex;align-items:center;gap:10px;padding:10px 12px;background:#151318;color:#fff3e4;border:2px solid #ff2e7e;box-shadow:4px 4px 0 #ff2e7e;font:700 14px/1.35 "DM Sans", system-ui, sans-serif}
+.pwa-hint[hidden]{display:none}
+.pwa-hint p{margin:0;flex:1;min-width:0}
+.pwa-hint button{font:700 12px/1 "DM Sans", system-ui, sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-height:40px}
+.pwa-hint .pwa-go{background:#ff2e7e;color:#0b0a0c;border:0;padding:0 12px}
+.pwa-hint .pwa-no{background:none;color:#fff3e4;border:2px solid #2a2630;padding:0 10px}
+.pwa-hint.on-map{right:calc(68px + env(safe-area-inset-right, 0px))}
+html.standalone .pwa-hint{display:none}
+@media print{.pwa-hint{display:none}}
+</style>
+<!-- /PWA head -->
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/intel/intel.css">
@@ -40,15 +63,8 @@
 <main id="main">
 <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">GTADROPZ</a></li><li><a href="/intel/">All Intel</a></li><li><span aria-current="page">Unconfirmed leads</span></li></ol></nav>
-<section class="hero" aria-labelledby="h1" style="padding-bottom:16px"><h1 id="h1"><span class="s">Not facts yet</span><span class="p">Unconfirmed leads</span></h1><p class="lede">213 leads with one source so far, or reports that disagree. Use them as tips. If you can confirm one, <a href="/intel/submit/">send proof</a>.</p></section>
-<div class="unconf" style="margin-top:0"><h2 style="margin-top:18px">Side missions and activities <small>10</small></h2><ul class="cards"><li class="card glass rv" style="--c:#ff8a1f" data-id="no-flushers-dr-merle" data-st="unverified" data-t="#noflushers and dr. merle">
-  <div class="tp"><span>Side jobs</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="no-flushers-dr-merle" aria-pressed="false" aria-label="Save #NoFlushers and Dr. Merle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
-  <h3><a href="/intel/side-missions/no-flushers-dr-merle/">#NoFlushers and Dr. Merle</a></h3>
-  <p>A conspiracy side story: join the No Flushers by text, meet Dr. Merle at night, sneak him into the sewage plant, solve a panel and flush him, then enter the chamber…</p>
-  <div class="ft"><span>Corsair Key (start), Tequesta (Vice City), sewage plant in Hamlet</span><span>Checked 25 Nov 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="no-flushers-dr-merle" data-found-name="#NoFlushers and Dr. Merle" aria-pressed="false" aria-label="Mark found: #NoFlushers and Dr. Merle">Mark found</button></div>
-
-</li>
-<li class="card glass rv" style="--c:#ff8a1f" data-id="stranger-andy-cellerica" data-st="unverified" data-t="andy (cellerica)">
+<section class="hero" aria-labelledby="h1" style="padding-bottom:16px"><h1 id="h1"><span class="s">Not facts yet</span><span class="p">Unconfirmed leads</span></h1><p class="lede">239 leads with one source so far, or reports that disagree. Use them as tips. If you can confirm one, <a href="/intel/submit/">send proof</a>.</p></section>
+<div class="unconf" style="margin-top:0"><h2 style="margin-top:18px">Side missions and activities <small>9</small></h2><ul class="cards"><li class="card glass rv" style="--c:#ff8a1f" data-id="stranger-andy-cellerica" data-st="unverified" data-t="andy (cellerica)">
   <div class="tp"><span>Side jobs</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="stranger-andy-cellerica" aria-pressed="false" aria-label="Save Andy (Cellerica)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
   <h3><a href="/intel/side-missions/stranger-andy-cellerica/">Andy (Cellerica)</a></h3>
   <p>A five-part Lucia-only strand involving the Cellerica company. Where: Andy calls Lucia and texts her his address in Belville after Top Billing.</p>
@@ -818,7 +834,14 @@
   <div class="ft"><span>Kalaga Reservoir, Lummox County, Mount Kalaga</span><span>Checked 25 Nov 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="twins-laird-350" data-found-name="Twin&#39;s Laird 350" aria-pressed="false" aria-label="Mark found: Twin&#39;s Laird 350">Mark found</button></div>
 
 </li></ul>
-<h2 style="margin-top:18px">Money-making methods <small>18</small></h2><ul class="cards"><li class="card glass rv" style="--c:#4dff88" data-id="biker-hideout-bar" data-st="unverified" data-t="biker hideout bar">
+<h2 style="margin-top:18px">Money-making methods <small>44</small></h2><ul class="cards"><li class="card glass rv" style="--c:#4dff88" data-id="backroom-weed-front" data-st="unverified" data-t="backroom weed front (pearl house hair salon)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="backroom-weed-front" aria-pressed="false" aria-label="Save Backroom Weed Front (Pearl House Hair Salon)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/backroom-weed-front/">Backroom Weed Front (Pearl House Hair Salon)</a></h3>
+  <p>Small, low-security Chapter 2 Illegal Operation in the back room of the Pearl House Hair Salon: a no-code safe, cash and five bags of weed (IGN). Where: south Port…</p>
+  <div class="ft"><span>South Port Gellhorn, Kelly County, Port Gellhorn</span><span>Checked 13 Dec 2026</span><span>2 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="backroom-weed-front" data-found-name="Backroom Weed Front (Pearl House Hair Salon)" aria-pressed="false" aria-label="Mark found: Backroom Weed Front (Pearl House Hair Salon)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="biker-hideout-bar" data-st="unverified" data-t="biker hideout bar">
   <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="biker-hideout-bar" aria-pressed="false" aria-label="Save Biker Hideout bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
   <h3><a href="/intel/money-making/biker-hideout-bar/">Biker Hideout bar</a></h3>
   <p>38 revolver and a unique LCC Monarch Avarus bike. Where: A Final Chapter biker bar east of Ambrosia; the loot room is behind the pool table.</p>
@@ -867,6 +890,146 @@
   <div class="ft"><span>La Perle, Vice City, Vice City</span><span>Checked 12 Dec 2026</span><span>2 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="cigar-import-front" data-found-name="Cigar Import Front (Palmis Liquor)" aria-pressed="false" aria-label="Mark found: Cigar Import Front (Palmis Liquor)">Mark found</button></div>
 
 </li>
+<li class="card glass rv" style="--c:#4dff88" data-id="rusty-anchor-bathroom-card" data-st="unverified" data-t="collectible card: aimie (the rusty anchor bathroom)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="rusty-anchor-bathroom-card" aria-pressed="false" aria-label="Save Collectible card: Aimie (The Rusty Anchor bathroom)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/rusty-anchor-bathroom-card/">Collectible card: Aimie (The Rusty Anchor bathroom)</a></h3>
+  <p>Aimie (Pink, Nine1Nine Dancers), a collectible card in the bathroom stall of The Rusty Anchor in Key Lento.</p>
+  <div class="ft"><span>The Rusty Anchor, Key Lento, Mariana County, Leonida Keys</span><span>Checked 19 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="rusty-anchor-bathroom-card" data-found-name="Collectible card: Aimie (The Rusty Anchor bathroom)" aria-pressed="false" aria-label="Mark found: Collectible card: Aimie (The Rusty Anchor bathroom)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="sunrise-motel-garage-card" data-st="unverified" data-t="collectible card: anthony herndon (sunrise motel garage)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="sunrise-motel-garage-card" aria-pressed="false" aria-label="Save Collectible card: Anthony Herndon (Sunrise Motel garage)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/sunrise-motel-garage-card/">Collectible card: Anthony Herndon (Sunrise Motel garage)</a></h3>
+  <p>Anthony Herndon (Gold, Los Santos Corkers) is in a safe in the same Sunrise Motel garage as the Cockroach Xtreme 556 (GameSpot). Pinned beside our Cockroach Xtreme 556…</p>
+  <div class="ft"><span>Sunrise Motel, Bayside Drive, Tequesta, Vice City, Vice City</span><span>Checked 18 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="sunrise-motel-garage-card" data-found-name="Collectible card: Anthony Herndon (Sunrise Motel garage)" aria-pressed="false" aria-label="Mark found: Collectible card: Anthony Herndon (Sunrise Motel garage)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="boone-speedway-collectible-card" data-st="unverified" data-t="collectible card: benjamin quintana (boone speedway)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="boone-speedway-collectible-card" aria-pressed="false" aria-label="Save Collectible card: Benjamin Quintana (Boone Speedway)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/boone-speedway-collectible-card/">Collectible card: Benjamin Quintana (Boone Speedway)</a></h3>
+  <p>Benjamin Quintana (Los Santos Pounders) is locked in a big yellow Scoop container south of Boone Speedway in Hamlet (GameSpot). Pinned just south of our Boone Speedway…</p>
+  <div class="ft"><span>South of Boone Speedway, Hamlet, South Vice-Dale County, Vice City</span><span>Checked 17 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="boone-speedway-collectible-card" data-found-name="Collectible card: Benjamin Quintana (Boone Speedway)" aria-pressed="false" aria-label="Mark found: Collectible card: Benjamin Quintana (Boone Speedway)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="manifest-canyon-treehouse-card" data-st="unverified" data-t="collectible card: blood smith (manifest canyon treehouses)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="manifest-canyon-treehouse-card" aria-pressed="false" aria-label="Save Collectible card: Blood Smith (Manifest Canyon treehouses)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/manifest-canyon-treehouse-card/">Collectible card: Blood Smith (Manifest Canyon treehouses)</a></h3>
+  <p>The Blood Smith card (Backyard Wrestling) is in a cluster of treehouses by the river in southern Manifest Canyon (GameSpot). Pin is only at Manifest Canyon&#39;s middle.</p>
+  <div class="ft"><span>Southern Manifest Canyon, Kelly County, Port Gellhorn</span><span>Checked 16 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="manifest-canyon-treehouse-card" data-found-name="Collectible card: Blood Smith (Manifest Canyon treehouses)" aria-pressed="false" aria-label="Mark found: Collectible card: Blood Smith (Manifest Canyon treehouses)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="sahara-arena-collectible-card" data-st="unverified" data-t="collectible card: dylan ezequiel mack jr. (sahara arena)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="sahara-arena-collectible-card" aria-pressed="false" aria-label="Save Collectible card: Dylan Ezequiel Mack Jr. (Sahara Arena)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/sahara-arena-collectible-card/">Collectible card: Dylan Ezequiel Mack Jr. (Sahara Arena)</a></h3>
+  <p>Dylan Ezequiel Mack Jr. (Bronze, Vice City Narcos) is at the big Eris sports shop at the Sahara Arena (GameSpot). Pinned beside our Sahara Arena pin.</p>
+  <div class="ft"><span>Eris shop, Sahara Arena, Vice City, Vice City</span><span>Checked 17 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="sahara-arena-collectible-card" data-found-name="Collectible card: Dylan Ezequiel Mack Jr. (Sahara Arena)" aria-pressed="false" aria-label="Mark found: Collectible card: Dylan Ezequiel Mack Jr. (Sahara Arena)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="dock-ring-collectible-card" data-st="unverified" data-t="collectible card: ifred (dock ring)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="dock-ring-collectible-card" aria-pressed="false" aria-label="Save Collectible card: iFred (Dock Ring)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/dock-ring-collectible-card/">Collectible card: iFred (Dock Ring)</a></h3>
+  <p>iFred (Blue, The Legends of Ratface) is on a roof by the Dock Ring Ferris wheel at the edge of the marina (GameSpot). Pinned beside our Dock Ring pin.</p>
+  <div class="ft"><span>Dock Ring, Vice City marina, Vice City</span><span>Checked 17 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="dock-ring-collectible-card" data-found-name="Collectible card: iFred (Dock Ring)" aria-pressed="false" aria-label="Mark found: Collectible card: iFred (Dock Ring)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="vespucci-north-manor-card" data-st="unverified" data-t="collectible card: jesenia (north-west vespucci island manor)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="vespucci-north-manor-card" aria-pressed="false" aria-label="Save Collectible card: Jesenia (north-west Vespucci Island manor)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/vespucci-north-manor-card/">Collectible card: Jesenia (north-west Vespucci Island manor)</a></h3>
+  <p>Jesenia (Gold, Nine1Nine Dancers), a collectible card in the gaming lounge of a manor in the north-western part of Vespucci Island, a house that also has the Endowed…</p>
+  <div class="ft"><span>North-west Vespucci Island, Rialto Islands, Vice City, Vice City</span><span>Checked 19 Dec 2026</span><span>2 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="vespucci-north-manor-card" data-found-name="Collectible card: Jesenia (north-west Vespucci Island manor)" aria-pressed="false" aria-label="Mark found: Collectible card: Jesenia (north-west Vespucci Island manor)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="little-cuba-yasmani-staff-room-card" data-st="unverified" data-t="collectible card: julian cruz (next to yasmani&#39;s, little cuba)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="little-cuba-yasmani-staff-room-card" aria-pressed="false" aria-label="Save Collectible card: Julian Cruz (next to Yasmani&#39;s, Little Cuba)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/little-cuba-yasmani-staff-room-card/">Collectible card: Julian Cruz (next to Yasmani&#39;s, Little Cuba)</a></h3>
+  <p>Julian Cruz (Gold, Vice City Flamingos) is in a staff room in the building next to Yasmani&#39;s office and gun store on NW 4th Avenue (GameSpot). Pinned beside our Yasmani…</p>
+  <div class="ft"><span>NW 4th Avenue, Little Cuba, Vice City, Vice City</span><span>Checked 18 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="little-cuba-yasmani-staff-room-card" data-found-name="Collectible card: Julian Cruz (next to Yasmani&#39;s, Little Cuba)" aria-pressed="false" aria-label="Mark found: Collectible card: Julian Cruz (next to Yasmani&#39;s, Little Cuba)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="casanova-north-manor-card" data-st="unverified" data-t="collectible card: laki maivia (north casanova island manor)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="casanova-north-manor-card" aria-pressed="false" aria-label="Save Collectible card: Laki Maivia (north Casanova Island manor)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/casanova-north-manor-card/">Collectible card: Laki Maivia (north Casanova Island manor)</a></h3>
+  <p>Laki Maivia (Gold, Los Santos Pounders), a collectible card in the recreational/pilates room of a manor in the northern part of Casanova Island, a house that also has a…</p>
+  <div class="ft"><span>North Casanova Island, Rialto Islands, Vice City, Vice City</span><span>Checked 19 Dec 2026</span><span>2 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="casanova-north-manor-card" data-found-name="Collectible card: Laki Maivia (north Casanova Island manor)" aria-pressed="false" aria-label="Mark found: Collectible card: Laki Maivia (north Casanova Island manor)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="water-wheel-train-cars-card" data-st="unverified" data-t="collectible card: lavinia purple (jumbled train cars east of the water wheel)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="water-wheel-train-cars-card" aria-pressed="false" aria-label="Save Collectible card: Lavinia Purple (jumbled train cars east of the Water Wheel)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/water-wheel-train-cars-card/">Collectible card: Lavinia Purple (jumbled train cars east of the Water Wheel)</a></h3>
+  <p>Lavinia (Purple, Nine1Nine Dancers) is inside a red train car in a pile of jumbled train cars decorated with mannequins and floats, found by following the river east…</p>
+  <div class="ft"><span>River east of the Water Wheel meditation spot, south Moreau, Lummox County, Mount Kalaga</span><span>Checked 18 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="water-wheel-train-cars-card" data-found-name="Collectible card: Lavinia Purple (jumbled train cars east of the Water Wheel)" aria-pressed="false" aria-label="Mark found: Collectible card: Lavinia Purple (jumbled train cars east of the Water Wheel)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="grayson-vamos-garage-card" data-st="unverified" data-t="collectible card: lionel taber (declasse vamos garage, grayson)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="grayson-vamos-garage-card" aria-pressed="false" aria-label="Save Collectible card: Lionel Taber (Declasse Vamos garage, Grayson)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/grayson-vamos-garage-card/">Collectible card: Lionel Taber (Declasse Vamos garage, Grayson)</a></h3>
+  <p>A Lionel Taber card (Los Santos Pounders) sits in a toolbox behind the Declasse Vamos in the garage you open while stealing it for Moses (GameSpot). This is a second…</p>
+  <div class="ft"><span>Rockledge Rd, Grayson, South West Lummox County, Mount Kalaga</span><span>Checked 18 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="grayson-vamos-garage-card" data-found-name="Collectible card: Lionel Taber (Declasse Vamos garage, Grayson)" aria-pressed="false" aria-label="Mark found: Collectible card: Lionel Taber (Declasse Vamos garage, Grayson)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="dolphin-dr-party-house-card" data-st="unverified" data-t="collectible card: lionel taber (dolphin dr party house)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="dolphin-dr-party-house-card" aria-pressed="false" aria-label="Save Collectible card: Lionel Taber (Dolphin Dr party house)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/dolphin-dr-party-house-card/">Collectible card: Lionel Taber (Dolphin Dr party house)</a></h3>
+  <p>Lionel Taber (Los Santos Pounders), a collectible card in the bathroom of the Airbnb party house in the northern part of Dolphin Drive, Key Lento. The same house has a…</p>
+  <div class="ft"><span>Dolphin Dr party house, north-east Key Lento, Mariana County, Leonida Keys</span><span>Checked 19 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="dolphin-dr-party-house-card" data-found-name="Collectible card: Lionel Taber (Dolphin Dr party house)" aria-pressed="false" aria-label="Mark found: Collectible card: Lionel Taber (Dolphin Dr party house)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="rusty-anchor-trailer-card" data-st="unverified" data-t="collectible card: lupin juarez (red trailer across from the rusty anchor)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="rusty-anchor-trailer-card" aria-pressed="false" aria-label="Save Collectible card: Lupin Juarez (red trailer across from The Rusty Anchor)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/rusty-anchor-trailer-card/">Collectible card: Lupin Juarez (red trailer across from The Rusty Anchor)</a></h3>
+  <p>Lupin Juarez (Vice City Club de Futbol) is in the red trailer-type home just across the street from The Rusty Anchor (GameSpot). Not in our Key Lento cards entry…</p>
+  <div class="ft"><span>Across the street from The Rusty Anchor, Key Lento, Leonida Keys</span><span>Checked 18 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="rusty-anchor-trailer-card" data-found-name="Collectible card: Lupin Juarez (red trailer across from The Rusty Anchor)" aria-pressed="false" aria-label="Mark found: Collectible card: Lupin Juarez (red trailer across from The Rusty Anchor)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="kalaga-tower-collectible-card" data-st="unverified" data-t="collectible card: malena (kalaga tower)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="kalaga-tower-collectible-card" aria-pressed="false" aria-label="Save Collectible card: Malena (Kalaga Tower)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/kalaga-tower-collectible-card/">Collectible card: Malena (Kalaga Tower)</a></h3>
+  <p>Malena (Pink, Jack of Hearts Dancers) is at the top of Kalaga Tower, near the Jutting Cliff meditation spot (GameSpot). Pinned beside our Jutting Cliff meditation pin.</p>
+  <div class="ft"><span>Kalaga Tower, Mount Kalaga National Park, Lummox County, Mount Kalaga</span><span>Checked 17 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="kalaga-tower-collectible-card" data-found-name="Collectible card: Malena (Kalaga Tower)" aria-pressed="false" aria-label="Mark found: Collectible card: Malena (Kalaga Tower)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="griffin-range-crane-card" data-st="unverified" data-t="collectible card: perla (rail crane north of griffin shooting range)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="griffin-range-crane-card" aria-pressed="false" aria-label="Save Collectible card: Perla (rail crane north of Griffin Shooting Range)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/griffin-range-crane-card/">Collectible card: Perla (rail crane north of Griffin Shooting Range)</a></h3>
+  <p>Perla (Delights Dancers) is on top of a cargo crane at the railway just north of Griffin Shooting Range (GameSpot). Pinned just north of our Griffin Shooting Range pin.</p>
+  <div class="ft"><span>Railway north of Griffin Shooting Range, Balsero, Vice City, Vice City</span><span>Checked 18 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="griffin-range-crane-card" data-found-name="Collectible card: Perla (rail crane north of Griffin Shooting Range)" aria-pressed="false" aria-label="Mark found: Collectible card: Perla (rail crane north of Griffin Shooting Range)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="thrillbilly-spectator-tower-card" data-st="unverified" data-t="collectible card: right wing&#39;s truck (thrillbilly mud club tower)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="thrillbilly-spectator-tower-card" aria-pressed="false" aria-label="Save Collectible card: Right Wing&#39;s Truck (Thrillbilly Mud Club tower)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/thrillbilly-spectator-tower-card/">Collectible card: Right Wing&#39;s Truck (Thrillbilly Mud Club tower)</a></h3>
+  <p>The Right Wing&#39;s Truck (Red) card from the Right Wing: America&#39;s Hero set, at the top level of the spectators&#39; tower at the Thrillbilly Mud Club (GameSpot). Pin is…</p>
+  <div class="ft"><span>Thrillbilly Mud Club, Kelly County, Ambrosia</span><span>Checked 13 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="thrillbilly-spectator-tower-card" data-found-name="Collectible card: Right Wing&#39;s Truck (Thrillbilly Mud Club tower)" aria-pressed="false" aria-label="Mark found: Collectible card: Right Wing&#39;s Truck (Thrillbilly Mud Club tower)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="wonder-whale-collectible-card" data-st="unverified" data-t="collectible card: wokester (wonder whale)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="wonder-whale-collectible-card" aria-pressed="false" aria-label="Save Collectible card: Wokester (Wonder Whale)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/wonder-whale-collectible-card/">Collectible card: Wokester (Wonder Whale)</a></h3>
+  <p>Wokester (Blue, The Legends of Ratface) is inside the Wonder Whale shop in Key Lento, one of the first shops you visit (GameSpot). Pinned beside our Wonder Whale pin.</p>
+  <div class="ft"><span>Wonder Whale, Key Lento, Leonida Keys</span><span>Checked 17 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="wonder-whale-collectible-card" data-found-name="Collectible card: Wokester (Wonder Whale)" aria-pressed="false" aria-label="Mark found: Collectible card: Wokester (Wonder Whale)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="fishing-shacks" data-st="unverified" data-t="fishing shacks (kingfishers illegal operation)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="fishing-shacks" aria-pressed="false" aria-label="Save Fishing Shacks (Kingfishers Illegal Operation)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/fishing-shacks/">Fishing Shacks (Kingfishers Illegal Operation)</a></h3>
+  <p>An early, high-security Kingfishers Illegal Operation on an island in Wetman Bay, west of Cottonmouth Lake and north-west of Key Lento (IGN). One Key Valuable: the…</p>
+  <div class="ft"><span>Wetman Bay, Pelican Valley (Mariana County), Grassrivers</span><span>Checked 16 Dec 2026</span><span>2 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="fishing-shacks" data-found-name="Fishing Shacks (Kingfishers Illegal Operation)" aria-pressed="false" aria-label="Mark found: Fishing Shacks (Kingfishers Illegal Operation)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="fleeca-field-collectible-cards" data-st="unverified" data-t="fleeca field collectible cards (3)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="fleeca-field-collectible-cards" aria-pressed="false" aria-label="Save Fleeca Field collectible cards (3)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/fleeca-field-collectible-cards/">Fleeca Field collectible cards (3)</a></h3>
+  <p>Three collectible cards around Fleeca Field, the stadium in north-west Vice City: Reggie Pierce and Jacob Schneeman (Vice City Manatees) and Katie K (Backyard…</p>
+  <div class="ft"><span>Fleeca Field, Vice City, Vice City</span><span>Checked 17 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="fleeca-field-collectible-cards" data-found-name="Fleeca Field collectible cards (3)" aria-pressed="false" aria-label="Mark found: Fleeca Field collectible cards (3)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="gas-station-meth-front" data-st="unverified" data-t="gas station meth front (emerald springs)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="gas-station-meth-front" aria-pressed="false" aria-label="Save Gas Station Meth Front (Emerald Springs)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/gas-station-meth-front/">Gas Station Meth Front (Emerald Springs)</a></h3>
+  <p>A small, low-security Illegal Operation in a back room of a gas station in north-east Emerald Springs, south-east of the Starlet Motel (IGN). One no-code safe. Pin is…</p>
+  <div class="ft"><span>North-east Emerald Springs, Kelly County, Port Gellhorn</span><span>Checked 16 Dec 2026</span><span>2 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="gas-station-meth-front" data-found-name="Gas Station Meth Front (Emerald Springs)" aria-pressed="false" aria-label="Mark found: Gas Station Meth Front (Emerald Springs)">Mark found</button></div>
+
+</li>
 <li class="card glass rv" style="--c:#4dff88" data-id="gellhorn-raceway-races" data-st="unverified" data-t="gellhorn raceway (races and racing challenges)">
   <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="gellhorn-raceway-races" aria-pressed="false" aria-label="Save Gellhorn Raceway (races and racing challenges)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
   <h3><a href="/intel/money-making/gellhorn-raceway-races/">Gellhorn Raceway (races and racing challenges)</a></h3>
@@ -902,11 +1065,25 @@
   <div class="ft"><span>South of Key Lento, Leonida Keys</span><span>Checked 25 Nov 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="kentons-wrecks" data-found-name="Kenton&#39;s shipwrecks" aria-pressed="false" aria-label="Mark found: Kenton&#39;s shipwrecks">Mark found</button></div>
 
 </li>
+<li class="card glass rv" style="--c:#4dff88" data-id="la-perle-trap-house" data-st="unverified" data-t="la perle trap house (san4san illegal operation)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="la-perle-trap-house" aria-pressed="false" aria-label="Save La Perle Trap House (San4San Illegal Operation)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/la-perle-trap-house/">La Perle Trap House (San4San Illegal Operation)</a></h3>
+  <p>A high-security San4San Illegal Operation: a big lot with a small house at the back, west of the Pawn Stash pawn shop in La Perle (IGN).</p>
+  <div class="ft"><span>La Perle, Northern Vice City (west of the Pawn Stash pawn shop), Vice City</span><span>Checked 17 Dec 2026</span><span>2 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="la-perle-trap-house" data-found-name="La Perle Trap House (San4San Illegal Operation)" aria-pressed="false" aria-label="Mark found: La Perle Trap House (San4San Illegal Operation)">Mark found</button></div>
+
+</li>
 <li class="card glass rv" style="--c:#4dff88" data-id="ocean-beach-lab" data-st="unverified" data-t="ocean beach lab">
   <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="ocean-beach-lab" aria-pressed="false" aria-label="Save Ocean Beach Lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
   <h3><a href="/intel/money-making/ocean-beach-lab/">Ocean Beach Lab</a></h3>
   <p>38 pistol, plus six bags of ecstasy (IGN). Where: Ocean Beach, just west of the Gabriel Wexler beauty salon, in a garage in the side alley (IGN). Not placed yet: Ocean…</p>
   <div class="ft"><span>Ocean Beach, Vice City, Vice City</span><span>Checked 12 Dec 2026</span><span>2 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="ocean-beach-lab" data-found-name="Ocean Beach Lab" aria-pressed="false" aria-label="Mark found: Ocean Beach Lab">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="palmer-fishing-warehouse" data-st="unverified" data-t="palmer fishing warehouse (la polilla negra illegal operation)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="palmer-fishing-warehouse" aria-pressed="false" aria-label="Save Palmer Fishing Warehouse (La Polilla Negra Illegal Operation)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/palmer-fishing-warehouse/">Palmer Fishing Warehouse (La Polilla Negra Illegal Operation)</a></h3>
+  <p>A high-security La Polilla Negra Illegal Operation in the south-east of Bobcat Key, south-west of Grassrivers (IGN).</p>
+  <div class="ft"><span>South-east Bobcat Key, south-west of Grassrivers (Mariana County), Grassrivers</span><span>Checked 17 Dec 2026</span><span>2 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="palmer-fishing-warehouse" data-found-name="Palmer Fishing Warehouse (La Polilla Negra Illegal Operation)" aria-pressed="false" aria-label="Mark found: Palmer Fishing Warehouse (La Polilla Negra Illegal Operation)">Mark found</button></div>
 
 </li>
 <li class="card glass rv" style="--c:#4dff88" data-id="saber-shipping-facility" data-st="unverified" data-t="saber shipping facility">
@@ -916,11 +1093,25 @@
   <div class="ft"><span>Balsero / Rockridge border, Vice City, Vice City</span><span>Checked 25 Nov 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="saber-shipping-facility" data-found-name="Saber Shipping Facility" aria-pressed="false" aria-label="Mark found: Saber Shipping Facility">Mark found</button></div>
 
 </li>
+<li class="card glass rv" style="--c:#4dff88" data-id="starlet-motel-collectible-cards" data-st="unverified" data-t="starlet motel collectible cards (3)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="starlet-motel-collectible-cards" aria-pressed="false" aria-label="Save Starlet Motel collectible cards (3)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/starlet-motel-collectible-cards/">Starlet Motel collectible cards (3)</a></h3>
+  <p>Three collectible cards inside the Starlet Motel, your Chapter 2 safehouse: Vicki (Delights Dancers), Bryson Powers (Vice City Narcos) and Victor Maravilla (Los Santos…</p>
+  <div class="ft"><span>Starlet Motel, Port Gellhorn, Kelly County, Port Gellhorn</span><span>Checked 13 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="starlet-motel-collectible-cards" data-found-name="Starlet Motel collectible cards (3)" aria-pressed="false" aria-label="Mark found: Starlet Motel collectible cards (3)">Mark found</button></div>
+
+</li>
 <li class="card glass rv" style="--c:#4dff88" data-id="thrillbilly-mud-club-races" data-st="unverified" data-t="thrillbilly mud club (races and racing challenges)">
   <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="thrillbilly-mud-club-races" aria-pressed="false" aria-label="Save Thrillbilly Mud Club (races and racing challenges)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
   <h3><a href="/intel/money-making/thrillbilly-mud-club-races/">Thrillbilly Mud Club (races and racing challenges)</a></h3>
   <p>Off-road hub with 8 races (Trash Dash to Figure 8 Blitz) and 6 of the 13 racing challenges: Hill Climb, Swamp Run (on foot), Drag, Oval, Air Time Stunt Run and Dirt…</p>
   <div class="ft"><span>Thrillbilly Mud Club, Frogswater (near North Kelly County), Ambrosia</span><span>Checked 11 Dec 2026</span><span>2 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="thrillbilly-mud-club-races" data-found-name="Thrillbilly Mud Club (races and racing challenges)" aria-pressed="false" aria-label="Mark found: Thrillbilly Mud Club (races and racing challenges)">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="walker-farm" data-st="unverified" data-t="walker farm (frogswater)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="walker-farm" aria-pressed="false" aria-label="Save Walker Farm (Frogswater)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/walker-farm/">Walker Farm (Frogswater)</a></h3>
+  <p>A high-security Illegal Operation at a fenced farm compound in Frogswater, north-east of the Starlet Motel (IGN). One no-code safe in the barn, plus shrooms to sell.</p>
+  <div class="ft"><span>Frogswater, Kelly County, Port Gellhorn</span><span>Checked 16 Dec 2026</span><span>2 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="walker-farm" data-found-name="Walker Farm (Frogswater)" aria-pressed="false" aria-label="Mark found: Walker Farm (Frogswater)">Mark found</button></div>
 
 </li>
 <li class="card glass rv" style="--c:#4dff88" data-id="m7-weed-grow" data-st="unverified" data-t="weed grow (m7)">
@@ -935,6 +1126,13 @@
   <h3><a href="/intel/money-making/money-basics/">Where your money lives, and how you lose it</a></h3>
   <p>Pocket cash disappears when you&#39;re Wasted or Busted. Savings can never come back out.</p>
   <div class="ft"><span>Checked 19 Nov 2026</span><span>1 source</span></div>
+
+</li>
+<li class="card glass rv" style="--c:#4dff88" data-id="wild-hog-point-airfield-cards" data-st="unverified" data-t="wild hog point airfield collectible cards (2)">
+  <div class="tp"><span>Money</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="wild-hog-point-airfield-cards" aria-pressed="false" aria-label="Save Wild Hog Point airfield collectible cards (2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/money-making/wild-hog-point-airfield-cards/">Wild Hog Point airfield collectible cards (2)</a></h3>
+  <p>Two collectible cards on the Wild Hog Point airfield: Julia (Bronze, Nine1Nine Dancers) and Shovel (Backyard Wrestling) (GameSpot). Pin is only at Wild Hog Point&#39;s…</p>
+  <div class="ft"><span>Wild Hog Point, Kelly County, Port Gellhorn</span><span>Checked 16 Dec 2026</span><span>1 source</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="wild-hog-point-airfield-cards" data-found-name="Wild Hog Point airfield collectible cards (2)" aria-pressed="false" aria-label="Mark found: Wild Hog Point airfield collectible cards (2)">Mark found</button></div>
 
 </li>
 <li class="card glass rv" style="--c:#4dff88" data-id="yasmani-fence" data-st="unverified" data-t="yasmani (jewelry and bills fence)">
@@ -1336,11 +1534,18 @@
   <div class="ft"><span>Checked 1 Dec 2026</span><span>7 sources</span></div>
 
 </li></ul>
-<h2 style="margin-top:18px">Properties and businesses <small>10</small></h2><ul class="cards"><li class="card glass rv" style="--c:#7ab8ff" data-id="alines-thrift-store" data-st="unverified" data-t="aline&#39;s thrift store">
+<h2 style="margin-top:18px">Properties and businesses <small>11</small></h2><ul class="cards"><li class="card glass rv" style="--c:#7ab8ff" data-id="alines-thrift-store" data-st="unverified" data-t="aline&#39;s thrift store">
   <div class="tp"><span>Property</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="alines-thrift-store" aria-pressed="false" aria-label="Save Aline&#39;s Thrift Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
   <h3><a href="/intel/properties-businesses/alines-thrift-store/">Aline&#39;s Thrift Store</a></h3>
   <p>Cheap thrift store and the only one guides say sells a ski mask (1 Hole Ski Mask, about $115) without the Ultimate Edition. Where: west side of La Perle, just south of…</p>
   <div class="ft"><span>La Perle, Vice City, Vice City</span><span>Checked 9 Dec 2026</span><span>2 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="alines-thrift-store" data-found-name="Aline&#39;s Thrift Store" aria-pressed="false" aria-label="Mark found: Aline&#39;s Thrift Store">Mark found</button></div>
+
+</li>
+<li class="card glass rv" style="--c:#7ab8ff" data-id="big-shots-masks" data-st="unverified" data-t="big shots (hamlet masks)">
+  <div class="tp"><span>Property</span><span><span class="st unverified sm">Unverified</span> <button class="bm" type="button" data-bm="big-shots-masks" aria-pressed="false" aria-label="Save Big Shots (Hamlet masks)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
+  <h3><a href="/intel/properties-businesses/big-shots-masks/">Big Shots (Hamlet masks)</a></h3>
+  <p>Expanded gun store in Hamlet. Its neckwear display sells masks and gaiters: Beebom counts six options, and KeenGamer and GTABase list neck gaiters. Where: Hamlet, on…</p>
+  <div class="ft"><span>Hamlet, Vice City, Vice City</span><span>Checked 16 Dec 2026</span><span>3 sources</span><button class="btn sm ghost found-mini" type="button" data-found-toggle="big-shots-masks" data-found-name="Big Shots (Hamlet masks)" aria-pressed="false" aria-label="Mark found: Big Shots (Hamlet masks)">Mark found</button></div>
 
 </li>
 <li class="card glass rv" style="--c:#7ab8ff" data-id="black-spot-tattoo" data-st="unverified" data-t="black spot tattoo (tattoo parlor)">
@@ -1550,6 +1755,67 @@ if(u.host===location.host&&/^\/map(\.html)?$/.test(u.pathname))ev('map-open','Op
 else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
 document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);})();</script>
 <!-- /Visitor counter -->
+<!-- PWA boot. See tools/lib/pwa.mjs. -->
+<div class="pwa-hint" role="region" aria-label="Install the app" hidden>
+  <p></p>
+  <button class="pwa-go" type="button" hidden>Install</button>
+  <button class="pwa-no" type="button">Not now</button>
+</div>
+<script>
+(function () {
+  var KEY = "gtadropz-install-dismissed";
+  function installed() {
+    return matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
+  }
+  if (installed()) document.documentElement.classList.add("standalone");
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(function () {});
+    });
+  }
+  function dismissed() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function remember() { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+  function phone() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|Tablet/i.test(ua) && !/iPhone/.test(ua)) return false;
+    if (/iPhone|iPod/.test(ua)) return true;
+    if (/Android/.test(ua) && /Mobile/.test(ua)) return true;
+    return matchMedia("(max-width: 540px) and (pointer: coarse)").matches;
+  }
+  var bar = document.querySelector(".pwa-hint");
+  if (!bar || !phone() || installed() || dismissed()) return;
+  var text = bar.querySelector("p");
+  var go = bar.querySelector(".pwa-go");
+  var no = bar.querySelector(".pwa-no");
+  if (/^\/map(\.html)?$/.test(location.pathname)) bar.classList.add("on-map");
+  function hide() { bar.hidden = true; }
+  no.addEventListener("click", function () { remember(); hide(); });
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    if (!phone() || installed() || dismissed()) return;
+    e.preventDefault();
+    deferred = e;
+    text.textContent = "Install the app";
+    go.hidden = false;
+    bar.hidden = false;
+  });
+  go.addEventListener("click", function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; remember(); hide(); });
+  });
+  var ios = /iPhone|iPod/.test(navigator.userAgent || "");
+  if (ios && !deferred) {
+    window.setTimeout(function () {
+      if (installed() || dismissed() || !bar.hidden) return;
+      text.textContent = "Share, then Add to Home Screen.";
+      go.hidden = true;
+      bar.hidden = false;
+    }, 1200);
+  }
+})();
+</script>
+<!-- /PWA boot -->
 <!-- Back to top. See tools/lib/backtotop.mjs. -->
 <style>
 .btt{--btt-bottom:64px;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--btt-bottom) + env(safe-area-inset-bottom,0px));z-index:90;width:48px;height:48px;border-radius:50%;border:2px solid #0b0a0c;background:#ffd23f;color:#0b0a0c;box-shadow:3px 3px 0 #ff2e7e,0 0 14px rgba(255,46,126,.55);display:grid;place-items:center;padding:0;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}

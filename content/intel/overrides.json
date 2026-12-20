@@ -31,7 +31,7 @@
         }
       ]
     },
-    "late-money-chapters-3-5": { "seoTitle": "Best money in Chapters 3 to 5" },
+    "late-money-chapters-3-5": { "seoTitle": "Best money in GTA 6 Chapters 3 to 5: robberies and Randy cars" },
     "lucia-topless-glitch": { "seoTitle": "Lucia topless glitch with a vest" },
     "missing-persons-softlock": { "seoTitle": "Missing Persons softlock as Lucia" },
     "mod-shops-and-vehicle-customization": { "seoTitle": "Where to customize your car" },
@@ -75,6 +75,20 @@
           "caption": "B&G Ark Royal Ashore (Steel Blue) in Jason's wardrobe (Accessories → Watches).",
           "w": 1600,
           "h": 1509
+        },
+        {
+          "src": "/img/intel/howto/watch-belpoint-capsized-yacht-01-safe-ashore-titanvault.webp",
+          "alt": "TITANVAULT safe inside the half-sunk boat.",
+          "caption": "The TITANVAULT safe inside the half-sunk boat.",
+          "w": 1156,
+          "h": 650
+        },
+        {
+          "src": "/img/intel/howto/watch-belpoint-capsized-yacht-01-safe-ashore-banner.webp",
+          "alt": "B&G Ark Royal Ashore unlocked from the safe, Luxury Watches, plus $135.",
+          "caption": "B&G Ark Royal Ashore unlocked (Luxury Watches, +$135).",
+          "w": 1156,
+          "h": 650
         }
       ]
     },
@@ -399,6 +413,59 @@
         }
       ]
     },
+    "no-flushers-dr-merle": {
+      "media": [
+        {
+          "src": "/img/intel/howto/no-flushers-00a-qr-poster-scan.webp",
+          "alt": "QR poster in a restroom next to a tent campsite reading STOP! DON'T FLUSH #NOFLUSHERS.",
+          "caption": "The QR poster in the restroom next to a tent campsite.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/no-flushers-00-reply-truth.webp",
+          "alt": "Automated Machine text asking to reply TRUTH.",
+          "caption": "Replying TRUTH, then the line about the MOVEMENT.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/no-flushers-01-franks-waffles-meet.webp",
+          "alt": "Dr. Merle inside Frank's Waffles with a CODE prompt.",
+          "caption": "Meeting Dr. Merle inside Frank's Waffles. The prompt is CODE.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/no-flushers-02-electricians-manifesto.webp",
+          "alt": "Sewage plant workers in hi-vis with a TRUTH or LIE choice.",
+          "caption": "The workers in hi-vis, the TRUTH / LIE choice, and the No-Flush Manifesto line.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/no-flushers-03-panel-lights.webp",
+          "alt": "Sewage plant control panel with red and green lights and a PUSH prompt.",
+          "caption": "The control panel with red and green lights, and the PUSH prompt.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/no-flushers-04-flush-merle.webp",
+          "alt": "Dr. Merle in the green chamber during the flush.",
+          "caption": "Dr. Merle in the green chamber: It's happening! The fluid! I'm in the fluid!",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/no-flushers-05-step-in-max-stamina.webp",
+          "alt": "Towertop lobby with a Max stamina increased banner.",
+          "caption": "Stepping out into a Towertop lobby. The banner reads Max stamina increased.",
+          "w": 1600,
+          "h": 900
+        }
+      ]
+    },
     "jewelry-stores": {
       "media": [
         {
@@ -414,7 +481,115 @@
       "answer": "Scan the No Flusher tags with WAiNK before you go. The garage on Starfish Island stays shut until that chain is done. The car is a modified Truffade Thrax with no keys or tracker, and registration is $70,000.",
       "progress": "No Flusher tags finished first. Private property with security on Starfish Island.",
       "notes": [
-        "Possibly patched shortcut: wedge a car diagonally against the garage doors, crouch in the gap and open your phone to clip inside. That is not the legit route. Use the No Flusher tags."
+        "Possibly patched shortcut: wedge a car diagonally against the garage doors, crouch in the gap and open your phone to clip inside. That is not the legit route. Use the No Flusher tags.",
+        "Clips from our own playthrough (PS5, update 1.003.001, 12 Dec 2026)."
+      ],
+      "media": [
+        {
+          "src": "/img/intel/howto/andrew-node-10-pay-n-spray-register-70k.webp",
+          "alt": "Pay 'N Spray on Waxman Island registering Truffade Andrew Node's Thrax for $70,000.",
+          "caption": "Pay 'N Spray - Waxman Island. Stored vehicle 'Truffade Andrew Node's Thrax', register $70,000.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-10-pay-n-spray-register-70k-extra1.webp",
+          "alt": "Pay 'N Spray on Waxman Island with the blue Truffade Andrew Node's Thrax. Repair is selected and Register is locked.",
+          "caption": "Pay 'N Spray - Waxman Island. Repair is selected, Register is locked, and the stored vehicle is 'Truffade Andrew Node's Thrax'.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-01-waink-no-flusher-tags.webp",
+          "alt": "A NoFlush(no clone)#427 notification on the street.",
+          "caption": "A 'NoFlush(no clone)#427' notification.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-02-storage-unit-keypad-and-note.webp",
+          "alt": "Handwritten note reading ALL TURDS LEAD TO NODE! meet me there. follow the feces.",
+          "caption": "The handwritten note: 'ALL TURDS LEAD TO NODE! meet me there. follow the feces'.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-02-storage-unit-keypad-and-note-extra1.webp",
+          "alt": "Keypad on the wall beside a roll-up shutter, with a handwritten note.",
+          "caption": "The keypad beside the roll-up shutter, and the note on the wall.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-03-no-flushers-laptop-chat.webp",
+          "alt": "Laptop on the No Flushers chat. The message says Node's address leaked and operations are halting.",
+          "caption": "Laptop 'No Flushers' chat: 'Node's address just got leaked to another chat... HALTING OPERATIONS'.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-04-phone-group-chats.webp",
+          "alt": "Phone group chats held in front of a NEVER FLUSH corkboard.",
+          "caption": "Phone group chats in front of a 'NEVER FLUSH' corkboard.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-05-carrying-a-guard-on-grounds.webp",
+          "alt": "Lucia on the grounds taking down a man, with a DROP prompt.",
+          "caption": "On the grounds, Lucia takes down a man. The prompt is DROP.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-06-gate-and-red-fence.webp",
+          "alt": "Lucia climbing a red wooden fence.",
+          "caption": "She climbs a red wooden fence.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-06-gate-and-red-fence-extra1.webp",
+          "alt": "Phone messages including NoFlush(no clone)#427 and a SYSTEM ALERT line.",
+          "caption": "Phone messages, including 'NoFlush(no clone)#427' and a SYSTEM ALERT line.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-07-garage-inside-blue-car.webp",
+          "alt": "Open white garage door, a blue car, a wall of monitors, and a man on the floor.",
+          "caption": "Through the white garage door: the blue car, a monitor wall, and a man on the floor.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-07-garage-inside-blue-car-extra2.webp",
+          "alt": "Monitor wall in the garage and a man lying on the floor.",
+          "caption": "The monitor wall and a man on the floor.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-08-garage-computer-chat.webp",
+          "alt": "Garage computer chat about a storage unit off Portside Lane, Ocean Beach.",
+          "caption": "Garage computer chat mentioning a storage unit off Portside Lane, Ocean Beach.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-09-take-the-car.webp",
+          "alt": "Lucia getting into the car at the open garage, with no key prompt on screen.",
+          "caption": "She gets into the car at the open garage. No key prompt is shown.",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "/img/intel/howto/andrew-node-09-take-the-car-extra2.webp",
+          "alt": "Pause map with Panos Plaza and Mariner's Hwy on screen.",
+          "caption": "The pause map. Labels on screen include Panos Plaza and Mariner's Hwy.",
+          "w": 1600,
+          "h": 900
+        }
       ]
     },
     "bravado-banshee-capri": {

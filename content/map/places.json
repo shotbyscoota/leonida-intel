@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-13",
+ "updated": "2026-12-19",
  "regions": [
   {
    "id": "vice-city",
@@ -2455,9 +2455,9 @@
    "status": "Reported",
    "summary": "Scan the No Flusher tags with WAiNK before you go. The garage stays shut until that chain is done. It is a modified Truffade Thrax that GamesRadar ranks as the fastest car in the game. No keys or tracker, but $70,000 to register. Where: Behind the garage doors on the west side of the building on Starfish Island, north of the southern middle dock.",
    "how": [
-    "Do this first: scan 10 of the 15 No Flusher tags around Vice Beach with WAiNK, then follow the group-chat clues. Our page is [[no-flushers-dr-merle|No Flushers and Dr. Merle]]. The garage stays locked until that is done.",
-    "On Starfish Island, the house is north of the southern middle dock. Deal with the two security guards, then open the garage doors on the west side of the building.",
-    "Drive the Thrax off before security reacts. It has no keys and no tracker. Registration is $70,000."
+    "Do this first: scan 10 of the 15 No Flusher tags around Vice Beach with WAiNK, then follow the group-chat clues. Our page is [[no-flushers-dr-merle|No Flushers and Dr. Merle]]. The garage stays locked until that is done. The tag count is from the sources, not these clips.",
+    "On Starfish Island, the house is north of the southern middle dock. Deal with the two security guards, then open the garage doors on the west side of the building. The island, the west side and the two guards are from the sources, not these clips.",
+    "Drive the Thrax off before security reacts. Sources say it has no keys and no tracker. In this playthrough she drove it out with no key prompt shown, and it registered at Pay 'N Spray for $70,000."
    ],
    "reward": "Fastest Thrax variant; registration $70,000.",
    "needs": "No Flusher tags finished first. Private property with security.",
@@ -7424,12 +7424,16 @@
    "cat": "mission",
    "pos": null,
    "precision": "region",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "A conspiracy side story: join the No Flushers by text, meet Dr. Merle at night, sneak him into the sewage plant, solve a panel and flush him, then enter the chamber yourself. Where: Scan a 'Stop! Don't Flush' QR poster (best: public restroom on Corsair Key NE of Key Lento), meet Dr. Merle at Frank's Waffles in Tequesta, end at the Hamlet sewage plant.",
    "how": [
-    "Scan the QR with WAiNK (also at Nine1Nine, Dynamix Fitness, a Port Gellhorn notice board); reply TRUTH; keep code 00-00-02.",
-    "Meet Merle at Frank's Waffles at night and give the code; drive his van to the Hamlet plant.",
-    "Use Defuse, then Lie (electricians); set middle and bottom lights green and pull the lever; flush Merle, then step in."
+    "Scan the 'STOP! DON'T FLUSH #NOFLUSHERS' QR with WAiNK at the restroom next to a tent campsite. Dexerto puts that restroom on Corsair Key, NE of Key Lento. The footage does not name the island. Other posters Dexerto lists: Nine1Nine, Dynamix Fitness, and a Port Gellhorn notice board.",
+    "Reply TRUTH to the Automated Machine. It answers that it is time for the MOVEMENT. Keep code 00-00-02 (Dexerto).",
+    "Meet Dr. Merle inside Frank's Waffles at night. The prompt is CODE, and he asks if you have a coda for that. Give code 00-00-02. The clip is silent, so the digits are not on screen. Then drive his van to the Hamlet plant.",
+    "At the Hamlet sewage plant, workers in hi-vis offer TRUTH or LIE and mention the No-Flush Manifesto. Dexerto says Defuse, then Lie. The footage does not show which choice was picked.",
+    "At the control panel, set the lights and use PUSH. Dexerto says the middle and bottom lights end green. The clip shows the red and green lights and the PUSH prompt, not that final pattern.",
+    "Flush Dr. Merle. He is in the green chamber: It's happening! The fluid! I'm in the fluid!",
+    "Step in. You come out in a Towertop building lobby, and the banner reads Max stamina increased."
    ],
    "reward": "Permanent max Stamina increase.",
    "needs": "WAiNK app; night for the meeting.",
@@ -7439,7 +7443,13 @@
      "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/dont-flush-qr-code-easter-egg/",
      "read": "2026-11-25"
     }
-   ]
+   ],
+   "checked": {
+    "on": "2026-12-13",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Tested on stream through the flush and the Towertop lobby (Max stamina increased). Corsair Key, code 00-00-02, Defuse then Lie, and the light pattern are still from Dexerto."
   },
   {
    "id": "toretto-vamos-capri",
@@ -12516,11 +12526,11 @@
     522.2
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "A B&G Ark Royal Ashore (Navy) in a floor safe inside a capsized yacht. Where: The tip of the peninsula at the bay entrance on the south side of Belpoint, west of Capri.",
    "how": [
-    "Get to the capsized yacht off Belpoint and go in from the back (GameSpot).",
-    "Shine your flashlight at the safe. The code is partly covered by a painting; GTABase says it is 731997, on the left wall.",
+    "Get to the capsized yacht off Belpoint (GTABase, IGN and GameSpot) and go in from the back (GameSpot).",
+    "Open the TITANVAULT safe inside the half-sunk boat. The pickup is B&G Ark Royal Ashore (Luxury Watches, +$135). GTABase says the code is 731997, partly covered by a painting on the left wall. The digits are not readable on screen, and the code may differ per player.",
     "GameSpot adds that the code may be randomised, so read it yourself."
    ],
    "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
@@ -12545,7 +12555,13 @@
    "mapRef": {
     "id": "luxury-watch-036",
     "name": "Luxury Watch (sunken yacht safe)"
-   }
+   },
+   "checked": {
+    "on": "2026-12-13",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Tested on stream: the TITANVAULT safe and the B&G Ark Royal Ashore pickup. Belpoint and safe code 731997 are still from the guides. The digits are not readable, and the code may differ per player."
   },
   {
    "id": "watch-watson-bay-safehouse-quantum",
@@ -13810,10 +13826,13 @@
    "region": "vice-city",
    "area": "NE 15th St, Stockyard",
    "cat": "service",
-   "pos": null,
-   "precision": "region",
+   "pos": [
+    501.5,
+    456.8
+   ],
+   "precision": "mapped",
    "status": "Reported",
-   "summary": "Ultimate Edition streetwear shop and the one shop sources agree sells ski masks. Open from Chapter 1. Where: NE 15th St, Stockyard (pin is at the Stockyard's middle).",
+   "summary": "Ultimate Edition streetwear shop and the one shop sources agree sells ski masks. Open from Chapter 1. Where: NE 15th St, Stockyard, on the Open GTA 6 Map record for this store.",
    "how": [
     "Open the map, Style, Casual & Street, and mark Stock 305 (Push Square, our ski mask guide).",
     "Buy a ski mask (VICE), then wear it from the Items wheel, Neckwear slot."
@@ -13836,7 +13855,11 @@
      "url": "https://www.vice.com/en/article/gta-6-where-to-buy-masks/",
      "read": "2026-12-08"
     }
-   ]
+   ],
+   "mapRef": {
+    "id": "clothing-001",
+    "name": "Stock 305"
+   }
   },
   {
    "id": "electric-fang-tattoo",
@@ -15104,6 +15127,1231 @@
      "read": "2026-12-12"
     }
    ]
+  },
+  {
+   "id": "starlet-motel-collectible-cards",
+   "name": "Starlet Motel collectible cards (3)",
+   "region": "port-gellhorn",
+   "area": "Starlet Motel, Port Gellhorn, Kelly County",
+   "cat": "money",
+   "pos": [
+    345.3,
+    404.4
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Three collectible cards inside the Starlet Motel, your Chapter 2 safehouse: Vicki (Delights Dancers), Bryson Powers (Vice City Narcos) and Victor Maravilla (Los Santos Corkers) (GameSpot). Pin is beside our Starlet Motel pin.",
+   "how": [
+    "Vicki: in the bathroom at the reception area (GameSpot).",
+    "Bryson Powers: in the utility area with washing machines, to the left of Jason and Lucia's room (GameSpot).",
+    "Victor Maravilla: on the fridge in the motel's cafeteria; a magazine/book/comic collectible is there too (GameSpot).",
+    "Grab them while you live there in Chapter 2."
+   ],
+   "reward": "Three cards toward your sets; cards sell at pawn shops and still count (collectible card sets guide).",
+   "needs": "Chapter 2, while the motel is your safehouse.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-13"
+    }
+   ],
+   "mapRef": {
+    "id": "safehouse-003",
+    "name": "Starlet Motel"
+   }
+  },
+  {
+   "id": "thrillbilly-spectator-tower-card",
+   "name": "Collectible card: Right Wing's Truck (Thrillbilly Mud Club tower)",
+   "region": "ambrosia",
+   "area": "Thrillbilly Mud Club, Kelly County",
+   "cat": "money",
+   "pos": [
+    386.8,
+    362.6
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "The Right Wing's Truck (Red) card from the Right Wing: America's Hero set, at the top level of the spectators' tower at the Thrillbilly Mud Club (GameSpot). Pin is beside our Thrillbilly Mud Club pins.",
+   "how": [
+    "Go to the Thrillbilly Mud Club.",
+    "Climb to the top level of the spectators' tower and pick up the card (GameSpot)."
+   ],
+   "reward": "One Right Wing: America's Hero card (Right Wing's Truck, Red).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-13"
+    }
+   ],
+   "mapRef": {
+    "id": "L512",
+    "name": "Thrillbilly Mud Club"
+   }
+  },
+  {
+   "id": "pool-opponent-thirsty-wolf",
+   "name": "Pool opponent: The Thirsty Wolf",
+   "region": "ambrosia",
+   "area": "Belville, Leonard County",
+   "cat": "landmark",
+   "pos": [
+    468.5,
+    421.9
+   ],
+   "precision": "area",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents (5 needed for 100%). The Thirsty Wolf bar is on the north-west edge of Belville (PowerPyx); IGN lists it in Leonard County. Pin is only at Belville's middle.",
+   "how": [
+    "Inside The Thirsty Wolf, in the center of a side room (IGN); PowerPyx says the table is on the north side of the building.",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat 5 different opponents of the 7 for 100% (PowerPyx); beat all 7 for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "pool-opponent-kowaachobee-cafe",
+   "name": "Pool opponent: Kowaachobee Cafe & Bar",
+   "region": "port-gellhorn",
+   "area": "Buckskin Swamp, Kelly County",
+   "cat": "landmark",
+   "pos": [
+    382.8,
+    483.2
+   ],
+   "precision": "area",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents (5 needed for 100%). The Kowaachobee Cafe & Bar is just off the highway running through Buckskin Swamp (PowerPyx). Pin is only at Buckskin's middle.",
+   "how": [
+    "Inside the Kowaachobee Cafe & Bar, in the middle of the building near the bar (IGN); PowerPyx says the table is on the west side.",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat 5 different opponents of the 7 for 100% (PowerPyx); beat all 7 for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "pool-opponent-skeeters",
+   "name": "Pool opponent: Skeeter's Bar",
+   "region": "vice-city",
+   "area": "South edge of Hamlet, South Vice-Dale County",
+   "cat": "landmark",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents (5 needed for 100%), and the next closest to Key Lento after The Rusty Anchor. Skeeter's is on the south edge of Hamlet (PowerPyx). Not placed yet: Hamlet's middle already holds a pin.",
+   "how": [
+    "Inside Skeeter's, on the side of the back patio (IGN); PowerPyx says the table is on the south side of the building.",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat 5 different opponents of the 7 for 100% (PowerPyx); beat all 7 for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "pool-opponent-zoticos",
+   "name": "Pool opponent: Zotico's",
+   "region": "vice-city",
+   "area": "Western edge of Balsero, Vice City",
+   "cat": "landmark",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents (5 needed for 100%), and the only one in Vice City. Zotico's bar is on the western edge of Balsero (PowerPyx). Not placed yet: Balsero's middle already holds a pin.",
+   "how": [
+    "Inside Zotico's, in the building near the entrance (IGN); PowerPyx says the table is on the east side of the bar building.",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat 5 different opponents of the 7 for 100% (PowerPyx); beat all 7 for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "pool-opponent-jacobs-tavern",
+   "name": "Pool opponent: Jacob's Tavern",
+   "region": "mount-kalaga",
+   "area": "East side of Millport, Lummox County",
+   "cat": "landmark",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents (5 needed for 100%). Jacob's Tavern is on the east side of Millport, beside the Pay 'n' Spray (PowerPyx). Not placed yet: Millport's middle already holds a pin.",
+   "how": [
+    "Inside Jacob's Tavern, near the side entrance (IGN); PowerPyx says the table is on the north side of the building.",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat 5 different opponents of the 7 for 100% (PowerPyx); beat all 7 for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "pool-opponent-delights-cabaret",
+   "name": "Pool opponent: Delights Cabaret",
+   "region": "port-gellhorn",
+   "area": "Port Gellhorn, Kelly County",
+   "cat": "landmark",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "One of the 7 pool opponents (5 needed for 100%), in the Delights strip club. Delights closes near the end of Chapter 2 and reopens about halfway through Chapter 3 (GameSpot), so beat it in Chapter 2 or come back then (PowerPyx). Two Delights Dancers cards are inside too. Not placed yet: no landmark of ours sits beside it.",
+   "how": [
+    "Inside Delights, in the main bar area in the center of the building (IGN, PowerPyx). Cards: Harley on a seat at the back of the restaurant area, Jason in the bathroom (GameSpot).",
+    "It costs money to play an opponent; win and you get double back (IGN).",
+    "Beat 5 different opponents of the 7 for 100% (PowerPyx); beat all 7 for a special tattoo you can buy at any tattoo parlor (IGN)."
+   ],
+   "reward": "Double your stake, plus Focus points per win (IGN).",
+   "needs": "Cash for the stake.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Pool_Locations_and_Opponents",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-pool-opponent-locations/",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "backroom-weed-front",
+   "name": "Backroom Weed Front (Pearl House Hair Salon)",
+   "region": "port-gellhorn",
+   "area": "South Port Gellhorn, Kelly County",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "Small, low-security Chapter 2 Illegal Operation in the back room of the Pearl House Hair Salon: a no-code safe, cash and five bags of weed (IGN). Where: south Port Gellhorn, just south-east of the Pawn & Gun Ammu-Nation (IGN). Not placed yet: that store isn't on our map and Port Gellhorn's middle already holds a pin.",
+   "how": [
+    "It only shows on the map (as Robbery Opportunity) once you drive near the salon (IGN).",
+    "Skip the green door inside (sticky bombs bring the cops); go round the back and bust in the white door (IGN).",
+    "Two thugs attack on sight. Safe: left side of the room, no code. Cash and weed on the table left of the safe (IGN)."
+   ],
+   "reward": "Safe cash, loose cash and five bags of weed to sell to a fence (IGN).",
+   "needs": "Listed under Chapter 2 by IGN.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Backroom_Weed_Front",
+     "read": "2026-12-13"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "iron-oak",
+   "name": "Iron & Oak (masks and bandanas)",
+   "region": "vice-city",
+   "area": "Stockyard, Vice City",
+   "cat": "service",
+   "pos": [
+    504,
+    454.3
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "Expanded Ammu-Nation in Stockyard. It sells patterned bandanas you can pull up over your face. VICE photographed the counter; KeenGamer lists American Angels, Gun Paisley and other bandanas at $23. Where: Stockyard, Vice City, on the Open GTA 6 Map record for Iron & Oak.",
+   "how": [
+    "Open the map index under Weapons and set a destination on Iron & Oak in Stockyard (VICE).",
+    "Inside, buy a bandana from the clothing or neckwear display (VICE, KeenGamer).",
+    "Put it on from the Items wheel: hold L1 or LB, press R1 or RB, then the neckwear slot (VICE)."
+   ],
+   "reward": "Patterned bandanas that cover the face.",
+   "needs": "Cash. Vice City has to be open.",
+   "sources": [
+    {
+     "publisher": "VICE",
+     "url": "https://www.vice.com/en/article/gta-6-where-to-buy-masks/",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-mask-locations-and-where-to-buy-masks/",
+     "read": "2026-12-16"
+    }
+   ],
+   "mapRef": {
+    "id": "ammu-nation-004",
+    "name": "Iron & Oak"
+   }
+  },
+  {
+   "id": "big-shots-masks",
+   "name": "Big Shots (Hamlet masks)",
+   "region": "vice-city",
+   "area": "Hamlet, Vice City",
+   "cat": "service",
+   "pos": [
+    439.8,
+    618.3
+   ],
+   "precision": "mapped",
+   "status": "Unverified",
+   "summary": "Expanded gun store in Hamlet. Its neckwear display sells masks and gaiters: Beebom counts six options, and KeenGamer and GTABase list neck gaiters. Where: Hamlet, on the Open GTA 6 Map record for Big Shots.",
+   "how": [
+    "Open the map index under Weapons and mark Big Shots in Hamlet (Beebom).",
+    "Inside, use the Neckwear display for gaiters and masks (Beebom, GTABase)."
+   ],
+   "reward": "Neck gaiters and other face coverings.",
+   "needs": "Cash. Hamlet is in south Vice-Dale County.",
+   "sources": [
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-mask-location-buy-equip/",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-mask-locations-and-where-to-buy-masks/",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "GTABase",
+     "url": "https://www.gtabase.com/gta-6/articles/where-to-buy-masks-in-gta-6-and-how-to-equip-them-for-robberies",
+     "read": "2026-12-16"
+    }
+   ],
+   "statusNote": "Beebom, KeenGamer and GTABase put masks at Big Shots in Hamlet. No named outlet we opened shows the shelf, so this stays Unverified.",
+   "mapRef": {
+    "id": "ammu-nation-010",
+    "name": "Big Shots"
+   }
+  },
+  {
+   "id": "sirens-chest",
+   "name": "The Siren's Chest (Lucia's necklace)",
+   "region": "leonida-keys",
+   "area": "South Key Lento, beside Barnacle Beauties",
+   "cat": "service",
+   "pos": [
+    412.8,
+    720.3
+   ],
+   "precision": "mapped",
+   "status": "Reported",
+   "summary": "Jason orders Lucia a custom necklace here for $475 before she leaves prison. GamesRadar says that necklace is the only item the clerk sells. Where: south Key Lento, the Open GTA 6 Map record for The Siren's Chest, beside Barnacle Beauties.",
+   "how": [
+    "Finish Feng Shui, then open Story, Optional, and set Buy Lucia a Necklace (Game8).",
+    "The shop is the end of a red-roofed row in south Key Lento, across from the barbershop used in Get the Chop (GTA BOOM).",
+    "Hold L2 or LT on the clerk, choose Necklace, then Order Necklace for $475. It is sent to Jason's house (GTA BOOM)."
+   ],
+   "reward": "A $475 necklace for Lucia, delivered to the house, and a relationship boost.",
+   "needs": "Chapter 1, after Feng Shui, and $475 cash on Jason. The errand closes once Coming Home starts.",
+   "sources": [
+    {
+     "publisher": "GamesRadar+",
+     "url": "https://www.gamesradar.com/games/grand-theft-auto/i-cant-believe-i-let-jason-spend-usd475-on-a-gold-plated-piece-of-tin-in-gta-6-but-its-such-a-boy-move-that-i-cant-even-be-angry/",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "Game8",
+     "url": "https://game8.co/games/GTA-6/archives/638632",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "GTA BOOM",
+     "url": "https://www.gtaboom.com/gta-6-buy-lucia-a-necklace-walkthrough-1936",
+     "read": "2026-12-16"
+    }
+   ],
+   "statusNote": "GamesRadar calls this shop Siren's Cove and says the $475 necklace is the only item. Game8 and GTA BOOM call it The Siren's Chest in south Key Lento, beside the barbershop. The pin is that map record.",
+   "mapRef": {
+    "id": "smash-n-grab-001",
+    "name": "The Siren\u2019s Chest"
+   }
+  },
+  {
+   "id": "fishing-shacks",
+   "name": "Fishing Shacks (Kingfishers Illegal Operation)",
+   "region": "grassrivers",
+   "area": "Wetman Bay, Pelican Valley (Mariana County)",
+   "cat": "money",
+   "pos": [
+    372.4,
+    651.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "An early, high-security Kingfishers Illegal Operation on an island in Wetman Bay, west of Cottonmouth Lake and north-west of Key Lento (IGN). One Key Valuable: the silenced Kingfishers W-22 rifle in the big house on the dock. Pinned beside our Kingfishers W-22 pin, which is in that house.",
+   "how": [
+    "It starts as a Robbery Opportunity once Donnie mentions a Kingfishers operation on the island. If the icon isn't on your map, get close and it appears (IGN).",
+    "Boat or jet ski only. Bring a long gun. Come in from the south-west and stay outside the yellow circle so you aren't spotted (IGN).",
+    "Two Kingfishers shoot at an alligator on the south shore; then 4 or 5 more at the bar, and the rest behind the house on the dock. Watch for alligators along the shore (IGN).",
+    "Key Valuable: in the big house on the dock, the rifle case on the left kitchen counter, across from the wooden chair (IGN). Also grab the cocaine bricks in the small red shack opposite the bar and the cocaine and cash on the table in the big house (IGN)."
+   ],
+   "reward": "Kingfishers W-22 Small Game Rifle with a silencer, plus about $1,920 in cocaine to sell, and loose cash (IGN).",
+   "needs": "A boat or jet ski. Donnie's tip starts it.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Fishing_Shacks",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-16"
+    }
+   ],
+   "mapRef": {
+    "id": "weapon-spawn-014",
+    "name": "Kingfishers W-22 (Legendary)"
+   }
+  },
+  {
+   "id": "gas-station-meth-front",
+   "name": "Gas Station Meth Front (Emerald Springs)",
+   "region": "port-gellhorn",
+   "area": "North-east Emerald Springs, Kelly County",
+   "cat": "money",
+   "pos": [
+    385.5,
+    446.8
+   ],
+   "precision": "area",
+   "status": "Reported",
+   "summary": "A small, low-security Illegal Operation in a back room of a gas station in north-east Emerald Springs, south-east of the Starlet Motel (IGN). One no-code safe. Pin is only at Emerald Springs' middle.",
+   "how": [
+    "It can come up as one of Dunk's Robbery Tips, or shows as a Robbery Opportunity when you're near (IGN).",
+    "Go round the back of the gas station (the east side), break open the closed door and turn right: the white door marked Storage (IGN).",
+    "The safe sits on a filing cabinet on the left side of the small room. No code: pop it open (IGN).",
+    "Take the pills and cash on the table in front of the safe too (IGN)."
+   ],
+   "reward": "Safe cash, plus pills to sell to a fence and loose cash (IGN).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Gas_Station_Meth_Front",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "walker-farm",
+   "name": "Walker Farm (Frogswater)",
+   "region": "port-gellhorn",
+   "area": "Frogswater, Kelly County",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "A high-security Illegal Operation at a fenced farm compound in Frogswater, north-east of the Starlet Motel (IGN). One no-code safe in the barn, plus shrooms to sell. Not placed yet: Frogswater isn't one of our area middles and no landmark on our map is right beside the farm.",
+   "how": [
+    "Shows as a Robbery Opportunity after armed criminals confront you there (IGN).",
+    "From the main road that runs up to the farm from the south, go to the far left corner of the compound: there's a gap in the fence (IGN).",
+    "The safe is at the back of the barn in the middle of the compound, next to some computers. No code (IGN).",
+    "Shrooms on the tables in the middle of the barn, in the room to the right of the safe, and in the room down the small stairs opposite the safe (IGN)."
+   ],
+   "reward": "Safe cash, plus shrooms to sell to a fence (IGN).",
+   "needs": "Heavy guard: come armed.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Walker_Farm",
+     "read": "2026-12-16"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "wild-hog-point-airfield-cards",
+   "name": "Wild Hog Point airfield collectible cards (2)",
+   "region": "port-gellhorn",
+   "area": "Wild Hog Point, Kelly County",
+   "cat": "money",
+   "pos": [
+    275.7,
+    409.6
+   ],
+   "precision": "area",
+   "status": "Reported",
+   "summary": "Two collectible cards on the Wild Hog Point airfield: Julia (Bronze, Nine1Nine Dancers) and Shovel (Backyard Wrestling) (GameSpot). Pin is only at Wild Hog Point's middle.",
+   "how": [
+    "Julia: in the shed below the air traffic control tower at Wild Hog Point (GameSpot).",
+    "Shovel: drive all the way to the end of the tarmac. There's a yellow and brown house; the card is on a table in the living room (GameSpot)."
+   ],
+   "reward": "2 collectible cards toward their sets.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "manifest-canyon-treehouse-card",
+   "name": "Collectible card: Blood Smith (Manifest Canyon treehouses)",
+   "region": "port-gellhorn",
+   "area": "Southern Manifest Canyon, Kelly County",
+   "cat": "money",
+   "pos": [
+    356.1,
+    351.8
+   ],
+   "precision": "area",
+   "status": "Reported",
+   "summary": "The Blood Smith card (Backyard Wrestling) is in a cluster of treehouses by the river in southern Manifest Canyon (GameSpot). Pin is only at Manifest Canyon's middle.",
+   "how": [
+    "Follow the river through the southern part of Manifest Canyon until you see a cluster of treehouses (GameSpot).",
+    "The card is in one of the treehouses (GameSpot does not say which one)."
+   ],
+   "reward": "1 collectible card (Backyard Wrestling set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "palmer-fishing-warehouse",
+   "name": "Palmer Fishing Warehouse (La Polilla Negra Illegal Operation)",
+   "region": "grassrivers",
+   "area": "South-east Bobcat Key, south-west of Grassrivers (Mariana County)",
+   "cat": "money",
+   "pos": [
+    344.2,
+    609.7
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A high-security La Polilla Negra Illegal Operation in the south-east of Bobcat Key, south-west of Grassrivers (IGN). Three Key Valuables, all in the upstairs office of the big rusted building in the middle of the compound: a unique KZ-59 rifle, the Crowex Octane 'Elite' watch and a safe. Pinned beside our Octane Elite watch pin, which is in that same office.",
+   "how": [
+    "It starts as a Robbery Opportunity after you run into hostile criminals here (IGN). Any way in works; the main entrance is on the north side.",
+    "Once you're spotted, a white SABER SHIPPING truck tries to drive off down the road between the two big buildings. Stop it and open the back for cocaine bricks. If you stay hidden it is parked outside the big building to the east (IGN).",
+    "Key Valuables: go into the big rusted building in the middle and up the stairs to the office. The La Polilla Negra KZ-59 case is on the table on the north side, the Octane 'Elite' watch on the small table in the middle, and the safe in the south corner (IGN).",
+    "Safe code: on the PC email at the desk directly under the stairs, one floor down. Sticky Bombs also open it (IGN). Six more cocaine bricks sit on a table in the other big building to the east (IGN)."
+   ],
+   "reward": "La Polilla Negra KZ-59 assault rifle, Crowex Octane 'Elite' watch, cash from the safe, plus cocaine bricks to sell to a fence (IGN).",
+   "needs": "High security. Bring a safe code or Sticky Bombs for the safe.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Palmer_Fishing_Warehouse",
+     "read": "2026-12-17"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-021",
+    "name": "Luxury Watch: Crowex Octane Elite"
+   }
+  },
+  {
+   "id": "la-perle-trap-house",
+   "name": "La Perle Trap House (San4San Illegal Operation)",
+   "region": "vice-city",
+   "area": "La Perle, Northern Vice City (west of the Pawn Stash pawn shop)",
+   "cat": "money",
+   "pos": [
+    488.9,
+    458
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A high-security San4San Illegal Operation: a big lot with a small house at the back, west of the Pawn Stash pawn shop in La Perle (IGN). Two Key Valuables: the Chromium W-10 SMG on the bedroom bed and the Pegassi Charred Toros in the front yard. Pinned beside our Charred Toros pin, which is in that yard.",
+   "how": [
+    "About a dozen San4San guard the front. Quietest way in is from behind: hop the fence on the fire station's side or use the gap in the fence from the side alley (IGN).",
+    "Inside, choke out the gang member in the kitchen from the alley back door, then deal with the two on the living room couches (IGN). Watch for attack dogs.",
+    "Key Valuable 1: Chromium W-10 SMG in an open gun case on the bed, through the doorway behind the dining table (IGN). Cash on the dining table, five cocaine bricks on the kitchen counter.",
+    "Key Valuable 2: the yellow-and-black Pegassi Charred Toros on the east side of the front yard, unlocked (IGN). Get in for it to count. Gang cars nearby join any firefight fast."
+   ],
+   "reward": "Chromium W-10 SMG (silenced) and the Pegassi Charred Toros (sells for about $20,950, $8,950 to register), plus cash and cocaine (IGN).",
+   "needs": "High security.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/La_Perle_Trap_House",
+     "read": "2026-12-17"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-041",
+    "name": "Pegassi Charred Toros"
+   }
+  },
+  {
+   "id": "fleeca-field-collectible-cards",
+   "name": "Fleeca Field collectible cards (3)",
+   "region": "vice-city",
+   "area": "Fleeca Field, Vice City",
+   "cat": "money",
+   "pos": [
+    462.4,
+    480.3
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Three collectible cards around Fleeca Field, the stadium in north-west Vice City: Reggie Pierce and Jacob Schneeman (Vice City Manatees) and Katie K (Backyard Wrestling) (GameSpot). Pinned beside our Fleeca Field pin.",
+   "how": [
+    "Reggie Pierce: go up to the tram station at Fleeca Field. The card is under a bench on the walkway into the stadium (GameSpot).",
+    "Katie K: south of Fleeca Field, take the elevator in the Harper Simmons Legal Services office to the roof and cross to the south side. It's on a ledge by some deck chairs (GameSpot).",
+    "Jacob Schneeman: in the multi-storey car park directly east of Fleeca Field, take the elevator to the 6th floor and check the ledge on the left (GameSpot)."
+   ],
+   "reward": "3 collectible cards toward their sets.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-003",
+    "name": "Fleeca Field"
+   }
+  },
+  {
+   "id": "sahara-arena-collectible-card",
+   "name": "Collectible card: Dylan Ezequiel Mack Jr. (Sahara Arena)",
+   "region": "vice-city",
+   "area": "Eris shop, Sahara Arena, Vice City",
+   "cat": "money",
+   "pos": [
+    503.1,
+    499.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Dylan Ezequiel Mack Jr. (Bronze, Vice City Narcos) is at the big Eris sports shop at the Sahara Arena (GameSpot). Pinned beside our Sahara Arena pin.",
+   "how": [
+    "Go to the Eris sports shop at the Sahara Arena and up to the open area on the second floor (GameSpot).",
+    "Find the sculpture of a basketball in a net and drop down beside it to reach the card (GameSpot)."
+   ],
+   "reward": "1 collectible card (Vice City Narcos set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-010",
+    "name": "Sahara Arena"
+   }
+  },
+  {
+   "id": "dock-ring-collectible-card",
+   "name": "Collectible card: iFred (Dock Ring)",
+   "region": "vice-city",
+   "area": "Dock Ring, Vice City marina",
+   "cat": "money",
+   "pos": [
+    513.6,
+    508.3
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "iFred (Blue, The Legends of Ratface) is on a roof by the Dock Ring Ferris wheel at the edge of the marina (GameSpot). Pinned beside our Dock Ring pin.",
+   "how": [
+    "Go to the Dock Ring, the Ferris wheel at the edge of the marina (GameSpot).",
+    "Climb onto the roof of the last building with the food stands. The card is up there (GameSpot)."
+   ],
+   "reward": "1 collectible card (The Legends of Ratface set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "L438",
+    "name": "Dock Ring"
+   }
+  },
+  {
+   "id": "boone-speedway-collectible-card",
+   "name": "Collectible card: Benjamin Quintana (Boone Speedway)",
+   "region": "vice-city",
+   "area": "South of Boone Speedway, Hamlet, South Vice-Dale County",
+   "cat": "money",
+   "pos": [
+    416.2,
+    623.9
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Benjamin Quintana (Los Santos Pounders) is locked in a big yellow Scoop container south of Boone Speedway in Hamlet (GameSpot). Pinned just south of our Boone Speedway pin.",
+   "how": [
+    "Go to the south side of Boone Speedway and look for a large yellow Scoop container (GameSpot).",
+    "Boxes and crates block it: push them away with a vehicle (GameSpot).",
+    "Open the container with your tool and take the card (GameSpot)."
+   ],
+   "reward": "1 collectible card (Los Santos Pounders set).",
+   "needs": "A vehicle to clear the crates.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "vehicle-spawn-060",
+    "name": "Truffade Thrax"
+   }
+  },
+  {
+   "id": "kalaga-tower-collectible-card",
+   "name": "Collectible card: Malena (Kalaga Tower)",
+   "region": "mount-kalaga",
+   "area": "Kalaga Tower, Mount Kalaga National Park, Lummox County",
+   "cat": "money",
+   "pos": [
+    416.9,
+    289.3
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Malena (Pink, Jack of Hearts Dancers) is at the top of Kalaga Tower, near the Jutting Cliff meditation spot (GameSpot). Pinned beside our Jutting Cliff meditation pin. A second card, Right Wing (White), is on the bulletin board at Redshaw's Gas & General Store across the highway to the south-west.",
+   "how": [
+    "Head to Kalaga Tower near the Jutting Cliff meditation spot and climb to the top for Malena (GameSpot).",
+    "From the tower, cross the highway to the south-west to Redshaw's Gas & General Store. Right Wing (White) is on the bulletin board out front (GameSpot)."
+   ],
+   "reward": "2 collectible cards (Jack of Hearts Dancers, Right Wing: America's Hero).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-lummox-county/",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-007",
+    "name": "Jutting Cliff Meditation"
+   }
+  },
+  {
+   "id": "wonder-whale-collectible-card",
+   "name": "Collectible card: Wokester (Wonder Whale)",
+   "region": "leonida-keys",
+   "area": "Wonder Whale, Key Lento",
+   "cat": "money",
+   "pos": [
+    420.9,
+    713.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Wokester (Blue, The Legends of Ratface) is inside the Wonder Whale shop in Key Lento, one of the first shops you visit (GameSpot). Pinned beside our Wonder Whale pin.",
+   "how": [
+    "Go into the Wonder Whale in Key Lento (GameSpot).",
+    "Check the right-hand wall, the one painted with a sun, flowers and a peace sign. The card is lying there (GameSpot)."
+   ],
+   "reward": "1 collectible card (The Legends of Ratface set).",
+   "needs": "None. Reachable from the start of the game.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-17"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-027",
+    "name": "Wonder Whale"
+   }
+  },
+  {
+   "id": "hit-n-run-vc-salton",
+   "name": "Hit 'N' Run VC street races: Salton (Shoreline, Freeway Run, Airport Run)",
+   "region": "vice-city",
+   "area": "Salton, Vice City",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "The three cheapest street races, for cars rated 500-780: Shoreline ($1,500 top payout), Freeway Run ($1,900) and Airport Run ($2,250), 6 racers each (IGN). All three start at one meet about 200 m south of the Vice River, close to where Join a Street Race begins (LootMapped). Not placed yet: Salton's middle already holds another pin.",
+   "how": [
+    "Unlocks in Chapter 3: after Dealer's Choice, Manuel invites Jason to a race. Win the optional Join a Street Race in Salton, near the edge of Little Cuba (switch to Jason if you don't see it) and the other Hit 'N' Run VC races open (LootMapped).",
+    "Buy-in from $150; renting a car costs from $150 (IGN). Bring a car rated 500-780.",
+    "Race starts show as a blue icon within about 100 m; filter the game map by Activities > Racing (LootMapped).",
+    "Do these first: lowest buy-in and rating cap of the 9 races (LootMapped). Only a win counts toward the race trophy and 100%."
+   ],
+   "reward": "Up to $1,500 (Shoreline), $1,900 (Freeway Run) and $2,250 (Airport Run) for first place (IGN).",
+   "needs": "Chapter 3 street-race unlock; $150+ buy-in.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Hit_N_Run_VC_Races",
+     "read": "2026-12-17"
+    },
+    {
+     "publisher": "LootMapped (fan site)",
+     "url": "https://lootmapped.com/gta-6/activities/street-races/",
+     "read": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "region": "vice-city",
+   "cat": "money",
+   "precision": "near",
+   "status": "Reported",
+   "needs": "None listed.",
+   "id": "sunrise-motel-garage-card",
+   "name": "Collectible card: Anthony Herndon (Sunrise Motel garage)",
+   "area": "Sunrise Motel, Bayside Drive, Tequesta, Vice City",
+   "pos": [
+    483.1,
+    541.5
+   ],
+   "summary": "Anthony Herndon (Gold, Los Santos Corkers) is in a safe in the same Sunrise Motel garage as the Cockroach Xtreme 556 (GameSpot). Pinned beside our Cockroach Xtreme 556 pin.",
+   "how": [
+    "Find the Sunrise Motel on Bayside Drive in Tequesta and break into its garage (GameSpot).",
+    "Kick or push over the stacked tissue paper bundles at the back to reach the loot (GameSpot).",
+    "The card is in a safe on a shelf on the left. No passcode needed (GameSpot). The same stash has the Cockroach Xtreme 556, a GLR40 grenade launcher, body armor and explosives."
+   ],
+   "reward": "1 collectible card (Los Santos Corkers set), plus the weapons stash in the same garage.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-18"
+    }
+   ],
+   "mapRef": {
+    "id": "cockroach-xtreme-556",
+    "name": "Cockroach Xtreme 556 (Sunrise Motel)"
+   }
+  },
+  {
+   "region": "vice-city",
+   "cat": "money",
+   "precision": "near",
+   "status": "Reported",
+   "needs": "None listed.",
+   "id": "little-cuba-yasmani-staff-room-card",
+   "name": "Collectible card: Julian Cruz (next to Yasmani's, Little Cuba)",
+   "area": "NW 4th Avenue, Little Cuba, Vice City",
+   "pos": [
+    474.9,
+    509.6
+   ],
+   "summary": "Julian Cruz (Gold, Vice City Flamingos) is in a staff room in the building next to Yasmani's office and gun store on NW 4th Avenue (GameSpot). Pinned beside our Yasmani pin.",
+   "how": [
+    "Go to Yasmani's office and gun store on NW 4th Avenue in Little Cuba (GameSpot).",
+    "Enter the building right next to it and find the staff room; the card is inside (GameSpot)."
+   ],
+   "reward": "1 collectible card (Vice City Flamingos set).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-18"
+    }
+   ],
+   "mapRef": {
+    "id": "yasmani-fence",
+    "name": "Yasmani (jewelry and bills fence)"
+   }
+  },
+  {
+   "region": "vice-city",
+   "cat": "money",
+   "precision": "near",
+   "status": "Reported",
+   "needs": "None listed.",
+   "id": "griffin-range-crane-card",
+   "name": "Collectible card: Perla (rail crane north of Griffin Shooting Range)",
+   "area": "Railway north of Griffin Shooting Range, Balsero, Vice City",
+   "pos": [
+    437.6,
+    474.1
+   ],
+   "summary": "Perla (Delights Dancers) is on top of a cargo crane at the railway just north of Griffin Shooting Range (GameSpot). Pinned just north of our Griffin Shooting Range pin.",
+   "how": [
+    "From Griffin Shooting Range in Balsero, head just north to the cargo crane at the railway (GameSpot).",
+    "Climb to the top and go to the far side of the control deck, by the circuit breaker (GameSpot)."
+   ],
+   "reward": "1 collectible card (Delights Dancers set).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-18"
+    }
+   ],
+   "mapRef": {
+    "id": "griffin-shooting-range",
+    "name": "Griffin Shooting Range"
+   }
+  },
+  {
+   "region": "leonida-keys",
+   "cat": "money",
+   "precision": "near",
+   "status": "Reported",
+   "needs": "None listed.",
+   "id": "rusty-anchor-trailer-card",
+   "name": "Collectible card: Lupin Juarez (red trailer across from The Rusty Anchor)",
+   "area": "Across the street from The Rusty Anchor, Key Lento",
+   "pos": [
+    442.4,
+    676.9
+   ],
+   "summary": "Lupin Juarez (Vice City Club de Futbol) is in the red trailer-type home just across the street from The Rusty Anchor (GameSpot). Not in our Key Lento cards entry. Pinned beside our Rusty Anchor pin.",
+   "how": [
+    "Stand at The Rusty Anchor in Key Lento and cross the street to the red trailer-type home (GameSpot).",
+    "The card is on the shelf under the TV. The bedroom also has a Magazine Style (GameSpot)."
+   ],
+   "reward": "1 collectible card (Vice City Club de Futbol set), plus a Magazine Style in the bedroom.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-18"
+    }
+   ],
+   "mapRef": {
+    "id": "the-rusty-anchor",
+    "name": "The Rusty Anchor"
+   }
+  },
+  {
+   "region": "mount-kalaga",
+   "cat": "money",
+   "precision": "near",
+   "status": "Reported",
+   "needs": "None listed.",
+   "id": "grayson-vamos-garage-card",
+   "name": "Collectible card: Lionel Taber (Declasse Vamos garage, Grayson)",
+   "area": "Rockledge Rd, Grayson, South West Lummox County",
+   "pos": [
+    354.3,
+    291.5
+   ],
+   "summary": "A Lionel Taber card (Los Santos Pounders) sits in a toolbox behind the Declasse Vamos in the garage you open while stealing it for Moses (GameSpot). This is a second copy: our Key Lento entry lists the party house one. Pinned beside our Declasse Vamos pin.",
+   "how": [
+    "Unlock: you'll likely get it during the job where you steal the Declasse Vamos for Moses (GameSpot).",
+    "At the marked location, deal with the hostiles, then enter 2-7-2-7 to open the garage door (GameSpot).",
+    "The card is in a toolbox just behind the Vamos (GameSpot)."
+   ],
+   "reward": "1 collectible card (Los Santos Pounders set).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-lummox-county/",
+     "read": "2026-12-18"
+    }
+   ],
+   "mapRef": {
+    "id": "declasse-vamos",
+    "name": "Declasse Vamos (Moses)"
+   }
+  },
+  {
+   "region": "mount-kalaga",
+   "cat": "money",
+   "precision": "near",
+   "status": "Reported",
+   "needs": "None listed.",
+   "id": "water-wheel-train-cars-card",
+   "name": "Collectible card: Lavinia Purple (jumbled train cars east of the Water Wheel)",
+   "area": "River east of the Water Wheel meditation spot, south Moreau, Lummox County",
+   "pos": [
+    386.1,
+    280.4
+   ],
+   "summary": "Lavinia (Purple, Nine1Nine Dancers) is inside a red train car in a pile of jumbled train cars decorated with mannequins and floats, found by following the river east from the Water Wheel Meditation Spot (GameSpot). GameSpot gives no distance, so the pin only marks the start: follow the river east.",
+   "how": [
+    "Start at the Water Wheel Meditation Spot and follow the river east until you reach a pile of jumbled train cars with mannequins and flotation devices (GameSpot).",
+    "Climb onto the red train car's roof and nudge the barrels so they knock away the wooden boards, then drop in for the card (GameSpot)."
+   ],
+   "reward": "1 collectible card (Nine1Nine Dancers set).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-lummox-county/",
+     "read": "2026-12-18"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-water-wheel",
+    "name": "Water Wheel meditation"
+   }
+  },
+  {
+   "id": "illegal-goods-store",
+   "name": "Illegal Goods Store (PTT Youngin$ Illegal Operation, Ultimate Edition)",
+   "region": "vice-city",
+   "area": "Northern Southside, Vice City (next to the Kamar Devon Community Center)",
+   "cat": "money",
+   "pos": [
+    458.3,
+    569.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "The PTT Youngin$ compound: a fenced warehouse at the northern end of Southside, an Illegal Operation only for Ultimate Edition owners (IGN, GTA Xtreme). Three Key Valuables: the Eris Fresh DSG SMG, the office safe and the Maibatsu Tropical Manchez (Eurogamer). Pinned beside our Tropical Manchez pin, which is inside this warehouse.",
+   "how": [
+    "Ultimate Edition only. Visit Southside once and the compound becomes available; on the map go to Robberies, then Illegal Operations (GTA Xtreme). It sits next to the Kamar Devon Community Center, with the Ron Stop 'N' Snack next door and Marlin Motors just to the north (GTA Xtreme).",
+    "Quiet way in: climb the ladder on the side facing the Ron Stop 'N' Snack, go right on the roof and drop through the open hatch, behind the drying weed plants (Eurogamer, GTA Xtreme).",
+    "Key Valuables 1 and 2: the Eris Fresh DSG SMG on the office table, and the safe by the office door, which needs no code (Eurogamer).",
+    "Key Valuable 3: the Maibatsu Tropical Manchez parked beside the office. Ride it out through the roll-up door; there's a jump ramp in front (Eurogamer, GTA Xtreme).",
+    "Also: weed packages by the plants, cash in the office counting machine and jewelry in the office (Eurogamer)."
+   ],
+   "reward": "Eris Fresh DSG SMG, office safe cash, Maibatsu Tropical Manchez, plus weed, cash and jewelry (Eurogamer).",
+   "needs": "Ultimate Edition. Doesn't count for the gang tracker or 100%; only the Kamar Devon Community Center and Southside Trap House do (GTA Xtreme).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-19"
+    },
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-illegal-goods-store-walkthrough",
+     "read": "2026-12-19"
+    },
+    {
+     "publisher": "GTA Xtreme (fan site)",
+     "url": "https://www.gta-xtreme.com/en/gta-6-ptt-youngins-location",
+     "read": "2026-12-19"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-064",
+    "name": "Maibatsu Tropical Manchez"
+   }
+  },
+  {
+   "id": "rusty-anchor-bathroom-card",
+   "name": "Collectible card: Aimie (The Rusty Anchor bathroom)",
+   "region": "leonida-keys",
+   "area": "The Rusty Anchor, Key Lento, Mariana County",
+   "cat": "money",
+   "pos": [
+    440.8,
+    676.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Aimie (Pink, Nine1Nine Dancers), a collectible card in the bathroom stall of The Rusty Anchor in Key Lento. You're likely to find it during the main mission where Jason and Lucia celebrate there, when Jason goes to the bathroom (GameSpot). Pinned beside our Rusty Anchor pin.",
+   "how": [
+    "Go to The Rusty Anchor in Key Lento.",
+    "Open the bathroom stall; the card is inside (GameSpot). Our Key Lento cards entry calls this the Captain's Log Room toilet stall."
+   ],
+   "reward": "1 collectible card (Nine1Nine Dancers set).",
+   "needs": "Easiest during the story visit to The Rusty Anchor (GameSpot).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-19"
+    }
+   ],
+   "mapRef": {
+    "id": "food-and-drink-002",
+    "name": "The Rusty Anchor"
+   }
+  },
+  {
+   "id": "dolphin-dr-party-house-card",
+   "name": "Collectible card: Lionel Taber (Dolphin Dr party house)",
+   "region": "leonida-keys",
+   "area": "Dolphin Dr party house, north-east Key Lento, Mariana County",
+   "cat": "money",
+   "pos": [
+    448,
+    689.9
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Lionel Taber (Los Santos Pounders), a collectible card in the bathroom of the Airbnb party house in the northern part of Dolphin Drive, Key Lento. The same house has a luxury watch and a magazine/book collectible (GameSpot). Pinned beside our party house watch pin.",
+   "how": [
+    "Find the two-storey party house in the northern part of Dolphin Drive, with a green walrus statue out front (GameSpot; our watch pin).",
+    "The card is in the bathroom (GameSpot). The Novak Laurent Alcázar watch is in a bedroom."
+   ],
+   "reward": "1 collectible card (Los Santos Pounders set), plus the watch and magazine in the same house.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-19"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-038",
+    "name": "Luxury Watch (party house)"
+   }
+  },
+  {
+   "id": "vespucci-north-manor-card",
+   "name": "Collectible card: Jesenia (north-west Vespucci Island manor)",
+   "region": "vice-city",
+   "area": "North-west Vespucci Island, Rialto Islands, Vice City",
+   "cat": "money",
+   "pos": [
+    524.5,
+    468
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Jesenia (Gold, Nine1Nine Dancers), a collectible card in the gaming lounge of a manor in the north-western part of Vespucci Island, a house that also has the Endowed magazine (GameSpot). Likely the same large north Vespucci house where GameSpot's watches guide puts a card, a magazine and the Crowex Ambassador watch. Pinned beside our north Vespucci Island watch pin.",
+   "how": [
+    "Go to the large house in the northern part of Vespucci Island, which holds a card, a magazine and a luxury watch (GameSpot watches guide).",
+    "The Jesenia card is in the gaming lounge of the north-west Vespucci manor that also has the Endowed magazine (GameSpot cards guide)."
+   ],
+   "reward": "1 collectible card (Nine1Nine Dancers set), plus a magazine and the Crowex Ambassador watch if it's the same house.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-19"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-19"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-013",
+    "name": "Luxury Watch: Crowex Ambassador"
+   }
+  },
+  {
+   "id": "casanova-north-manor-card",
+   "name": "Collectible card: Laki Maivia (north Casanova Island manor)",
+   "region": "vice-city",
+   "area": "North Casanova Island, Rialto Islands, Vice City",
+   "cat": "money",
+   "pos": [
+    537.7,
+    468.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Laki Maivia (Gold, Los Santos Pounders), a collectible card in the recreational/pilates room of a manor in the northern part of Casanova Island, a house that also has a luxury watch (GameSpot). Likely the large north-west Casanova house where GameSpot's watches guide puts the Crowex Octane Kaleidoscope. Pinned beside our Kaleidoscope watch pin.",
+   "how": [
+    "Go to the large house in the north-western part of Casanova Island (GameSpot watches guide).",
+    "Look in the recreational/pilates room of the north Casanova manor for the card (GameSpot cards guide)."
+   ],
+   "reward": "1 collectible card (Los Santos Pounders set), plus the luxury watch if it's the same house.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-19"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
+     "read": "2026-12-19"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-010",
+    "name": "Kaleidoscope"
+   }
   }
  ]
 }

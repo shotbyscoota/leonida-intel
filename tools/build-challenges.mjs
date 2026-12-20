@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { clean, safeUrl } from './lib/intel.mjs';
 import { analyticsSnippet } from './lib/analytics.mjs';
 import { backToTopBlock } from './lib/backtotop.mjs';
+import { pwaHead, pwaBoot } from './lib/pwa.mjs';
 
 export const SCHEMA = 1;
 const REGIONS = ['vice-city', 'leonida-keys', 'grassrivers', 'port-gellhorn', 'ambrosia', 'mount-kalaga', 'all'];
@@ -175,6 +176,7 @@ export function page(data) {
 <meta name="twitter:url" content="${site}/challenges">
 <meta name="twitter:image" content="${site}/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+${pwaHead()}
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -284,6 +286,7 @@ small{font-size:max(12px,.84em)}
 <script>document.querySelector('.top nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });</script>
 ${analyticsSnippet()}
 ${backToTopBlock()}
+${pwaBoot()}
 </body>
 </html>
 `;

@@ -8,8 +8,7 @@
 // After a signup, Netlify sends the visitor to /alerts/thanks/ (made by tools/intel/build.mjs).
 export const ALERTS_FORM = 'patch-alerts';
 export const ALERTS_THANKS = '/alerts/thanks/';
-export const ALERTS_LINE = 'Get patch alerts the day Rockstar drops an update.';
-export const ALERTS_FINE = 'One email per update. Unsubscribe anytime.';
+export const ALERTS_LINE = 'Patch alerts and big GTA 6 news when it happens, plus a short roundup every week or so. Unsubscribe anytime.';
 
 export function alertsForm(from, { heading = true } = {}) {
   const id = `alerts-${from}`;
@@ -19,7 +18,6 @@ export function alertsForm(from, { heading = true } = {}) {
   <p class="alerts-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
   ${heading ? `<label class="alerts-k" for="${id}">${ALERTS_LINE}</label>` : `<label class="vh" for="${id}">${ALERTS_LINE}</label>`}
   <div class="alerts-row"><input id="${id}" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Your email"><button class="btn" type="submit">Get alerts</button></div>
-  <p class="alerts-fine">${ALERTS_FINE}</p>
 </form>`;
 }
 

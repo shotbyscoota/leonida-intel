@@ -18,6 +18,29 @@
 <meta name="twitter:url" content="https://gtadropz.com/intel/collectibles/watch-belpoint-capsized-yacht-safe/">
 <meta name="twitter:image" content="https://gtadropz.com/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- PWA. See tools/lib/pwa.mjs. -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GTADROPZ">
+<script>if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.documentElement.classList.add("standalone")</script>
+<style>
+html.standalone .stage{height:calc(100vh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);height:calc(100dvh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);min-height:0;max-height:none}
+@media (max-width:860px){html.standalone .stage{height:calc(100vh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);height:calc(100dvh - var(--top, 64px) - env(safe-area-inset-top, 0px) - 1px);min-height:0;max-height:none}}
+html.standalone .top{padding-top:env(safe-area-inset-top, 0px)}
+.pwa-hint{position:fixed;z-index:80;left:max(12px, env(safe-area-inset-left, 0px));right:max(12px, env(safe-area-inset-right, 0px));bottom:calc(12px + env(safe-area-inset-bottom, 0px));display:flex;align-items:center;gap:10px;padding:10px 12px;background:#151318;color:#fff3e4;border:2px solid #ff2e7e;box-shadow:4px 4px 0 #ff2e7e;font:700 14px/1.35 "DM Sans", system-ui, sans-serif}
+.pwa-hint[hidden]{display:none}
+.pwa-hint p{margin:0;flex:1;min-width:0}
+.pwa-hint button{font:700 12px/1 "DM Sans", system-ui, sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-height:40px}
+.pwa-hint .pwa-go{background:#ff2e7e;color:#0b0a0c;border:0;padding:0 12px}
+.pwa-hint .pwa-no{background:none;color:#fff3e4;border:2px solid #2a2630;padding:0 10px}
+.pwa-hint.on-map{right:calc(68px + env(safe-area-inset-right, 0px))}
+html.standalone .pwa-hint{display:none}
+@media print{.pwa-hint{display:none}}
+</style>
+<!-- /PWA head -->
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/intel/intel.css">
@@ -26,7 +49,7 @@
 <script src="/data/found-sets.js"></script>
 <script type="module" src="/intel/intel.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTADROPZ","item":"https://gtadropz.com/"},{"@type":"ListItem","position":2,"name":"All Intel","item":"https://gtadropz.com/intel/"},{"@type":"ListItem","position":3,"name":"Collectibles","item":"https://gtadropz.com/intel/collectibles/"},{"@type":"ListItem","position":4,"name":"Watch: B&G Ark Royal Ashore (capsized yacht safe, Belpoint)","item":"https://gtadropz.com/intel/collectibles/watch-belpoint-capsized-yacht-safe/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Watch: B&G Ark Royal Ashore (capsized yacht safe, Belpoint)","description":"A B&G Ark Royal Ashore (Navy) in a floor safe inside a capsized yacht. Where: The tip of the peninsula at the bay entrance on the south side of Belpoint…","dateModified":"2026-12-07","mainEntityOfPage":"https://gtadropz.com/intel/collectibles/watch-belpoint-capsized-yacht-safe/","author":{"@type":"Person","name":"Scotty Tukes","url":"https://gtadropz.com/about/"},"publisher":{"@type":"Organization","name":"GTADROPZ","url":"https://gtadropz.com/"},"about":{"@type":"VideoGame","name":"Grand Theft Auto VI"},"image":"https://gtadropz.com/img/intel/watches/jason-bg-ark-royal-ashore-steel-blue.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Watch: B&G Ark Royal Ashore (capsized yacht safe, Belpoint)","description":"A B&G Ark Royal Ashore (Navy) in a floor safe inside a capsized yacht. Where: The tip of the peninsula at the bay entrance on the south side of Belpoint…","dateModified":"2026-12-13","mainEntityOfPage":"https://gtadropz.com/intel/collectibles/watch-belpoint-capsized-yacht-safe/","author":{"@type":"Person","name":"Scotty Tukes","url":"https://gtadropz.com/about/"},"publisher":{"@type":"Organization","name":"GTADROPZ","url":"https://gtadropz.com/"},"about":{"@type":"VideoGame","name":"Grand Theft Auto VI"},"image":"https://gtadropz.com/img/intel/watches/jason-bg-ark-royal-ashore-steel-blue.webp"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,22 +66,23 @@
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">GTADROPZ</a></li><li><a href="/intel/">All Intel</a></li><li><a href="/intel/collectibles/">Collectibles</a></li><li><span aria-current="page">Watch: B&amp;G Ark Royal Ashore (capsized yacht safe, Belpoint)</span></li></ol></nav>
 <article class="g" style="--c:#ffd23f" data-guide="watch-belpoint-capsized-yacht-safe">
 <header class="g-head">
-  <div class="g-meta"><a class="catl" href="/intel/collectibles/" style="--c:#ffd23f"><i></i>Collectibles</a><span class="st corroborated">Corroborated</span><span>Last updated <time datetime="2026-12-07">7 Dec 2026</time></span></div>
+  <div class="g-meta"><a class="catl" href="/intel/collectibles/" style="--c:#ffd23f"><i></i>Collectibles</a><span class="st gameplay">Verified</span><span>Last updated <time datetime="2026-12-13">13 Dec 2026</time></span><span>Update 1.003.001</span></div>
   <h1>Watch: B&amp;G Ark Royal Ashore (capsized yacht safe, Belpoint)</h1>
   <div class="answer glass"><span class="k">Short answer</span><p>A B&amp;G Ark Royal Ashore (Navy) in a floor safe inside a capsized yacht. Where: The tip of the peninsula at the bay entrance on the south side of Belpoint, west of Capri.</p></div>
 
+  <div class="foundbox glass" data-found-root data-found-cat="watch"><button class="btn found-toggle" type="button" data-found-toggle="watch-belpoint-capsized-yacht-safe" data-found-name="Watch: B&amp;G Ark Royal Ashore (capsized yacht safe, Belpoint)" aria-pressed="false" aria-describedby="found-count" aria-label="Mark found: Watch: B&amp;G Ark Royal Ashore (capsized yacht safe, Belpoint)">Mark found</button><p id="found-count" class="found-count" data-found-count data-found-cat="watch" role="status" aria-live="polite"><span data-found-n>0</span> of 39 watches found</p><p class="found-note">Same list as the map. Saved in this browser.</p></div>
 
 </header>
-<div class="place-hero"><section id="pictures" aria-labelledby="pictures-h"><h2 id="pictures-h">Pictures</h2><div class="shots beside"><figure class="shot"><button type="button" data-full="/img/intel/watches/jason-bg-ark-royal-ashore-steel-blue.webp" aria-label="Zoom: B&amp;G Ark Royal Ashore (Steel Blue) in Jason&#39;s wardrobe (Accessories → Watches)."><img src="/img/intel/watches/jason-bg-ark-royal-ashore-steel-blue.webp" alt="B&amp;G Ark Royal Ashore (Steel Blue) in Jason&#39;s wardrobe (Accessories → Watches)." width="1600" height="1509" loading="eager" decoding="async"></button><figcaption>B&amp;G Ark Royal Ashore (Steel Blue) in Jason&#39;s wardrobe (Accessories → Watches).</figcaption></figure></div></section><section id="facts" aria-labelledby="facts-h"><h2 id="facts-h">At a glance</h2><dl class="facts"><div><dt>Category</dt><dd><a href="/intel/collectibles/">Collectibles</a></dd></div><div><dt>You need</dt><dd>Safe code 731997 (may differ per player).</dd></div><div><dt>Where</dt><dd>Belpoint, west of Capri</dd></div><div><dt>Pin accuracy</dt><dd>Exact spot</dd></div><div><dt>Reward</dt><dd>A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.</dd></div><div><dt>Last checked</dt><dd>7 Dec 2026</dd></div></dl></section></div>
-<div class="foundbox glass" data-found-root data-found-cat="watch"><button class="btn found-toggle" type="button" data-found-toggle="watch-belpoint-capsized-yacht-safe" data-found-name="Watch: B&amp;G Ark Royal Ashore (capsized yacht safe, Belpoint)" aria-pressed="false" aria-describedby="found-count" aria-label="Mark found: Watch: B&amp;G Ark Royal Ashore (capsized yacht safe, Belpoint)">Mark found</button><p id="found-count" class="found-count" data-found-count data-found-cat="watch" role="status" aria-live="polite"><span data-found-n>0</span> of 39 watches found</p><p class="found-note">Same list as the map. Saved in this browser.</p></div>
 <div class="g-grid">
-  <div class="g-main g-body-wrap"><div class="g-body-host"><section id="steps" aria-labelledby="steps-h"><h2 id="steps-h">Step by step</h2><ol class="steps" data-steps="watch-belpoint-capsized-yacht-safe"><li>Get to the capsized yacht off Belpoint and go in from the back (GameSpot).<button class="tick" type="button" aria-pressed="false" aria-label="Mark step 1 done"></button></li><li>Shine your flashlight at the safe. The code is partly covered by a painting; GTABase says it is 731997, on the left wall.<button class="tick" type="button" aria-pressed="false" aria-label="Mark step 2 done"></button></li><li>GameSpot adds that the code may be randomised, so read it yourself.<button class="tick" type="button" aria-pressed="false" aria-label="Mark step 3 done"></button></li></ol></section>
-<section id="verification" aria-labelledby="verification-h"><h2 id="verification-h">How sure are we?</h2><div class="verify glass" style="--c:var(--teal)">
-  <h3><span class="st corroborated">Community corroborated</span></h3>
-  <p>At least two independent outlets or players found it on their own. Copies of one story count once.</p>
-
-  <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" aria-label="Confidence"><span style="width:68%"></span></div>
-  <p>Confidence 68/100. Independent origins counted: gtabase, ign, gamespot.</p>
+  <div class="g-main g-body-wrap"><div class="g-body-host"><section id="pictures" aria-labelledby="pictures-h"><h2 id="pictures-h">Pictures</h2><div class="shots"><figure class="shot"><button type="button" data-full="/img/intel/watches/jason-bg-ark-royal-ashore-steel-blue.webp" aria-label="Zoom: B&amp;G Ark Royal Ashore (Steel Blue) in Jason&#39;s wardrobe (Accessories → Watches)."><img src="/img/intel/watches/jason-bg-ark-royal-ashore-steel-blue.webp" alt="B&amp;G Ark Royal Ashore (Steel Blue) in Jason&#39;s wardrobe (Accessories → Watches)." width="1600" height="1509" loading="eager" decoding="async"></button><figcaption>B&amp;G Ark Royal Ashore (Steel Blue) in Jason&#39;s wardrobe (Accessories → Watches).</figcaption></figure><figure class="shot"><button type="button" data-full="/img/intel/howto/watch-belpoint-capsized-yacht-01-safe-ashore-titanvault.webp" aria-label="Zoom: TITANVAULT safe inside the half-sunk boat."><img src="/img/intel/howto/watch-belpoint-capsized-yacht-01-safe-ashore-titanvault.webp" alt="TITANVAULT safe inside the half-sunk boat." width="1156" height="650" loading="lazy" decoding="async"></button><figcaption>The TITANVAULT safe inside the half-sunk boat.</figcaption></figure><figure class="shot"><button type="button" data-full="/img/intel/howto/watch-belpoint-capsized-yacht-01-safe-ashore-banner.webp" aria-label="Zoom: B&amp;G Ark Royal Ashore unlocked from the safe, Luxury Watches, plus $135."><img src="/img/intel/howto/watch-belpoint-capsized-yacht-01-safe-ashore-banner.webp" alt="B&amp;G Ark Royal Ashore unlocked from the safe, Luxury Watches, plus $135." width="1156" height="650" loading="lazy" decoding="async"></button><figcaption>B&amp;G Ark Royal Ashore unlocked (Luxury Watches, +$135).</figcaption></figure></div></section>
+<section id="facts" aria-labelledby="facts-h"><h2 id="facts-h">At a glance</h2><dl class="facts"><div><dt>Category</dt><dd><a href="/intel/collectibles/">Collectibles</a></dd></div><div><dt>You need</dt><dd>Safe code 731997 (may differ per player).</dd></div><div><dt>Where</dt><dd>Belpoint, west of Capri</dd></div><div><dt>Pin accuracy</dt><dd>Exact spot</dd></div><div><dt>Reward</dt><dd>A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.</dd></div><div><dt>Platforms</dt><dd>PS5</dd></div><div><dt>Game version</dt><dd>1.003.001</dd></div><div><dt>Last checked</dt><dd>13 Dec 2026</dd></div></dl></section>
+<section id="steps" aria-labelledby="steps-h"><h2 id="steps-h">Step by step</h2><ol class="steps" data-steps="watch-belpoint-capsized-yacht-safe"><li>Get to the capsized yacht off Belpoint (GTABase, IGN and GameSpot) and go in from the back (GameSpot).<button class="tick" type="button" aria-pressed="false" aria-label="Mark step 1 done"></button></li><li>Open the TITANVAULT safe inside the half-sunk boat. The pickup is B&amp;G Ark Royal Ashore (Luxury Watches, +$135). GTABase says the code is 731997, partly covered by a painting on the left wall. The digits are not readable on screen, and the code may differ per player.<figure class="clip"><video src="/img/intel/howto/watch-belpoint-capsized-yacht-01-safe-ashore.mp4" poster="/img/intel/howto/watch-belpoint-capsized-yacht-01-safe-ashore.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Opening the TITANVAULT safe inside the half-sunk boat and unlocking B&amp;G Ark Royal Ashore (Luxury Watches, +$135)."></video><figcaption>Opening the TITANVAULT safe inside the half-sunk boat and unlocking B&amp;G Ark Royal Ashore (Luxury Watches, +$135).</figcaption></figure><button class="tick" type="button" aria-pressed="false" aria-label="Mark step 2 done"></button></li><li>GameSpot adds that the code may be randomised, so read it yourself.<button class="tick" type="button" aria-pressed="false" aria-label="Mark step 3 done"></button></li></ol></section>
+<section id="verification" aria-labelledby="verification-h"><h2 id="verification-h">How sure are we?</h2><div class="verify glass" style="--c:var(--green)">
+  <h3><span class="st gameplay">Gameplay verified</span></h3>
+  <p>We did it ourselves in the game, on the platform and version shown.</p>
+  <p>Tested on stream: the TITANVAULT safe and the B&amp;G Ark Royal Ashore pickup. Belpoint and safe code 731997 are still from the guides. The digits are not readable, and the code may differ per player.</p>
+  <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" aria-label="Confidence"><span style="width:90%"></span></div>
+  <p>Confidence 90/100. Independent origins counted: gtabase, ign, gamespot. We checked it on 13 Dec 2026 on PS5, update 1.003.001.</p>
 
   <p><a href="/intel/how-we-verify/">How we decide this</a></p>
 </div></section>
@@ -84,9 +108,8 @@
   <input type="hidden" name="form-name" value="patch-alerts">
   <input type="hidden" name="from" value="guide">
   <p class="alerts-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-  <label class="alerts-k" for="alerts-guide">Get patch alerts the day Rockstar drops an update.</label>
+  <label class="alerts-k" for="alerts-guide">Patch alerts and big GTA 6 news when it happens, plus a short roundup every week or so. Unsubscribe anytime.</label>
   <div class="alerts-row"><input id="alerts-guide" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Your email"><button class="btn" type="submit">Get alerts</button></div>
-  <p class="alerts-fine">One email per update. Unsubscribe anytime.</p>
 </form></div>
 </div>
 </main>
@@ -106,6 +129,67 @@ if(u.host===location.host&&/^\/map(\.html)?$/.test(u.pathname))ev('map-open','Op
 else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
 document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);})();</script>
 <!-- /Visitor counter -->
+<!-- PWA boot. See tools/lib/pwa.mjs. -->
+<div class="pwa-hint" role="region" aria-label="Install the app" hidden>
+  <p></p>
+  <button class="pwa-go" type="button" hidden>Install</button>
+  <button class="pwa-no" type="button">Not now</button>
+</div>
+<script>
+(function () {
+  var KEY = "gtadropz-install-dismissed";
+  function installed() {
+    return matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
+  }
+  if (installed()) document.documentElement.classList.add("standalone");
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(function () {});
+    });
+  }
+  function dismissed() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function remember() { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+  function phone() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|Tablet/i.test(ua) && !/iPhone/.test(ua)) return false;
+    if (/iPhone|iPod/.test(ua)) return true;
+    if (/Android/.test(ua) && /Mobile/.test(ua)) return true;
+    return matchMedia("(max-width: 540px) and (pointer: coarse)").matches;
+  }
+  var bar = document.querySelector(".pwa-hint");
+  if (!bar || !phone() || installed() || dismissed()) return;
+  var text = bar.querySelector("p");
+  var go = bar.querySelector(".pwa-go");
+  var no = bar.querySelector(".pwa-no");
+  if (/^\/map(\.html)?$/.test(location.pathname)) bar.classList.add("on-map");
+  function hide() { bar.hidden = true; }
+  no.addEventListener("click", function () { remember(); hide(); });
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    if (!phone() || installed() || dismissed()) return;
+    e.preventDefault();
+    deferred = e;
+    text.textContent = "Install the app";
+    go.hidden = false;
+    bar.hidden = false;
+  });
+  go.addEventListener("click", function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; remember(); hide(); });
+  });
+  var ios = /iPhone|iPod/.test(navigator.userAgent || "");
+  if (ios && !deferred) {
+    window.setTimeout(function () {
+      if (installed() || dismissed() || !bar.hidden) return;
+      text.textContent = "Share, then Add to Home Screen.";
+      go.hidden = true;
+      bar.hidden = false;
+    }, 1200);
+  }
+})();
+</script>
+<!-- /PWA boot -->
 <!-- Back to top. See tools/lib/backtotop.mjs. -->
 <style>
 .btt{--btt-bottom:64px;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--btt-bottom) + env(safe-area-inset-bottom,0px));z-index:90;width:48px;height:48px;border-radius:50%;border:2px solid #0b0a0c;background:#ffd23f;color:#0b0a0c;box-shadow:3px 3px 0 #ff2e7e,0 0 14px rgba(255,46,126,.55);display:grid;place-items:center;padding:0;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}

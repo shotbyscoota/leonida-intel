@@ -277,6 +277,12 @@ if (/build-map\.mjs$/.test(process.argv[1] || '')) {
   const pinsNameRe = /^pins\.[0-9a-f]{10}\.js$/;
   const detailsNameRe = /^details\.[0-9a-f]{10}\.js$/;
   const rendererNameRe = /^map\.[0-9a-f]{10}\.js$/;
+  // The GPU map (dist/map-gl.js, MapLibre on vector tiles) gets the same content-hashed copy; map.js stays the
+  // fallback for browsers without WebGL2 (the head script in map.html picks one).
+  const glPath = join(distDir, 'map-gl.js');
+  const glText = existsSync(glPath) ? readFileSync(glPath, 'utf8').replace(/\r\n/g, '\n') : '';
+  const glName = `map-gl.${hash10(glText)}.js`;
+  const glNameRe = /^map-gl\.[0-9a-f]{10}\.js$/;
   const indexTag = `<script type="application/json" id="world-tiles">${JSON.stringify(W.index)}</script>`;
   const attr = (html, id, value) => html.replace(new RegExp(`(<[^>]*\\bid="${id}"[^>]*\\b(?:href|src)=")[^"]*(")`), `$1${value}$2`);
   const pointHtml = (html) => {
@@ -284,6 +290,7 @@ if (/build-map\.mjs$/.test(process.argv[1] || '')) {
     next = attr(next, 'pins-src', `data/${pinsName}`);
     next = attr(next, 'details-src', `data/${detailsName}`);
     next = attr(next, 'map-src', rendererName);
+    if (glText) next = attr(next, 'map-gl-src', glName);
     if (/<script type="application\/json" id="world-tiles">[^<]*<\/script>/.test(next)) next = next.replace(/<script type="application\/json" id="world-tiles">[^<]*<\/script>/, () => indexTag);
     else next = next.replace(/(<link id="world-src" href="[^"]*">)/, (m) => `${m}\n${indexTag}`);
     return next;
@@ -296,15 +303,17 @@ if (/build-map\.mjs$/.test(process.argv[1] || '')) {
     if (!same(join(dataDir, detailsName), detailsText)) fail(`ERROR dist/data/${detailsName} is out of date: run node tools/build-map.mjs and commit it`);
     if (!rendererText) fail('ERROR dist/map.js is missing');
     if (!same(join(distDir, rendererName), rendererText)) fail(`ERROR dist/${rendererName} is out of date: run node tools/build-map.mjs and commit it`);
+    if (glText && !same(join(distDir, glName), glText)) fail(`ERROR dist/${glName} is out of date: run node tools/build-map.mjs and commit it`);
     for (const f of W.files) if (!same(join(dataDir, f.name), f.text)) fail(`ERROR dist/data/${f.name} is out of date: run node tools/build-map.mjs and commit it`);
     const html = readFileSync(htmlPath, 'utf8');
-    if (!html.includes(`data/${W.base}`) || !html.includes(indexTag) || !html.includes(`data/${pinsName}`) || !html.includes(`data/${detailsName}`) || !html.includes(`src="${rendererName}"`) || pointHtml(html) !== html) {
+    if (glText && !html.includes(`src="${glName}"`)) fail(`ERROR dist/map.html does not point at the current GPU map ${glName}`);
+    if (!html.includes(`data/${W.base}`) || !html.includes(indexTag) || !html.includes(`data/${pinsName}`) || !html.includes(`data/${detailsName}`) || !html.includes(`id="map-src" href="${rendererName}"`) || pointHtml(html) !== html) {
       fail(`ERROR dist/map.html does not point at the current map files (data/${W.base}, data/${pinsName}, ${rendererName})`);
     }
     const staleWorld = readdirSync(dataDir).filter((f) => worldName(f) && !names.has(f));
     const stalePins = readdirSync(dataDir).filter((f) => pinsNameRe.test(f) && f !== pinsName);
     const staleDetails = readdirSync(dataDir).filter((f) => detailsNameRe.test(f) && f !== detailsName);
-    const staleRenderer = readdirSync(distDir).filter((f) => rendererNameRe.test(f) && f !== rendererName);
+    const staleRenderer = readdirSync(distDir).filter((f) => (rendererNameRe.test(f) && f !== rendererName) || (glNameRe.test(f) && f !== glName));
     const stale = [...staleWorld, ...stalePins, ...staleDetails, ...staleRenderer];
     if (stale.length) fail('ERROR stale map file(s): ' + stale.join(', '));
     console.log(`map OK: ${data.places.length} places (${placed} placed), world ${W.base} + ${W.index.length} area files, pins ${pinsName}, renderer ${rendererName}`);
@@ -315,20 +324,21 @@ if (/build-map\.mjs$/.test(process.argv[1] || '')) {
     writeFileSync(join(dataDir, detailsName), detailsText);
     if (!rendererText) fail('ERROR dist/map.js is missing');
     writeFileSync(join(distDir, rendererName), rendererText);
+    if (glText) writeFileSync(join(distDir, glName), glText);
     for (const f of W.files) writeFileSync(join(dataDir, f.name), f.text);
     for (const f of readdirSync(dataDir)) {
       if (worldName(f) && !names.has(f)) unlinkSync(join(dataDir, f));
       if (pinsNameRe.test(f) && f !== pinsName) unlinkSync(join(dataDir, f));
       if (detailsNameRe.test(f) && f !== detailsName) unlinkSync(join(dataDir, f));
     }
-    for (const f of readdirSync(distDir)) if (rendererNameRe.test(f) && f !== rendererName) unlinkSync(join(distDir, f));
+    for (const f of readdirSync(distDir)) if ((rendererNameRe.test(f) && f !== rendererName) || (glNameRe.test(f) && f !== glName)) unlinkSync(join(distDir, f));
     const html = readFileSync(htmlPath, 'utf8');
     const next = pointHtml(html);
     if (!next.includes(`data/${W.base}`) || !next.includes(indexTag) || !next.includes(`id="pins-src"`) || !next.includes(`id="map-src"`)) fail('ERROR dist/map.html has no map file URL to update');
     if (next !== html) writeFileSync(htmlPath, next);
     const size = (s) => Buffer.byteLength(s);
     const tileBytes = W.files.slice(1).map((f) => size(f.text));
-    console.log(`wrote dist/data/map.js: ${data.places.length} places (${placed} placed); pins dist/data/${pinsName} (${Math.round(size(pinsText) / 1024)} KB); details dist/data/${detailsName} (${Math.round(size(detailsText) / 1024)} KB); renderer dist/${rendererName}`);
+    console.log(`wrote dist/data/map.js: ${data.places.length} places (${placed} placed); pins dist/data/${pinsName} (${Math.round(size(pinsText) / 1024)} KB); details dist/data/${detailsName} (${Math.round(size(detailsText) / 1024)} KB); renderer dist/${rendererName}${glText ? `, GPU map dist/${glName}` : ''}`);
     console.log(`world: dist/data/${W.base} (${Math.round(size(W.files[0].text) / 1024)} KB, ${world.land.length} land shapes) + ${W.index.length} area files (${world.bld.length + world.blk.length} buildings, ${Math.round(tileBytes.reduce((a, b) => a + b, 0) / 1024)} KB, largest ${Math.round(Math.max(...tileBytes) / 1024)} KB)`);
   }
 }

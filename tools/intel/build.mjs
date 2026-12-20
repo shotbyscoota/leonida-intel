@@ -12,6 +12,7 @@ import { withBackToTop } from '../lib/backtotop.mjs';
 import { alertsForm, alertsCss, withAlerts } from '../lib/alerts.mjs';
 import { prerenderHome, readFeed, longDate } from '../lib/home.mjs';
 import { CAT_NOUN, foundSentence } from '../lib/found.mjs';
+import { pwaHead, pwaBoot, withPwa, manifestText, offlineHtml, serviceWorkerText } from '../lib/pwa.mjs';
 
 const CHECK = process.argv.includes('--check');
 const src = loadSources();
@@ -206,6 +207,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">\n' : '<meta name="rob
 <meta name="twitter:url" content="${SITE}${url}">
 <meta name="twitter:image" content="${SITE}/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${pwaHead()}
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/intel/intel.css">
@@ -234,6 +236,7 @@ ${body}
 </footer>
 <div class="toast" role="status" aria-live="polite" hidden></div>
 ${analyticsSnippet()}
+${pwaBoot()}
 </body>
 </html>
 `;
@@ -292,9 +295,11 @@ function guideTitle(raw) {
   const branded = (s) => (`${s}${brand}`.length <= TITLE_MAX ? `${s}${brand}` : s);
   if (GAME_IN_TITLE.test(t)) {
     if (`${t}${brand}`.length <= TITLE_MAX) return `${t}${brand}`;
-    if (t.length <= TITLE_MAX && balancedParens(t)) return t;
-    const short = clause(t, TITLE_MAX);
-    return short.length <= TITLE_MAX ? short : clause(short, TITLE_MAX);
+    // Brand is already dropped. Keep the title up to 65 characters, the same cap
+    // as every other guide title. Cutting here at 60 would drop the tail.
+    if (t.length <= GUIDE_MAX && balancedParens(t)) return t;
+    const short = clause(t, GUIDE_MAX);
+    return short.length <= GUIDE_MAX ? short : clause(short, GUIDE_MAX);
   }
   const tagged = withGame(t);
   if (tagged) return branded(tagged);
@@ -406,9 +411,10 @@ function guidePage(g) {
 
   // pictures: real captures only, never generated; a missing picture is a capture task.
   // One photo on a placed guide sits beside the location facts. A long catalog (the watches
-  // guide) is a thumbnail grid that links each matched photo to its own page.
+  // guide, 31 photos) is a thumbnail grid that links each matched photo to its own page.
+  // A how-to's own screenshots stay full size under that cutoff.
   const media = g.media || [];
-  const gallery = media.length >= 8;
+  const gallery = media.length >= 24;
   const beside = !gallery && media.length === 1 && !!g.location;
   const shotImg = (m, loading) => `<img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${+m.w || ''}" height="${+m.h || ''}" loading="${loading}" decoding="async">`;
   const shots = media.map((m, i) => {
@@ -560,7 +566,10 @@ ${un.length ? `<section class="unconf" aria-labelledby="unc-h"><h2 id="unc-h">${
 </div>`;
   const idx = ok.some((g) => g.index);
   const ld = [crumbsLd([HOME, HUB, [c.name, url]]), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${c.name} (GTA 6)`, description: c.blurb, url: SITE + url, mainEntity: { '@type': 'ItemList', itemListElement: ok.filter((g) => g.index).slice(0, 50).map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + g.url, name: g.title })) } }];
-  return page({ url, title: withBrand(`${c.name}: GTA 6 guides`), desc: clip(`${c.blurb} ${ok.length} checked guides with sources and status.`, 155), noindex: !idx, body, ld, checklist: pinGuides.length > 0 });
+  // seoTitle / seoLead are optional. The heading, the lede and the hub card stay name, q and blurb.
+  const hubTitle = c.seoTitle || `${c.name}: GTA 6 guides`;
+  const lead = c.seoLead || c.blurb;
+  return page({ url, title: withBrand(hubTitle), desc: clip(`${lead} ${ok.length} checked guides with sources and status.`, 155), noindex: !idx, body, ld, checklist: pinGuides.length > 0 });
 }
 
 // ---------- hub ----------
@@ -578,10 +587,10 @@ function hubPage() {
   }).join('\n');
   const stuck = (site.stuck || []).map(([label, q]) => `<a class="chip" href="/intel/search/?q=${encodeURIComponent(q)}">${esc(label)}</a>`).join('');
   const legend = STATUS_ORDER.map((s) => `<div>${badge(s, false, true)}<span>${esc(STATUSES[s].means)}</span></div>`).join('');
-  const body = `<section class="hero" aria-labelledby="h1">
+  const body = `<section class="hero hub" aria-labelledby="h1">
   <div class="wrap">
     ${crumbs([HOME, HUB])}
-    <h1 id="h1" style="margin-top:18px"><span class="s">Every secret, sourced</span><span class="p">All ${esc(BRAND)} intel</span></h1>
+    <h1 id="h1" class="hub-title"><span class="s">Every secret, sourced</span><span class="p">All ${esc(BRAND)} intel</span></h1>
     <p class="lede">Glitches, cheats, rare cars, safes, secrets and fixes for GTA VI. Each guide shows where it comes from and how sure we are, from Rockstar’s own word down to a single tip.</p>
     <p class="stamp"><span>${plural(M.live.length, 'guide')}</span><span>${nVer} confirmed</span><span>${nPat} patched</span><span>Update ${esc(M.latest)}</span></p>
     ${searchBox('hq', { big: true })}
@@ -590,15 +599,15 @@ function hubPage() {
   <div class="tape" aria-hidden="true"><span class="tag">Intel</span><p><span>${M.live.length} guides</span><span>${nVer} confirmed</span><span>Real screenshots only</span><span>Every claim sourced</span><span>Unconfirmed kept apart</span><span>Checked against ${esc(M.latest)}</span></p></div>
 </section>
 <div class="wrap">
-<section class="sec" aria-labelledby="stuck-h"><div class="stuck glass"><h2 id="stuck-h">I’m stuck</h2><p>Start from the problem. These jump straight to the fix.</p><div class="chips" style="flex-wrap:wrap">${stuck}<a class="chip" href="/intel/troubleshooting/">All fixes</a></div></div></section>
 <section class="sec" id="saved" aria-labelledby="saved-h" hidden><h2 id="saved-h">Saved <small>on this device</small></h2><ul class="cards" data-saved></ul></section>
-<section class="sec" aria-labelledby="cats-h"><h2 id="cats-h">Categories <small>${liveCats.length}</small></h2><p class="lead">Categories appear once they have a guide. Nothing is padded out.</p><div class="cats">${catCards}</div></section>
+<section class="sec cats-sec" aria-labelledby="cats-h"><h2 id="cats-h">Categories <small>${liveCats.length}</small></h2><p class="lead">Categories appear once they have a guide. Nothing is padded out.</p><div class="cats">${catCards}</div></section>
 <section class="sec split">
   <div><h2 class="h2" id="rec-h">Recently checked</h2><ul class="list" aria-labelledby="rec-h">${recent.map((g) => listItem(g, niceDate(g.lastVerified))).join('')}</ul></div>
   <div><h2 class="h2" id="cov-h">Most covered</h2><ul class="list" aria-labelledby="cov-h">${covered.map((g) => listItem(g, plural(g.origins.length, 'independent source'))).join('')}</ul></div>
 </section>
 <section class="sec" aria-labelledby="leg-h"><h2 id="leg-h">How sure are we?</h2><p class="lead">Six labels, used the same way everywhere. Several sites repeating one story count as one source. <a href="/intel/how-we-verify/">Full rules</a>.</p><div class="legend">${legend}</div>
 <p><a class="btn ghost" href="/intel/unconfirmed/">See the ${nUn} unconfirmed leads</a> <a class="btn" href="/intel/submit/">Send a tip</a></p></section>
+<section class="sec stuck-sec" aria-labelledby="stuck-h"><div class="stuck glass"><h2 id="stuck-h">I’m stuck</h2><p>Start from the problem. These jump straight to the fix.</p><div class="stuck-row"><div class="chips">${stuck}<a class="chip" href="/intel/troubleshooting/">All fixes</a></div></div></div></section>
 </div>`;
   const ld = [crumbsLd([HOME, HUB]), { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND, url: SITE + '/', potentialAction: { '@type': 'SearchAction', target: `${SITE}/intel/search/?q={q}`, 'query-input': 'required name=q' } }];
   return page({ url: '/intel/', title: clip(`All ${BRAND} intel: every GTA 6 secret, glitch and guide`, TITLE_MAX), desc: `${M.live.length} GTA VI guides with sources and a clear status on each: glitches, cheats, rare cars, safes, secrets and fixes, checked against update ${M.latest}.`, body, ld });
@@ -663,7 +672,7 @@ function alertsThanksPage() {
   const patchCat = M.live.filter((g) => g.cat === 'updates-patches' && g.kind === 'editorial' && g.version === M.latest).sort((a, b) => (b.lastVerified || '').localeCompare(a.lastVerified || ''))[0]
     || M.live.filter((g) => g.cat === 'updates-patches').sort((a, b) => (b.lastVerified || '').localeCompare(a.lastVerified || ''))[0];
   const patchLink = patchCat ? patchCat.url : '/#patches';
-  return page({ url: '/alerts/thanks/', title: withBrand('You’re on the patch alerts list'), desc: `You signed up for ${BRAND} patch alerts. One email per update.`, noindex: true, here: '/alerts/thanks/', body: `<div class="wrap"><section class="hero"><h1><span class="s">You’re in</span><span class="p">Patch alerts</span></h1><p class="lede">When Rockstar drops an update, you get one email with what changed. Nothing else, and you can get off the list anytime.</p><p class="lede">While you wait:</p><p><a class="btn" href="/map">Open the map</a> <a class="btn ghost" href="${patchLink}">Latest patch notes (${esc(M.latest)})</a></p></section></div>` });
+  return page({ url: '/alerts/thanks/', title: withBrand('You’re on the patch alerts list'), desc: `You signed up for ${BRAND} patch alerts. You’ll get an email when a patch or big GTA 6 news drops, plus a short roundup every week or so.`, noindex: true, here: '/alerts/thanks/', body: `<div class="wrap"><section class="hero"><h1><span class="s">You’re in</span><span class="p">Patch alerts</span></h1><p class="lede">You’re in. You’ll get an email when a patch or big GTA 6 news drops, plus a short roundup every week or so. Unsubscribe anytime.</p><p class="lede">While you wait:</p><p><a class="btn" href="/map">Open the map</a> <a class="btn ghost" href="${patchLink}">Latest patch notes (${esc(M.latest)})</a></p></section></div>` });
 }
 
 const thanksPage = () => page({ url: '/intel/submit/thanks/', title: withBrand('Thanks, we got it'), desc: `Your tip reached the ${BRAND} desk.`, noindex: true, body: `<div class="wrap"><section class="hero"><h1><span class="s">Got it</span><span class="p">Thanks</span></h1><p class="lede">A person reads every tip. If it checks out it goes live with your credit. Nothing is published from a single tip without a check.</p><p><a class="btn" href="/intel/">Back to All Intel</a></p></section></div>` });
@@ -896,6 +905,9 @@ const tomlRedirects = redirectLines(nf);
 out.set('_redirects', `# Made by tools/intel/build.mjs from netlify.toml and content/intel/paths.json. Do not edit by hand.\n${tomlRedirects.length ? `${tomlRedirects.join('\n')}\n` : ''}${redirects.length ? `\n# Old guide URLs keep working.\n${redirects.join('\n')}\n` : ''}`);
 out.set('_headers', headersFile(nf));
 
+out.set('manifest.webmanifest', manifestText());
+out.set('sw.js', serviceWorkerText());
+out.set('offline.html', offlineHtml());
 out.set('found.mjs', fs.readFileSync(P('tools/lib/found.mjs'), 'utf8'));
 out.set('data/found-sets.js', foundSetsFile());
 
@@ -966,7 +978,7 @@ const stale = existing.filter((f) => !want.has(path.normalize(f)) && !(path.dirn
   const all = [];
   const walkAll = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walkAll(f); else if (f.endsWith('.html')) all.push(path.relative(P('dist'), f)); } };
   walkAll(P('dist'));
-  for (const k of all) if (out.has(k)) out.set(k, withBackToTop(out.get(k), k));
+  for (const k of all) if (out.has(k)) out.set(k, withPwa(withBackToTop(out.get(k), k)));
 }
 for (const [k, v] of out) { const f = P('dist', k); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== v) { changed++; if (!CHECK) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, v); } } }
 // Hand pages keep their own markup. The origin in their canonical, Open Graph and Twitter tags follows siteUrl.
@@ -980,6 +992,7 @@ for (const name of ['index.html', 'map.html', 'howto.html', 'spots.html', '404.h
   if (name === 'index.html') next = prerenderHome(next, FEED, { checked: factsDay });
   next = withAnalytics(next);
   next = withBackToTop(next, name);
+  next = withPwa(next);
   if (next !== cur) { changed++; if (!CHECK) fs.writeFileSync(P('dist', name), next); }
 }
 if (!CHECK) {
