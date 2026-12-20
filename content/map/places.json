@@ -16352,6 +16352,133 @@
     "id": "luxury-watch-010",
     "name": "Kaleidoscope"
    }
+  },
+  {
+   "id": "bret-place-porch-card",
+   "name": "Collectible card: Pricilla Pace (Bronze) (porch across from Bret's place)",
+   "region": "mount-kalaga",
+   "area": "Across the street from Bret's place, Mount Kalaga, Lummox County",
+   "cat": "money",
+   "pos": [
+    425.5,
+    281.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Pricilla Pace (Bronze, Jack of Hearts Dancers), a collectible card on the back porch of a house across the street from Bret's place, Jason's army buddy who starts the hunting missions (GameSpot). The homeowner and his dog might turn hostile. Pinned beside our Bret Vogel pin, which sits at Killtelligence Provisions.",
+   "how": [
+    "Go to Bret's place, Killtelligence Provisions in Mount Kalaga National Park, where Jason's hunting missions start.",
+    "Cross the street to the house opposite and check its back porch for the card (GameSpot).",
+    "Watch out: the homeowner and his dog might turn hostile when you step on the property (GameSpot)."
+   ],
+   "reward": "1 collectible card (Jack of Hearts Dancers set).",
+   "needs": "None listed. The homeowner and dog may turn hostile.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-lummox-county/",
+     "read": "2026-12-20"
+    }
+   ],
+   "mapRef": {
+    "id": "fence-010",
+    "name": "Killtelligence Provisions"
+   }
+  },
+  {
+   "id": "janjak-garage-roof-card",
+   "name": "Collectible card: Femi-Nemesis (Gold) (roof near Janjak's Garage, La Perle)",
+   "region": "vice-city",
+   "area": "Roof of a building near Janjak's Garage, La Perle, Vice City",
+   "cat": "money",
+   "pos": [
+    473.2,
+    474.1
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Femi-Nemesis (Gold, ED Comics Universe), a collectible card on the roof of a building near Janjak's Garage, a front used by the San4San gang (GameSpot). Pinned beside our Janjak's Garage pin.",
+   "how": [
+    "Go to the southern section of Del Rio Boulevard by Janjak's Garage in La Perle (GameSpot).",
+    "Climb onto the Janjak's Garage rooftop using a dumpster (GameSpot).",
+    "Cross to the opposite building, trying not to get spotted; the card is on that roof (GameSpot)."
+   ],
+   "reward": "1 collectible card (ED Comics Universe set).",
+   "needs": "San4San gang members nearby; avoid being spotted.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-20"
+    }
+   ],
+   "mapRef": {
+    "id": "gang-operation-018",
+    "name": "JanJak\u2019s Garage"
+   }
+  },
+  {
+   "id": "waning-sands-vitello-manor-card",
+   "name": "Collectible card: Maximus Goldbart (Yellow) (Vitello manor, Flamingo Parkway)",
+   "region": "vice-city",
+   "area": "Manor with multiple garages, Flamingo Pkwy, Waning Sands",
+   "cat": "money",
+   "pos": [
+    533.2,
+    394.4
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Maximus Goldbart (Yellow, Los Santos Pounders), a collectible card at the manor with multiple garages along Flamingo Parkway in Waning Sands, where Randy's Wish List sends you to steal a Pegassi Vitello (GameSpot). Pinned beside our Waning Sands villa pin.",
+   "how": [
+    "Follow Flamingo Parkway in Waning Sands to the gated manor with multiple garages (GameSpot; our Waning Sands villa pin).",
+    "Look for the card at the manor (GameSpot). The Pegassi Vitello for Randy is kept here."
+   ],
+   "reward": "1 collectible card (Los Santos Pounders set), plus the Pegassi Vitello if you're doing Randy's list.",
+   "needs": "None listed for the card.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-leonard-county-belville-waning-sands/",
+     "read": "2026-12-20"
+    }
+   ],
+   "mapRef": {
+    "id": "vehicle-request-006",
+    "name": "Pegassi Vitello (Randy's request)"
+   }
+  },
+  {
+   "id": "payday-loan-roof-card",
+   "name": "Collectible card: Chibuike Bello (Silver) (Payday Loan Store roof, Little Cuba)",
+   "region": "vice-city",
+   "area": "Payday Loan Store roof, NW 4th Avenue, Little Cuba, Vice City",
+   "cat": "money",
+   "pos": [
+    471.7,
+    498.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Chibuike Bello (Silver, Los Santos Panic), a collectible card on a ledge next to a deck chair and a ladder on the roof of the Payday Loan Store on NW 4th Avenue in Little Cuba, the store Lucia tried to rob in the prologue (GameSpot). You can also pick up the gun she discarded there. Pinned beside our Low Point Nipper pin, which our entry puts on a roof vent opposite the store.",
+   "how": [
+    "Go to the Payday Loan Store on NW 4th Avenue in Little Cuba, the store from Lucia's prologue robbery (GameSpot).",
+    "Climb the ladder to the roof. The card is on a ledge next to a deck chair and a ladder (GameSpot).",
+    "Lucia's discarded Low Point Nipper .38 can be picked up here too (GameSpot)."
+   ],
+   "reward": "1 collectible card (Los Santos Panic set), plus Lucia's Low Point Nipper .38.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-20"
+    }
+   ],
+   "mapRef": {
+    "id": "unique-weapon-083",
+    "name": "Low Point Nipper .38"
+   }
   }
  ]
 }
