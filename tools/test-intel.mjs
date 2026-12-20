@@ -122,8 +122,10 @@ test('pin labels match the map, and the phone-call steps stay at the top', () =>
   assert.match(andrew, /href="\/intel\/side-missions\/no-flushers-dr-merle\/"/);
   assert.match(andrew, /Possibly patched shortcut/);
   assert.doesNotMatch(andrew, /Glitch route/);
-  assert.match(andrew, /<span class="st corroborated">Corroborated<\/span>/);
-  assert.doesNotMatch(andrew, /Gameplay verified/);
+  // Tested on the owner's yes (20 Dec 2026): PS5, update 1.003.001, clips from 12 Dec.
+  assert.match(andrew, /Gameplay verified/);
+  assert.match(andrew, /the clip does not show a completed registration/);
+  assert.doesNotMatch(andrew, /<span class="st corroborated">/);
   assert.doesNotMatch(andrew, /No screenshot yet/);
   assert.match(andrew, /class="shots"/);
   assert.doesNotMatch(andrew, /class="shot-grid"/);
@@ -131,7 +133,9 @@ test('pin labels match the map, and the phone-call steps stay at the top', () =>
   assert.match(andrew, /src="\/img\/intel\/howto\/andrew-node-01-waink-no-flusher-tags\.mp4"/);
   assert.match(andrew, /Clips from our own playthrough \(PS5, update 1\.003\.001, 12 Dec 2026\)\./);
   assert.match(andrew, /no key prompt shown/);
-  assert.match(andrew, /registered at Pay &#39;N Spray for \$70,000/);
+  assert.match(andrew, /Register showed \$70,000 and a lock/);
+  assert.match(andrew, /The clip does not show a completed registration\./);
+  assert.doesNotMatch(andrew, /registered at Pay|registering Truffade/);
 });
 
 test('search: typos, no-answer, and a real hit', () => {

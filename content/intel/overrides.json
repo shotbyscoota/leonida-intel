@@ -478,7 +478,7 @@
       ]
     },
     "andrew-node-thrax": {
-      "answer": "Scan the No Flusher tags with WAiNK before you go. The garage on Starfish Island stays shut until that chain is done. The car is a modified Truffade Thrax with no keys or tracker, and registration is $70,000.",
+      "answer": "Scan the No Flusher tags with WAiNK before you go. The garage on Starfish Island stays shut until that chain is done. The car is a modified Truffade Thrax with no keys or tracker, and Pay 'N Spray lists a $70,000 registration fee.",
       "progress": "No Flusher tags finished first. Private property with security on Starfish Island.",
       "notes": [
         "Possibly patched shortcut: wedge a car diagonally against the garage doors, crouch in the gap and open your phone to clip inside. That is not the legit route. Use the No Flusher tags.",
@@ -487,8 +487,8 @@
       "media": [
         {
           "src": "/img/intel/howto/andrew-node-10-pay-n-spray-register-70k.webp",
-          "alt": "Pay 'N Spray on Waxman Island registering Truffade Andrew Node's Thrax for $70,000.",
-          "caption": "Pay 'N Spray - Waxman Island. Stored vehicle 'Truffade Andrew Node's Thrax', register $70,000.",
+          "alt": "Pay 'N Spray on Waxman Island with the blue Truffade Andrew Node's Thrax. Register is selected and shows $70,000, a padlock and 23/23 Stored vehicles.",
+          "caption": "Pay 'N Spray - Waxman Island. Register shows $70,000, a padlock and '23/23 Stored vehicles'.",
           "w": 1600,
           "h": 900
         },

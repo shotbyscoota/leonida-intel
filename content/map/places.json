@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "regions": [
   {
    "id": "vice-city",
@@ -2452,14 +2452,14 @@
     498.6
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "Scan the No Flusher tags with WAiNK before you go. The garage stays shut until that chain is done. It is a modified Truffade Thrax that GamesRadar ranks as the fastest car in the game. No keys or tracker, but $70,000 to register. Where: Behind the garage doors on the west side of the building on Starfish Island, north of the southern middle dock.",
    "how": [
     "Do this first: scan 10 of the 15 No Flusher tags around Vice Beach with WAiNK, then follow the group-chat clues. Our page is [[no-flushers-dr-merle|No Flushers and Dr. Merle]]. The garage stays locked until that is done. The tag count is from the sources, not these clips.",
     "On Starfish Island, the house is north of the southern middle dock. Deal with the two security guards, then open the garage doors on the west side of the building. The island, the west side and the two guards are from the sources, not these clips.",
-    "Drive the Thrax off before security reacts. Sources say it has no keys and no tracker. In this playthrough she drove it out with no key prompt shown, and it registered at Pay 'N Spray for $70,000."
+    "Drive the Thrax off before security reacts. Sources say it has no keys and no tracker. In our clip she drove it out with no key prompt shown. At Pay 'N Spray, Register showed $70,000 and a lock, and the menu read 23/23 Stored vehicles. The clip does not show a completed registration."
    ],
-   "reward": "Fastest Thrax variant; registration $70,000.",
+   "reward": "Fastest Thrax variant; registration fee $70,000.",
    "needs": "No Flusher tags finished first. Private property with security.",
    "sources": [
     {
@@ -2481,7 +2481,14 @@
    "mapRef": {
     "id": "standout-vehicle-049",
     "name": "Truffade Andrew Node's Thrax"
-   }
+   },
+   "checked": {
+    "on": "2026-12-12",
+    "version": "1.003.001",
+    "platform": "PS5",
+    "clip": "https://gtadropz.com/img/intel/howto/andrew-node-09-take-the-car.mp4"
+   },
+   "statusNote": "Tested in our own playthrough: we got in with no key prompt and drove it out of the garage. At Pay 'N Spray, Register showed $70,000 and a lock; the clip does not show a completed registration."
   },
   {
    "id": "thrax-dalton-island",
