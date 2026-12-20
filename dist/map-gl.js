@@ -271,9 +271,11 @@ function measureFree() {
   if (wide) free.l = Math.min(cw * 0.45, hr.right - c.left + 12); else free.t = Math.min(ch * 0.5, hr.bottom - c.top + 8);
   if (!el('card').hidden) { const k = el('card').getBoundingClientRect(); if (wide) free.r = Math.max(free.l + 200, k.left - c.left - 12); else free.b = Math.max(free.t + 140, k.top - c.top - 8); }
   const ctrl = box($('.ctrl'));
-  if (!wide) free.r = Math.min(cw - 58, ctrl.w ? ctrl.l - 6 : cw - 58);
+  // phone with a card open: the buttons sit in a row along the top, not in a column on the right
+  if (!wide) { if (ctrl.w > cw / 2) free.t = Math.max(free.t, ctrl.b + 6); else free.r = Math.min(cw - 58, ctrl.w ? ctrl.l - 6 : cw - 58); }
 }
-const pad = () => ({ left: Math.round(free.l), right: Math.round(Math.max(0, cw - free.r)), top: Math.round(free.t), bottom: Math.round(Math.max(0, ch - free.b)) });
+// MapLibre throws on a negative inset. A hidden panel measures 0 x 0, which made top negative on phones with a card open.
+const pad = () => ({ left: Math.max(0, Math.round(free.l)), right: Math.round(Math.max(0, cw - free.r)), top: Math.max(0, Math.round(free.t)), bottom: Math.round(Math.max(0, ch - free.b)) });
 
 /* ---------- camera: the old km camera <-> MapLibre ---------- */
 // A shared link keeps the canvas map's numbers (#x=&y=&z=&yaw=&pitch=, z = camera distance in km). The
