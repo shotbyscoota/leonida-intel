@@ -56,7 +56,7 @@ Reddit is switched off: since November 2026 its RSS needs a login. It can come b
 1. **Scan:** `node tools/update-feed.mjs --force` (about a minute). It prints how many new findings it saw.
 2. **See what is new:** `python tools/desk.py leads --since <yesterday>` lists the findings that have no desk card yet; `python tools/desk.py find <words>` says whether the site already has something.
 3. **Research:** in Claude Code, ask for the daily research. The `leonida-scout` agent (in `~/.claude/agents`) reads the leads and the outlets, and hands back a batch file of cards and reject rules. It never edits the site.
-4. **Add what checks out:** `python tools/desk.py add batch.json --dry-run`, then without `--dry-run`.
+4. **Add what checks out:** `node tools/audit-map.mjs --batch batch.json` first (it must end `batch: N place(s), 0 error(s) on batch places`; text at or over a cap goes back for a shorter rewrite, never a cut), then `python tools/desk.py add batch.json --dry-run`, then without `--dry-run`.
 5. **The owner's own tests:** "I tested X" goes to the `leonida-desk` agent, or by hand: `python tools/desk.py test-place <id>` (map spots, vehicles) or `python tools/desk.py test-intel <id> --works yes` (glitches; `--works no` turns the card Patched). Defaults: PS5, the newest update in `content/patches.json`, today.
 6. **Check and package:** the four checks under "Rebuild the map" (step 3), then `python tools/make-netlify.py` and drag the zip into Netlify.
 
