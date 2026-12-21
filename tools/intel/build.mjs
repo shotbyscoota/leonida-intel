@@ -12,6 +12,7 @@ import { withBackToTop } from '../lib/backtotop.mjs';
 import { alertsForm, alertsCss, withAlerts } from '../lib/alerts.mjs';
 import { prerenderHome, readFeed, longDate } from '../lib/home.mjs';
 import { CAT_NOUN, foundSentence } from '../lib/found.mjs';
+import { placeWhere } from './where.mjs';
 import { pwaHead, pwaBoot, withPwa, manifestText, offlineHtml, serviceWorkerText } from '../lib/pwa.mjs';
 
 const CHECK = process.argv.includes('--check');
@@ -369,14 +370,7 @@ function pinAccuracyLabel(precision) {
   if (precision === 'near' || precision === 'area') return 'Approximate area';
   return '';
 }
-function placeWhere(loc) {
-  if (!loc) return '';
-  const area = loc.area || '';
-  const region = loc.regionName || '';
-  // An area that is only the region name would otherwise read "Capri, Capri".
-  if (area && region && area.toLowerCase() === region.toLowerCase()) return region;
-  return [area, region].filter(Boolean).join(', ');
-}
+// placeWhere (the "Where" line) lives in ./where.mjs so the tests can check it.
 // Steps are plain text. [[guide-id|label]] becomes a link to that guide.
 function linkGuides(html) {
   return String(html || '').replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, label) => {
@@ -432,16 +426,23 @@ function guidePage(g) {
   const shotNote = g.id === 'gta-6-luxury-watches-all-locations'
     ? 'Each linked photo opens that watch on its own page. A photo with no link is one we have not matched to a single spot.'
     : 'Each linked photo opens its own page.';
-  const missing = `<p class="nosh"><b>No screenshot yet.</b> We only show real captures from the game, never made-up images. Took one? <a href="/intel/submit/?kind=screenshot&amp;guide=${encodeURIComponent(g.id)}">Send it in</a> and we will mark it up.</p>`;
+  // No picture yet: no empty Pictures section and no contents link for it. The page still says so,
+  // in the small capture request under the guide (tipHtml below), which links to the submit form.
   const picturesHtml = gallery
     ? `<ul class="shot-grid">${media.map(galleryItem).join('')}</ul><p class="shot-note">${esc(shotNote)}</p>`
-    : (shots ? `<div class="shots${beside ? ' beside' : ''}">${shots}</div>` : missing);
+    : (shots ? `<div class="shots${beside ? ' beside' : ''}">${shots}</div>` : '');
+
+  // steps come first: on a phone the route is what a stuck player came for (step progress and
+  // its intel:steps:<id> key are unchanged)
+  if (g.steps.length) sec('steps', 'Step by step', `<ol class="steps" data-steps="${esc(g.id)}">${g.steps.map((s, i) => `<li>${linkGuides(rewrite(s))}${clipsForStep(g.id, i)}<button class="tick" type="button" aria-pressed="false" aria-label="Mark step ${i + 1} done"></button></li>`).join('')}</ol>`);
+  // "next": [guide ids] in content/intel/overrides.json is the reading path after the steps.
+  const nextIds = (src.overrides[g.id]?.next || []).map(String);
+  for (const id of nextIds) if (!byId.has(id)) problems.push(`${g.id}: next guide ${id} is not a live guide`);
+  const nextUp = nextIds.map((id) => byId.get(id)).filter((r) => r && r.id !== g.id);
+  sec('next', 'Next up', nextUp.length ? `<ul class="list g-next">${nextUp.map((r) => listItem(r).replace('<a ', `<a data-next-link="${esc(r.id)}" `)).join('')}</ul>` : '');
   if (shots && !gallery) sec('pictures', 'Pictures', picturesHtml);
   sec('facts', 'At a glance', factsHtml);
-  if (!shots || gallery) sec('pictures', 'Pictures', picturesHtml);
-
-  // steps
-  if (g.steps.length) sec('steps', 'Step by step', `<ol class="steps" data-steps="${esc(g.id)}">${g.steps.map((s, i) => `<li>${linkGuides(rewrite(s))}${clipsForStep(g.id, i)}<button class="tick" type="button" aria-pressed="false" aria-label="Mark step ${i + 1} done"></button></li>`).join('')}</ol>`);
+  if (gallery) sec('pictures', 'Pictures', picturesHtml);
 
   // details: full text, notes, extra how-to blocks
   const bodyText = g.kind === 'place' ? (stripTags(g.summary).length > stripTags(g.answer).length + 20 ? g.summary : '') : g.body;
@@ -496,12 +497,24 @@ function guidePage(g) {
   const bodySections = sections.filter(([id]) => !leadIds.has(id));
   const mapAcc = g.location?.pos ? pinAccuracyLabel(g.location.precision) : '';
   const mapcard = g.location?.pos ? `<div class="mapcard glass">${mini(g.location.pos, 420, `Map preview of ${where || 'the spot'}`)}<div class="in"><b>${esc(where || 'On the map')}</b>${mapAcc ? `<small>${esc(mapAcc)}</small>` : ''}<a class="btn sm" href="${g.mapLink}">Open on the map</a></div></div>` : '';
+  // Under the short answer: a jump to the steps and a small map link, so a phone shows the answer and
+  // the way in before any progress button. Stable hooks for click counts: data-jump, data-map-link.
+  const quick = [
+    g.steps.length ? `<a class="btn sm g-jump-steps" href="#steps" data-jump="steps">Jump to the ${g.steps.length === 1 ? 'step' : `${g.steps.length} steps`}</a>` : '',
+    g.location?.pos && g.mapLink ? `<a class="g-jump-map" href="${esc(g.mapLink)}" data-map-link="${esc(g.location.placeId || g.id)}">On the map: ${esc(where || 'the spot')}${mapAcc ? ` <small>(${esc(mapAcc.toLowerCase())})</small>` : ''}</a>` : '',
+  ].filter(Boolean).join('');
+  const quickHtml = quick ? `<nav class="g-jump" aria-label="Jump to">${quick}</nav>` : '';
+  // "Mark found" is a progress action, so it follows the steps (or opens the guide body when there are none).
+  const mainParts = bodySections.map((s) => s[2]);
+  if (foundHtml) mainParts.splice(bodySections.findIndex(([id]) => id === 'steps') + 1, 0, foundHtml);
   const actions = `<div class="acts">
     <button class="btn sm ghost" type="button" data-bm="${esc(g.id)}" aria-pressed="false">Save</button>
     <button class="btn sm ghost" type="button" data-done="${esc(g.id)}" aria-pressed="false">Mark done</button>
     <button class="btn sm ghost" type="button" data-copy>Copy link</button>
     <a class="btn sm ghost" href="/intel/submit/?kind=correction&amp;guide=${encodeURIComponent(g.id)}">This is wrong</a>
   </div>`;
+  // A discreet capture request below the useful content. With no picture it also says there is none yet.
+  const tipHtml = `<p class="g-tip">${shots ? 'Took a screenshot or clip of this?' : '<b>No screenshot yet.</b> We only show real captures from the game, never made-up images. Took one?'} <a href="/intel/submit/?kind=screenshot&amp;guide=${encodeURIComponent(g.id)}" data-tip-link="screenshot">Send it in</a>.</p>`;
 
   const title = guideTitle(g.seoTitle || g.title);
   // A meta description under about 70 characters is thin. Nine thin guides get a
@@ -520,11 +533,11 @@ ${crumbs([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])}
   <div class="g-meta"><a class="catl" href="/intel/${c.id}/" style="--c:${c.color}"><i></i>${esc(c.name)}</a>${badge(g.status)}${g.published ? `<span>Published <time datetime="${esc(g.published.slice(0, 10))}">${esc(niceDate(g.published))}</time></span>` : ''}${g.lastVerified ? `<span>Last updated <time datetime="${esc(g.lastVerified)}">${esc(niceDate(g.lastVerified))}</time></span>` : ''}${g.version ? `<span>Update ${esc(g.version)}</span>` : ''}</div>
   <h1>${esc(g.title)}</h1>
   <div class="answer glass"><span class="k">Short answer</span><p>${esc(stripTags(g.answer))}</p></div>
-  ${spoil ? '<button class="btn sm ghost spoil-btn" type="button" data-spoil aria-pressed="false">Show spoilers</button><noscript><style>.spoil .answer p,.spoil .g-body{filter:none}</style></noscript>' : ''}${foundHtml && !beside ? `\n  ${foundHtml}` : ''}
-  ${banners.map(([k, t]) => `<p class="banner glass ${k}" role="note">${ICON.warn}<span>${t}</span></p>`).join('')}
+  ${spoil ? '<button class="btn sm ghost spoil-btn" type="button" data-spoil aria-pressed="false">Show spoilers</button><noscript><style>.spoil .answer p,.spoil .g-body{filter:none}</style></noscript>' : ''}
+  ${banners.map(([k, t]) => `<p class="banner glass ${k}" role="note">${ICON.warn}<span>${t}</span></p>`).join('')}${quickHtml ? `\n  ${quickHtml}` : ''}
 </header>
-${hero ? hero + '\n' : ''}${beside && foundHtml ? foundHtml + '\n' : ''}<div class="g-grid">
-  <div class="g-main g-body-wrap"><div class="g-body-host">${bodySections.map((s) => s[2]).join('\n')}</div>${actions}</div>
+${hero ? hero + '\n' : ''}<div class="g-grid">
+  <div class="g-main g-body-wrap"><div class="g-body-host">${mainParts.join('\n')}</div>${actions}${tipHtml}</div>
   <aside class="rail" aria-label="On this page">
     ${searchBox('gq')}
     ${mapcard}

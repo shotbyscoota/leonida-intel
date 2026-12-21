@@ -56,5 +56,70 @@ export function prerenderHome(html, feed, { checked = '' } = {}) {
     }
   }
   if (checked) out = out.replace(/(<span id="facts-checked">)[^<]*(<\/span>)/, `$1${esc(longDate(checked))}$2`);
+  return withHomeStart(out);
+}
+
+// The first useful choices on the home page (20 Dec 2026): a short heading, Search guides and Open the
+// map, then four starter guides, as plain links in the raw HTML. The block sits under the headline and
+// above the patch alerts signup, which stays below it on phones too. The patch log gets a link to the
+// glitch tracker. Stable hooks for click counts: data-home-link. The build fills the marked blocks; a
+// page without the markers gets them once (after the hero headline, after the patch log, before </head>).
+export const HOME_START = {
+  heading: 'GTA 6 guides, money routes and the Leonida map',
+  sub: 'Find the entrance, check what unlocks next, or see what changed after a patch.',
+  first: [['search', '/intel/search/', 'Search guides', 'btn hot'], ['map', '/map', 'Open the map', 'btn']],
+  today: [
+    ['first-hours', '/intel/beginner-guides/gta6-first-hours-tips/', 'First hours'],
+    ['save', '/intel/beginner-guides/save/', 'Save your game'],
+    ['early-money', '/intel/money-making/early-money-chapters-1-2/', 'Early money'],
+    ['gym', '/intel/properties-businesses/vice-seven-condominiums-gym/', 'Vice Seven gym'],
+  ],
+  tracker: ['tracker', '/intel/glitches-exploits/gta-6-glitch-tracker/', 'Glitch tracker: reported fixes and open issues by update'],
+};
+const HOME_START_CSS = `<style>
+.home-start{margin:22px 0 0;max-width:560px}
+.home-start-h{margin:0;font:700 clamp(18px,1.5vw,22px)/1.25 var(--body);color:var(--bone)}
+.home-start-sub{margin:6px 0 0;max-width:46ch;font-size:15px;line-height:1.45;color:var(--bone)}
+.home-start-acts{display:flex;flex-wrap:wrap;gap:12px 18px;margin:16px 0 0}
+.home-start-today{margin:18px 0 8px;font:700 13px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+.home-start-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.home-start-list a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--bone);background:rgba(11,10,12,.6);color:var(--bone);font:700 14px/1.1 var(--body);text-decoration:none}
+.home-start-list a:hover{background:var(--bone);color:var(--ink)}
+.home-tracker{margin:20px 0 0;font:700 16px/1.4 var(--body)}
+.home-tracker a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:640px){
+  .home-start{order:2;margin:0}
+  .home-start-acts{gap:10px 14px}
+  .home-start-acts .btn{flex:1 1 auto;justify-content:center;min-height:50px;padding:0 16px}
+}
+</style>`;
+
+function putBlock(html, name, inner, anchor, after) {
+  const start = `<!-- home:${name} -->`, end = `<!-- /home:${name} -->`;
+  if (html.includes(start)) return between(html, start, end, inner);
+  const m = anchor.exec(html);
+  if (!m) return html;
+  const at = after ? m.index + m[0].length : m.index;
+  return html.slice(0, at) + start + inner + end + html.slice(at);
+}
+
+export function withHomeStart(html) {
+  const S = HOME_START;
+  const first = S.first.map(([k, u, t, cls]) => `<a class="${cls}" href="${u}" data-home-link="${k}">${esc(t)}</a>`).join('');
+  const today = S.today.map(([k, u, t]) => `<li><a href="${u}" data-home-link="${k}">${esc(t)}</a></li>`).join('');
+  const block = `\n      <div class="home-start in" style="--d:.4s" data-home-start>
+        <h2 class="home-start-h" id="start-h">${esc(S.heading)}</h2>
+        <p class="home-start-sub">${esc(S.sub)}</p>
+        <div class="home-start-acts">${first}</div>
+        <p class="home-start-today" id="start-today">Starting today?</p>
+        <ul class="home-start-list" aria-labelledby="start-today">${today}</ul>
+      </div>\n      `;
+  let out = putBlock(html, 'start', block, /<h1 class="poster" id="h1">[\s\S]*?<\/h1>/, true);
+  if (!out.includes('<!-- home:start -->')) return html; // not the home page
+  // "Open the map" now sits in the block above; the old hero button would be a second copy.
+  out = out.replace(/\s*<a class="btn hot" href="\/map">Open the map<\/a>/, '');
+  const [tk, tu, tt] = S.tracker;
+  out = putBlock(out, 'tracker', `\n    <p class="home-tracker"><a href="${tu}" data-home-link="${tk}">${esc(tt)}</a></p>\n    `, /<ol class="plog" id="plog">[\s\S]*?<\/ol>/, true);
+  out = putBlock(out, 'css', HOME_START_CSS, /<\/head>/, false);
   return out;
 }
