@@ -769,7 +769,7 @@ function legalPages() {
     desc: `What ${BRAND} stores on your device, what it sends, and what it does not collect. No ads today, and a visit counter that uses no cookies.`,
     script: 'Your data',
     poster: 'Privacy',
-    prose: `<p>This is the honest list for ${esc(BRAND)} as of 9 December 2026. Checked against the code that ships the site, not a generic policy.</p>
+    prose: `<p>This is the honest list for ${esc(BRAND)} as of 20 December 2026. Checked against the code that ships the site, not a generic policy.</p>
 <h2>What stays on your device</h2>
 <p>The site writes a few notes in your browser’s localStorage so the page can remember you. Nothing in that list is sent to us:</p>
 <ul>
@@ -785,7 +785,7 @@ function legalPages() {
 <p>One note lives in sessionStorage, and it lasts only until you close the tab: <code>intel:miss</code>, the searches already sent this visit, so the same dead search is not sent twice.</p>
 <p>Clear it the usual way: your browser’s site data for gtadropz.com. We have no account to log out of, and no copy of those ticks on a server.</p>
 <h2>What we actually receive</h2>
-<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. This site counts visits with GoatCounter, which uses no cookies and collects no personal info. It also counts three kinds of click, with no personal info: opening the map, pressing the patch alerts button, and following a link to Rockstar’s own site. There is no Google Analytics, no pixel, and no ad tag on the site.</p>
+<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. This site counts visits with GoatCounter, which uses no cookies and collects no personal info. It also counts a few kinds of click, with no personal info: opening the map, pressing the patch alerts button, and following a link to Rockstar’s own site. On a guide page it notes which guide the click came from when you open the map, go to another guide, or play a video. That count holds the guide’s web address and the kind of click, nothing you typed and nothing about you. There is no Google Analytics, no pixel, and no ad tag on the site.</p>
 <p>Three forms go to Netlify, because that is how the desk reads them:</p>
 <ul>
 <li><b>Get patch alerts.</b> Your email address and which signup box you used. Your email is used only to send patch alerts, and it is never sold or shared. To get off the list, email the address on the <a href="/contact/">contact page</a> and we delete it.</li>
