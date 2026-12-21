@@ -976,7 +976,7 @@ const stale = existing.filter((f) => !want.has(path.normalize(f)) && !(path.dirn
 // Every page in dist/ gets the "Back to top" button (tools/lib/backtotop.mjs), except the full-screen /map page.
 {
   const all = [];
-  const walkAll = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walkAll(f); else if (f.endsWith('.html')) all.push(path.relative(P('dist'), f)); } };
+  const walkAll = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walkAll(f); else if (f.endsWith('.html')) all.push(path.relative(P('dist'), f).split(path.sep).join('/')); } };
   walkAll(P('dist'));
   for (const k of all) if (out.has(k)) out.set(k, withPwa(withBackToTop(out.get(k), k)));
 }
