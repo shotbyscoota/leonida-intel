@@ -894,7 +894,7 @@
       "also": [],
       "slug": "how-random-encounters-work",
       "title": "How do random encounters trigger in GTA 6, and what do the known ones do?",
-      "answer": "Random encounters have no map marker: they start while you walk or drive around Leonida, and Kotaku says to follow shouting, sirens or loud noises and use Focus to find the source. Gamerant has written up two specific ones, the criminal who needs a ride (Jason only) and the truck with a polar bear in Vice City, but neither triggers on a guaranteed schedule.",
+      "answer": "Listen for shouting or sirens while you explore Leonida, then click both sticks to use Focus and find the source (Kotaku). Game Rant has written up two encounters: a criminal who needs a ride in Jason's car, which can end at a warehouse with extra cash, and a polar bear truck on the Vice City highways, with no reward mentioned. It gives no spawn rate for either.",
       "summary": "",
       "aliases": [
         "random events",
@@ -2440,9 +2440,10 @@
         "troubleshooting"
       ],
       "slug": "gta-6-glitch-tracker",
-      "title": "Does it still work after 1.003.000? GTA 6 glitch tracker",
-      "seoTitle": "Glitch tracker: what still works after 1.003.000",
-      "answer": "As of 8 Dec 2026, the latest GTA 6 update is 1.003.001 (1.0.3.1 on Xbox), out 8 December. Rockstar added its 13 fixes to the same Support page as Title Update 930.087.001 (1.003.000, from 30 November) and gave no new build number. The stash bag dupe is reported dead after 1.003.001: Insider Gaming tried it on Xbox Series X, and IGN, VICE and GamesRadar (as reported by DualShockers) say it no longer works. It is not in Rockstar's notes, so the label stays Reported. One guide site, AskPal, still says it works on PS5 but shows no clip or method. VICE and Insider Gaming say the 1.003.001 fix for clipping through the map with the phone also ended the free Thrax garage trick and the Mandy's house trick. A BMX gliding trick was Reported working on 1.003.000; so far only AskPal has said it still works after 1.003.001. The garage first-person workaround is now unclear: AskPal says it still works on PS5, Power Up Gaming (9 Dec) says the 8 Dec update reportedly killed it. Two guide sites say a trunk save-reload stash dupe still works after 1.003.001. Rockstar patched the phone first-person glitch, the Xbox Quick Resume frame-rate trick, stuck weather and the Chapter 3 character-switch softlock in 1.003.000, and two outlets say the Lucia denim-jacket topless method is patched too. Game Rant says 1.003.001 also fixed a Lucia bottomless outfit glitch; that is one outlet, so it stays Unverified. We have not checked any row ourselves. Rows not named here are still 1.003.000 statuses.",
+      "title": "Does it still work after the latest update? GTA 6 glitch tracker",
+      "seoTitle": "GTA 6 Glitch Tracker: Patch Status and Last Checks",
+      "seoDesc": "Which GTA 6 glitches still work and which were patched, row by row, with the update each status is for, its sources, its label and when we last checked.",
+      "answer": "The latest GTA 6 update is 1.003.001 (1.0.3.1 on Xbox), out 8 Dec 2026. Check which update your console is on, then use the table: each status is for 1.003.000 unless the row says 1.003.001, and every row has its own label, sources and last-checked date. The stash bag dupe is reported patched in 1.003.001, while the partner hand-off and trunk save-reload dupes are reported still working. Rockstar's 1.003.000 notes fixed the phone first-person view, the Xbox Quick Resume frame rate, stuck weather and the Chapter 3 character-switch softlock. We have not tested any row ourselves.",
       "summary": "GTA 6 glitch tracker after Title Update 930.087.001 (1.003.000) and update 1.003.001: what still works, what got patched, and how sure we are. Last checked 9 Dec 2026.",
       "aliases": [
         "GTA 6 glitch tracker",
@@ -2450,6 +2451,7 @@
         "GTA 6 exploits",
         "stash bag dupe",
         "1.003.000 glitches",
+        "1.003.001 glitches",
         "930.087.001",
         "still working after the patch",
         "GTA 6 money glitch",
