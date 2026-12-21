@@ -7,7 +7,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { verify, countOrigins, originKey, buildModel, contentScore, readJSON, P, SITE } from './intel/lib.mjs';
+import { verify, countOrigins, originKey, buildModel, contentScore, readJSON, P, SITE, loadSources, seoDescProblem } from './intel/lib.mjs';
 import { createIndex, search, lev } from '../dist/intel/search.mjs';
 
 const node = (...a) => spawnSync(process.execPath, a, { cwd: P(), encoding: 'utf8', timeout: 120000 });
@@ -365,6 +365,64 @@ test('guides carry Article and BreadcrumbList schema with the author and their o
   assert.match(h, /name="patch-alerts"/);
   assert.doesNotMatch(h, /id="alternatives"/, 'a one-bullet Other ways list is folded into Good to know');
   assert.match(h, /We list 39 luxury watch spots/);
+});
+
+test('a guide’s own seoDesc comes from guides.json or overrides.json, and a cut one is refused', () => {
+  const src = loadSources();
+  const byId = new Map(buildModel(src).guides.map((g) => [g.id, g]));
+  assert.match(byId.get('gta-6-glitch-tracker').seoDesc, /^Which GTA 6 glitches/, 'an editorial guide keeps its own seoDesc');
+  assert.match(byId.get('save').seoDesc, /^How to save by hand/, 'a how-to gets one from overrides.json');
+  const own = `${'A full sentence about a guide, written out in full. '.repeat(2)}`.trim();
+  src.overrides['gta-6-glitch-tracker'] = { seoDesc: own };
+  assert.equal(buildModel(src).guides.find((g) => g.id === 'gta-6-glitch-tracker').seoDesc, own, 'an override wins');
+  assert.equal(seoDescProblem(own), '');
+  assert.match(seoDescProblem('Too short.'), /70 to 160/);
+  assert.match(seoDescProblem(`${'word '.repeat(40)}end.`), /70 to 160/);
+  assert.match(seoDescProblem(`${own.slice(0, -1)} and then…`), /ellipsis/);
+  assert.match(seoDescProblem(own.slice(0, -1)), /full sentence/);
+});
+
+test('the reworked guides agree across title, description, link preview, Article data and short answer', () => {
+  const dec = (s) => String(s || '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const pages = {
+    'properties-businesses/vice-seven-condominiums-gym': /elevator to the Bar floor[\s\S]*balcony/,
+    'beginner-guides/save': /Game, then Save Game/,
+    'random-encounters/how-random-encounters-work': /shouting or sirens[\s\S]*Focus/,
+    'money-making/hit-n-run-vc-ocean-beach': /Salton street race[\s\S]*Dealer's Choice/,
+    'glitches-exploits/gta-6-glitch-tracker': /latest GTA 6 update is 1\.003\.001/,
+  };
+  for (const [p, lead] of Object.entries(pages)) {
+    const h = fs.readFileSync(P('dist/intel', p, 'index.html'), 'utf8');
+    const get = (re) => dec((re.exec(h) || [])[1]);
+    const title = get(/<title>([^<]*)<\/title>/);
+    const desc = get(/<meta name="description" content="([^"]*)">/);
+    const h1 = get(/<h1>([^<]*)<\/h1>/);
+    const answer = get(/<span class="k">Short answer<\/span><p>([^<]*)<\/p>/);
+    const art = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((x) => x['@type'] === 'Article');
+    assert.equal(get(/<link rel="canonical" href="([^"]*)">/), `${SITE}/intel/${p}/`, `${p}: canonical unchanged`);
+    assert.doesNotMatch(h, /<meta name="robots" content="noindex/, `${p} stays indexable`);
+    assert.equal(get(/<meta property="og:title" content="([^"]*)">/), title, `${p}: og:title`);
+    assert.equal(get(/<meta property="og:description" content="([^"]*)">/), desc, `${p}: og:description`);
+    assert.equal(art.description, desc, `${p}: Article description`);
+    assert.equal(art.headline, h1, `${p}: Article headline is the heading`);
+    assert.match(title, /^GTA 6 /, `${p}: ${title}`);
+    assert.ok(title.length <= 65 && !title.includes('…'), `${p}: ${title}`);
+    assert.ok((title.match(/\|/g) || []).length <= 1 && (title.match(/GTADROPZ/g) || []).length <= 1, `${p}: one brand, one bar: ${title}`);
+    assert.equal(seoDescProblem(desc), '', `${p}: ${desc}`);
+    assert.match(answer, lead, `${p}: the short answer leads with the fix`);
+    assert.doesNotMatch(answer, /…/, `${p}: short answer is whole`);
+  }
+});
+
+test('the glitch tracker headline never names an update older than the latest one', () => {
+  const m = buildModel();
+  const g = m.live.find((x) => x.id === 'gta-6-glitch-tracker');
+  assert.ok(m.latest, 'content/patches.json has a latest update');
+  for (const field of ['title', 'seoTitle', 'seoDesc']) {
+    for (const v of String(g[field] || '').match(/\d\.\d{3}\.\d{3}/g) || []) assert.equal(v, m.latest, `${field} names ${v}, but the latest update is ${m.latest}`);
+  }
+  // the table keeps each row's own build: statuses are for 1.003.000 unless the row says 1.003.001
+  assert.match(g.extraHtml, /Status \(1\.003\.000 unless the row says 1\.003\.001\)/);
 });
 
 test('Back to top button is on every page except the full-screen map', async () => {

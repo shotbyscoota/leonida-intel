@@ -46,6 +46,15 @@ export const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(
 export const sentences = (t) => String(t || '').replace(/\s+/g, ' ').match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)?.map((s) => s.trim()).filter(Boolean) || [];
 export const clip = (t, n) => { t = String(t || '').trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); return c.slice(0, Math.max(c.lastIndexOf(' '), n * 0.6)).replace(/[\s,;:.–—-]+$/, '') + '…'; };
 export const firstSentences = (t, max = 220) => { let out = ''; for (const s of sentences(t)) { if ((out + ' ' + s).trim().length > max && out) break; out = (out + ' ' + s).trim(); } return clip(out || t, max); };
+// A hand-written meta description (seoDesc) is shown whole: 70 to 160 characters,
+// a finished sentence, never cut. Returns '' when it is fine, else what is wrong.
+export function seoDescProblem(d) {
+  const s = String(d ?? '');
+  if (s.length < 70 || s.length > 160) return `is ${s.length} characters; write 70 to 160`;
+  if (/…|\.\.\./.test(s)) return 'has an ellipsis; write it in full';
+  if (!/[.!?]$/.test(s)) return 'does not end on a full sentence';
+  return '';
+}
 export const verCmp = (a, b) => { const A = String(a || '0').split('.').map(Number), B = String(b || '0').split('.').map(Number); for (let i = 0; i < Math.max(A.length, B.length); i++) { const d = (A[i] || 0) - (B[i] || 0); if (d) return d; } return 0; };
 const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 export const isoDate = (s) => { if (!s) return ''; s = String(s).trim(); let m = s.match(/^(\d{4}-\d{2}-\d{2})/); if (m) return m[1]; m = s.match(/(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/); if (m && MON[m[2].toLowerCase()]) return `${m[3]}-${String(MON[m[2].toLowerCase()]).padStart(2, '0')}-${m[1].padStart(2, '0')}`; return ''; };
@@ -325,7 +334,7 @@ export function buildModel(src = loadSources(), { today = new Date().toISOString
   for (const g of guides) {
     const o = overrides[g.id];
     if (o) {
-      for (const k of ['cat', 'also', 'slug', 'difficulty', 'time', 'equipment', 'character', 'mistakes', 'alternatives', 'media', 'videos', 'aliases', 'missable', 'seoTitle', 'progress', 'answer']) if (o[k] !== undefined) g[k] = o[k];
+      for (const k of ['cat', 'also', 'slug', 'difficulty', 'time', 'equipment', 'character', 'mistakes', 'alternatives', 'media', 'videos', 'aliases', 'missable', 'seoTitle', 'seoDesc', 'progress', 'answer']) if (o[k] !== undefined) g[k] = o[k];
       if (Array.isArray(o.notes)) g.notes = o.notes.map((n) => String(n));
       if (o.platforms) g.platforms = o.platforms;
       if (o.disputed) { g.status = 'disputed'; g.statusNote = o.disputed === true ? 'Players report mixed results.' : String(o.disputed); }

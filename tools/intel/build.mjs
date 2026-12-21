@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { P, SITE, STATUSES, STATUS_ORDER, esc, stripTags, clip, niceDate, buildModel, loadSources, searchDoc, readJSON } from './lib.mjs';
 import { readNetlifyToml, headersFile, redirectLines } from '../netlify-config.mjs';
+import { seoDescProblem } from './lib.mjs';
 import { analyticsSnippet, withAnalytics } from '../lib/analytics.mjs';
 import { withBackToTop } from '../lib/backtotop.mjs';
 import { alertsForm, alertsCss, withAlerts } from '../lib/alerts.mjs';
@@ -347,13 +348,14 @@ function clause(t, max) {
   return s || tidyClause(span);
 }
 
-// Hand-written meta descriptions for thin guides, keyed by guide id.
+// Hand-written meta descriptions for thin guides, keyed by guide id. A guide's own
+// seoDesc (content/intel/guides.json, or content/intel/overrides.json for a place,
+// card or how-to) comes first; these are the older code-side ones.
 const SEO_DESC = {
   'classic-controls': "Switch Control Scheme from Default to Classic in Settings to sprint on Cross / A again, the way GTA V played. Classic also moves melee and jump.",
   'earbuds': "Buy earbuds at an electronics store like Zeke's Gadgets (about $150) and the radio and podcasts follow you on foot. Hold Left on the D-pad for stations.",
   'flip-car': "The old wiggle-the-stick trick is gone. Get out, walk into the side of the upturned car, then press Square / X to shove it back onto its wheels.",
   'replay': "GTA VI has no mission replay, so your save slots are the replay. Keep a manual save at the start of each chapter and before big missions, then reload it.",
-  'save': "GTA VI has 15 manual save slots, a hidden 16th for the autosave and no quit button. How to save by hand, and why the game sometimes won't let you.",
   'meditation-learn-together-port-gellhorn': "The make-up meditation if you skipped it at Jason's house. After 'Coffee Break' in Chapter 2, follow the purple marker to a hilltop east of Port Gellhorn.",
   'steal-atm': "Tow a wall-mounted ATM with a winch, swerve to break the cash canisters loose and sell the bills to a fence. Get the Dye Pack Jammer first.",
   'hauners-ridgway': "A free Hauners Ridgway tank you keep, at the end of the President Russo bunker trail. Follow Jose Bermudez's trail to the IAA Black Site hangar.",
@@ -504,10 +506,11 @@ function guidePage(g) {
   </div>`;
 
   const title = guideTitle(g.seoTitle || g.title);
-  // A meta description under about 70 characters is thin. Nine thin guides get a
-  // hand-written one from SEO_DESC (facts already on the page, 120 to 155
-  // characters). The visible short answer on the page does not change.
-  const desc = SEO_DESC[g.id] || clip(stripTags(g.answer), 155);
+  // A meta description under about 70 characters is thin, and one clipped from a
+  // long answer ends on an ellipsis. A guide's own seoDesc, else SEO_DESC, gives a
+  // hand-written one (facts already on the page, written in full, at most 160
+  // characters; checked below). The visible short answer on the page does not change.
+  const desc = g.seoDesc || SEO_DESC[g.id] || clip(stripTags(g.answer), 155);
   const ld = [crumbsLd([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])];
   // Article: the author is the person who runs the site; dates come only from the guide's own data
   // (published when the guide has one, last checked as the modified date). No date is made up.
@@ -946,6 +949,9 @@ for (const g of M.live) {
   const open = (decoded.match(/\(/g) || []).length;
   const close = (decoded.match(/\)/g) || []).length;
   if (open !== close) problems.push(`${g.id}: guide title has unbalanced parentheses`);
+  // A hand-written description is shown whole: never cut, never a fragment.
+  const sdBad = g.seoDesc !== undefined ? seoDescProblem(g.seoDesc) : '';
+  if (sdBad) problems.push(`${g.id}: seoDesc ${sdBad}`);
 }
 const hidden = M.guides.filter((g) => g.problem);
 for (const g of hidden) problems.push(`${g.id}: ${g.problem}`);
