@@ -692,3 +692,83 @@ test('guide and category pages share their own topic card, and the card file exi
   assert.ok(n > 300, `checked ${n} pages`);
   assert.match(fs.readFileSync(P('dist', 'intel', 'search', 'index.html'), 'utf8'), /<meta property="og:image" content="https:\/\/gtadropz\.com\/og\.jpg">/, 'other pages keep the site card');
 });
+
+// Runs tools/pwa/sw.js in a sandbox with fake caches and a fake network, then asks it for pages.
+// The 2026-12-20 bug: /intel/rare-vehicles (Netlify 301 -> /intel/rare-vehicles/) showed the offline
+// page to every visitor the worker already controlled, because a navigation fetched with
+// redirect: 'manual' comes back as an 'opaqueredirect' response with status 0.
+test('the worker passes a page redirect to the browser and keeps offline.html for a real outage', async () => {
+  const fs = await import('node:fs'); const path = await import('node:path');
+  const { fileURLToPath } = await import('node:url'); const vm = await import('node:vm');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const src = fs.readFileSync(path.join(root, 'tools/pwa/sw.js'), 'utf8');
+  const ORIGIN = 'https://gtadropz.com';
+  const keyOf = (k) => (typeof k === 'string' ? new URL(k, ORIGIN).href : k.url);
+  const stores = new Map();
+  const open = async (name) => {
+    if (!stores.has(name)) stores.set(name, new Map());
+    const m = stores.get(name);
+    return {
+      match: async (k) => m.get(keyOf(k)),
+      put: async (k, res) => { m.set(keyOf(k), res); },
+      keys: async () => [...m.keys()].map((url) => ({ url })),
+      delete: async (k) => m.delete(keyOf(k)),
+    };
+  };
+  const caches = {
+    open,
+    keys: async () => [...stores.keys()],
+    delete: async (name) => stores.delete(name),
+    match: async (k) => { for (const m of stores.values()) if (m.has(keyOf(k))) return m.get(keyOf(k)); return undefined; },
+  };
+  const listeners = {};
+  let network = null;
+  const calls = [];
+  const self = {
+    location: { origin: ORIGIN },
+    addEventListener: (type, fn) => { listeners[type] = fn; },
+    skipWaiting: () => {},
+    clients: { claim: () => {} },
+  };
+  const fetch = async (req, init) => { calls.push({ url: typeof req === 'string' ? req : req.url, init }); return network(req, init); };
+  vm.runInNewContext(src, { self, caches, fetch, Response, Headers, URL });
+  const offlinePage = new Response('offline page', { status: 200 });
+  await (await caches.open('gtadropz-shell-v' + src.match(/const VERSION = '(\d+)'/)[1])).put('/offline.html', offlinePage);
+
+  const ask = async (pathname, { mode = 'navigate', accept = 'text/html' } = {}) => {
+    let answer = null;
+    const request = { url: ORIGIN + pathname, method: 'GET', mode, cache: 'default', redirect: mode === 'navigate' ? 'manual' : 'follow', headers: new Headers({ accept }) };
+    listeners.fetch({ request, respondWith: (p) => { answer = p; }, waitUntil: () => {} });
+    assert.ok(answer, `the worker answered ${pathname}`);
+    return answer;
+  };
+
+  // 1. A 301 from Netlify reaches the browser as the opaque redirect, so it follows it to /intel/rare-vehicles/.
+  const redirect = { type: 'opaqueredirect', status: 0, ok: false, headers: new Headers() };
+  network = async () => redirect;
+  calls.length = 0;
+  assert.equal(await ask('/intel/rare-vehicles'), redirect, 'slashless guide URL: the 301 goes to the browser, not offline.html');
+  assert.equal(calls[0].init.redirect, 'manual', 'navigations still ask for the redirect instead of following it');
+  assert.equal(await ask('/howto.html'), redirect, '/howto.html: the 301 to /howto goes to the browser');
+  assert.equal(await ask('/map.html'), redirect, '/map.html: the 301 to /map goes to the browser, not the cached /map under the old URL');
+
+  // 2. The network is really down: the cached offline page, as before.
+  network = async () => { throw new TypeError('Failed to fetch'); };
+  assert.equal(await ask('/intel/rare-vehicles'), offlinePage, 'a real outage still shows offline.html');
+  // Chrome offline quirk: a status-0 error response instead of a throw.
+  network = async () => ({ type: 'error', status: 0, ok: false, headers: new Headers() });
+  assert.equal(await ask('/intel/rare-vehicles/'), offlinePage, 'an error response still counts as offline');
+
+  // 3. A missing page keeps Netlify's real 404.
+  const missing = new Response('wasted', { status: 404 });
+  network = async () => missing;
+  assert.equal((await ask('/no-such-page-xyz')).status, 404, 'a missing page is the real 404, not offline.html');
+
+  // 4. A script fetch that accepts HTML is not a navigation: it keeps its own redirect mode (follow),
+  //    because an opaque redirect handed to a non-navigation request is a network error.
+  const followed = new Response('guide', { status: 200 });
+  network = async () => followed;
+  calls.length = 0;
+  assert.equal(await ask('/intel/rare-vehicles', { mode: 'cors' }), followed);
+  assert.notEqual(calls[0].init.redirect, 'manual', 'only real navigations use redirect: manual');
+});
