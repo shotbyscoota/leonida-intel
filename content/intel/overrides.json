@@ -20,8 +20,11 @@
     "gta6-update-1-003-001": { "seoTitle": "Update 1.003.001: the 13 fixes" },
     "hit-n-run-vc-ocean-beach": {
       "seoTitle": "GTA 6 Ocean Beach Races: How to Unlock Hit 'N' Run VC",
-      "seoDesc": "Win the Salton street race after Dealer's Choice in Chapter 3 to open Rialto Run ($5,000) and Beach Blast ($6,000). Both start at a garage west of Effluvia.",
-      "answer": "Win the Salton street race first: it opens in Chapter 3 after Dealer's Choice. Then Rialto Run and Beach Blast start at a parking garage 60 to 70 m west of Effluvia. Bring a car rated 500 to 999 and at least $500 for the buy-in."
+      "seoDesc": "Win the Salton street race after Dealer's Choice. Rialto Run's max payout is $10,000, and Beach Blast pays up to $6,000 for first place.",
+      "answer": "Win the Salton street race first: it opens in Chapter 3 after Dealer's Choice. Then Rialto Run and Beach Blast start at a parking garage 60 to 70 m west of Effluvia. Bring a car rated 500 to 999 and a $1,000+ buy-in (Scotty, in-game, 21 Dec 2026).",
+      "notes": [
+        "The $1,000+ buy-in, $600+ vehicle rental, and Rialto Run max payout of $10,000 are from Scotty's in-game screens on 21 Dec 2026, not from IGN. The Rialto Run picker shows rank 1st and max payout $10,000 on separate lines, so this page reports the max payout. Beach Blast stays up to $6,000 for first place (IGN), because an older first-place winnings screen of $10,000 does not name the race."
+      ]
     },
     "how-random-encounters-work": {
       "seoTitle": "GTA 6 Random Encounters: Triggers and Rewards",

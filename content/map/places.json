@@ -14460,14 +14460,14 @@
    "pos": null,
    "precision": "region",
    "status": "Reported",
-   "summary": "The best-paying street races: Rialto Run ($5,000, 6 racers) and Beach Blast ($6,000, 2 laps, 4 racers), for cars rated 500-999. Where: a parking garage about 60-70 m west of Effluvia (LootMapped). Not placed yet: Ocean Beach's middle already holds another pin.",
+   "summary": "The best-paying street races, for cars rated 500-999. Rialto Run: max payout $10,000, 6 racers (Scotty's in-game screen, 21 Dec 2026). Beach Blast: up to $6,000 for first place, 2 laps, 4 racers (IGN). Where: a parking garage about 60-70 m west of Effluvia (LootMapped). Not placed yet: Ocean Beach's middle already holds another pin.",
    "how": [
     "Unlocks in Chapter 3: after Dealer's Choice, win Join a Street Race in Salton (Jason); the other Hit 'N' Run VC races then open (LootMapped).",
-    "Buy-in from $500; renting a car costs from $300 (IGN).",
+    "Buy-in is $1,000+ and vehicle rental is $600+ (Scotty's in-game screen, 21 Dec 2026).",
     "Bring a car rated up to 999; LootMapped suggests doing these last, once you have a fast car."
    ],
-   "reward": "Up to $5,000 (Rialto Run) and $6,000 (Beach Blast) for first place (IGN).",
-   "needs": "Chapter 3 street-race unlock; $500+ buy-in.",
+   "reward": "Rialto Run max payout $10,000 (Scotty's in-game screen, 21 Dec 2026). Beach Blast up to $6,000 for first place (IGN).",
+   "needs": "Chapter 3 street-race unlock. Buy-in $1,000+ (Scotty's in-game screen, 21 Dec 2026).",
    "sources": [
     {
      "publisher": "IGN",
