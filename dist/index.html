@@ -649,7 +649,23 @@ html.standalone .pwa-hint{display:none}
 @media print{.pwa-hint{display:none}}
 </style>
 <!-- /PWA head -->
-</head>
+<!-- home:css --><style>
+.home-start{margin:22px 0 0;max-width:560px}
+.home-start-h{margin:0;font:700 clamp(18px,1.5vw,22px)/1.25 var(--body);color:var(--bone)}
+.home-start-sub{margin:6px 0 0;max-width:46ch;font-size:15px;line-height:1.45;color:var(--bone)}
+.home-start-acts{display:flex;flex-wrap:wrap;gap:12px 18px;margin:16px 0 0}
+.home-start-today{margin:18px 0 8px;font:700 13px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+.home-start-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.home-start-list a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--bone);background:rgba(11,10,12,.6);color:var(--bone);font:700 14px/1.1 var(--body);text-decoration:none}
+.home-start-list a:hover{background:var(--bone);color:var(--ink)}
+.home-tracker{margin:20px 0 0;font:700 16px/1.4 var(--body)}
+.home-tracker a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:640px){
+  .home-start{order:2;margin:0}
+  .home-start-acts{gap:10px 14px}
+  .home-start-acts .btn{flex:1 1 auto;justify-content:center;min-height:50px;padding:0 16px}
+}
+</style><!-- /home:css --></head>
 <body>
 <!-- kind: gaming (unofficial fan launch desk). Deal: Vice City after dark. Palette from the stand-in night photographs: asphalt black, bone, sunset pink to orange, sodium yellow, Miami teal.
      Type: Anton (poster), Mr Dafoe (neon script), DM Sans (body). Moments: caution-tape headline ticker in the hero; wanted-level stars that heat up toward your midnight. -->
@@ -684,7 +700,15 @@ html.standalone .pwa-hint{display:none}
       <h1 class="poster" id="h1">
         <span class="row in" style="--d:.15s">GTA VI is out.</span>
         <span class="row in fill-sunset" style="--d:.3s">Here's the intel.</span>
-      </h1>
+      </h1><!-- home:start -->
+      <div class="home-start in" style="--d:.4s" data-home-start>
+        <h2 class="home-start-h" id="start-h">GTA 6 guides, money routes and the Leonida map</h2>
+        <p class="home-start-sub">Find the entrance, check what unlocks next, or see what changed after a patch.</p>
+        <div class="home-start-acts"><a class="btn hot" href="/intel/search/" data-home-link="search">Search guides</a><a class="btn" href="/map" data-home-link="map">Open the map</a></div>
+        <p class="home-start-today" id="start-today">Starting today?</p>
+        <ul class="home-start-list" aria-labelledby="start-today"><li><a href="/intel/beginner-guides/gta6-first-hours-tips/" data-home-link="first-hours">First hours</a></li><li><a href="/intel/beginner-guides/save/" data-home-link="save">Save your game</a></li><li><a href="/intel/money-making/early-money-chapters-1-2/" data-home-link="early-money">Early money</a></li><li><a href="/intel/properties-businesses/vice-seven-condominiums-gym/" data-home-link="gym">Vice Seven gym</a></li></ul>
+      </div>
+      <!-- /home:start -->
       <div class="hero-alerts in" style="--d:.45s">
 <!-- alerts:hero -->
 <form class="alerts" name="patch-alerts" method="POST" action="/alerts/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-alerts="hero">
@@ -698,7 +722,6 @@ html.standalone .pwa-hint{display:none}
       </div>
       <p class="facts in" style="--d:.6s"><span>Out since Thu 19 Nov 2026</span><span>PS5 + Xbox Series X|S</span><span>Latest update <b id="hero-patch">1.003.001</b></span></p>
       <div class="acts in" style="--d:.75s">
-        <a class="btn hot" href="/map">Open the map</a>
         <button class="trailer-link" type="button" data-play="launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch the launch trailer</button>
       </div>
     </div>
@@ -761,7 +784,9 @@ html.standalone .pwa-hint{display:none}
       <div><span class="tear pink">Title updates</span><h2 class="poster" id="patches-h">Patch log</h2></div>
       <p class="lede">Every GTA VI update we can source, newest first. Check your own version in the kit below.</p>
     </div>
-    <ol class="plog" id="plog"><li><div class="v">1.003.001<small>8 Dec · PS5 + Xbox Series X|S</small></div><p>Third update (1.0.3.1 on Xbox). Rockstar added the notes to its Title Update 930.087.001 page. 13 fixes: Fully Catered, Power Play and The Cartel Heist no longer block progress, plus autosaves, heat haze, merged or invisible player models, Joey’s Mod Shop, falling through the map with the phone and Wanted levels.<small>About 600 MB on PS5 (612 MB per Insider Gaming); 1.77 GB on Xbox Series X|S (Digital Foundry, Pure Xbox) · Source: Rockstar Games Customer Support</small></p><a class="lab Official" href="https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s" target="_blank" rel="noopener">Official</a></li><li><div class="v">1.003.000<small>30 Nov · PS5 + Xbox Series X|S</small></div><p>Second update (Rockstar's name: Title Update 930.087.001). 117 fixes in 10 sections: crashes and progress blockers, Xbox frame rate after resuming, stuck first-person view, stuck weather, the Chapter 3 character switch, ‘Fully Catered’ (also reported as “Catering Truck”), BuckMe interest and stunt jumps.<small>1.178 GB on PS5; 2.34 GB on Xbox Series X|S (Push Square, Game Rant) · Source: Rockstar Games Customer Support</small></p><a class="lab Official" href="https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s" target="_blank" rel="noopener">Official</a></li><li><div class="v">1.002.002<small>23 Nov · PS5 + Xbox Series X|S</small></div><p>First post-launch update. Seven fixes: crashes, weather, autosave, story phone calls, stuck Wanted Level, gym deadlift, partner bag hand-off.<small>About 1.6 GB on Xbox Series X|S; 603.8 MB on PS5 (dataminer Tex2, via VICE) · Source: Pure Xbox, quoting Rockstar Support</small></p><a class="lab Reported" href="https://www.purexbox.com/news/2026/11/gta-6-update-now-live-on-xbox-series-xs-includes-seven-official-fixes" target="_blank" rel="noopener">Reported</a></li><li><div class="v">Pre-launch<small>16 Nov · PS5 + Xbox Series X|S</small></div><p>Second pre-launch update, installed on top of the preload.<small>Source: Forbes</small></p><a class="lab Reported" href="https://www.forbes.com/sites/erikkain/2026/11/16/gta-6-release-date-time-ps5-xbox-series-x-download-size-day-one-update/" target="_blank" rel="noopener">Reported</a></li><li><div class="v">Pre-launch<small>13 Nov · PS5 + Xbox Series X|S</small></div><p>First pre-launch update after preload opened on 10 November.<small>Source: Forbes</small></p><a class="lab Reported" href="https://www.forbes.com/sites/erikkain/2026/11/16/gta-6-release-date-time-ps5-xbox-series-x-download-size-day-one-update/" target="_blank" rel="noopener">Reported</a></li></ol>
+    <ol class="plog" id="plog"><li><div class="v">1.003.001<small>8 Dec · PS5 + Xbox Series X|S</small></div><p>Third update (1.0.3.1 on Xbox). Rockstar added the notes to its Title Update 930.087.001 page. 13 fixes: Fully Catered, Power Play and The Cartel Heist no longer block progress, plus autosaves, heat haze, merged or invisible player models, Joey’s Mod Shop, falling through the map with the phone and Wanted levels.<small>About 600 MB on PS5 (612 MB per Insider Gaming); 1.77 GB on Xbox Series X|S (Digital Foundry, Pure Xbox) · Source: Rockstar Games Customer Support</small></p><a class="lab Official" href="https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s" target="_blank" rel="noopener">Official</a></li><li><div class="v">1.003.000<small>30 Nov · PS5 + Xbox Series X|S</small></div><p>Second update (Rockstar's name: Title Update 930.087.001). 117 fixes in 10 sections: crashes and progress blockers, Xbox frame rate after resuming, stuck first-person view, stuck weather, the Chapter 3 character switch, ‘Fully Catered’ (also reported as “Catering Truck”), BuckMe interest and stunt jumps.<small>1.178 GB on PS5; 2.34 GB on Xbox Series X|S (Push Square, Game Rant) · Source: Rockstar Games Customer Support</small></p><a class="lab Official" href="https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s" target="_blank" rel="noopener">Official</a></li><li><div class="v">1.002.002<small>23 Nov · PS5 + Xbox Series X|S</small></div><p>First post-launch update. Seven fixes: crashes, weather, autosave, story phone calls, stuck Wanted Level, gym deadlift, partner bag hand-off.<small>About 1.6 GB on Xbox Series X|S; 603.8 MB on PS5 (dataminer Tex2, via VICE) · Source: Pure Xbox, quoting Rockstar Support</small></p><a class="lab Reported" href="https://www.purexbox.com/news/2026/11/gta-6-update-now-live-on-xbox-series-xs-includes-seven-official-fixes" target="_blank" rel="noopener">Reported</a></li><li><div class="v">Pre-launch<small>16 Nov · PS5 + Xbox Series X|S</small></div><p>Second pre-launch update, installed on top of the preload.<small>Source: Forbes</small></p><a class="lab Reported" href="https://www.forbes.com/sites/erikkain/2026/11/16/gta-6-release-date-time-ps5-xbox-series-x-download-size-day-one-update/" target="_blank" rel="noopener">Reported</a></li><li><div class="v">Pre-launch<small>13 Nov · PS5 + Xbox Series X|S</small></div><p>First pre-launch update after preload opened on 10 November.<small>Source: Forbes</small></p><a class="lab Reported" href="https://www.forbes.com/sites/erikkain/2026/11/16/gta-6-release-date-time-ps5-xbox-series-x-download-size-day-one-update/" target="_blank" rel="noopener">Reported</a></li></ol><!-- home:tracker -->
+    <p class="home-tracker"><a href="/intel/glitches-exploits/gta-6-glitch-tracker/" data-home-link="tracker">Glitch tracker: reported fixes and open issues by update</a></p>
+    <!-- /home:tracker -->
     <div class="alerts-box">
 <!-- alerts:patch-log -->
 <form class="alerts" name="patch-alerts" method="POST" action="/alerts/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-alerts="patch-log">

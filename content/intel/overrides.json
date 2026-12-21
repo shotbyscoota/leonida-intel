@@ -1,5 +1,5 @@
 {
-  "_help": "Per-guide desk overrides keyed by guide id (the place, card or how-to id). Keys: cat, also[], slug, difficulty, time, equipment, character, platforms[], mistakes[], alternatives[], media[], videos[], aliases[], missable, seoTitle, answer, notes[], disputed (true or a note), hidden, extraSources[]. The admin dashboard writes this file.",
+  "_help": "Per-guide desk overrides keyed by guide id (the place, card or how-to id). Keys: cat, also[], slug, difficulty, time, equipment, character, platforms[], mistakes[], alternatives[], media[], videos[], aliases[], missable, seoTitle, seoDesc (the meta description, written in full, 70 to 160 characters), answer, notes[], disputed (true or a note), hidden, extraSources[]. The admin dashboard writes this file.",
   "guides": {
     "advanced-tracker-bypass": { "seoTitle": "Advanced tracker bypass, two cars" },
     "can-you-buy-garages-and-safehouses": { "seoTitle": "Can you buy houses or businesses?" },
@@ -14,11 +14,19 @@
     "gta-plus-free-month-and-cancel": { "seoTitle": "Claim or cancel the free GTA+ month" },
     "gta-plus-story-mode-benefits": { "seoTitle": "What GTA+ gives you in story mode" },
     "gta6-100-percent-checklist": { "seoTitle": "What 100% completion requires" },
-    "gta6-first-hours-tips": { "seoTitle": "What to know in your first hours" },
+    "gta6-first-hours-tips": { "seoTitle": "What to know in your first hours", "next": ["save", "early-money-chapters-1-2"] },
     "gta6-trophy-list-and-platinum": { "seoTitle": "Trophy list and the platinum" },
     "gta6-update-1-003-000": { "seoTitle": "Update 1.003.000: the 117 fixes" },
     "gta6-update-1-003-001": { "seoTitle": "Update 1.003.001: the 13 fixes" },
-    "how-random-encounters-work": { "seoTitle": "How random encounters trigger" },
+    "hit-n-run-vc-ocean-beach": {
+      "seoTitle": "GTA 6 Ocean Beach Races: How to Unlock Hit 'N' Run VC",
+      "seoDesc": "Win the Salton street race after Dealer's Choice in Chapter 3 to open Rialto Run ($5,000) and Beach Blast ($6,000). Both start at a garage west of Effluvia.",
+      "answer": "Win the Salton street race first: it opens in Chapter 3 after Dealer's Choice. Then Rialto Run and Beach Blast start at a parking garage 60 to 70 m west of Effluvia. Bring a car rated 500 to 999 and at least $500 for the buy-in."
+    },
+    "how-random-encounters-work": {
+      "seoTitle": "GTA 6 Random Encounters: Triggers and Rewards",
+      "seoDesc": "Which sounds point to a GTA 6 random encounter, how Focus finds the source, and what Game Rant reports about the criminal ride and the polar bear truck."
+    },
     "how-to-open-safes": {
       "seoTitle": "How to open safes and fixed codes",
       "media": [
@@ -36,11 +44,17 @@
     "missing-persons-softlock": { "seoTitle": "Missing Persons softlock as Lucia" },
     "mod-shops-and-vehicle-customization": { "seoTitle": "Where to customize your car" },
     "patch-1-002-002": { "seoTitle": "Update 1.002.002: seven fixes" },
-    "patch-1-002-002-graphics-claims": { "seoTitle": "Did patch 1.002.002 hurt PS5 looks?" },
+    "patch-1-002-002-graphics-claims": { "seoTitle": "Did patch 1.002.002 hurt PS5 looks?", "next": ["gta-6-glitch-tracker"] },
     "patch-1-003-000": { "seoTitle": "Patch notes for update 1.003.000" },
     "permanent-stat-boosts": { "seoTitle": "Permanent Health, Stamina and Focus" },
     "ps5-crash-ce-108255-1": { "seoTitle": "CE-108255-1 crashes after the patch" },
-    "raul-plan-softlock": { "seoTitle": "Raul's Plan softlock: he never calls" },
+    "raul-plan-softlock": { "seoTitle": "Raul's Plan softlock: he never calls", "next": ["gta-6-glitch-tracker"] },
+    "ps5-crash": { "next": ["gta-6-glitch-tracker"] },
+    "save": {
+      "seoTitle": "GTA 6 Won't Let You Save? What to Check First",
+      "seoDesc": "How to save by hand in GTA 6 on PS5 and Xbox, why Save Game is unavailable on a mission or after a cheat, and why to save before you close the game.",
+      "answer": "Press Options or Menu to open the pause menu, choose Game, then Save Game and pick a slot. If you can't save, check whether you are on a mission or have used a cheat. There is no Quit option, so save before you close the game."
+    },
     "stash-bag-dupe": {
       "seoTitle": "Stash bag dupe while crouched",
       "extraSources": [
@@ -54,6 +68,14 @@
     "switch-jason-lucia-and-use-focus": { "seoTitle": "Switch characters and use Focus" },
     "tenebrae-lux": { "seoTitle": "Tenebrae Lux on Jason's console" },
     "ultimate-edition": { "seoTitle": "Chapter 1 Ultimate Edition extras" },
+    "vice-seven-condominiums-gym": {
+      "seoTitle": "GTA 6 Vice Seven Condominiums Gym Entrance: Bar Floor",
+      "seoDesc": "In Vice Seven Condominiums, Tequesta, take the elevator to the Bar floor and go out to the balcony to find the glass gym door. It costs $450 to join.",
+      "answer": "Inside Vice Seven Condominiums, take the elevator to the Bar floor and go out to the balcony. The gym is behind the glass door with red hanging lamps, and it costs $450 to join. The map pin marks the middle of Tequesta, where GameSpot puts the gym, not the entrance.",
+      "notes": [
+        "A small condo gym with no extras. GameSpot puts it in the heart of Tequesta, just above the Tequesta label on the map."
+      ]
+    },
     "weather-cache-fix": { "seoTitle": "PS5 cache fix for stuck weather" },
     "xbox-60fps-quick-resume": { "seoTitle": "Xbox Quick Resume breaks the fps cap" },
     "watch-balsero-domestobot-submerge": {
