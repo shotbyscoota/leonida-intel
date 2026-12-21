@@ -339,7 +339,7 @@ test('the home page HTML already carries the counters, patch log, top story and 
   assert.equal((home.match(/name="patch-alerts"/g) || []).length, 2, 'hero and patch log signup');
   assert.match(home, /netlify-honeypot="bot-field"/);
   assert.match(home, /action="\/alerts\/thanks\/"/);
-  assert.match(home, /<a class="btn hot" href="\/map">Open the map<\/a>/);
+  assert.match(home, /<a class="btn" href="\/map" data-home-link="map">Open the map<\/a>/);
   assert.doesNotMatch(home, /Leonida Intel/);
   assert.ok(fs.existsSync(P('dist/alerts/thanks/index.html')));
   // Tested stays hidden at 0 and comes back on its own once a desk entry is Tested.
@@ -497,4 +497,136 @@ test('every page is installable and the worker stays out of the way of new deplo
   }
   assert.match(fs.readFileSync(path.join(dist, 'map.html'), 'utf8'), /html\.standalone \.stage\{[^}]*100dvh/);
   assert.match(fs.readFileSync(path.join(dist, 'offline.html'), 'utf8'), /You are offline/);
+});
+
+test('the Where line never repeats its region, and nested places keep theirs', async () => {
+  const { placeWhere } = await import('./intel/where.mjs');
+  // the copy in dist/intel/intel.js (search result cards) is the same function, character for character
+  const fn = (file) => fs.readFileSync(P(file), 'utf8').replace(/\r\n/g, '\n').match(/function whereText\(area, region\) \{[\s\S]*?\n\}/)?.[0];
+  const src = fn('tools/intel/where.mjs');
+  assert.ok(src, 'where.mjs has whereText');
+  assert.equal(fn('dist/intel/intel.js'), src, 'intel.js whereText matches tools/intel/where.mjs');
+  const clientWhere = new Function(`${src}; return whereText;`)();
+  const cases = [
+    [{ area: 'Downtown Vice City, Vice City (Vice-Dale County)', regionName: 'Vice City' }, 'Downtown Vice City (Vice-Dale County)'],
+    [{ area: 'Kingpin Bowling, Port Gellhorn, Kelly County', regionName: 'Port Gellhorn' }, 'Kingpin Bowling, Port Gellhorn, Kelly County'],
+    [{ area: 'Mariana (5), Vice-Dale (14), Kelly (3)', regionName: '' }, 'Mariana (5), Vice-Dale (14), Kelly (3)'],
+    [{ area: 'Tequesta, Vice City', regionName: 'Vice City' }, 'Tequesta, Vice City'],
+    [{ area: 'Port Gellhorn, Kelly County', regionName: 'Port Gellhorn' }, 'Port Gellhorn, Kelly County'],
+    [{ area: 'Balsero, Vice City (Vice-Dale County)', regionName: 'Vice City' }, 'Balsero, Vice City (Vice-Dale County)'],
+    [{ area: 'Capri (a gazebo, per community map data)', regionName: 'Capri' }, 'Capri (a gazebo, per community map data)'],
+    [{ area: 'Grassrivers (Mariana County)', regionName: 'Grassrivers' }, 'Grassrivers (Mariana County)'],
+    [{ area: 'Capri', regionName: 'capri' }, 'Capri'],
+    [{ area: 'East of Ambrosia', regionName: 'Ambrosia' }, 'East of Ambrosia'],
+    [{ area: 'Southern Port Gellhorn', regionName: 'Port Gellhorn' }, 'Southern Port Gellhorn'],
+    [{ area: 'Mount Kalaga National Park, Lummox County', regionName: 'Mount Kalaga' }, 'Mount Kalaga National Park, Lummox County'],
+    // legit nesting: a district or island inside a city keeps its region, and a longer word is not the region
+    [{ area: 'Vice Beach', regionName: 'Vice City' }, 'Vice Beach, Vice City'],
+    [{ area: 'Tequesta', regionName: 'Vice City' }, 'Tequesta, Vice City'],
+    [{ area: 'Downtown', regionName: 'Vice City' }, 'Downtown, Vice City'],
+    [{ area: 'Waxman Island', regionName: 'Vice City' }, 'Waxman Island, Vice City'],
+    [{ area: 'Capricorn Point', regionName: 'Capri' }, 'Capricorn Point, Capri'],
+    [{ area: '', regionName: 'Ambrosia' }, 'Ambrosia'],
+    [{ area: 'Unknown', regionName: '' }, 'Unknown'],
+  ];
+  for (const [loc, want] of cases) {
+    assert.equal(placeWhere(loc), want, JSON.stringify(loc));
+    assert.equal(clientWhere(loc.area, loc.regionName), want, `intel.js ${JSON.stringify(loc)}`);
+  }
+  assert.equal(placeWhere(null), '');
+  // no built page repeats a region, and the gym's map label and accessible name are clean
+  const regions = ['Vice City', 'Port Gellhorn', 'Grassrivers', 'Ambrosia', 'Capri', 'Leonida Keys', 'Mount Kalaga'];
+  const rep = new RegExp(`\\b(${regions.join('|')}), \\1\\b`);
+  const pages = [];
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name === 'index.html') pages.push(f); } };
+  walk(P('dist/intel'));
+  const bad = pages.filter((f) => rep.test(fs.readFileSync(f, 'utf8')));
+  assert.deepEqual(bad.map((f) => path.relative(P('dist'), f)), []);
+  const gym = fs.readFileSync(P('dist/intel/properties-businesses/vice-seven-condominiums-gym/index.html'), 'utf8');
+  assert.match(gym, /aria-label="Map preview of Tequesta, Vice City"/);
+  assert.match(gym, /<dt>Where<\/dt><dd>Tequesta, Vice City<\/dd>/);
+});
+
+test('a guide on a phone: short answer, jump to the steps, small map link, then the steps', () => {
+  const read = (u) => fs.readFileSync(P(`dist${u}index.html`), 'utf8');
+  const gym = read('/intel/properties-businesses/vice-seven-condominiums-gym/');
+  const at = (re) => { const m = re.exec(gym); assert.ok(m, String(re)); return m.index; };
+  const answer = at(/<div class="answer glass">/);
+  const jump = at(/<a class="btn sm g-jump-steps" href="#steps" data-jump="steps">Jump to the 3 steps<\/a>/);
+  const map = at(/<a class="g-jump-map" href="\/map#p=vice-seven-condominiums-gym" data-map-link="vice-seven-condominiums-gym">On the map: Tequesta, Vice City <small>\(approximate area\)<\/small><\/a>/);
+  const steps = at(/<section id="steps"/);
+  const found = at(/data-found-toggle="vice-seven-condominiums-gym"/);
+  const facts = at(/<section id="facts"/);
+  const rail = at(/<aside class="rail"/);
+  assert.ok(answer < jump && jump < map && map < steps && steps < found && found < facts && facts < rail, 'reading order');
+  assert.ok(steps < gym.indexOf('Bar floor'), 'the Bar floor is in step 1');
+  // step progress keeps its storage key, and the map card still says how exact the pin is
+  assert.match(gym, /<ol class="steps" data-steps="vice-seven-condominiums-gym">/);
+  assert.match(gym, /Pin accuracy<\/dt><dd>Approximate area/);
+  // no picture: no empty Pictures section and no contents link, but a small capture request below the guide
+  assert.doesNotMatch(gym, /class="nosh"|id="pictures"|href="#pictures"/);
+  assert.ok(gym.indexOf('data-tip-link="screenshot"') > gym.indexOf('<div class="acts">'), 'capture request sits under the guide');
+  assert.match(gym, /<b>No screenshot yet\.<\/b>/);
+  // a guide with real captures keeps its Pictures, its contents link, its clips and their captions
+  const thrax = read('/intel/rare-vehicles/andrew-node-thrax/');
+  assert.match(thrax, /<section id="pictures"/);
+  assert.match(thrax, /href="#pictures"/);
+  assert.match(thrax, /<video src="\/img\/intel\/howto\/andrew-node-01-waink-no-flusher-tags\.mp4"/);
+  assert.match(thrax, /<figcaption>/);
+  assert.ok(thrax.indexOf('<section id="steps"') < thrax.indexOf('<section id="pictures"'));
+  assert.doesNotMatch(thrax, /No screenshot yet/);
+  // no steps: no jump link; no pin: no map link
+  const hidden = read('/intel/beginner-guides/hidden-controls/');
+  assert.doesNotMatch(hidden, /data-jump=|data-map-link=/);
+  const flip = read('/intel/beginner-guides/flip-car/');
+  assert.match(flip, /data-jump="steps">Jump to the 3 steps/);
+  assert.doesNotMatch(flip, /data-map-link=/);
+  // across every guide page: no empty Pictures block is left
+  const pages = [];
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name === 'index.html') pages.push(f); } };
+  walk(P('dist/intel'));
+  assert.deepEqual(pages.filter((f) => /class="nosh"/.test(fs.readFileSync(f, 'utf8'))), []);
+});
+
+test('first hours leads on to saving and early money', () => {
+  const html = fs.readFileSync(P('dist/intel/beginner-guides/gta6-first-hours-tips/index.html'), 'utf8');
+  const next = html.indexOf('<section id="next"');
+  assert.ok(next > html.indexOf('<section id="steps"'), 'Next up follows the steps');
+  assert.match(html, /<a data-next-link="save" href="\/intel\/beginner-guides\/save\/"/);
+  assert.match(html, /<a data-next-link="early-money-chapters-1-2" href="\/intel\/money-making\/early-money-chapters-1-2\/"/);
+  assert.match(html, /<li><a href="#next">Next up<\/a><\/li>/);
+});
+
+test('the home page opens with search, the map and four starter guides, above the signup', async () => {
+  const { withHomeStart, HOME_START } = await import('./lib/home.mjs');
+  const home = fs.readFileSync(P('dist/index.html'), 'utf8');
+  const at = (s) => { const i = home.indexOf(s); assert.ok(i > -1, s); return i; };
+  const order = [
+    '<h1 class="poster" id="h1">',
+    `<h2 class="home-start-h" id="start-h">${HOME_START.heading}</h2>`,
+    'data-home-link="search">Search guides</a>',
+    'data-home-link="map">Open the map</a>',
+    'id="start-today">Starting today?</p>',
+    'data-home-link="first-hours">First hours</a>',
+    'data-home-link="save">Save your game</a>',
+    'data-home-link="early-money">Early money</a>',
+    'data-home-link="gym">Vice Seven gym</a>',
+    'data-alerts="hero"',
+    '<b id="hero-patch">',
+    'data-play="launch"',
+  ].map(at);
+  assert.deepEqual(order, [...order].sort((a, b) => a - b), 'home first-screen order');
+  assert.equal((home.match(/href="\/map"[^>]*>Open the map</g) || []).length, 1, 'one Open the map button');
+  // the patch log links to the glitch tracker
+  const tracker = at('data-home-link="tracker"');
+  assert.ok(tracker > at('<ol class="plog" id="plog">') && tracker < at('data-alerts="patch-log"'));
+  // every destination exists
+  for (const u of [...home.matchAll(/href="([^"]+)" data-home-link=/g)].map((m) => m[1])) {
+    const f = u === '/map' ? P('dist/map.html') : P(`dist${u}index.html`);
+    assert.ok(fs.existsSync(f), u);
+  }
+  // a second build changes nothing
+  assert.equal(withHomeStart(home), home);
+  assert.equal((home.match(/<!-- home:start -->/g) || []).length, 1);
+  assert.equal((home.match(/<!-- home:css -->/g) || []).length, 1);
 });

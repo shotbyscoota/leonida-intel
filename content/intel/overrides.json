@@ -14,7 +14,7 @@
     "gta-plus-free-month-and-cancel": { "seoTitle": "Claim or cancel the free GTA+ month" },
     "gta-plus-story-mode-benefits": { "seoTitle": "What GTA+ gives you in story mode" },
     "gta6-100-percent-checklist": { "seoTitle": "What 100% completion requires" },
-    "gta6-first-hours-tips": { "seoTitle": "What to know in your first hours" },
+    "gta6-first-hours-tips": { "seoTitle": "What to know in your first hours", "next": ["save", "early-money-chapters-1-2"] },
     "gta6-trophy-list-and-platinum": { "seoTitle": "Trophy list and the platinum" },
     "gta6-update-1-003-000": { "seoTitle": "Update 1.003.000: the 117 fixes" },
     "gta6-update-1-003-001": { "seoTitle": "Update 1.003.001: the 13 fixes" },
