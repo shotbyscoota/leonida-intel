@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "regions": [
   {
    "id": "vice-city",
@@ -16890,6 +16890,194 @@
    "mapRef": {
     "id": "unique-weapon-083",
     "name": "Low Point Nipper .38"
+   }
+  },
+  {
+   "id": "kenton-shop-barrel-card",
+   "name": "Collectible card: Marquise Bernard (barrel at Kenton's shop, Key Lento)",
+   "region": "leonida-keys",
+   "area": "Island Dreams Boat Charters, Kenton's shop, Key Lento",
+   "cat": "money",
+   "pos": [
+    450.2,
+    690.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Marquise Bernard (Los Santos Panic), a collectible card on a barrel at the left-hand side of the shop's exterior where you meet Kenton, who sends you diving for Underwater Discoveries (GameSpot). Pinned beside our Kenton's charter boat pin, at the dock next to Island Dreams Boat Charters.",
+   "how": [
+    "Go to Island Dreams Boat Charters in Key Lento, the yellow waterfront shop where you meet Kenton.",
+    "Look at the left-hand side of the shop's exterior for a barrel; the card is on it (GameSpot)."
+   ],
+   "reward": "1 collectible card (Los Santos Panic set).",
+   "needs": "None listed. You meet Kenton in a Chapter 1 mission.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-21"
+    }
+   ],
+   "mapRef": {
+    "id": "fence-014",
+    "name": "Kenton"
+   }
+  },
+  {
+   "id": "strachan-construction-card",
+   "name": "Collectible card: Georgia (Purple) (Steven Strachan Construction, Key Lento)",
+   "region": "leonida-keys",
+   "area": "Steven Strachan Construction, next to Three Sheets Liquor, Key Lento",
+   "cat": "money",
+   "pos": [
+    436,
+    699.3
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Georgia (Purple, Nine1Nine Dancers), a collectible card in the storage room at the back of Steven Strachan Construction, right next to the liquor store that hides the exotic animal operation (GameSpot). Pinned beside our Exotic Animals Front pin, which is behind Three Sheets Liquor.",
+   "how": [
+    "Find Three Sheets Liquor in Key Lento, the liquor store with the exotic animal operation behind it (GameSpot).",
+    "Go to Steven Strachan Construction right next to it, then to the back, and check the storage room (GameSpot)."
+   ],
+   "reward": "1 collectible card (Nine1Nine Dancers set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-21"
+    }
+   ],
+   "mapRef": {
+    "id": "gang-operation-025",
+    "name": "Exotic Animals Front"
+   }
+  },
+  {
+   "id": "rv-park-bulletin-card",
+   "name": "Collectible card: Flamer (White) (RV Park bulletin board, Watson Bay)",
+   "region": "ambrosia",
+   "area": "RV Park (Dominator Buggy, Paradise Garage), Watson Bay",
+   "cat": "money",
+   "pos": [
+    388.1,
+    606.1
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Flamer (White, Right Wing: America's Hero), a collectible card on the bulletin board beside the shed with the restrooms at the RV Park in Watson Bay (GameSpot). With the Ultimate Edition, this is also where you get the Vapid Dominator Buggy and unlock the Paradise Garage. Pinned beside our Dominator buggy pin.",
+   "how": [
+    "Go to the RV Park in Watson Bay, where the Ultimate Edition Dominator Buggy and Paradise Garage are (GameSpot).",
+    "Find the shed with the restrooms and check the bulletin board off to its side (GameSpot)."
+   ],
+   "reward": "1 collectible card (Right Wing: America's Hero set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-21"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-276",
+    "name": "Vapid Wyman's '67 Dominator Buggy"
+   }
+  },
+  {
+   "id": "tyrone-apartments-cards",
+   "name": "Collectible cards: Lev Volkov and Christel (Tyrone's apartments, La Perle)",
+   "region": "vice-city",
+   "area": "Tyrone's apartment complex, La Perle, Vice City",
+   "cat": "money",
+   "pos": [
+    487.4,
+    467.9
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Two collectible cards in the apartment complex where Tyrone, the narcotics fence, lives: Lev Volkov (Bronze, Liberty City Penetrators) in a third-floor unit, and Christel (Red, Jack of Hearts Dancers) on the roof by some lounge chairs (GameSpot). Pinned beside our Tyrone pin.",
+   "how": [
+    "Go to Tyrone's apartment complex in La Perle (GameSpot).",
+    "Lev Volkov: in a unit on the third floor, with a dirty mattress and garbage bags outside. A pitbull inside may attack (GameSpot).",
+    "Christel: on the roof, next to some lounge chairs (GameSpot)."
+   ],
+   "reward": "2 collectible cards (Liberty City Penetrators and Jack of Hearts Dancers sets).",
+   "needs": "None listed. Watch for the pitbull in the third-floor unit.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-21"
+    }
+   ],
+   "mapRef": {
+    "id": "fence-012",
+    "name": "Tyrone"
+   }
+  },
+  {
+   "id": "big-shots-billboard-card",
+   "name": "Collectible card: Vaccerine (Blue) (Big Shots billboard, Hamlet)",
+   "region": "vice-city",
+   "area": "Big Shots billboard behind the Ammu-Nation, Palmetto Ave, Hamlet",
+   "cat": "money",
+   "pos": [
+    440.5,
+    618.6
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Vaccerine (Blue, ED Comics Universe), a collectible card on the Big Shots billboard at the back of the Ammu-Nation store on Palmetto Avenue in Hamlet (GameSpot). Climb the ladder and walk to the end of the metal walkway overlooking the road. Pinned beside our Big Shots gun store pin.",
+   "how": [
+    "Go to the Ammu-Nation store on Palmetto Avenue in Hamlet and look for the Big Shots billboard at the back (GameSpot).",
+    "Climb the ladder and go to the end of the metal walkway overlooking the road to find the card (GameSpot)."
+   ],
+   "reward": "1 collectible card (ED Comics Universe set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-21"
+    }
+   ],
+   "mapRef": {
+    "id": "ammu-nation-010",
+    "name": "Big Shots"
+   }
+  },
+  {
+   "id": "park-apartments-ground-floor-card",
+   "name": "Collectible card: Right Wing (Gold) (Park Apartments ground floor)",
+   "region": "vice-city",
+   "area": "Park Apartments, SW 19th St and El Joven Blvd, Vice City",
+   "cat": "money",
+   "pos": [
+    461.5,
+    530.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Right Wing (Gold, ED Comics Universe), a collectible card on a table next to a TV in a ground-floor unit of the Park Apartments, on the corner of SW 19th Street and El Joven Boulevard (GameSpot). The Cyrus card is in the opposite building. Pinned beside our Park Apartments watch pin.",
+   "how": [
+    "Go to the Park Apartments on the corner of SW 19th Street and El Joven Boulevard, east of the airport (GameSpot).",
+    "Enter a ground-floor unit and check the table next to the TV (GameSpot).",
+    "The Cyrus card is in a unit in the opposite building, pinned on a fridge, with a luxury watch in the room (GameSpot)."
+   ],
+   "reward": "1 collectible card (ED Comics Universe set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-21"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-033",
+    "name": "Luxury Watch: Crowex Octane Pluto"
    }
   }
  ]
