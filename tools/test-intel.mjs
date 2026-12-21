@@ -559,7 +559,8 @@ test('a guide on a phone: short answer, jump to the steps, small map link, then 
   const facts = at(/<section id="facts"/);
   const rail = at(/<aside class="rail"/);
   assert.ok(answer < jump && jump < map && map < steps && steps < found && found < facts && facts < rail, 'reading order');
-  assert.ok(steps < gym.indexOf('Bar floor'), 'the Bar floor is in step 1');
+  assert.ok(gym.indexOf('Bar floor') > answer && gym.indexOf('Bar floor') < jump, 'the short answer names the Bar floor');
+  assert.ok(gym.indexOf('Bar floor', steps) > steps, 'the Bar floor is in step 1');
   // step progress keeps its storage key, and the map card still says how exact the pin is
   assert.match(gym, /<ol class="steps" data-steps="vice-seven-condominiums-gym">/);
   assert.match(gym, /Pin accuracy<\/dt><dd>Approximate area/);
