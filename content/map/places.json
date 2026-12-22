@@ -10643,14 +10643,21 @@
     610.6
    ],
    "precision": "area",
-   "status": "Unverified",
-   "summary": "The story car carries a vanity plate reading 'ASS MAN' with a flamingo between the words, a nod to Kramer's plate in Seinfeld's 'The Fusilli Jerry'. Where: On the rear plate of the red Phoenix that Jason takes out of the Hamlet police impound in the Chapter 1 mission 'Unwanted Attention'.",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Tested in our own playthrough: finishing the fishing with Cal gives you the car with this plate, and it stays yours. The Seinfeld reference, the Phoenix model and the impound scene are still from the sources.",
+   "summary": "Finish the fishing with Cal and the car with the 'ASS MAN' vanity plate is yours to keep. The plate has a flamingo between the words, a nod to Kramer's plate in Seinfeld's 'The Fusilli Jerry'. Where: On the rear plate of the red Phoenix that Jason takes out of the Hamlet police impound in the Chapter 1 mission 'Unwanted Attention'.",
    "how": [
+    "Finish the fishing with Cal. You are given the car with the ASS MAN plate, and it stays yours (our own playthrough).",
     "During Unwanted Attention (Chapter 1), look at the rear plate of the Phoenix.",
     "Sources disagree: Vice City DB says Eurogamer and Screen Rant reported it; those pages were not opened. Some write it as one word, ASSMAN."
    ],
-   "reward": "None; reference only.",
-   "needs": "Chapter 1 story mission.",
+   "reward": "The car with the ASS MAN plate, yours to keep.",
+   "needs": "Finish the fishing with Cal to get the car. Seeing the plate takes the Chapter 1 story mission Unwanted Attention.",
    "sources": [
     {
      "publisher": "Red Bull Gaming",
