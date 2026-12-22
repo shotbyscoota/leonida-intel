@@ -43,7 +43,9 @@ export const STATUS_ORDER = ['official', 'gameplay', 'corroborated', 'patched', 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const stripTags = (h) => String(h ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
 export const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
-export const sentences = (t) => String(t || '').replace(/\s+/g, ' ').match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)?.map((s) => s.trim()).filter(Boolean) || [];
+// A stop that is not followed by a space stays inside the sentence, so "speed 8.2)" and
+// "1.003.001" do not split it (the old pattern dropped everything before such a number).
+export const sentences = (t) => String(t || '').replace(/\s+/g, ' ').match(/(?:[^.!?]|[.!?](?!\s|$))+(?:[.!?]+(?=\s|$)|$)/g)?.map((s) => s.trim()).filter(Boolean) || [];
 export const clip = (t, n) => { t = String(t || '').trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); return c.slice(0, Math.max(c.lastIndexOf(' '), n * 0.6)).replace(/[\s,;:.–—-]+$/, '') + '…'; };
 export const firstSentences = (t, max = 220) => { let out = ''; for (const s of sentences(t)) { if ((out + ' ' + s).trim().length > max && out) break; out = (out + ' ' + s).trim(); } return clip(out || t, max); };
 // A meta description made from a guide's answer: whole sentences only, at most `max`
