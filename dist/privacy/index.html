@@ -63,7 +63,7 @@ html.standalone .pwa-hint{display:none}
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">GTADROPZ</a></li><li><span aria-current="page">Privacy</span></li></ol></nav>
 <section class="hero" aria-labelledby="h1" style="padding-bottom:8px"><h1 id="h1"><span class="s">Your data</span><span class="p">Privacy</span></h1></section>
 <div class="prose">
-<p>This is the honest list for GTADROPZ as of 9 December 2026. Checked against the code that ships the site, not a generic policy.</p>
+<p>This is the honest list for GTADROPZ as of 20 December 2026. Checked against the code that ships the site, not a generic policy.</p>
 <h2>What stays on your device</h2>
 <p>The site writes a few notes in your browser’s localStorage so the page can remember you. Nothing in that list is sent to us:</p>
 <ul>
@@ -79,10 +79,10 @@ html.standalone .pwa-hint{display:none}
 <p>One note lives in sessionStorage, and it lasts only until you close the tab: <code>intel:miss</code>, the searches already sent this visit, so the same dead search is not sent twice.</p>
 <p>Clear it the usual way: your browser’s site data for gtadropz.com. We have no account to log out of, and no copy of those ticks on a server.</p>
 <h2>What we actually receive</h2>
-<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. This site counts visits with GoatCounter, which uses no cookies and collects no personal info. It also counts three kinds of click, with no personal info: opening the map, pressing the patch alerts button, and following a link to Rockstar’s own site. There is no Google Analytics, no pixel, and no ad tag on the site.</p>
+<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. This site counts visits with GoatCounter, which uses no cookies and collects no personal info. It also counts a few kinds of click, with no personal info: opening the map, pressing the patch alerts button, and following a link to Rockstar’s own site. On a guide page it notes which guide the click came from when you open the map, go to another guide, or play a video. That count holds the guide’s web address and the kind of click, nothing you typed and nothing about you. There is no Google Analytics, no pixel, and no ad tag on the site.</p>
 <p>Three forms go to Netlify, because that is how the desk reads them:</p>
 <ul>
-<li><b>Get patch alerts.</b> Your email address and which signup box you used. Your email is used only to send patch alerts, and it is never sold or shared. To get off the list, email the address on the <a href="/contact/">contact page</a> and we delete it.</li>
+<li><b>Patch alerts waitlist.</b> Your email address and which signup box you used. Alert emails haven’t started yet. Your email is kept only for them, and it is never sold or shared. To get off the list, email the address on the <a href="/contact/">contact page</a> and we delete it.</li>
 <li><b>Send a tip or a fix</b> (<a href="/intel/submit/">the form</a>). It stores the kind of tip, an optional guide link, a title, what happened, platform, game update, proof links, the credit name you type, and a yes that we may quote you. It does not ask for your email, a password, or payment.</li>
 <li><b>A search that finds nothing.</b> The words you typed, and any filters, so we can see the gaps. No name is attached.</li>
 </ul>
@@ -106,10 +106,18 @@ html.standalone .pwa-hint{display:none}
 <!-- Visitor counter (GoatCounter). See tools/lib/analytics.mjs. -->
 <script>(function(){if(location.hostname!=='gtadropz.com'&&location.hostname!=='www.gtadropz.com')return;
 var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gtadropz.goatcounter.com/count');document.head.appendChild(s);
-function ev(p,t){var g=window.goatcounter;if(g&&g.count)g.count({path:p,title:t||p,event:true});}
-document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.href,location.href);}catch(x){return;}
-if(u.host===location.host&&/^\/map(\.html)?$/.test(u.pathname))ev('map-open','Open the map');
-else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
+var sent={};function ev(p,t){t=t||p;var k=p+'|'+t,g=window.goatcounter;if(sent[k]||!g||!g.count)return;sent[k]=1;g.count({path:p,title:t,event:true});}
+addEventListener('pageshow',function(e){if(e.persisted)sent={};});
+function guide(p){var m=/^\/intel\/([a-z0-9-]+)\/([a-z0-9-]+)\/$/.exec(p);return m&&m[1]!=='submit'?m[2]:'';}
+var G=guide(location.pathname),VID=/^((www|m)\.)?(youtube\.com\/(watch|shorts\/.|live\/.)|youtu\.be\/.|tiktok\.com\/@[^\/]+\/video\/|twitch\.tv\/(videos\/|[^\/]+\/clip\/))|^clips\.twitch\.tv\/./;
+document.addEventListener('click',function(e){var x=e.target;if(!x||!x.closest)return;
+if(G&&x.closest('[data-yt]')){ev('proof-video/'+G,'YouTube player');return;}
+var a=x.closest('a[href]');if(!a)return;var u;try{u=new URL(a.href,location.href);}catch(z){return;}
+if(u.host===location.host){if(/^\/map(\.html)?$/.test(u.pathname)){if(G)ev('map-open/'+G,/^#p=/.test(u.hash)?'Pin link':'Other map link');else ev('map-open','Open the map');}
+else{var d=G&&guide(u.pathname);if(d&&d!==G)ev('next-guide/'+G,'to '+d);}}
+else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);
+else if(G&&VID.test(u.hostname+u.pathname))ev('proof-video/'+G,'Video link '+u.hostname.replace(/^(www|m)\./,''));},true);
+document.addEventListener('play',function(e){var v=e.target;if(!G||!v||v.tagName!=='VIDEO'||v.autoplay)return;var n=navigator.userActivation;if(n&&!n.isActive)return;ev('proof-video/'+G,'Clip on the page');},true);
 document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);})();</script>
 <!-- /Visitor counter -->
 <!-- PWA boot. See tools/lib/pwa.mjs. -->
