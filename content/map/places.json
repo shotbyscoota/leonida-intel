@@ -2759,7 +2759,13 @@
     500.4
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Found on Starfish Island in our own playthrough. The other details on this page are still from the sources.",
    "summary": "A one-off Pegassi Vitello with a custom finish (Dexerto speed 8.6). Where: At Dante Fresh's mansion on Starfish Island.",
    "how": [
     "Go to the spot named above.",
@@ -2867,7 +2873,13 @@
     494.2
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Found on Starfish Island in our own playthrough. The other details on this page are still from the sources.",
    "summary": "A leopard-print Piccia Furia from the Leonida Man set (Dexerto speed 7.8). Where: At a luxury residence on Starfish Island.",
    "how": [
     "Go to the spot named above.",
@@ -3734,7 +3746,13 @@
     497.4
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Found on Starfish Island in our own playthrough. The other details on this page are still from the sources.",
    "summary": "A gold-finished Benefactor Dubsta SUV from the Blinged Up set. Where: At a wealthy residence on Starfish Island.",
    "how": [
     "Go to the spot named above.",
@@ -6847,7 +6865,13 @@
     608.4
    ],
    "precision": "area",
-   "status": "Reported",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Finished in our own playthrough. The steps, rewards and timings on this page are still from the sources.",
    "summary": "A Strangers & Freaks chain: search for the Skunk Ape, inspect three of nine tree effigies in Pelican Valley, then help Kirk find 'Mr. Mangrove'. The ending depends on whom you shoot. Where: Flyers at Skeeter's bar in Hamlet or the Rusty Anchor in north Key Lento; Kirk meets you near Pelican River at night.",
    "how": [
     "Start: read a 'Have You Seen Skunk Ape???' flyer to add Kirk to your phone, then call him. Flyers are at Skeeter's bar in Hamlet and the Rusty Anchor in north Key Lento. Rock Paper Shotgun found one at Chuck's Tackle & Shot.",
@@ -10619,14 +10643,21 @@
     610.6
    ],
    "precision": "area",
-   "status": "Unverified",
-   "summary": "The story car carries a vanity plate reading 'ASS MAN' with a flamingo between the words, a nod to Kramer's plate in Seinfeld's 'The Fusilli Jerry'. Where: On the rear plate of the red Phoenix that Jason takes out of the Hamlet police impound in the Chapter 1 mission 'Unwanted Attention'.",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Tested in our own playthrough: finishing the fishing with Cal gives you the car with this plate, and it stays yours. The Seinfeld reference, the Phoenix model and the impound scene are still from the sources.",
+   "summary": "Finish the fishing with Cal and the car with the 'ASS MAN' vanity plate is yours to keep. The plate has a flamingo between the words, a nod to Kramer's plate in Seinfeld's 'The Fusilli Jerry'. Where: On the rear plate of the red Phoenix that Jason takes out of the Hamlet police impound in the Chapter 1 mission 'Unwanted Attention'.",
    "how": [
+    "Finish the fishing with Cal. You are given the car with the ASS MAN plate, and it stays yours (our own playthrough).",
     "During Unwanted Attention (Chapter 1), look at the rear plate of the Phoenix.",
     "Sources disagree: Vice City DB says Eurogamer and Screen Rant reported it; those pages were not opened. Some write it as one word, ASSMAN."
    ],
-   "reward": "None; reference only.",
-   "needs": "Chapter 1 story mission.",
+   "reward": "The car with the ASS MAN plate, yours to keep.",
+   "needs": "Finish the fishing with Cal to get the car. Seeing the plate takes the Chapter 1 story mission Unwanted Attention.",
    "sources": [
     {
      "publisher": "Red Bull Gaming",
@@ -10808,7 +10839,13 @@
     418.5
    ],
    "precision": "near",
-   "status": "Unverified",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Finished in our own playthrough. The steps, rewards and timings on this page are still from the sources.",
    "summary": "A five-part Lucia-only strand involving the Cellerica company. Where: Andy calls Lucia and texts her his address in Belville after Top Billing.",
    "how": [
     "Chapter 3: after Top Billing, answer Andy's call as Lucia and go to the Belville address."
@@ -10848,7 +10885,13 @@
     515.0
    ],
    "precision": "area",
-   "status": "Unverified",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Finished in our own playthrough. The steps, rewards and timings on this page are still from the sources.",
    "summary": "Street-racing strand. 'Race Against Yago' is time-sensitive and missable. Where: With the Hit 'n' Run VC racers in Salton, Vice City, once Vice City opens.",
    "how": [
     "Chapter 3: start Join a Street Race in Salton (either character).",
@@ -10882,7 +10925,13 @@
    "cat": "mission",
    "pos": null,
    "precision": "region",
-   "status": "Unverified",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Finished in our own playthrough. The steps, rewards and timings on this page are still from the sources.",
    "summary": "A six-part stunt-promotion strand that counts toward Strangers & Freaks. Where: A stuntman at a stunt show near Ocean Beach; later parts go to La Perle, Sundown Airfield and Neo Paloma Apartments.",
    "how": [
     "Chapter 3: meet the stuntman near Ocean Beach (The Unknown Stuntman).",
@@ -10919,7 +10968,13 @@
     375.8
    ],
    "precision": "mapped",
-   "status": "Unverified",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Finished in our own playthrough. The steps, rewards and timings on this page are still from the sources.",
    "summary": "A Jason-only flying and smuggling strand of five quests that counts toward Strangers & Freaks. Where: Pete calls Jason; the first job is at Sundown Airfield in Leonard County, later ones from Wild Hog and Southpoint airfields.",
    "how": [
     "Chapter 4: take Pete's call as Jason and go to Sundown Airfield."

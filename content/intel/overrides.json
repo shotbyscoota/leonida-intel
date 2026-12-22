@@ -45,7 +45,7 @@
     "late-money-chapters-3-5": { "seoTitle": "Best money in GTA 6 Chapters 3 to 5: robberies and Randy cars" },
     "lucia-topless-glitch": { "seoTitle": "Lucia topless glitch with a vest" },
     "missing-persons-softlock": { "seoTitle": "Missing Persons softlock as Lucia" },
-    "mod-shops-and-vehicle-customization": { "seoTitle": "Where to customize your car" },
+    "mod-shops-and-vehicle-customization": { "seoTitle": "Where to customize your car", "next": ["pay-n-spray"] },
     "patch-1-002-002": { "seoTitle": "Update 1.002.002: seven fixes" },
     "patch-1-002-002-graphics-claims": { "seoTitle": "Did patch 1.002.002 hurt PS5 looks?", "next": ["gta-6-glitch-tracker"] },
     "patch-1-003-000": { "seoTitle": "Patch notes for update 1.003.000" },
@@ -632,7 +632,31 @@
     },
     "pegassi-tempesta-raul": {
       "answer": "Finish Delivery Day, then wait for Randy to call and text you. Raul's Tempesta is in the Balsero garage only after that call, and it is registered to you automatically.",
-      "progress": "Delivery Day finished, then Randy's phone call. Key Cloner (Chapter 3)."
+      "progress": "Delivery Day finished, then Randy's phone call. Key Cloner (Chapter 3).",
+      "next": ["meet-the-heders-tempesta"]
+    },
+    "meet-the-heders-tempesta": {
+      "seoTitle": "Can You Keep the Tempesta in GTA 6's Meet the Heders?",
+      "seoDesc": "Not from this mission: Lucia hands the Tempesta to Raul and unlocks the Cut-Off Tool. Raul's Tempesta becomes yours later, after Delivery Day.",
+      "answer": "Not from this mission. Lucia finds the Tempesta for Raul, chases the container truck, drives it out and hands it over; the mission unlocks the Cut-Off Tool. Raul's Tempesta becomes yours later, after Delivery Day.",
+      "next": ["pegassi-tempesta-raul", "dockyard-container"]
+    },
+    "dockyard-container": { "next": ["meet-the-heders-tempesta"] },
+    "la-perle-trap-house": { "next": ["charred-toros"] },
+    "emperor-sultan-moses": { "next": ["karin-futo-moses"] },
+    "vcia": { "next": ["steal-atm", "booty-fcr-1000"] },
+    "vault-radio-station": { "next": ["earbuds"] },
+    "belville-jugular": { "next": ["hung-carbon-rs"] },
+    "gauntlet-hellfire": { "next": ["midnight-sun-avarus"] },
+    "gellhorn-raceway-races": { "next": ["drifter-elegy"] },
+    "dexter-kill-room-key-lento": { "next": ["dexter-trinity-apartments"] },
+    "marbelle-hotel-silent-hill": { "next": ["ninja-turtles-sewer"] },
+    "jasons-house": { "next": ["sirens-chest"] },
+    "muscle-sands": { "next": ["venus-fitness"] },
+    "rhino-tank": {
+      "seoTitle": "GTA 6 Hauners Rhino Tank Location: Mile Zero Air Station",
+      "seoDesc": "Find the Hauners Rhino tank at Mile Zero Air Station from Chapter 1, see the runway route in and why sources disagree about the wanted level.",
+      "answer": "A row of tanks sits to the left of the large building beside the runway at Mile Zero Air Station, and you can reach it from Chapter 1. Getting in unlocks the Challenging Tank trophy/achievement. Sources disagree on how many wanted stars taking it gives you."
     },
     "sunrise-premium-autos-banshee": {
       "answer": "The reliable Bravado Banshee is the blue-and-white showroom car at Sunrise Premium Autos in Southside, just south of Marlin Motors. You need the Key Cloner from Chapter 3.",

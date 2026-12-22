@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { P, SITE, STATUSES, STATUS_ORDER, esc, stripTags, clip, niceDate, buildModel, loadSources, searchDoc, readJSON } from './lib.mjs';
 import { readNetlifyToml, headersFile, redirectLines } from '../netlify-config.mjs';
-import { seoDescProblem } from './lib.mjs';
+import { seoDescProblem, metaDesc } from './lib.mjs';
 import { analyticsSnippet, withAnalytics } from '../lib/analytics.mjs';
 import { withBackToTop } from '../lib/backtotop.mjs';
 import { alertsForm, alertsCss, withAlerts } from '../lib/alerts.mjs';
@@ -186,7 +186,9 @@ function listItem(g, extra = '') {
 }
 
 // ---------- page shell ----------
-function page({ url, title, desc, noindex = false, body, ld = [], og = 'website', main = 'main', here = '/intel/', checklist = false }) {
+// A category's own share card (dist/og/<category>.jpg, made by tools/og/topics.mjs) when there is one.
+const ogImage = (cat) => (fs.existsSync(P('dist', 'og', `${cat}.jpg`)) ? `/og/${cat}.jpg` : '/og.jpg');
+function page({ url, title, desc, noindex = false, body, ld = [], og = 'website', main = 'main', here = '/intel/', checklist = false, image = '/og.jpg' }) {
   const socials = Object.entries(site.socials || {}).filter(([, u]) => u);
   const cur = (href) => href === here ? ' aria-current="page"' : '';
   const desk = '<a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="/affiliate-disclosure/">Affiliate disclosure</a><a href="/legal/">Legal and takedowns</a>';
@@ -204,10 +206,10 @@ ${noindex ? '<meta name="robots" content="noindex,follow">\n' : '<meta name="rob
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${url}">
-<meta property="og:image" content="${SITE}/og.jpg">
+<meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="${SITE}${url}">
-<meta name="twitter:image" content="${SITE}/og.jpg">
+<meta name="twitter:image" content="${SITE}${image}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${pwaHead()}
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -523,7 +525,7 @@ function guidePage(g) {
   // long answer ends on an ellipsis. A guide's own seoDesc, else SEO_DESC, gives a
   // hand-written one (facts already on the page, written in full, at most 160
   // characters; checked below). The visible short answer on the page does not change.
-  const desc = g.seoDesc || SEO_DESC[g.id] || clip(stripTags(g.answer), 155);
+  const desc = g.seoDesc || SEO_DESC[g.id] || metaDesc(stripTags(g.answer));
   const ld = [crumbsLd([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])];
   // Article: the author is the person who runs the site; dates come only from the guide's own data
   // (published when the guide has one, last checked as the modified date). No date is made up.
@@ -550,7 +552,7 @@ ${hero ? hero + '\n' : ''}<div class="g-grid">
 </article>
 <div class="alerts-box">${alertsForm('guide')}</div>
 </div>`;
-  return page({ url: g.url, title, desc, noindex: !g.index, body, ld, og: 'article', checklist: !!(foundHtml || extra.includes('data-found-toggle')) });
+  return page({ url: g.url, title, desc, noindex: !g.index, body, ld, og: 'article', image: ogImage(g.cat), checklist: !!(foundHtml || extra.includes('data-found-toggle')) });
 }
 
 // ---------- category page ----------
@@ -585,7 +587,7 @@ ${un.length ? `<section class="unconf" aria-labelledby="unc-h"><h2 id="unc-h">${
   // seoTitle / seoLead are optional. The heading, the lede and the hub card stay name, q and blurb.
   const hubTitle = c.seoTitle || `${c.name}: GTA 6 guides`;
   const lead = c.seoLead || c.blurb;
-  return page({ url, title: withBrand(hubTitle), desc: clip(`${lead} ${ok.length} checked guides with sources and status.`, 155), noindex: !idx, body, ld, checklist: pinGuides.length > 0 });
+  return page({ url, title: withBrand(hubTitle), desc: clip(`${lead} ${ok.length} checked guides with sources and status.`, 155), noindex: !idx, body, ld, image: ogImage(c.id), checklist: pinGuides.length > 0 });
 }
 
 // ---------- hub ----------
@@ -688,7 +690,7 @@ function alertsThanksPage() {
   const patchCat = M.live.filter((g) => g.cat === 'updates-patches' && g.kind === 'editorial' && g.version === M.latest).sort((a, b) => (b.lastVerified || '').localeCompare(a.lastVerified || ''))[0]
     || M.live.filter((g) => g.cat === 'updates-patches').sort((a, b) => (b.lastVerified || '').localeCompare(a.lastVerified || ''))[0];
   const patchLink = patchCat ? patchCat.url : '/#patches';
-  return page({ url: '/alerts/thanks/', title: withBrand('You’re on the patch alerts list'), desc: `You signed up for ${BRAND} patch alerts. You’ll get an email when a patch or big GTA 6 news drops, plus a short roundup every week or so.`, noindex: true, here: '/alerts/thanks/', body: `<div class="wrap"><section class="hero"><h1><span class="s">You’re in</span><span class="p">Patch alerts</span></h1><p class="lede">You’re in. You’ll get an email when a patch or big GTA 6 news drops, plus a short roundup every week or so. Unsubscribe anytime.</p><p class="lede">While you wait:</p><p><a class="btn" href="/map">Open the map</a> <a class="btn ghost" href="${patchLink}">Latest patch notes (${esc(M.latest)})</a></p></section></div>` });
+  return page({ url: '/alerts/thanks/', title: withBrand('You’re on the patch alerts waitlist'), desc: `You joined the ${BRAND} patch alerts waitlist. Emails haven’t started yet. When they do, they’ll only cover patches and big GTA 6 news.`, noindex: true, here: '/alerts/thanks/', body: `<div class="wrap"><section class="hero"><h1><span class="s">You’re in</span><span class="p">Patch alerts</span></h1><p class="lede">You’re on the waitlist. Emails haven’t started yet. When they do, they’ll only cover patches and big GTA 6 news. To come off the list, email the address on the <a href="/contact/">contact page</a> and we delete it.</p><p class="lede">While you wait:</p><p><a class="btn" href="/map">Open the map</a> <a class="btn ghost" href="${patchLink}">Latest patch notes (${esc(M.latest)})</a></p></section></div>` });
 }
 
 const thanksPage = () => page({ url: '/intel/submit/thanks/', title: withBrand('Thanks, we got it'), desc: `Your tip reached the ${BRAND} desk.`, noindex: true, body: `<div class="wrap"><section class="hero"><h1><span class="s">Got it</span><span class="p">Thanks</span></h1><p class="lede">A person reads every tip. If it checks out it goes live with your credit. Nothing is published from a single tip without a check.</p><p><a class="btn" href="/intel/">Back to All Intel</a></p></section></div>` });
@@ -767,7 +769,7 @@ function legalPages() {
     desc: `What ${BRAND} stores on your device, what it sends, and what it does not collect. No ads today, and a visit counter that uses no cookies.`,
     script: 'Your data',
     poster: 'Privacy',
-    prose: `<p>This is the honest list for ${esc(BRAND)} as of 9 December 2026. Checked against the code that ships the site, not a generic policy.</p>
+    prose: `<p>This is the honest list for ${esc(BRAND)} as of 20 December 2026. Checked against the code that ships the site, not a generic policy.</p>
 <h2>What stays on your device</h2>
 <p>The site writes a few notes in your browser’s localStorage so the page can remember you. Nothing in that list is sent to us:</p>
 <ul>
@@ -783,10 +785,10 @@ function legalPages() {
 <p>One note lives in sessionStorage, and it lasts only until you close the tab: <code>intel:miss</code>, the searches already sent this visit, so the same dead search is not sent twice.</p>
 <p>Clear it the usual way: your browser’s site data for gtadropz.com. We have no account to log out of, and no copy of those ticks on a server.</p>
 <h2>What we actually receive</h2>
-<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. This site counts visits with GoatCounter, which uses no cookies and collects no personal info. It also counts three kinds of click, with no personal info: opening the map, pressing the patch alerts button, and following a link to Rockstar’s own site. There is no Google Analytics, no pixel, and no ad tag on the site.</p>
+<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. This site counts visits with GoatCounter, which uses no cookies and collects no personal info. It also counts a few kinds of click, with no personal info: opening the map, pressing the patch alerts button, and following a link to Rockstar’s own site. On a guide page it notes which guide the click came from when you open the map, go to another guide, or play a video. That count holds the guide’s web address and the kind of click, nothing you typed and nothing about you. There is no Google Analytics, no pixel, and no ad tag on the site.</p>
 <p>Three forms go to Netlify, because that is how the desk reads them:</p>
 <ul>
-<li><b>Get patch alerts.</b> Your email address and which signup box you used. Your email is used only to send patch alerts, and it is never sold or shared. To get off the list, email the address on the <a href="/contact/">contact page</a> and we delete it.</li>
+<li><b>Patch alerts waitlist.</b> Your email address and which signup box you used. Alert emails haven’t started yet. Your email is kept only for them, and it is never sold or shared. To get off the list, email the address on the <a href="/contact/">contact page</a> and we delete it.</li>
 <li><b>Send a tip or a fix</b> (<a href="/intel/submit/">the form</a>). It stores the kind of tip, an optional guide link, a title, what happened, platform, game update, proof links, the credit name you type, and a yes that we may quote you. It does not ask for your email, a password, or payment.</li>
 <li><b>A search that finds nothing.</b> The words you typed, and any filters, so we can see the gaps. No name is attached.</li>
 </ul>

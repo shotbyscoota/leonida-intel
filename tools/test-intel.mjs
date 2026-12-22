@@ -7,7 +7,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { verify, countOrigins, originKey, buildModel, contentScore, readJSON, P, SITE, loadSources, seoDescProblem } from './intel/lib.mjs';
+import { verify, countOrigins, originKey, buildModel, contentScore, readJSON, P, SITE, loadSources, seoDescProblem, metaDesc, sentences } from './intel/lib.mjs';
 import { createIndex, search, lev } from '../dist/intel/search.mjs';
 
 const node = (...a) => spawnSync(process.execPath, a, { cwd: P(), encoding: 'utf8', timeout: 120000 });
@@ -382,6 +382,30 @@ test('a guide’s own seoDesc comes from guides.json or overrides.json, and a cu
   assert.match(seoDescProblem(own.slice(0, -1)), /full sentence/);
 });
 
+test('a description made from a long answer keeps whole sentences and only falls back to … when it must', () => {
+  const s1 = 'Starting the Tourist Trap mission is the point of no return for Chapter 1: you get three missions in a row.';
+  const s2 = 'Jason keeps his car, his cash and every weapon he bought before the mission starts.';
+  assert.equal(metaDesc(`${s1} ${s2}`), s1, 'stops at the last whole sentence that fits');
+  assert.equal(metaDesc('A short answer that fits.'), 'A short answer that fits.', 'a short answer is kept as it is');
+  // A number with a dot inside (a speed rating, a patch version) does not end a sentence.
+  assert.deepEqual(sentences('A Pegassi Tempesta (Dexerto speed 8.2). Where: Outside a hotel.'), ['A Pegassi Tempesta (Dexerto speed 8.2).', 'Where: Outside a hotel.']);
+  assert.deepEqual(sentences('The patch is 1.003.001 on PS5. It fixed 13 bugs.'), ['The patch is 1.003.001 on PS5.', 'It fixed 13 bugs.']);
+  const long = `${'a very long first sentence that keeps going '.repeat(5)}end. Second.`;
+  assert.match(metaDesc(long), /…$/, 'a first sentence over the limit is still cut, with an ellipsis');
+  assert.match(metaDesc(`Yes. ${'and then it keeps on going without a stop '.repeat(5)}end.`), /…$/, 'one tiny sentence is too thin to stand alone');
+  // Every guide page built from its answer: either whole sentences (no cut) or the fallback.
+  const dir = P('dist', 'intel'); let whole = 0;
+  for (const cat of fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory())) {
+    for (const g of fs.readdirSync(path.join(dir, cat.name), { withFileTypes: true }).filter((e) => e.isDirectory())) {
+      const f = path.join(dir, cat.name, g.name, 'index.html'); if (!fs.existsSync(f)) continue;
+      const d = ((fs.readFileSync(f, 'utf8').match(/<meta name="description" content="([^"]*)"/) || [])[1] || '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      if (!d.endsWith('…')) whole++;
+      assert.ok(d.length <= 160, `${cat.name}/${g.name}: description is ${d.length} characters`);
+    }
+  }
+  assert.ok(whole > 250, `most guide descriptions are whole sentences (${whole})`);
+});
+
 test('the reworked guides agree across title, description, link preview, Article data and short answer', () => {
   const dec = (s) => String(s || '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   const pages = {
@@ -598,6 +622,27 @@ test('first hours leads on to saving and early money', () => {
   assert.match(html, /<li><a href="#next">Next up<\/a><\/li>/);
 });
 
+test('the holiday label over the starter guides ends after its date, in the build and in the browser', async () => {
+  const { withHomeStart, HOME_START } = await import('./lib/home.mjs');
+  const h = '<html><head></head><body><h1 class="poster" id="h1">X</h1><ol class="plog" id="plog"></ol></body></html>';
+  const label = (o) => (o.match(/id="start-today"[^>]*>([^<]*)</) || [])[1];
+  const during = withHomeStart(h, new Date('2026-12-27T04:30:00Z')); // 23:30 on 26 Dec in Leonida (US Eastern)
+  assert.equal(label(during), HOME_START.season.label);
+  assert.match(during, /data-season-until="2026-12-26" data-season-after="Starting today\?"/);
+  // the browser swap: run the inline script on a stand-in element, before and after the date
+  const js = during.match(/<script>([\s\S]*?)<\/script>/)[1];
+  for (const [when, want] of [['2026-12-26T12:00:00', HOME_START.season.label], ['2026-12-27T00:01:00', 'Starting today?']]) {
+    const el = { textContent: HOME_START.season.label, dataset: { seasonUntil: '2026-12-26', seasonAfter: 'Starting today?' } };
+    const RealDate = Date; const FakeDate = class extends RealDate { constructor(...a) { super(...(a.length ? a : [when])); } };
+    new Function('document', 'Date', js)({ getElementById: () => el }, FakeDate);
+    assert.equal(el.textContent, want, `browser at ${when}`);
+  }
+  const after = withHomeStart(h, new Date('2026-12-27T05:30:00Z')); // 00:30 on 27 Dec in Leonida
+  assert.equal(label(after), 'Starting today?');
+  assert.ok(!after.includes('<script>'), 'no script once the season is over');
+  assert.equal((during.match(/data-home-link=/g) || []).length, (after.match(/data-home-link=/g) || []).length, 'the same links either way');
+});
+
 test('the home page opens with search, the map and four starter guides, above the signup', async () => {
   const { withHomeStart, HOME_START } = await import('./lib/home.mjs');
   const home = fs.readFileSync(P('dist/index.html'), 'utf8');
@@ -607,7 +652,7 @@ test('the home page opens with search, the map and four starter guides, above th
     `<h2 class="home-start-h" id="start-h">${HOME_START.heading}</h2>`,
     'data-home-link="search">Search guides</a>',
     'data-home-link="map">Open the map</a>',
-    'id="start-today">Starting today?</p>',
+    'id="start-today"', // the label text is seasonal; its own test is below
     'data-home-link="first-hours">First hours</a>',
     'data-home-link="save">Save your game</a>',
     'data-home-link="early-money">Early money</a>',
@@ -630,4 +675,115 @@ test('the home page opens with search, the map and four starter guides, above th
   assert.equal(withHomeStart(home), home);
   assert.equal((home.match(/<!-- home:start -->/g) || []).length, 1);
   assert.equal((home.match(/<!-- home:css -->/g) || []).length, 1);
+});
+
+// Nothing in the repo sends alert email (no function, no email provider), so no page may promise a
+// cadence or an unsubscribe link. The form, thanks page and privacy page say waitlist instead.
+test('the patch alerts signup is a waitlist and promises no emails the site cannot send', () => {
+  const pages = ['index.html', 'alerts/thanks/index.html', 'privacy/index.html', 'intel/rare-vehicles/rhino-tank/index.html'];
+  for (const f of pages) {
+    const h = fs.readFileSync(P('dist', f), 'utf8');
+    assert.doesNotMatch(h, /Unsubscribe anytime|roundup every week|You’ll get an email/i, f);
+  }
+  const home = fs.readFileSync(P('dist', 'index.html'), 'utf8');
+  assert.equal((home.match(/<button class="btn" type="submit">Join the waitlist<\/button>/g) || []).length, 2, 'both home forms');
+  assert.match(fs.readFileSync(P('dist', 'intel', 'rare-vehicles', 'rhino-tank', 'index.html'), 'utf8'), /Join the waitlist for patch alerts\./);
+  assert.match(fs.readFileSync(P('dist', 'alerts', 'thanks', 'index.html'), 'utf8'), /<title>You’re on the patch alerts waitlist/);
+  assert.match(fs.readFileSync(P('dist', 'privacy', 'index.html'), 'utf8'), /Alert emails haven’t started yet\./);
+});
+
+test('guide and category pages share their own topic card, and the card file exists', () => {
+  const dir = P('dist', 'intel'); let n = 0;
+  for (const cat of fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory() && fs.existsSync(P('dist', 'og', `${e.name}.jpg`)))) {
+    const pages = [path.join(dir, cat.name, 'index.html'), ...fs.readdirSync(path.join(dir, cat.name), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path.join(dir, cat.name, e.name, 'index.html'))];
+    for (const f of pages.filter((f) => fs.existsSync(f))) {
+      const h = fs.readFileSync(f, 'utf8');
+      const og = (h.match(/<meta property="og:image" content="([^"]*)"/) || [])[1], tw = (h.match(/<meta name="twitter:image" content="([^"]*)"/) || [])[1];
+      assert.equal(og, `${SITE}/og/${cat.name}.jpg`, `${path.relative(dir, f)} og:image`);
+      assert.equal(tw, og, `${path.relative(dir, f)} twitter:image matches`);
+      n++;
+    }
+  }
+  assert.ok(n > 300, `checked ${n} pages`);
+  assert.match(fs.readFileSync(P('dist', 'intel', 'search', 'index.html'), 'utf8'), /<meta property="og:image" content="https:\/\/gtadropz\.com\/og\.jpg">/, 'other pages keep the site card');
+});
+
+// Runs tools/pwa/sw.js in a sandbox with fake caches and a fake network, then asks it for pages.
+// The 2026-12-20 bug: /intel/rare-vehicles (Netlify 301 -> /intel/rare-vehicles/) showed the offline
+// page to every visitor the worker already controlled, because a navigation fetched with
+// redirect: 'manual' comes back as an 'opaqueredirect' response with status 0.
+test('the worker passes a page redirect to the browser and keeps offline.html for a real outage', async () => {
+  const fs = await import('node:fs'); const path = await import('node:path');
+  const { fileURLToPath } = await import('node:url'); const vm = await import('node:vm');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const src = fs.readFileSync(path.join(root, 'tools/pwa/sw.js'), 'utf8');
+  const ORIGIN = 'https://gtadropz.com';
+  const keyOf = (k) => (typeof k === 'string' ? new URL(k, ORIGIN).href : k.url);
+  const stores = new Map();
+  const open = async (name) => {
+    if (!stores.has(name)) stores.set(name, new Map());
+    const m = stores.get(name);
+    return {
+      match: async (k) => m.get(keyOf(k)),
+      put: async (k, res) => { m.set(keyOf(k), res); },
+      keys: async () => [...m.keys()].map((url) => ({ url })),
+      delete: async (k) => m.delete(keyOf(k)),
+    };
+  };
+  const caches = {
+    open,
+    keys: async () => [...stores.keys()],
+    delete: async (name) => stores.delete(name),
+    match: async (k) => { for (const m of stores.values()) if (m.has(keyOf(k))) return m.get(keyOf(k)); return undefined; },
+  };
+  const listeners = {};
+  let network = null;
+  const calls = [];
+  const self = {
+    location: { origin: ORIGIN },
+    addEventListener: (type, fn) => { listeners[type] = fn; },
+    skipWaiting: () => {},
+    clients: { claim: () => {} },
+  };
+  const fetch = async (req, init) => { calls.push({ url: typeof req === 'string' ? req : req.url, init }); return network(req, init); };
+  vm.runInNewContext(src, { self, caches, fetch, Response, Headers, URL });
+  const offlinePage = new Response('offline page', { status: 200 });
+  await (await caches.open('gtadropz-shell-v' + src.match(/const VERSION = '(\d+)'/)[1])).put('/offline.html', offlinePage);
+
+  const ask = async (pathname, { mode = 'navigate', accept = 'text/html' } = {}) => {
+    let answer = null;
+    const request = { url: ORIGIN + pathname, method: 'GET', mode, cache: 'default', redirect: mode === 'navigate' ? 'manual' : 'follow', headers: new Headers({ accept }) };
+    listeners.fetch({ request, respondWith: (p) => { answer = p; }, waitUntil: () => {} });
+    assert.ok(answer, `the worker answered ${pathname}`);
+    return answer;
+  };
+
+  // 1. A 301 from Netlify reaches the browser as the opaque redirect, so it follows it to /intel/rare-vehicles/.
+  const redirect = { type: 'opaqueredirect', status: 0, ok: false, headers: new Headers() };
+  network = async () => redirect;
+  calls.length = 0;
+  assert.equal(await ask('/intel/rare-vehicles'), redirect, 'slashless guide URL: the 301 goes to the browser, not offline.html');
+  assert.equal(calls[0].init.redirect, 'manual', 'navigations still ask for the redirect instead of following it');
+  assert.equal(await ask('/howto.html'), redirect, '/howto.html: the 301 to /howto goes to the browser');
+  assert.equal(await ask('/map.html'), redirect, '/map.html: the 301 to /map goes to the browser, not the cached /map under the old URL');
+
+  // 2. The network is really down: the cached offline page, as before.
+  network = async () => { throw new TypeError('Failed to fetch'); };
+  assert.equal(await ask('/intel/rare-vehicles'), offlinePage, 'a real outage still shows offline.html');
+  // Chrome offline quirk: a status-0 error response instead of a throw.
+  network = async () => ({ type: 'error', status: 0, ok: false, headers: new Headers() });
+  assert.equal(await ask('/intel/rare-vehicles/'), offlinePage, 'an error response still counts as offline');
+
+  // 3. A missing page keeps Netlify's real 404.
+  const missing = new Response('wasted', { status: 404 });
+  network = async () => missing;
+  assert.equal((await ask('/no-such-page-xyz')).status, 404, 'a missing page is the real 404, not offline.html');
+
+  // 4. A script fetch that accepts HTML is not a navigation: it keeps its own redirect mode (follow),
+  //    because an opaque redirect handed to a non-navigation request is a network error.
+  const followed = new Response('guide', { status: 200 });
+  network = async () => followed;
+  calls.length = 0;
+  assert.equal(await ask('/intel/rare-vehicles', { mode: 'cors' }), followed);
+  assert.notEqual(calls[0].init.redirect, 'manual', 'only real navigations use redirect: manual');
 });

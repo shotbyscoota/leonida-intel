@@ -1950,7 +1950,9 @@ function select(p, fromMap = false, focus = false) {
   el('card-status').className = 'lab ' + p.status; el('card-status').textContent = p.status;
   el('card-cat').textContent = cat.one || cat.label.replace(/s$/, ''); el('card-cat').style.setProperty('--c', cat.color);
   el('card-name').textContent = p.layer === 'challenge' ? p.challengeName + ': ' + p.name : p.name;
-  el('card-where').textContent = [p.area, REG[p.region]?.name || (p.region === null ? 'region not confirmed' : '')].filter(Boolean).join(' · ');
+  // Area, then region; when the area is the region itself (Vice City in Vice City) it is shown once.
+  const where = [p.area, REG[p.region]?.name || (p.region === null ? 'region not confirmed' : '')].filter(Boolean);
+  el('card-where').textContent = where.filter((t, i) => where.findIndex((u) => u.toLowerCase() === t.toLowerCase()) === i).join(' · ');
   paintShot(p);
   el('card-found').hidden = p.layer === 'challenge';
   el('card-prec').textContent = p.w ? PREC[p.precision](p) + (p.mw.length ? ` It has ${p.mw.length + 1} spots: numbered on the map while this card is open.` : '') : 'Not on the map yet: no source says exactly where.';
