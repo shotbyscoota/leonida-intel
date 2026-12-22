@@ -676,3 +676,19 @@ test('the home page opens with search, the map and four starter guides, above th
   assert.equal((home.match(/<!-- home:start -->/g) || []).length, 1);
   assert.equal((home.match(/<!-- home:css -->/g) || []).length, 1);
 });
+
+test('guide and category pages share their own topic card, and the card file exists', () => {
+  const dir = P('dist', 'intel'); let n = 0;
+  for (const cat of fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory() && fs.existsSync(P('dist', 'og', `${e.name}.jpg`)))) {
+    const pages = [path.join(dir, cat.name, 'index.html'), ...fs.readdirSync(path.join(dir, cat.name), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path.join(dir, cat.name, e.name, 'index.html'))];
+    for (const f of pages.filter((f) => fs.existsSync(f))) {
+      const h = fs.readFileSync(f, 'utf8');
+      const og = (h.match(/<meta property="og:image" content="([^"]*)"/) || [])[1], tw = (h.match(/<meta name="twitter:image" content="([^"]*)"/) || [])[1];
+      assert.equal(og, `${SITE}/og/${cat.name}.jpg`, `${path.relative(dir, f)} og:image`);
+      assert.equal(tw, og, `${path.relative(dir, f)} twitter:image matches`);
+      n++;
+    }
+  }
+  assert.ok(n > 300, `checked ${n} pages`);
+  assert.match(fs.readFileSync(P('dist', 'intel', 'search', 'index.html'), 'utf8'), /<meta property="og:image" content="https:\/\/gtadropz\.com\/og\.jpg">/, 'other pages keep the site card');
+});

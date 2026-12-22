@@ -186,7 +186,9 @@ function listItem(g, extra = '') {
 }
 
 // ---------- page shell ----------
-function page({ url, title, desc, noindex = false, body, ld = [], og = 'website', main = 'main', here = '/intel/', checklist = false }) {
+// A category's own share card (dist/og/<category>.jpg, made by tools/og/topics.mjs) when there is one.
+const ogImage = (cat) => (fs.existsSync(P('dist', 'og', `${cat}.jpg`)) ? `/og/${cat}.jpg` : '/og.jpg');
+function page({ url, title, desc, noindex = false, body, ld = [], og = 'website', main = 'main', here = '/intel/', checklist = false, image = '/og.jpg' }) {
   const socials = Object.entries(site.socials || {}).filter(([, u]) => u);
   const cur = (href) => href === here ? ' aria-current="page"' : '';
   const desk = '<a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="/affiliate-disclosure/">Affiliate disclosure</a><a href="/legal/">Legal and takedowns</a>';
@@ -204,10 +206,10 @@ ${noindex ? '<meta name="robots" content="noindex,follow">\n' : '<meta name="rob
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${url}">
-<meta property="og:image" content="${SITE}/og.jpg">
+<meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="${SITE}${url}">
-<meta name="twitter:image" content="${SITE}/og.jpg">
+<meta name="twitter:image" content="${SITE}${image}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${pwaHead()}
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -550,7 +552,7 @@ ${hero ? hero + '\n' : ''}<div class="g-grid">
 </article>
 <div class="alerts-box">${alertsForm('guide')}</div>
 </div>`;
-  return page({ url: g.url, title, desc, noindex: !g.index, body, ld, og: 'article', checklist: !!(foundHtml || extra.includes('data-found-toggle')) });
+  return page({ url: g.url, title, desc, noindex: !g.index, body, ld, og: 'article', image: ogImage(g.cat), checklist: !!(foundHtml || extra.includes('data-found-toggle')) });
 }
 
 // ---------- category page ----------
@@ -585,7 +587,7 @@ ${un.length ? `<section class="unconf" aria-labelledby="unc-h"><h2 id="unc-h">${
   // seoTitle / seoLead are optional. The heading, the lede and the hub card stay name, q and blurb.
   const hubTitle = c.seoTitle || `${c.name}: GTA 6 guides`;
   const lead = c.seoLead || c.blurb;
-  return page({ url, title: withBrand(hubTitle), desc: clip(`${lead} ${ok.length} checked guides with sources and status.`, 155), noindex: !idx, body, ld, checklist: pinGuides.length > 0 });
+  return page({ url, title: withBrand(hubTitle), desc: clip(`${lead} ${ok.length} checked guides with sources and status.`, 155), noindex: !idx, body, ld, image: ogImage(c.id), checklist: pinGuides.length > 0 });
 }
 
 // ---------- hub ----------

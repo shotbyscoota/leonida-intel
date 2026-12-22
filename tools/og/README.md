@@ -8,3 +8,13 @@ To rebuild it, copy `og.html` into a folder next to `hero.webp` and the four fon
     google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1200,630 --screenshot=og.png file://$PWD/og.html
 
 Convert it to JPEG at about quality 84 and save it as `dist/og.jpg`. Keep the text free of dates and version numbers so it doesn't go stale.
+
+## Topic cards (dist/og/<category>.jpg)
+
+Guide and category pages share a card for their own topic: same photo, fonts and layout as `og.jpg`, in the category's colour, with the GTADROPZ name. `tools/intel/build.mjs` uses a card when `dist/og/<category>.jpg` exists and falls back to `og.jpg` otherwise, so a new category simply keeps the site card until its own is made.
+
+To make them all (or name categories to make only those), run from a folder that has playwright-core installed, such as the site-qa kit:
+
+    cd ~/tools/site-qa && node <repo>/tools/og/topics.mjs [category ...]
+
+Then rebuild with `node tools/intel/build.mjs`. The cards carry no dates, versions or counts.
