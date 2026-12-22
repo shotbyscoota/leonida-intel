@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "regions": [
   {
    "id": "vice-city",
@@ -17133,6 +17133,68 @@
    "mapRef": {
     "id": "luxury-watch-033",
     "name": "Luxury Watch: Crowex Octane Pluto"
+   }
+  },
+  {
+   "id": "swamp-meditation-tower-card",
+   "name": "Collectible card: The Ratster (Purple) (Swamp Meditation tower, Buckskin Swamp)",
+   "region": "port-gellhorn",
+   "area": "Swamp Meditation Spot tower, Buckskin Swamp, Kelly County",
+   "cat": "money",
+   "pos": [
+    393.7,
+    461.1
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "The Ratster (Purple, The Legends of Ratface), a collectible card at the top level of the lookout tower at the Swamp Meditation Spot in the Buckskin Swamp marshlands, next to the crocodile statuette (GameSpot). Reach it by airboat. Pinned beside our Swamp meditation pin, which is on the wooden dock beside that lookout tower.",
+   "how": [
+    "Find an airboat and sail into the marshlands of Buckskin Swamp to the lookout tower that is the Swamp Meditation Spot (GameSpot).",
+    "Climb to the top level of the tower. The card is next to the crocodile statuette (GameSpot)."
+   ],
+   "reward": "1 collectible card (The Legends of Ratface set).",
+   "needs": "None listed. An airboat or boat helps, since alligators live in the swamp.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-22"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-001",
+    "name": "Swamp Meditation"
+   }
+  },
+  {
+   "id": "ambrosia-raceway-storage-card",
+   "name": "Collectible card: Right Wing's Truck (Blue) (Ambrosia Raceway storage area)",
+   "region": "ambrosia",
+   "area": "Ambrosia Raceway Park, Ambrosia",
+   "cat": "money",
+   "pos": [
+    419.6,
+    367.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Right Wing's Truck (Blue, Right Wing: America's Hero), a collectible card in the small storage area on your left just before the entrance to the bleachers at Ambrosia Raceway, on a shelf with several stacks of tissues (GameSpot). The raceway is on the west side of the highway heading north out of Ambrosia. Pinned beside our Ambrosia Raceway pin.",
+   "how": [
+    "Go to Ambrosia Raceway, on the west side of the highway heading north out of Ambrosia.",
+    "Before you go through the entrance to the bleachers, look at the small storage area on your left. The card is on a shelf with several stacks of tissues (GameSpot)."
+   ],
+   "reward": "1 collectible card (Right Wing: America's Hero set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-22"
+    }
+   ],
+   "mapRef": {
+    "id": "L590",
+    "name": "Ambrosia Raceway Park"
    }
   }
  ]
