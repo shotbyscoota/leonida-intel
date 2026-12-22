@@ -3,12 +3,15 @@
 // The same form sits under the home page headline, at the end of the home page patch log and at the
 // bottom of every guide. Netlify finds it in the static HTML at deploy time (data-netlify) and stores
 // each signup under the form name "patch-alerts" (Netlify > Forms). Nothing is emailed by the site:
-// the list is only collected here. "from" says which box was used.
+// the list is only collected here. "from" says which box was used. So the copy says waitlist and promises
+// nothing about how often or how to unsubscribe: change ALERTS_LINE, the thanks page and the privacy page
+// together once a real sender with an unsubscribe link exists.
 // Bots: the hidden "bot-field" is a honeypot. Netlify drops any submission that fills it in.
 // After a signup, Netlify sends the visitor to /alerts/thanks/ (made by tools/intel/build.mjs).
 export const ALERTS_FORM = 'patch-alerts';
 export const ALERTS_THANKS = '/alerts/thanks/';
-export const ALERTS_LINE = 'Patch alerts and big GTA 6 news when it happens, plus a short roundup every week or so. Unsubscribe anytime.';
+export const ALERTS_LINE = 'Join the waitlist for patch alerts. Emails haven’t started yet, and when they do they’ll only cover patches and big GTA 6 news.';
+export const ALERTS_BUTTON = 'Join the waitlist';
 
 export function alertsForm(from, { heading = true } = {}) {
   const id = `alerts-${from}`;
@@ -17,7 +20,7 @@ export function alertsForm(from, { heading = true } = {}) {
   <input type="hidden" name="from" value="${from}">
   <p class="alerts-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
   ${heading ? `<label class="alerts-k" for="${id}">${ALERTS_LINE}</label>` : `<label class="vh" for="${id}">${ALERTS_LINE}</label>`}
-  <div class="alerts-row"><input id="${id}" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Your email"><button class="btn" type="submit">Get alerts</button></div>
+  <div class="alerts-row"><input id="${id}" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Your email"><button class="btn" type="submit">${ALERTS_BUTTON}</button></div>
 </form>`;
 }
 

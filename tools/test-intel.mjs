@@ -677,6 +677,21 @@ test('the home page opens with search, the map and four starter guides, above th
   assert.equal((home.match(/<!-- home:css -->/g) || []).length, 1);
 });
 
+// Nothing in the repo sends alert email (no function, no email provider), so no page may promise a
+// cadence or an unsubscribe link. The form, thanks page and privacy page say waitlist instead.
+test('the patch alerts signup is a waitlist and promises no emails the site cannot send', () => {
+  const pages = ['index.html', 'alerts/thanks/index.html', 'privacy/index.html', 'intel/rare-vehicles/rhino-tank/index.html'];
+  for (const f of pages) {
+    const h = fs.readFileSync(P('dist', f), 'utf8');
+    assert.doesNotMatch(h, /Unsubscribe anytime|roundup every week|You’ll get an email/i, f);
+  }
+  const home = fs.readFileSync(P('dist', 'index.html'), 'utf8');
+  assert.equal((home.match(/<button class="btn" type="submit">Join the waitlist<\/button>/g) || []).length, 2, 'both home forms');
+  assert.match(fs.readFileSync(P('dist', 'intel', 'rare-vehicles', 'rhino-tank', 'index.html'), 'utf8'), /Join the waitlist for patch alerts\./);
+  assert.match(fs.readFileSync(P('dist', 'alerts', 'thanks', 'index.html'), 'utf8'), /<title>You’re on the patch alerts waitlist/);
+  assert.match(fs.readFileSync(P('dist', 'privacy', 'index.html'), 'utf8'), /Alert emails haven’t started yet\./);
+});
+
 test('guide and category pages share their own topic card, and the card file exists', () => {
   const dir = P('dist', 'intel'); let n = 0;
   for (const cat of fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory() && fs.existsSync(P('dist', 'og', `${e.name}.jpg`)))) {
