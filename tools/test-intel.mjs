@@ -7,7 +7,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { verify, countOrigins, originKey, buildModel, contentScore, readJSON, P, SITE, loadSources, seoDescProblem } from './intel/lib.mjs';
+import { verify, countOrigins, originKey, buildModel, contentScore, readJSON, P, SITE, loadSources, seoDescProblem, metaDesc } from './intel/lib.mjs';
 import { createIndex, search, lev } from '../dist/intel/search.mjs';
 
 const node = (...a) => spawnSync(process.execPath, a, { cwd: P(), encoding: 'utf8', timeout: 120000 });
@@ -380,6 +380,27 @@ test('a guide’s own seoDesc comes from guides.json or overrides.json, and a cu
   assert.match(seoDescProblem(`${'word '.repeat(40)}end.`), /70 to 160/);
   assert.match(seoDescProblem(`${own.slice(0, -1)} and then…`), /ellipsis/);
   assert.match(seoDescProblem(own.slice(0, -1)), /full sentence/);
+});
+
+test('a description made from a long answer keeps whole sentences and only falls back to … when it must', () => {
+  const s1 = 'Starting the Tourist Trap mission is the point of no return for Chapter 1: you get three missions in a row.';
+  const s2 = 'Jason keeps his car, his cash and every weapon he bought before the mission starts.';
+  assert.equal(metaDesc(`${s1} ${s2}`), s1, 'stops at the last whole sentence that fits');
+  assert.equal(metaDesc('A short answer that fits.'), 'A short answer that fits.', 'a short answer is kept as it is');
+  const long = `${'a very long first sentence that keeps going '.repeat(5)}end. Second.`;
+  assert.match(metaDesc(long), /…$/, 'a first sentence over the limit is still cut, with an ellipsis');
+  assert.match(metaDesc(`Yes. ${'and then it keeps on going without a stop '.repeat(5)}end.`), /…$/, 'one tiny sentence is too thin to stand alone');
+  // Every guide page built from its answer: either whole sentences (no cut) or the fallback.
+  const dir = P('dist', 'intel'); let whole = 0;
+  for (const cat of fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory())) {
+    for (const g of fs.readdirSync(path.join(dir, cat.name), { withFileTypes: true }).filter((e) => e.isDirectory())) {
+      const f = path.join(dir, cat.name, g.name, 'index.html'); if (!fs.existsSync(f)) continue;
+      const d = ((fs.readFileSync(f, 'utf8').match(/<meta name="description" content="([^"]*)"/) || [])[1] || '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      if (!d.endsWith('…')) whole++;
+      assert.ok(d.length <= 160, `${cat.name}/${g.name}: description is ${d.length} characters`);
+    }
+  }
+  assert.ok(whole > 250, `most guide descriptions are whole sentences (${whole})`);
 });
 
 test('the reworked guides agree across title, description, link preview, Article data and short answer', () => {

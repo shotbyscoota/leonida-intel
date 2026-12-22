@@ -46,6 +46,17 @@ export const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(
 export const sentences = (t) => String(t || '').replace(/\s+/g, ' ').match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)?.map((s) => s.trim()).filter(Boolean) || [];
 export const clip = (t, n) => { t = String(t || '').trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); return c.slice(0, Math.max(c.lastIndexOf(' '), n * 0.6)).replace(/[\s,;:.–—-]+$/, '') + '…'; };
 export const firstSentences = (t, max = 220) => { let out = ''; for (const s of sentences(t)) { if ((out + ' ' + s).trim().length > max && out) break; out = (out + ' ' + s).trim(); } return clip(out || t, max); };
+// A meta description made from a guide's answer: whole sentences only, at most `max`
+// characters, so search results show a finished thought instead of a cut-off one.
+// When whole sentences cannot fill `min` characters (the first sentence alone is too
+// long, or the fitting ones are too short), it falls back to clip(), which ends on "…".
+export const metaDesc = (t, max = 158, min = 70) => {
+  t = String(t || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  let out = '';
+  for (const s of sentences(t)) { const next = (out + ' ' + s).trim(); if (next.length > max) break; out = next; }
+  return out.length >= min && /[.!?]$/.test(out) ? out : clip(t, 155);
+};
 // A hand-written meta description (seoDesc) is shown whole: 70 to 160 characters,
 // a finished sentence, never cut. Returns '' when it is fine, else what is wrong.
 export function seoDescProblem(d) {

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { P, SITE, STATUSES, STATUS_ORDER, esc, stripTags, clip, niceDate, buildModel, loadSources, searchDoc, readJSON } from './lib.mjs';
 import { readNetlifyToml, headersFile, redirectLines } from '../netlify-config.mjs';
-import { seoDescProblem } from './lib.mjs';
+import { seoDescProblem, metaDesc } from './lib.mjs';
 import { analyticsSnippet, withAnalytics } from '../lib/analytics.mjs';
 import { withBackToTop } from '../lib/backtotop.mjs';
 import { alertsForm, alertsCss, withAlerts } from '../lib/alerts.mjs';
@@ -523,7 +523,7 @@ function guidePage(g) {
   // long answer ends on an ellipsis. A guide's own seoDesc, else SEO_DESC, gives a
   // hand-written one (facts already on the page, written in full, at most 160
   // characters; checked below). The visible short answer on the page does not change.
-  const desc = g.seoDesc || SEO_DESC[g.id] || clip(stripTags(g.answer), 155);
+  const desc = g.seoDesc || SEO_DESC[g.id] || metaDesc(stripTags(g.answer));
   const ld = [crumbsLd([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])];
   // Article: the author is the person who runs the site; dates come only from the guide's own data
   // (published when the guide has one, last checked as the modified date). No date is made up.
