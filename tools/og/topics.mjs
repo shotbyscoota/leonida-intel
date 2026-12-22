@@ -7,6 +7,8 @@
 // It needs playwright-core and a Chrome, which this repo does not install. Run it from a folder that has
 // playwright-core in node_modules, for example the site-qa kit:
 //   cd ~/tools/site-qa && node <repo>/tools/og/topics.mjs
+// Name categories to make only those. 'site' remakes dist/og.jpg, the card every other page shares, from
+// tools/og/og.html (it is not remade by default, so a topic run never changes the site card).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -52,6 +54,14 @@ const only = process.argv.slice(2);
 fs.mkdirSync(P('dist', 'og'), { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
 const pg = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+if (only.includes('site')) {
+  const file = path.join(tmp, 'og.html');
+  fs.copyFileSync(P('tools', 'og', 'og.html'), file);
+  await pg.goto(pathToFileURL(file).href);
+  await pg.evaluate(() => document.fonts.ready);
+  await pg.screenshot({ path: P('dist', 'og.jpg'), type: 'jpeg', quality: 84 });
+  console.log('dist/og.jpg');
+}
 for (const c of cats.filter((c) => !only.length || only.includes(c.id))) {
   const file = path.join(tmp, `${c.id}.html`);
   fs.writeFileSync(file, card(c));
