@@ -622,6 +622,27 @@ test('first hours leads on to saving and early money', () => {
   assert.match(html, /<li><a href="#next">Next up<\/a><\/li>/);
 });
 
+test('the holiday label over the starter guides ends after its date, in the build and in the browser', async () => {
+  const { withHomeStart, HOME_START } = await import('./lib/home.mjs');
+  const h = '<html><head></head><body><h1 class="poster" id="h1">X</h1><ol class="plog" id="plog"></ol></body></html>';
+  const label = (o) => (o.match(/id="start-today"[^>]*>([^<]*)</) || [])[1];
+  const during = withHomeStart(h, new Date('2026-12-27T04:30:00Z')); // 23:30 on 26 Dec in Leonida (US Eastern)
+  assert.equal(label(during), HOME_START.season.label);
+  assert.match(during, /data-season-until="2026-12-26" data-season-after="Starting today\?"/);
+  // the browser swap: run the inline script on a stand-in element, before and after the date
+  const js = during.match(/<script>([\s\S]*?)<\/script>/)[1];
+  for (const [when, want] of [['2026-12-26T12:00:00', HOME_START.season.label], ['2026-12-27T00:01:00', 'Starting today?']]) {
+    const el = { textContent: HOME_START.season.label, dataset: { seasonUntil: '2026-12-26', seasonAfter: 'Starting today?' } };
+    const RealDate = Date; const FakeDate = class extends RealDate { constructor(...a) { super(...(a.length ? a : [when])); } };
+    new Function('document', 'Date', js)({ getElementById: () => el }, FakeDate);
+    assert.equal(el.textContent, want, `browser at ${when}`);
+  }
+  const after = withHomeStart(h, new Date('2026-12-27T05:30:00Z')); // 00:30 on 27 Dec in Leonida
+  assert.equal(label(after), 'Starting today?');
+  assert.ok(!after.includes('<script>'), 'no script once the season is over');
+  assert.equal((during.match(/data-home-link=/g) || []).length, (after.match(/data-home-link=/g) || []).length, 'the same links either way');
+});
+
 test('the home page opens with search, the map and four starter guides, above the signup', async () => {
   const { withHomeStart, HOME_START } = await import('./lib/home.mjs');
   const home = fs.readFileSync(P('dist/index.html'), 'utf8');
@@ -631,7 +652,7 @@ test('the home page opens with search, the map and four starter guides, above th
     `<h2 class="home-start-h" id="start-h">${HOME_START.heading}</h2>`,
     'data-home-link="search">Search guides</a>',
     'data-home-link="map">Open the map</a>',
-    'id="start-today">Starting today?</p>',
+    'id="start-today"', // the label text is seasonal; its own test is below
     'data-home-link="first-hours">First hours</a>',
     'data-home-link="save">Save your game</a>',
     'data-home-link="early-money">Early money</a>',

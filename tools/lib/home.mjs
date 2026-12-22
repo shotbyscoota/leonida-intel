@@ -26,7 +26,7 @@ const between = (html, start, end, inner) => {
   return html.slice(0, i + start.length) + inner + html.slice(j);
 };
 
-export function prerenderHome(html, feed, { checked = '' } = {}) {
+export function prerenderHome(html, feed, { checked = '', now = new Date() } = {}) {
   let out = html;
   if (feed) {
     const intel = feed.intel || [];
@@ -56,7 +56,7 @@ export function prerenderHome(html, feed, { checked = '' } = {}) {
     }
   }
   if (checked) out = out.replace(/(<span id="facts-checked">)[^<]*(<\/span>)/, `$1${esc(longDate(checked))}$2`);
-  return withHomeStart(out);
+  return withHomeStart(out, now);
 }
 
 // The first useful choices on the home page (20 Dec 2026): a short heading, Search guides and Open the
@@ -75,6 +75,11 @@ export const HOME_START = {
     ['gym', '/intel/properties-businesses/vice-seven-condominiums-gym/', 'Vice Seven gym'],
   ],
   tracker: ['tracker', '/intel/glitches-exploits/gta-6-glitch-tracker/', 'Glitch tracker: reported fixes and open issues by update'],
+  todayLabel: 'Starting today?',
+  // A seasonal label over the starter guides, shown up to and including `until` (US Eastern days). The
+  // build drops it after that date, and a two-line script swaps it back in the browser too, because the
+  // guides rebuild only weekly. The starter links themselves never change.
+  season: { label: 'New for the holidays? Start here', until: '2026-12-26' },
 };
 const HOME_START_CSS = `<style>
 .home-start{margin:22px 0 0;max-width:560px}
@@ -103,15 +108,20 @@ function putBlock(html, name, inner, anchor, after) {
   return html.slice(0, at) + start + inner + end + html.slice(at);
 }
 
-export function withHomeStart(html) {
+export function withHomeStart(html, now = new Date()) {
   const S = HOME_START;
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(now); // YYYY-MM-DD
+  const todayP = S.season && day <= S.season.until
+    ? `<p class="home-start-today" id="start-today" data-season-until="${S.season.until}" data-season-after="${esc(S.todayLabel)}">${esc(S.season.label)}</p>
+        <script>(function(e){if(e&&new Date()>new Date(e.dataset.seasonUntil+'T23:59:59'))e.textContent=e.dataset.seasonAfter})(document.getElementById('start-today'))</script>`
+    : `<p class="home-start-today" id="start-today">${esc(S.todayLabel)}</p>`;
   const first = S.first.map(([k, u, t, cls]) => `<a class="${cls}" href="${u}" data-home-link="${k}">${esc(t)}</a>`).join('');
   const today = S.today.map(([k, u, t]) => `<li><a href="${u}" data-home-link="${k}">${esc(t)}</a></li>`).join('');
   const block = `\n      <div class="home-start in" style="--d:.4s" data-home-start>
         <h2 class="home-start-h" id="start-h">${esc(S.heading)}</h2>
         <p class="home-start-sub">${esc(S.sub)}</p>
         <div class="home-start-acts">${first}</div>
-        <p class="home-start-today" id="start-today">Starting today?</p>
+        ${todayP}
         <ul class="home-start-list" aria-labelledby="start-today">${today}</ul>
       </div>\n      `;
   let out = putBlock(html, 'start', block, /<h1 class="poster" id="h1">[\s\S]*?<\/h1>/, true);
