@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "regions": [
   {
    "id": "vice-city",
@@ -17195,6 +17195,204 @@
    "mapRef": {
     "id": "L590",
     "name": "Ambrosia Raceway Park"
+   }
+  },
+  {
+   "id": "mural-1010-compliance-theater",
+   "name": "1010 Mural: Compliance Theater (Piker Financial Center, Downtown)",
+   "region": "vice-city",
+   "area": "Piker Financial Center, SE 2nd Ave, Downtown, Vice City",
+   "cat": "secret",
+   "pos": [
+    497.4,
+    527.1
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "One of five 1010 Murals needed for the free 1010 '95 Grotti Cheetah and Southside Storage garage (IGN, GameSpot). Unlock in early-to-mid Chapter 3 via artist 1010's Snapmatic Discovery post (missable after ~55% story). Stand at the radio tower top on Piker Financial Center's roof and photograph the colorful roof below. Pinned beside our Piker Financial Center pin.",
+   "how": [
+    "In early-to-mid Chapter 3, open Snapmatic's Discovery (middle) feed, find artist 1010's post, and open its comments to start the hunt (IGN, GameSpot).",
+    "Go to Piker Financial Center on SE 2nd Ave / Mariner's Highway in Downtown; unlock the side door with the Snap Gun (or kick it down) and slip past the worker (GameSpot).",
+    "Ride the lobby elevator to the rooftop, climb the radio tower ladder to the top, stand by 1010's mark, and photograph the colorful roof below (IGN, GameSpot)."
+   ],
+   "reward": "1 of 5 1010 Murals (all 5 unlock Southside Storage, code 1010, and the free '95 Grotti Cheetah).",
+   "needs": "Chapter 3 (find 1010's Snapmatic post before ~55% story; missable per GameSpot). Snap Gun avoids the alarm.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/1010_Murals",
+     "read": "2026-12-23"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-1010-murals-grotti-cheetah/",
+     "read": "2026-12-23"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-030",
+    "name": "Piker Financial Center"
+   }
+  },
+  {
+   "id": "mural-1010-extraction-service",
+   "name": "1010 Mural: Extraction Service (New Quay Plaza, Downtown)",
+   "region": "vice-city",
+   "area": "New Quay Plaza, SE 1st Ave, Downtown, Vice City",
+   "cat": "secret",
+   "pos": [
+    498,
+    519.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "One of five 1010 Murals needed for the free 1010 '95 Grotti Cheetah and Southside Storage garage (IGN, GameSpot). Unlock in early-to-mid Chapter 3 via artist 1010's Snapmatic Discovery post (missable after ~55% story). Ride the New Quay Plaza lobby elevator to the roof and photograph the colorful rooftop below. Pinned beside our New Quay Plaza rooftop pin.",
+   "how": [
+    "In early-to-mid Chapter 3, open Snapmatic's Discovery (middle) feed, find artist 1010's post, and open its comments to start the hunt (IGN, GameSpot).",
+    "Go to New Quay Plaza on SE 1st Ave / Catalan Blvd in Downtown, directly north of Piker Financial Center (IGN, GameSpot).",
+    "Ride the lobby elevator to the rooftop, stand on 1010's mark at the corner of the roof, and photograph the colorful rooftop mural below (IGN, GameSpot)."
+   ],
+   "reward": "1 of 5 1010 Murals (all 5 unlock Southside Storage, code 1010, and the free '95 Grotti Cheetah).",
+   "needs": "Chapter 3 (find 1010's Snapmatic post before ~55% story; missable per GameSpot).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/1010_Murals",
+     "read": "2026-12-23"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-1010-murals-grotti-cheetah/",
+     "read": "2026-12-23"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-265",
+    "name": "Buckingham Dragonfly Volatus"
+   }
+  },
+  {
+   "id": "nine1nine-rooftop-card",
+   "name": "Collectible card: MR. I (Orange) (NE 1st Ave beside NINE1NINE)",
+   "region": "vice-city",
+   "area": "NE 1st Ave beside NINE1NINE, Downtown, Vice City",
+   "cat": "money",
+   "pos": [
+    491.7,
+    497.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "MR. I (Orange, ED Comics Universe), a collectible card on a rooftop ledge overlooking the road on the large one-storey building right next to the NINE1NINE strip club along NE 1st Avenue (GameSpot). Pinned beside our NINE1NINE pin.",
+   "how": [
+    "Go to NE 1st Avenue in Downtown, right next to the NINE1NINE strip club, and find the large one-storey building with pried-loose walls (GameSpot).",
+    "Use the ladder inside that open homeless rest area to climb to the rooftop; the card sits on a ledge overlooking the road (GameSpot)."
+   ],
+   "reward": "1 collectible card (ED Comics Universe set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-23"
+    }
+   ],
+   "mapRef": {
+    "id": "nightclub-001",
+    "name": "NINE1NINE"
+   }
+  },
+  {
+   "id": "nine1nine-tram-station-card",
+   "name": "Collectible card: Beck R. Heffer (Teal) (tram station south of NINE1NINE)",
+   "region": "vice-city",
+   "area": "Tram station south of NINE1NINE, Downtown, Vice City",
+   "cat": "money",
+   "pos": [
+    491,
+    497.7
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Beck R. Heffer (Teal, Vice City Narcos), a collectible card on a bench next to a trash can at the tram station just south of the NINE1NINE strip club in Downtown (GameSpot). Pinned beside our NINE1NINE pin.",
+   "how": [
+    "From the NINE1NINE strip club in Downtown, head south to the nearby tram station (GameSpot).",
+    "Check the bench next to a trash can for the card (GameSpot)."
+   ],
+   "reward": "1 collectible card (Vice City Narcos set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-23"
+    }
+   ],
+   "mapRef": {
+    "id": "nightclub-001",
+    "name": "NINE1NINE"
+   }
+  },
+  {
+   "id": "tyrone-north-yellow-house-card",
+   "name": "Collectible card: Ali Zeidan (yellow house north of Tyrone's, La Perle)",
+   "region": "vice-city",
+   "area": "Yellow house north of Tyrone's apartment, La Perle, Vice City",
+   "cat": "money",
+   "pos": [
+    486.7,
+    466.9
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Ali Zeidan (Vice City Manatees), a collectible card pinned to the living room wall of a yellow house directly across the street north of Tyrone's apartment in La Perle (GameSpot). Pinned just north of our Tyrone pin.",
+   "how": [
+    "Go to Tyrone's apartment in La Perle and cross the street directly north (GameSpot).",
+    "Enter the yellow house; the card is pinned to the living room wall (GameSpot)."
+   ],
+   "reward": "1 collectible card (Vice City Manatees set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-23"
+    }
+   ],
+   "mapRef": {
+    "id": "fence-012",
+    "name": "Tyrone"
+   }
+  },
+  {
+   "id": "gellhorn-raceway-billboard-card",
+   "name": "Collectible card: Braelynn (Pink) (Gellhorn Raceway Xero Gas billboard)",
+   "region": "port-gellhorn",
+   "area": "Gellhorn Raceway, South Kelly County",
+   "cat": "money",
+   "pos": [
+    315.7,
+    472.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Braelynn (Pink, Nine1Nine Dancers), a collectible card tucked behind a Xero Gas billboard on a small hill along the Gellhorn Raceway track in South Kelly County (GameSpot). Pinned beside our Gellhorn Raceway stunt jump pin.",
+   "how": [
+    "Go to Gellhorn International Raceway in South Kelly County and drive along the track until you spot a Xero Gas billboard on a small hill (GameSpot).",
+    "Check the back of the Xero Gas billboard for the card (GameSpot)."
+   ],
+   "reward": "1 collectible card (Nine1Nine Dancers set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-23"
+    }
+   ],
+   "mapRef": {
+    "id": "stunt-jump-067",
+    "name": "Gellhorn International Raceway Stunt Jump"
    }
   }
  ]
