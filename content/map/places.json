@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "regions": [
   {
    "id": "vice-city",
@@ -17393,6 +17393,155 @@
    "mapRef": {
     "id": "stunt-jump-067",
     "name": "Gellhorn International Raceway Stunt Jump"
+   }
+  },
+  {
+   "id": "southside-storage-1010-garage",
+   "name": "Southside Storage (1010 garage and '95 Grotti Cheetah)",
+   "region": "vice-city",
+   "area": "Southside Storage, next to Slator Towing Inc., south Salton, Vice City",
+   "cat": "secret",
+   "pos": [
+    467.5,
+    553.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "The locked garage with the free 1010 '95 Grotti Cheetah, yours once all five 1010 Murals are photographed and 1010 messages a clue (IGN, GameSpot). It is next to the Slator Towing Inc. Illegal Operation, east of the airport (IGN; Eurogamer: south end of Salton). Keypad code 1010; the garage becomes yours. Pinned beside our Bloodbath Phoenix pin, at that chop shop.",
+   "how": [
+    "Photograph all five 1010 Murals. The hunt starts in Chapter 3 from artist 1010's Snapmatic Discovery post, and GameSpot says that post is gone after about 55% story.",
+    "After the fifth mural, 1010 sends a message and a photo of the reward spot (IGN, GameSpot).",
+    "Go to the locked Southside Storage garage next to the Slator Towing Inc. Illegal Operation in south Salton, east of the airport (IGN, Eurogamer). GameSpot puts it north of Slator Towing.",
+    "Enter 1010 on the keypad to open the shutter. The '95 Grotti Cheetah is inside, and the garage is yours (IGN, GameSpot)."
+   ],
+   "reward": "Free 1010 '95 Grotti Cheetah and the Southside Storage garage, one more slot for a registered car (GameSpot).",
+   "needs": "All five 1010 Murals photographed (Chapter 3 hunt). Not needed for 100% (IGN).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/1010_Murals",
+     "read": "2026-12-24"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-1010-murals-grotti-cheetah/",
+     "read": "2026-12-24"
+    },
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-1010-mural-locations",
+     "read": "2026-12-24"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-062",
+    "name": "Imponte Bloodbath Phoenix"
+   }
+  },
+  {
+   "id": "vcia-lost-and-found-card",
+   "name": "Collectible card: Anthony Herndon (Silver) (VCIA Lost and Found)",
+   "region": "vice-city",
+   "area": "Lost and Found claims area, VCIA terminal, Vice City",
+   "cat": "money",
+   "pos": [
+    439.8,
+    536.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Anthony Herndon (Silver, Los Santos Corkers), a collectible card in the Lost and Found claims area of the VCIA terminal, which staff monitor (GameSpot). IGN puts it under a folder on the tables in the middle of the room behind the Lost & Found. Pinned beside our VCIA Lost and Found watch pin, which is in the same room.",
+   "how": [
+    "Go into the VCIA terminal and find the Lost and Found claims area (GameSpot).",
+    "Staff watch this area and will tell you to leave if you break in (GameSpot).",
+    "Look under a folder on the tables in the middle of the room behind the Lost & Found (IGN)."
+   ],
+   "reward": "1 collectible card (Los Santos Corkers set).",
+   "needs": "Staff monitor the claims area (GameSpot).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-24"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Anthony_Herndon_-_Silver",
+     "read": "2026-12-24"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-031",
+    "name": "Luxury Watch: B&G Ark Royal Ashore (Black Ceramic)"
+   }
+  },
+  {
+   "id": "badger-building-rooftop-card",
+   "name": "Collectible card: Emma Croydon (Gold) (Badger building by NINE1NINE, Downtown)",
+   "region": "vice-city",
+   "area": "Badger building west of the tram station by NINE1NINE, Downtown, Vice City",
+   "cat": "money",
+   "pos": [
+    490.3,
+    496.9
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Emma Croydon (Gold, Vice City Club de Futbol), a collectible card on the roof of the multi-storey Badger building directly west of the tram station south of NINE1NINE in Downtown (GameSpot). Take the elevator to the roof, watch for guards, and look near a chair and a football in the north-west part of the roof. Pinned beside our NINE1NINE pin.",
+   "how": [
+    "From the tram station just south of the NINE1NINE strip club in Downtown, go to the multi-storey Badger building directly west of it (GameSpot).",
+    "Take the elevator to the rooftop. Guards are near the elevator and on the roof (GameSpot).",
+    "Look near a chair and a football in the north-west part of the roof (GameSpot). IGN instead puts the card at the base of the roof entrance, under a large white sphere."
+   ],
+   "reward": "1 collectible card (Vice City Club de Futbol set).",
+   "needs": "Guards on the rooftop (GameSpot).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-24"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Emma_Croydon_-_Gold",
+     "read": "2026-12-24"
+    }
+   ],
+   "mapRef": {
+    "id": "nightclub-001",
+    "name": "NINE1NINE"
+   }
+  },
+  {
+   "id": "sahara-arena-eris-stockroom-card",
+   "name": "Collectible card: Cristoph Schulz (Sahara Arena Eris store stockroom)",
+   "region": "vice-city",
+   "area": "Eris sports shop, Sahara Arena, Downtown, Vice City",
+   "cat": "money",
+   "pos": [
+    501.8,
+    498.6
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Cristoph Schulz (Vice City Narcos), a collectible card on a shelf in a storage room inside the big Eris sports shop at the Sahara Arena in Downtown (GameSpot). From the Dylan Ezequiel Mack Jr. card, unlock a door; the storage room is in the corridor just past it. Pinned beside our Sahara Arena pin.",
+   "how": [
+    "Go to the big Eris sports shop at the Sahara Arena in Downtown, where the Dylan Ezequiel Mack Jr. card is (GameSpot).",
+    "Find a door you can unlock. The storage room is in the corridor just past it (GameSpot).",
+    "Pick up the card on one of the shelves (GameSpot)."
+   ],
+   "reward": "1 collectible card (Vice City Narcos set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-24"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-010",
+    "name": "Sahara Arena"
    }
   }
  ]
