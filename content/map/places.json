@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "regions": [
   {
    "id": "vice-city",
@@ -17542,6 +17542,285 @@
    "mapRef": {
     "id": "landmark-010",
     "name": "Sahara Arena"
+   }
+  },
+  {
+   "id": "port-vice-city-terminal-e-card",
+   "name": "Collectible card: Ichiro Yamada (Silver) (Port Vice City Terminal E)",
+   "region": "vice-city",
+   "area": "Terminal E baggage room, Port Vice City, Vice City",
+   "cat": "money",
+   "pos": [
+    538.7,
+    525.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Ichiro Yamada (Silver, Liberty City Swingers), a collectible card on top of a central table in the baggage room inside Terminal E of the Port Vice City, on the northwestern end of the island (IGN). GameSpot puts it in the storage area of the port office, a restricted area, with a luxury watch and contraband. Pinned beside our Port Vice City pin.",
+   "how": [
+    "Go to the Port VC Terminal on Gulf St in Port Vice City (Push Square). IGN puts the room in Terminal E, on the northwestern end of the island.",
+    "The storage area is restricted. GameSpot suggests climbing to the rooftop and jumping down the far side to avoid the guards, then lockpicking the door to the cargo/storage room.",
+    "Take the card on the central table in the baggage room (IGN). Push Square says it is on the big wooden table just inside the doors marked Storage.",
+    "A luxury watch and contraband are in the same room (GameSpot). IGN's Doggie Bag walkthrough lists a luxury watch on the shelf and a collectible card on the table in the room labeled Storage."
+   ],
+   "reward": "1 collectible card (Liberty City Swingers set).",
+   "needs": "Restricted area with guards (GameSpot). Push Square finds the card during the Chapter 5 mission Doggie Bag.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Ichiro_Yamada_-_Silver",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-liberty-city-swingers-card-locations",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Doggie_Bag_Walkthrough",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-009",
+    "name": "Port Vice City"
+   }
+  },
+  {
+   "id": "vcia-currency-exchange-card",
+   "name": "Collectible card: Otis Adams (Teal) (VCIA currency exchange)",
+   "region": "vice-city",
+   "area": "Central terminal, currency exchange, VCIA, Vice City",
+   "cat": "money",
+   "pos": [
+    440.6,
+    536.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Otis Adams (Teal, Vice City Narcos), a collectible card on a seat near the currency exchange booth in VCIA (GameSpot). IGN puts it on top of a black chair against the wall of the central terminal inside VCIA. Pinned beside our VCIA Lost and Found card, which is in the same terminal.",
+   "how": [
+    "Go into the central terminal of Vice City International Airport (IGN).",
+    "Find the currency exchange booth. The card is on a seat near it (GameSpot).",
+    "IGN describes the same spot as a black chair against the wall of the central terminal."
+   ],
+   "reward": "1 collectible card (Vice City Narcos set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Otis_Adams_-_Teal",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-031",
+    "name": "Luxury Watch: B&G Ark Royal Ashore (Black Ceramic)"
+   }
+  },
+  {
+   "id": "kamar-devon-community-center",
+   "name": "Kamar Devon Community Center (PTT Youngin$ Illegal Operation)",
+   "region": "vice-city",
+   "area": "Kamar Devon Community Center, Southside, Vice City",
+   "cat": "money",
+   "pos": [
+    459.3,
+    572.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A PTT Youngin$ Illegal Operation at the abandoned Kamar Devon Community Center in Southside, just south of the Illegal Goods Store and north of the Southside Trap House (Eurogamer, IGN). Two Key Valuables: the Novak Laurent Argonaut watch by the TV and games console in the office, and the PTT Youngin$ K17 Pistol beside the oven in the office kitchen (Eurogamer). Beside our Argonaut watch pin.",
+   "how": [
+    "Go to the middle of Southside. The center is just south of the Illegal Goods Store and north of the Southside Trap House (Eurogamer).",
+    "Key Valuable 1: the Novak Laurent Argonaut watch, by the TV and games console on the table inside the office (Eurogamer).",
+    "Key Valuable 2: the PTT Youngin$ K17 Pistol, beside the oven in the small kitchen area of the office (Eurogamer).",
+    "Both Key Valuables mark the operation complete (Eurogamer)."
+   ],
+   "reward": "Novak Laurent Argonaut watch and the PTT Youngin$ K17 Pistol, plus narcotics and stolen goods to fence (Eurogamer, IGN).",
+   "needs": "Gang hideout.",
+   "sources": [
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-kamar-devon-community-center-walkthrough",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-032",
+    "name": "Luxury Watch (PTT community centre)"
+   }
+  },
+  {
+   "id": "southside-trap-house",
+   "name": "Southside Trap House (PTT Youngin$ Illegal Operation)",
+   "region": "vice-city",
+   "area": "Southside Trap House, SW 3rd Ave, Southside, Vice City",
+   "cat": "money",
+   "pos": [
+    458.3,
+    580.3
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A PTT Youngin$ Illegal Operation in a small house in the middle of Southside, in the northern part of South Vice Dale County (Eurogamer, IGN). One Key Valuable: the B&G Ark Royal Ashore watch on the kitchen counter. Weed, cash, ecstasy and jewellery are in the other rooms (Eurogamer). Pinned beside our Ashore watch pin, inside this house.",
+   "how": [
+    "Find the small house in the middle of Southside (Eurogamer). Our watch pin puts it off SW 3rd Ave, next to the Xero Car Wash.",
+    "The only Key Valuable is the B&G Ark Royal Ashore watch on the counter in the kitchen (Eurogamer).",
+    "Extra loot: weed packages on the kitchen counter and under the purple lamp in the living room, cash in the counting machine by the living room chair, ecstasy on a table in the bedroom with the sleeping bags, and jewellery in the back bedroom (Eurogamer)."
+   ],
+   "reward": "B&G Ark Royal Ashore watch, plus weed, cash, ecstasy and jewellery to fence (Eurogamer).",
+   "needs": "Gang hideout.",
+   "sources": [
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-southside-trap-house-watch-location",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-040",
+    "name": "Luxury Watch: B&G Ark Royal Ashore"
+   }
+  },
+  {
+   "id": "watson-bay-safehouse",
+   "name": "Watson Bay Safehouse (La Polilla Negra Illegal Operation)",
+   "region": "grassrivers",
+   "area": "Watson Bay Safehouse, north of Watson Bay, west of Hamlet, Grassrivers",
+   "cat": "money",
+   "pos": [
+    369.7,
+    603.4
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A high-security La Polilla Negra Illegal Operation in a secluded house west of Hamlet, just north of Watson Bay (IGN). Four Key Valuables: the B&G Ark Royal Quantum watch, a safe (code 1819), the La Polilla Negra VF-G1 Assault Rifle and the Black Moth Kamacho in the garage (Eurogamer, IGN). Pinned beside our Quantum watch pin, inside this house.",
+   "how": [
+    "Approach the house and it appears on the map as a Robbery Opportunity. No extra intel is needed (IGN).",
+    "Eurogamer's quiet route: on the water side, jump the fence where a blue tarp covers it, use the generator to get onto the stairs, and enter the back door on the north side.",
+    "Key Valuables upstairs: the B&G Ark Royal Quantum watch on the table just inside the room on the left, the safe (code 1819, on the right-hand PC next to the watch), and the La Polilla Negra VF-G1 Assault Rifle on the table by the window (Eurogamer).",
+    "Key Valuable 4: the unlocked Black Moth Kamacho in the garage on the west side of the house (IGN, Eurogamer)."
+   ],
+   "reward": "B&G Ark Royal Quantum watch, safe cash (nearly $20,000, Eurogamer), La Polilla Negra VF-G1 Assault Rifle and the Black Moth Kamacho (IGN).",
+   "needs": "High security (IGN).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Watson_Bay_Safehouse",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-watson-bay-safehouse-walkthrough",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-023",
+    "name": "Luxury Watch: B&G Ark Royal Quantum"
+   }
+  },
+  {
+   "id": "vespucci-mansion",
+   "name": "Vespucci Mansion (Illegal Operation)",
+   "region": "vice-city",
+   "area": "Vespucci Mansion, west side of Vespucci Island, Rialto Islands, Vice City",
+   "cat": "money",
+   "pos": [
+    528.7,
+    474.1
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A heavily guarded Illegal Operation at a mansion on the west side of Vespucci Island, between Vice City and Vice Beach (Eurogamer, IGN). Four Key Valuables: the Kingpin Heathen Assault Rifle, two safes on the first floor, and the Royal Ruby Emerus parked out front (Eurogamer). Pinned beside our Royal Ruby Emerus pin, at this mansion.",
+   "how": [
+    "Go to the west side of Vespucci Island. Body armor and a shotgun help, and it is easier with your partner (Eurogamer).",
+    "Key Valuable 1: the Kingpin Heathen Assault Rifle on the wall of the first room on the right at the top of the stairs, opposite the bedroom (Eurogamer).",
+    "Key Valuables 2 and 3: two safes in that same room, one to the right and one to the left of the rifle. Neither needs a code (Eurogamer).",
+    "Key Valuable 4: the unlocked Royal Ruby Emerus parked out the front. Open the front gate and drive it out (Eurogamer)."
+   ],
+   "reward": "Kingpin Heathen Assault Rifle, cash from two safes, and the Royal Ruby Emerus, plus cocaine and cash (Eurogamer).",
+   "needs": "Armed guards. If the police are alerted before you reach the car, come back later for it (Eurogamer).",
+   "sources": [
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-vespucci-mansion-walkthrough",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-044",
+    "name": "Progen Royal Ruby Emerus"
+   }
+  },
+  {
+   "id": "leonida-carrier-warehouse",
+   "name": "Leonida Carrier Warehouse (Illegal Operation)",
+   "region": "vice-city",
+   "area": "Leonida Carrier Warehouse, Balsero, Vice City",
+   "cat": "money",
+   "pos": [
+    437.5,
+    490
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "An Illegal Operation run by an ex-military group in a Leonida Carrier warehouse in Balsero, north-west of the Pay 'n' Spray (Eurogamer, IGN). Four Key Valuables: the GRX 556 Assault Rifle, a safe (code 9256), the Crowex Octane 'Midas' watch and the Gunrunner Kamacho in the garage (Eurogamer). Pinned beside our Octane Midas watch pin, inside this warehouse.",
+   "how": [
+    "Go to Balsero, north-west of the Pay 'n' Spray (Eurogamer).",
+    "Quiet way in: a gap in the fence by the shipping containers alongside the warehouse. Go right around the containers and take cover behind the crates (Eurogamer).",
+    "Key Valuables: the GRX 556 Assault Rifle on a table in the loading bay, the office safe (code 9256, on the laptop in the next room), and the Crowex Octane 'Midas' watch next to that laptop (Eurogamer).",
+    "Key Valuable 4: the Gunrunner Kamacho in the garage. Open the gate to drive it out (Eurogamer)."
+   ],
+   "reward": "GRX 556 Assault Rifle, safe cash, Crowex Octane 'Midas' watch and the armored Gunrunner Kamacho (Eurogamer).",
+   "needs": "Armed guards. Bring a partner if you can (Eurogamer).",
+   "sources": [
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-leonida-carrier-warehouse-walkthrough",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-019",
+    "name": "Luxury Watch: B&G Ark Royal Ashore (gang hideout)"
    }
   }
  ]
