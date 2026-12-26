@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://gtadropz.com/</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq></url>
-<url><loc>https://gtadropz.com/map</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
-<url><loc>https://gtadropz.com/spots</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/</loc><lastmod>2026-12-26</lastmod><changefreq>hourly</changefreq></url>
+<url><loc>https://gtadropz.com/map</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/spots</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/howto</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/challenges</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/leonida</loc><changefreq>monthly</changefreq></url>
@@ -11,17 +11,17 @@
 <url><loc>https://gtadropz.com/affiliate-disclosure/</loc><changefreq>yearly</changefreq></url>
 <url><loc>https://gtadropz.com/legal/</loc><changefreq>monthly</changefreq></url>
 <url><loc>https://gtadropz.com/contact/</loc><changefreq>yearly</changefreq></url>
-<url><loc>https://gtadropz.com/intel/</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://gtadropz.com/intel/</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/how-we-verify/</loc><changefreq>monthly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/main-story/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/side-missions/</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/random-encounters/</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq></url>
-<url><loc>https://gtadropz.com/intel/hidden-locations/</loc><lastmod>2026-11-28</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://gtadropz.com/intel/hidden-locations/</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/vaults-safes/</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/rare-vehicles/</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/vehicle-customization/</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/weapons-equipment/</loc><lastmod>2026-12-05</lastmod><changefreq>daily</changefreq></url>
-<url><loc>https://gtadropz.com/intel/money-making/</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://gtadropz.com/intel/money-making/</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/collectibles/</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/easter-eggs/</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/hidden-characters/</loc><lastmod>2026-11-25</lastmod><changefreq>daily</changefreq></url>
@@ -111,6 +111,7 @@
 <url><loc>https://gtadropz.com/intel/glitches-exploits/lucia-topless-glitch/</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/hidden-characters/little-sam-cameo/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/hidden-characters/niko-bellic-cameo/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/intel/hidden-locations/badger-tower-thelma-card/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/hidden-locations/gellhorn-bunker/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/hidden-locations/kingfishers-manatee-motel/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/hidden-locations/kingfishers-sunrise-rv-park/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq></url>
@@ -129,8 +130,12 @@
 <url><loc>https://gtadropz.com/intel/money-making/burg-facility-1/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/carter-mining-boathouse/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/casa-guardia/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/intel/money-making/catalan-key-manor-garage-card/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/chatfield-storage-logistics/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/cigar-import-front/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/intel/money-making/crosstown-mirimar-apt-card/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/intel/money-making/crosstown-new-avalon-card/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/intel/money-making/crosstown-vice-city-pawn-card/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/dock-ring-collectible-card/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/dolphin-dr-party-house-card/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/dunk-fence/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq></url>
@@ -140,6 +145,7 @@
 <url><loc>https://gtadropz.com/intel/money-making/gas-station-meth-front/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/gellhorn-raceway-races/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/grassrivers-trailer/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/intel/money-making/hamlet-backyard-wrestling-card/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/hamlet-teddy-bear-warehouse/</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/hit-n-run-vc-gloriana-key/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/hit-n-run-vc-ocean-beach/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
@@ -156,6 +162,7 @@
 <url><loc>https://gtadropz.com/intel/money-making/kingpin-bowling/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/la-perle-trap-house/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/late-money-chapters-3-5/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/intel/money-making/leaf-links-basketball-card/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/leonida-carrier-warehouse/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/little-cuba-yasmani-staff-room-card/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/m7-weed-grow/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
@@ -163,6 +170,8 @@
 <url><loc>https://gtadropz.com/intel/money-making/nova-auto-junkyard/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/ocean-beach-lab/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/palmer-fishing-warehouse/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/intel/money-making/park-apartments-top-floor-card/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/intel/money-making/parlor-apartments/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/payday-loan-roof-card/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/port-gellhorn-stash-house/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/port-vice-city-terminal-e-card/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
@@ -170,6 +179,7 @@
 <url><loc>https://gtadropz.com/intel/money-making/rusty-anchor-bathroom-card/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/rusty-anchor-trailer-card/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/saber-shipping-facility/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/intel/money-making/saber-shipping-yard/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/southside-trap-house/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/starlet-motel-collectible-cards/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/money-making/steal-atm/</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq></url>

@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "regions": [
   {
    "id": "vice-city",
@@ -17822,6 +17822,366 @@
     "id": "luxury-watch-019",
     "name": "Luxury Watch: B&G Ark Royal Ashore (gang hideout)"
    }
+  },
+  {
+   "id": "badger-tower-thelma-card",
+   "name": "Collectible card: Thelma (Badger R&D Tower, Key Lento)",
+   "region": "leonida-keys",
+   "area": "Badger R&D Tower, central Key Lento, Mariana County",
+   "cat": "money",
+   "pos": [
+    430.1,
+    700.6
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Thelma (Standard, Delights Dancers), a collectible card on top of a desk in the control room at the top of the Badger R&D Tower next to the Badger warehouse in central Key Lento (IGN, GameSpot). Pinned beside our Badger R&D Tower pin.",
+   "how": [
+    "Go to the Badger R&D Tower next to the Badger warehouse in central Key Lento (IGN, GameSpot).",
+    "Climb the tower all the way to the top (GameSpot).",
+    "Enter the control room at the top and take the card from the desk (IGN, GameSpot)."
+   ],
+   "reward": "1 collectible card (Delights Dancers set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Thelma_-_Standard",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "waink-landmark-028",
+    "name": "Badger R&D Tower"
+   }
+  },
+  {
+   "id": "leaf-links-basketball-card",
+   "name": "Collectible card: Lev Volkov (Gold) (Leaf Links basketball court)",
+   "region": "vice-city",
+   "area": "Delamore Dr, south-east Leaf Links, Vice City",
+   "cat": "money",
+   "pos": [
+    540.6,
+    437.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Lev Volkov (Gold, Liberty City Penetrators), a collectible card under a folding chair on a front-lawn basketball court at a mansion on the south-eastern section of Delamore Dr in Leaf Links (IGN, GameSpot). GameSpot notes a luxury watch and a Vapid Brimstone Golfer in the nearby garage. Pinned beside our Leaf Links mansion garage watch pin.",
+   "how": [
+    "Go to the south-eastern section of Delamore Dr in Leaf Links, across from the golf course (IGN).",
+    "Check the basketball court on the mansion's front lawn (IGN, GameSpot).",
+    "Take the card from underneath a folding chair on the court (IGN).",
+    "While you are at the mansion, check the nearby garage for the B&G Ark Royal Quantum watch and a Vapid Brimstone Golfer (GameSpot)."
+   ],
+   "reward": "1 collectible card (Liberty City Penetrators set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Lev_Volkov_-_Gold",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-024",
+    "name": "Luxury Watch: B&G Ark Royal Quantum"
+   }
+  },
+  {
+   "id": "catalan-key-manor-garage-card",
+   "name": "Collectible card: Robbie Stine (Bronze) (Catalan Key manor garage)",
+   "region": "vice-city",
+   "area": "Ocean Sound Rd, southern Catalan Key, Vice City",
+   "cat": "money",
+   "pos": [
+    498.6,
+    599
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Robbie Stine (Bronze, Liberty City Wrath), a collectible card on a workbench inside the garage of a white modern mansion off Ocean Sound Rd on the southern peninsula of Catalan Key (IGN, GameSpot). GameSpot notes a Vapid Dominator GT inside the same garage. Pinned beside our Catalan Key manor watch pin.",
+   "how": [
+    "Drive down Ocean Sound Rd to the southern peninsula of Catalan Key (IGN, GameSpot).",
+    "Find the white modern mansion with an explorable interior (IGN, GameSpot).",
+    "Open the garage door and take the card from the workbench inside (IGN, GameSpot).",
+    "You can also take the Vapid Dominator GT in the garage (GameSpot) and check the upper balcony for the Novak Laurent Argonaut watch already on our map."
+   ],
+   "reward": "1 collectible card (Liberty City Wrath set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Robbie_Stine_-_Bronze",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-001",
+    "name": "Luxury Watch"
+   }
+  },
+  {
+   "id": "crosstown-vice-city-pawn-card",
+   "name": "Collectible card: Meghan (Bronze) (Vice City Pawn, Crosstown)",
+   "region": "vice-city",
+   "area": "Vice City Pawn, NE 3rd Ave, Crosstown, Vice City",
+   "cat": "money",
+   "pos": [
+    491.6,
+    474.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Meghan (Bronze, Nine1Nine Dancers), a collectible card on the second shelf of a shelving unit in the upper storage room on the side of Vice City Pawn off NE 3rd Ave in Crosstown, right next to the Jack of Hearts strip club (IGN, GameSpot). Pinned beside our Jack of Hearts mixtape poster pin.",
+   "how": [
+    "Go to Vice City Pawn off NE 3rd Ave in Crosstown, right next to the Jack of Hearts strip club (IGN, GameSpot).",
+    "Climb the metal steps on the side of the pawn shop building (GameSpot).",
+    "Enter the upper storage room and take the card from the second shelf of the shelving unit (IGN)."
+   ],
+   "reward": "1 collectible card (Nine1Nine Dancers set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Meghan_-_Bronze",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "playlist-004",
+    "name": "The Sniper of La Perle 1"
+   }
+  },
+  {
+   "id": "crosstown-mirimar-apt-card",
+   "name": "Collectible card: Alexander Avain (Silver) (Mirimar Dr, Crosstown)",
+   "region": "vice-city",
+   "area": "Mirimar Dr apartments, northern Crosstown, Vice City",
+   "cat": "money",
+   "pos": [
+    490,
+    474.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Alexander Avain (Silver, Liberty City Penetrators), a collectible card on the floor of a small closet in apartment 204 on the top floor of the orange-and-white apartment complex on Mirimar Dr in northern Crosstown, west of Jack of Hearts (IGN, GameSpot). Pinned beside our Jack of Hearts mixtape poster pin.",
+   "how": [
+    "Go to Mirimar Dr in northern Crosstown, just west of the Jack of Hearts strip club (IGN, GameSpot).",
+    "Find the orange-and-white (white-and-peach) apartment complex and go to the top floor (IGN, GameSpot).",
+    "Enter apartment 204 and check the floor of the small closet between the bathroom and bedroom (IGN)."
+   ],
+   "reward": "1 collectible card (Liberty City Penetrators set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Alexander_Avain_-_Silver",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "playlist-004",
+    "name": "The Sniper of La Perle 1"
+   }
+  },
+  {
+   "id": "crosstown-new-avalon-card",
+   "name": "Collectible card: Anthony Ross (Silver) (New Avalon Apts, Crosstown)",
+   "region": "vice-city",
+   "area": "New Avalon Apartments, NE 10th St, Crosstown, Vice City",
+   "cat": "money",
+   "pos": [
+    491.4,
+    475.1
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Anthony Ross (Silver, Vice City Manatees), a collectible card stuck to the side of a kitchen fridge in a second-floor unit of the yellow-and-maroon New Avalon Apartments on NE 10th St, directly south-east of Jack of Hearts in Crosstown (IGN, GameSpot). Pinned beside our Jack of Hearts mixtape poster pin.",
+   "how": [
+    "Go to NE 10th St in north-eastern Crosstown, directly south-east of the Jack of Hearts strip club (IGN, GameSpot).",
+    "Go up to the second floor of the yellow-and-maroon New Avalon Apartment complex (IGN, GameSpot).",
+    "Enter the center apartment with clothes baskets out front and take the card from the side of the kitchen fridge (IGN)."
+   ],
+   "reward": "1 collectible card (Vice City Manatees set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Anthony_Ross_-_Silver",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "playlist-004",
+    "name": "The Sniper of La Perle 1"
+   }
+  },
+  {
+   "id": "park-apartments-top-floor-card",
+   "name": "Collectible card: Cyrus (Park Apartments top floor, VCIA)",
+   "region": "vice-city",
+   "area": "Park Apartments, eastern VCIA, Vice City",
+   "cat": "money",
+   "pos": [
+    460,
+    530.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Cyrus (Standard, Delights Dancers), a collectible card on the side of the kitchen fridge in the second-to-last apartment on the right side of the top floor of Park Apartments in eastern VCIA (IGN, GameSpot). GameSpot notes a luxury watch in the same room. Pinned beside our Park Apartments watch pin.",
+   "how": [
+    "Go to the Park Apartments building in eastern VCIA (IGN).",
+    "Go to the top floor and enter the second-to-last apartment on the right side (IGN).",
+    "Take the card from the side of the fridge in the kitchen (IGN, GameSpot). Check the room for the Crowex Octane Plutus watch already on our map."
+   ],
+   "reward": "1 collectible card (Delights Dancers set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Cyrus_-_Standard",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-033",
+    "name": "Luxury Watch: Crowex Octane Pluto"
+   }
+  },
+  {
+   "id": "hamlet-backyard-wrestling-card",
+   "name": "Collectible card: Chico Bonez (Backyard American Mania, Hamlet)",
+   "region": "vice-city",
+   "area": "Grisette Ave, east of Boone Speedway, Hamlet, Vice City",
+   "cat": "money",
+   "pos": [
+    417,
+    622.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Chico Bonez (Standard, B.A.M. Backyard Wrestling), a collectible card on the wooden bleachers next to the Backyard American Mania wrestling ring behind a green-and-white house on Grisette Ave in Hamlet, east of Boone Speedway (IGN, Push Square). Pinned beside our Boone Speedway pin.",
+   "how": [
+    "Go to Grisette Ave in Hamlet, east of Boone Speedway (IGN, Push Square).",
+    "Walk behind the green-and-white house to find the Backyard American Mania wrestling ring (IGN, Push Square).",
+    "Take the card from the wooden stands/bleachers next to the ring (IGN, Push Square)."
+   ],
+   "reward": "1 collectible card (B.A.M. Backyard Wrestling set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Chico_Bonez_-_Standard",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-backyard-wrestling-card-locations",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "vehicle-spawn-060",
+    "name": "Truffade Thrax"
+   }
+  },
+  {
+   "id": "parlor-apartments",
+   "name": "Parlor Apartments (San4San Illegal Operation)",
+   "region": "vice-city",
+   "area": "Southern Rockridge, northern Vice City",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "A San4San Illegal Operation in a bottom-floor unit of Parlor Apartments in southern Rockridge, northern Vice City (Eurogamer, IGN). Two Key Valuables: the San4San Gorse 425 Shotgun in the kitchen and a no-code safe in the living room, plus cocaine bricks and Purple Drank to fence (Eurogamer). Not placed yet: no Rockridge landmark pin on our map.",
+   "how": [
+    "Available any time after Gone Fishing in Chapter 1 (IGN). Go to Parlor Apartments in southern Rockridge (Eurogamer).",
+    "Enter the main building entrance, turn left (there is a first-aid kit on the wall), and clear the San4San guards outside the open first apartment on your right (Eurogamer).",
+    "Key Valuable 1: the San4San Gorse 425 Shotgun, on the kitchen counter to your left as you enter, next to Purple Drank bottles (Eurogamer).",
+    "Key Valuable 2: the safe against the living-room wall past the TV. No code needed; force it open and grab the cocaine bricks on the table in front of it (Eurogamer)."
+   ],
+   "reward": "San4San Gorse 425 Shotgun and safe cash, plus cocaine bricks and Purple Drank to fence (Eurogamer).",
+   "needs": "Gang hideout; available after Gone Fishing in Chapter 1 (IGN). Body armor and a shotgun recommended (Eurogamer).",
+   "sources": [
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-parlor-apartments-walkthrough",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "saber-shipping-yard",
+   "name": "Saber Shipping Yard (Guardia Brothers Illegal Operation)",
+   "region": "vice-city",
+   "area": "Western waterside, Little Cuba, Vice City",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "A Guardia Brothers Illegal Operation on the western waterside of Little Cuba (Eurogamer, IGN). Three Key Valuables: The Guardian ES18 Pistol, a safe in the main warehouse office (code 8046, found at Saber Shipping Facility), and the Dundreary Cherry Bomb Chino standout vehicle (Eurogamer). Not placed yet: separate site from Saber Shipping Facility.",
+   "how": [
+    "Available any time after Gone Fishing in Chapter 1 (IGN). Go to Saber Shipping Yard on the western waterside of Little Cuba (Eurogamer).",
+    "For a stealth entry, slip through the gap in the fence near the highway overpass (marked by a bonfire at night) and crouch behind the crate ahead (Eurogamer).",
+    "Key Valuable 1: The Guardian ES18 Pistol, next to the ladder in the middle of the main warehouse, beside body armor and a wall first-aid kit (Eurogamer).",
+    "Key Valuable 2: the safe inside the main warehouse office. Open it with code 8046 (found at Saber Shipping Facility) for cash, and grab the Dundreary Cherry Bomb Chino (Key Valuable 3) and cocaine (Eurogamer)."
+   ],
+   "reward": "The Guardian ES18 Pistol, Dundreary Cherry Bomb Chino, safe cash (code 8046) and cocaine to fence (Eurogamer).",
+   "needs": "Gang hideout; available after Gone Fishing in Chapter 1 (IGN). Safe code 8046 comes from Saber Shipping Facility (Eurogamer).",
+   "sources": [
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-saber-shipping-yard-walkthrough",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-26"
+    }
+   ]
   }
  ]
 }
