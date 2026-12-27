@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "regions": [
   {
    "id": "vice-city",
@@ -18182,6 +18182,223 @@
      "read": "2026-12-26"
     }
    ]
+  },
+ {
+  "id": "atlantis-hotel-lalo-velasco-card",
+  "name": "Collectible card: Lalo Velasco (Silver) (Atlantis Hotel, Ocean Beach)",
+  "region": "vice-city",
+  "area": "Atlantis Hotel, Shore Dr, Ocean Beach, Vice City",
+  "cat": "money",
+  "pos": [
+   572.8,
+   500.2
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Lalo Velasco (Silver, Liberty City Swingers), a collectible card at the Atlantis Hotel on Shore Dr in Ocean Beach, right next to the Scarface easter egg motel (IGN, GameSpot). Pinned beside our Scarface motel scene pin.",
+  "how": [
+   "Go to Shore Dr in Ocean Beach. The Atlantis Hotel is right next to the Sunlite Motel where the Scarface scene plays (GameSpot, IGN).",
+   "Go round the back and use the door you can open, not the metal gate (GameSpot).",
+   "Go up to the second floor. IGN puts the card on the corner of a half wall in the outdoor hallway between rooms; GameSpot says it is on a patio next to two wooden chairs."
+  ],
+  "reward": "1 collectible card (Liberty City Swingers set).",
+  "needs": "None reported.",
+  "sources": [
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Lalo_Velasco_-_Silver",
+    "read": "2026-12-27"
+   },
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2026-12-27"
+   }
+  ],
+  "mapRef": {
+   "id": "easter-egg-039",
+   "name": "Scarface"
   }
+ },
+ {
+  "id": "watson-bay-nikkander-orlov-card",
+  "name": "Collectible card: Nikkander Orlov (Silver) (Seabell Ave, Watson Bay)",
+  "region": "ambrosia",
+  "area": "Off Seabell Ave, eastern Watson Bay",
+  "cat": "money",
+  "pos": [
+   386.8,
+   605.3
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Nikkander Orlov (Silver, Los Santos Panic), a collectible card in a storage cabinet at a lone green house off Seabell Ave in eastern Watson Bay, down the dirt road from the Dominator Buggy / Paradise Garage spot (IGN, GameSpot). Pinned beside our Dominator Buggy pin.",
+  "how": [
+   "Start at the '67 Vapid Dominator Buggy / Paradise Garage spot in Watson Bay (GameSpot).",
+   "Follow the dirt road to the lone green house nearby, off Seabell Ave (GameSpot, IGN).",
+   "Look under the overhang on the side of the house: the card is on the second shelf from the bottom of a storage cabinet (IGN)."
+  ],
+  "reward": "1 collectible card (Los Santos Panic set).",
+  "needs": "None reported.",
+  "sources": [
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Nikkander_Orlov_-_Silver",
+    "read": "2026-12-27"
+   },
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+    "read": "2026-12-27"
+   }
+  ],
+  "mapRef": {
+   "id": "standout-vehicle-276",
+   "name": "Vapid Wyman's '67 Dominator Buggy"
+  }
+ },
+ {
+  "id": "capri-coconut-cove-franklin-turner-card",
+  "name": "Collectible card: Franklin Turner (Gold) (Coconut Cove Ct mansion, Capri)",
+  "region": "capri",
+  "area": "Coconut Cove Ct, west Capri, Mariana County",
+  "cat": "money",
+  "pos": [
+   279.1,
+   498.7
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Franklin Turner (Gold, Los Santos Corkers), a collectible card on the second floor of a three-storey mansion at the entrance to Coconut Cove in west Capri, one of the watch-hunt mansions (IGN, GameSpot). Pinned beside our Coconut Cove Ct watch pin; the sources do not say it is the same house.",
+  "how": [
+   "Go to Coconut Cove Ct in west Capri (IGN). GameSpot says the house is the three-storey mansion at the entrance to Coconut Cove.",
+   "Get inside and go up to the second floor (IGN, GameSpot).",
+   "The card is on top of a dresser next to the staircase on the second-floor landing (IGN, GameSpot)."
+  ],
+  "reward": "1 collectible card (Los Santos Corkers set).",
+  "needs": "None reported.",
+  "sources": [
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Franklin_Turner_-_Gold",
+    "read": "2026-12-27"
+   },
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+    "read": "2026-12-27"
+   }
+  ],
+  "mapRef": {
+   "id": "luxury-watch-027",
+   "name": "Luxury Watch: Crowex Ambassador"
+  }
+ },
+ {
+  "id": "capri-clovis-way-garage-cards",
+  "name": "Collectible cards: Blake Balls and Remy Herbert (Blue) (Clovis Way, Capri)",
+  "region": "capri",
+  "area": "Clovis Way, north Capri, Mariana County",
+  "cat": "money",
+  "pos": [
+   291.2,
+   498.5
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Two collectible cards in garages on Clovis Way in north Capri: Blake Balls (Liberty City Swingers) in the garage of a one-storey home, and Remy Herbert (Blue, Liberty City Penetrators) in the garage of another house on the same street (GameSpot). Pinned beside our Clovis Way watch pin.",
+  "how": [
+   "Go to Clovis Way in north Capri (GameSpot).",
+   "Blake Balls: open the garage of the one-storey house. GameSpot's watch list says the one-storey corner house with the Argonaut watch has a card in its garage.",
+   "Remy Herbert (Blue): check the garage of another house along Clovis Way (GameSpot). No source gives the house number."
+  ],
+  "reward": "2 collectible cards (Liberty City Swingers and Liberty City Penetrators sets).",
+  "needs": "None reported.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+    "read": "2026-12-27"
+   }
+  ],
+  "mapRef": {
+   "id": "luxury-watch-009",
+   "name": "Luxury Watch: Novak Laurent Argonaut"
+  }
+ },
+ {
+  "id": "hamlet-globe-oil-funny-bones-card",
+  "name": "Collectible card: Funny Bones (Pink) (Globe Oil staff bathroom, Hamlet)",
+  "region": "vice-city",
+  "area": "Palmetto Ave, Hamlet, Vice City",
+  "cat": "money",
+  "pos": [
+   416.8,
+   622.2
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Funny Bones (Pink, ED Comics Universe), a collectible card on the floor of the staff bathroom behind the Globe Oil gas station on Palmetto Ave in Hamlet, a couple of blocks north-east of the Boone Speedway card (IGN, GameSpot). Pinned beside our Boone Speedway pin.",
+  "how": [
+   "From Boone Speedway in Hamlet, go a couple of blocks north-east to the gas station on Palmetto Ave (GameSpot). IGN names it Globe Oil.",
+   "Open the back door of the store (GameSpot).",
+   "The card is on the floor of the staff bathroom (IGN, GameSpot). The Chico Bonez card is just north of here (GameSpot)."
+  ],
+  "reward": "1 collectible card (ED Comics Universe set).",
+  "needs": "None reported.",
+  "sources": [
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Funny_Bones_-_Pink",
+    "read": "2026-12-27"
+   },
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2026-12-27"
+   }
+  ],
+  "mapRef": {
+   "id": "vehicle-spawn-060",
+   "name": "Truffade Thrax"
+  }
+ },
+ {
+  "id": "little-cuba-farmacia-kandi-card",
+  "name": "Collectible card: Kandi (above Farmacia Tu Salud, Little Cuba)",
+  "region": "vice-city",
+  "area": "Corner of Northbrook Dr and NW 4th Ave, Little Cuba, Vice City",
+  "cat": "money",
+  "pos": [
+   474.6,
+   512.7
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Kandi (Standard, Delights Dancers), a collectible card on the toilet in the first apartment on the second floor above Farmacia Tu Salud, at Northbrook Dr and NW 4th Ave in Little Cuba (IGN). GameSpot says the same blue building also has a luxury watch, so it is pinned beside our Little Cuba Novak Laurent watch pin.",
+  "how": [
+   "Go to the corner of Northbrook Dr and NW 4th Ave in Little Cuba (IGN, GameSpot).",
+   "Find the blue building beside Alvaro Auto Shop (GameSpot); IGN says the apartments are above Farmacia Tu Salud. Climb the ladder near the auto shop to the second floor (GameSpot).",
+   "Enter the first apartment. The card is on top of the toilet in the bathroom (IGN). GameSpot says a luxury watch and an Ahol street art scan are here too."
+  ],
+  "reward": "1 collectible card (Delights Dancers set).",
+  "needs": "None reported.",
+  "sources": [
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Kandi_-_Standard",
+    "read": "2026-12-27"
+   },
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2026-12-27"
+   }
+  ],
+  "mapRef": {
+   "id": "luxury-watch-020",
+   "name": "Luxury Watch: Novak"
+  }
+ }
  ]
 }
