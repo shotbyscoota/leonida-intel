@@ -7,11 +7,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { P, SITE, STATUSES, STATUS_ORDER, esc, stripTags, clip, niceDate, buildModel, loadSources, searchDoc, readJSON } from './lib.mjs';
 import { readNetlifyToml, headersFile, redirectLines } from '../netlify-config.mjs';
+import { seoDescProblem, metaDesc } from './lib.mjs';
 import { analyticsSnippet, withAnalytics } from '../lib/analytics.mjs';
 import { withBackToTop } from '../lib/backtotop.mjs';
 import { alertsForm, alertsCss, withAlerts } from '../lib/alerts.mjs';
 import { prerenderHome, readFeed, longDate } from '../lib/home.mjs';
 import { CAT_NOUN, foundSentence } from '../lib/found.mjs';
+import { placeWhere } from './where.mjs';
 import { pwaHead, pwaBoot, withPwa, manifestText, offlineHtml, serviceWorkerText } from '../lib/pwa.mjs';
 
 const CHECK = process.argv.includes('--check');
@@ -184,7 +186,9 @@ function listItem(g, extra = '') {
 }
 
 // ---------- page shell ----------
-function page({ url, title, desc, noindex = false, body, ld = [], og = 'website', main = 'main', here = '/intel/', checklist = false }) {
+// A category's own share card (dist/og/<category>.jpg, made by tools/og/topics.mjs) when there is one.
+const ogImage = (cat) => (fs.existsSync(P('dist', 'og', `${cat}.jpg`)) ? `/og/${cat}.jpg` : '/og.jpg');
+function page({ url, title, desc, noindex = false, body, ld = [], og = 'website', main = 'main', here = '/intel/', checklist = false, image = '/og.jpg' }) {
   const socials = Object.entries(site.socials || {}).filter(([, u]) => u);
   const cur = (href) => href === here ? ' aria-current="page"' : '';
   const desk = '<a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="/affiliate-disclosure/">Affiliate disclosure</a><a href="/legal/">Legal and takedowns</a>';
@@ -202,10 +206,10 @@ ${noindex ? '<meta name="robots" content="noindex,follow">\n' : '<meta name="rob
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${url}">
-<meta property="og:image" content="${SITE}/og.jpg">
+<meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="${SITE}${url}">
-<meta name="twitter:image" content="${SITE}/og.jpg">
+<meta name="twitter:image" content="${SITE}${image}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${pwaHead()}
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -347,13 +351,14 @@ function clause(t, max) {
   return s || tidyClause(span);
 }
 
-// Hand-written meta descriptions for thin guides, keyed by guide id.
+// Hand-written meta descriptions for thin guides, keyed by guide id. A guide's own
+// seoDesc (content/intel/guides.json, or content/intel/overrides.json for a place,
+// card or how-to) comes first; these are the older code-side ones.
 const SEO_DESC = {
   'classic-controls': "Switch Control Scheme from Default to Classic in Settings to sprint on Cross / A again, the way GTA V played. Classic also moves melee and jump.",
   'earbuds': "Buy earbuds at an electronics store like Zeke's Gadgets (about $150) and the radio and podcasts follow you on foot. Hold Left on the D-pad for stations.",
   'flip-car': "The old wiggle-the-stick trick is gone. Get out, walk into the side of the upturned car, then press Square / X to shove it back onto its wheels.",
   'replay': "GTA VI has no mission replay, so your save slots are the replay. Keep a manual save at the start of each chapter and before big missions, then reload it.",
-  'save': "GTA VI has 15 manual save slots, a hidden 16th for the autosave and no quit button. How to save by hand, and why the game sometimes won't let you.",
   'meditation-learn-together-port-gellhorn': "The make-up meditation if you skipped it at Jason's house. After 'Coffee Break' in Chapter 2, follow the purple marker to a hilltop east of Port Gellhorn.",
   'steal-atm': "Tow a wall-mounted ATM with a winch, swerve to break the cash canisters loose and sell the bills to a fence. Get the Dye Pack Jammer first.",
   'hauners-ridgway': "A free Hauners Ridgway tank you keep, at the end of the President Russo bunker trail. Follow Jose Bermudez's trail to the IAA Black Site hangar.",
@@ -369,14 +374,7 @@ function pinAccuracyLabel(precision) {
   if (precision === 'near' || precision === 'area') return 'Approximate area';
   return '';
 }
-function placeWhere(loc) {
-  if (!loc) return '';
-  const area = loc.area || '';
-  const region = loc.regionName || '';
-  // An area that is only the region name would otherwise read "Capri, Capri".
-  if (area && region && area.toLowerCase() === region.toLowerCase()) return region;
-  return [area, region].filter(Boolean).join(', ');
-}
+// placeWhere (the "Where" line) lives in ./where.mjs so the tests can check it.
 // Steps are plain text. [[guide-id|label]] becomes a link to that guide.
 function linkGuides(html) {
   return String(html || '').replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, label) => {
@@ -432,16 +430,23 @@ function guidePage(g) {
   const shotNote = g.id === 'gta-6-luxury-watches-all-locations'
     ? 'Each linked photo opens that watch on its own page. A photo with no link is one we have not matched to a single spot.'
     : 'Each linked photo opens its own page.';
-  const missing = `<p class="nosh"><b>No screenshot yet.</b> We only show real captures from the game, never made-up images. Took one? <a href="/intel/submit/?kind=screenshot&amp;guide=${encodeURIComponent(g.id)}">Send it in</a> and we will mark it up.</p>`;
+  // No picture yet: no empty Pictures section and no contents link for it. The page still says so,
+  // in the small capture request under the guide (tipHtml below), which links to the submit form.
   const picturesHtml = gallery
     ? `<ul class="shot-grid">${media.map(galleryItem).join('')}</ul><p class="shot-note">${esc(shotNote)}</p>`
-    : (shots ? `<div class="shots${beside ? ' beside' : ''}">${shots}</div>` : missing);
+    : (shots ? `<div class="shots${beside ? ' beside' : ''}">${shots}</div>` : '');
+
+  // steps come first: on a phone the route is what a stuck player came for (step progress and
+  // its intel:steps:<id> key are unchanged)
+  if (g.steps.length) sec('steps', 'Step by step', `<ol class="steps" data-steps="${esc(g.id)}">${g.steps.map((s, i) => `<li>${linkGuides(rewrite(s))}${clipsForStep(g.id, i)}<button class="tick" type="button" aria-pressed="false" aria-label="Mark step ${i + 1} done"></button></li>`).join('')}</ol>`);
+  // "next": [guide ids] in content/intel/overrides.json is the reading path after the steps.
+  const nextIds = (src.overrides[g.id]?.next || []).map(String);
+  for (const id of nextIds) if (!byId.has(id)) problems.push(`${g.id}: next guide ${id} is not a live guide`);
+  const nextUp = nextIds.map((id) => byId.get(id)).filter((r) => r && r.id !== g.id);
+  sec('next', 'Next up', nextUp.length ? `<ul class="list g-next">${nextUp.map((r) => listItem(r).replace('<a ', `<a data-next-link="${esc(r.id)}" `)).join('')}</ul>` : '');
   if (shots && !gallery) sec('pictures', 'Pictures', picturesHtml);
   sec('facts', 'At a glance', factsHtml);
-  if (!shots || gallery) sec('pictures', 'Pictures', picturesHtml);
-
-  // steps
-  if (g.steps.length) sec('steps', 'Step by step', `<ol class="steps" data-steps="${esc(g.id)}">${g.steps.map((s, i) => `<li>${linkGuides(rewrite(s))}${clipsForStep(g.id, i)}<button class="tick" type="button" aria-pressed="false" aria-label="Mark step ${i + 1} done"></button></li>`).join('')}</ol>`);
+  if (gallery) sec('pictures', 'Pictures', picturesHtml);
 
   // details: full text, notes, extra how-to blocks
   const bodyText = g.kind === 'place' ? (stripTags(g.summary).length > stripTags(g.answer).length + 20 ? g.summary : '') : g.body;
@@ -496,18 +501,31 @@ function guidePage(g) {
   const bodySections = sections.filter(([id]) => !leadIds.has(id));
   const mapAcc = g.location?.pos ? pinAccuracyLabel(g.location.precision) : '';
   const mapcard = g.location?.pos ? `<div class="mapcard glass">${mini(g.location.pos, 420, `Map preview of ${where || 'the spot'}`)}<div class="in"><b>${esc(where || 'On the map')}</b>${mapAcc ? `<small>${esc(mapAcc)}</small>` : ''}<a class="btn sm" href="${g.mapLink}">Open on the map</a></div></div>` : '';
+  // Under the short answer: a jump to the steps and a small map link, so a phone shows the answer and
+  // the way in before any progress button. Stable hooks for click counts: data-jump, data-map-link.
+  const quick = [
+    g.steps.length ? `<a class="btn sm g-jump-steps" href="#steps" data-jump="steps">Jump to the ${g.steps.length === 1 ? 'step' : `${g.steps.length} steps`}</a>` : '',
+    g.location?.pos && g.mapLink ? `<a class="g-jump-map" href="${esc(g.mapLink)}" data-map-link="${esc(g.location.placeId || g.id)}">On the map: ${esc(where || 'the spot')}${mapAcc ? ` <small>(${esc(mapAcc.toLowerCase())})</small>` : ''}</a>` : '',
+  ].filter(Boolean).join('');
+  const quickHtml = quick ? `<nav class="g-jump" aria-label="Jump to">${quick}</nav>` : '';
+  // "Mark found" is a progress action, so it follows the steps (or opens the guide body when there are none).
+  const mainParts = bodySections.map((s) => s[2]);
+  if (foundHtml) mainParts.splice(bodySections.findIndex(([id]) => id === 'steps') + 1, 0, foundHtml);
   const actions = `<div class="acts">
     <button class="btn sm ghost" type="button" data-bm="${esc(g.id)}" aria-pressed="false">Save</button>
     <button class="btn sm ghost" type="button" data-done="${esc(g.id)}" aria-pressed="false">Mark done</button>
     <button class="btn sm ghost" type="button" data-copy>Copy link</button>
     <a class="btn sm ghost" href="/intel/submit/?kind=correction&amp;guide=${encodeURIComponent(g.id)}">This is wrong</a>
   </div>`;
+  // A discreet capture request below the useful content. With no picture it also says there is none yet.
+  const tipHtml = `<p class="g-tip">${shots ? 'Took a screenshot or clip of this?' : '<b>No screenshot yet.</b> We only show real captures from the game, never made-up images. Took one?'} <a href="/intel/submit/?kind=screenshot&amp;guide=${encodeURIComponent(g.id)}" data-tip-link="screenshot">Send it in</a>.</p>`;
 
   const title = guideTitle(g.seoTitle || g.title);
-  // A meta description under about 70 characters is thin. Nine thin guides get a
-  // hand-written one from SEO_DESC (facts already on the page, 120 to 155
-  // characters). The visible short answer on the page does not change.
-  const desc = SEO_DESC[g.id] || clip(stripTags(g.answer), 155);
+  // A meta description under about 70 characters is thin, and one clipped from a
+  // long answer ends on an ellipsis. A guide's own seoDesc, else SEO_DESC, gives a
+  // hand-written one (facts already on the page, written in full, at most 160
+  // characters; checked below). The visible short answer on the page does not change.
+  const desc = g.seoDesc || SEO_DESC[g.id] || metaDesc(stripTags(g.answer));
   const ld = [crumbsLd([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])];
   // Article: the author is the person who runs the site; dates come only from the guide's own data
   // (published when the guide has one, last checked as the modified date). No date is made up.
@@ -520,11 +538,11 @@ ${crumbs([HOME, HUB, [c.name, `/intel/${c.id}/`], [g.title, g.url]])}
   <div class="g-meta"><a class="catl" href="/intel/${c.id}/" style="--c:${c.color}"><i></i>${esc(c.name)}</a>${badge(g.status)}${g.published ? `<span>Published <time datetime="${esc(g.published.slice(0, 10))}">${esc(niceDate(g.published))}</time></span>` : ''}${g.lastVerified ? `<span>Last updated <time datetime="${esc(g.lastVerified)}">${esc(niceDate(g.lastVerified))}</time></span>` : ''}${g.version ? `<span>Update ${esc(g.version)}</span>` : ''}</div>
   <h1>${esc(g.title)}</h1>
   <div class="answer glass"><span class="k">Short answer</span><p>${esc(stripTags(g.answer))}</p></div>
-  ${spoil ? '<button class="btn sm ghost spoil-btn" type="button" data-spoil aria-pressed="false">Show spoilers</button><noscript><style>.spoil .answer p,.spoil .g-body{filter:none}</style></noscript>' : ''}${foundHtml && !beside ? `\n  ${foundHtml}` : ''}
-  ${banners.map(([k, t]) => `<p class="banner glass ${k}" role="note">${ICON.warn}<span>${t}</span></p>`).join('')}
+  ${spoil ? '<button class="btn sm ghost spoil-btn" type="button" data-spoil aria-pressed="false">Show spoilers</button><noscript><style>.spoil .answer p,.spoil .g-body{filter:none}</style></noscript>' : ''}
+  ${banners.map(([k, t]) => `<p class="banner glass ${k}" role="note">${ICON.warn}<span>${t}</span></p>`).join('')}${quickHtml ? `\n  ${quickHtml}` : ''}
 </header>
-${hero ? hero + '\n' : ''}${beside && foundHtml ? foundHtml + '\n' : ''}<div class="g-grid">
-  <div class="g-main g-body-wrap"><div class="g-body-host">${bodySections.map((s) => s[2]).join('\n')}</div>${actions}</div>
+${hero ? hero + '\n' : ''}<div class="g-grid">
+  <div class="g-main g-body-wrap"><div class="g-body-host">${mainParts.join('\n')}</div>${actions}${tipHtml}</div>
   <aside class="rail" aria-label="On this page">
     ${searchBox('gq')}
     ${mapcard}
@@ -534,7 +552,7 @@ ${hero ? hero + '\n' : ''}${beside && foundHtml ? foundHtml + '\n' : ''}<div cla
 </article>
 <div class="alerts-box">${alertsForm('guide')}</div>
 </div>`;
-  return page({ url: g.url, title, desc, noindex: !g.index, body, ld, og: 'article', checklist: !!(foundHtml || extra.includes('data-found-toggle')) });
+  return page({ url: g.url, title, desc, noindex: !g.index, body, ld, og: 'article', image: ogImage(g.cat), checklist: !!(foundHtml || extra.includes('data-found-toggle')) });
 }
 
 // ---------- category page ----------
@@ -569,7 +587,7 @@ ${un.length ? `<section class="unconf" aria-labelledby="unc-h"><h2 id="unc-h">${
   // seoTitle / seoLead are optional. The heading, the lede and the hub card stay name, q and blurb.
   const hubTitle = c.seoTitle || `${c.name}: GTA 6 guides`;
   const lead = c.seoLead || c.blurb;
-  return page({ url, title: withBrand(hubTitle), desc: clip(`${lead} ${ok.length} checked guides with sources and status.`, 155), noindex: !idx, body, ld, checklist: pinGuides.length > 0 });
+  return page({ url, title: withBrand(hubTitle), desc: clip(`${lead} ${ok.length} checked guides with sources and status.`, 155), noindex: !idx, body, ld, image: ogImage(c.id), checklist: pinGuides.length > 0 });
 }
 
 // ---------- hub ----------
@@ -672,7 +690,7 @@ function alertsThanksPage() {
   const patchCat = M.live.filter((g) => g.cat === 'updates-patches' && g.kind === 'editorial' && g.version === M.latest).sort((a, b) => (b.lastVerified || '').localeCompare(a.lastVerified || ''))[0]
     || M.live.filter((g) => g.cat === 'updates-patches').sort((a, b) => (b.lastVerified || '').localeCompare(a.lastVerified || ''))[0];
   const patchLink = patchCat ? patchCat.url : '/#patches';
-  return page({ url: '/alerts/thanks/', title: withBrand('You’re on the patch alerts list'), desc: `You signed up for ${BRAND} patch alerts. You’ll get an email when a patch or big GTA 6 news drops, plus a short roundup every week or so.`, noindex: true, here: '/alerts/thanks/', body: `<div class="wrap"><section class="hero"><h1><span class="s">You’re in</span><span class="p">Patch alerts</span></h1><p class="lede">You’re in. You’ll get an email when a patch or big GTA 6 news drops, plus a short roundup every week or so. Unsubscribe anytime.</p><p class="lede">While you wait:</p><p><a class="btn" href="/map">Open the map</a> <a class="btn ghost" href="${patchLink}">Latest patch notes (${esc(M.latest)})</a></p></section></div>` });
+  return page({ url: '/alerts/thanks/', title: withBrand('You’re on the patch alerts waitlist'), desc: `You joined the ${BRAND} patch alerts waitlist. Emails haven’t started yet. When they do, they’ll only cover patches and big GTA 6 news.`, noindex: true, here: '/alerts/thanks/', body: `<div class="wrap"><section class="hero"><h1><span class="s">You’re in</span><span class="p">Patch alerts</span></h1><p class="lede">You’re on the waitlist. Emails haven’t started yet. When they do, they’ll only cover patches and big GTA 6 news. To come off the list, email the address on the <a href="/contact/">contact page</a> and we delete it.</p><p class="lede">While you wait:</p><p><a class="btn" href="/map">Open the map</a> <a class="btn ghost" href="${patchLink}">Latest patch notes (${esc(M.latest)})</a></p></section></div>` });
 }
 
 const thanksPage = () => page({ url: '/intel/submit/thanks/', title: withBrand('Thanks, we got it'), desc: `Your tip reached the ${BRAND} desk.`, noindex: true, body: `<div class="wrap"><section class="hero"><h1><span class="s">Got it</span><span class="p">Thanks</span></h1><p class="lede">A person reads every tip. If it checks out it goes live with your credit. Nothing is published from a single tip without a check.</p><p><a class="btn" href="/intel/">Back to All Intel</a></p></section></div>` });
@@ -751,7 +769,7 @@ function legalPages() {
     desc: `What ${BRAND} stores on your device, what it sends, and what it does not collect. No ads today, and a visit counter that uses no cookies.`,
     script: 'Your data',
     poster: 'Privacy',
-    prose: `<p>This is the honest list for ${esc(BRAND)} as of 9 December 2026. Checked against the code that ships the site, not a generic policy.</p>
+    prose: `<p>This is the honest list for ${esc(BRAND)} as of 20 December 2026. Checked against the code that ships the site, not a generic policy.</p>
 <h2>What stays on your device</h2>
 <p>The site writes a few notes in your browser’s localStorage so the page can remember you. Nothing in that list is sent to us:</p>
 <ul>
@@ -767,10 +785,10 @@ function legalPages() {
 <p>One note lives in sessionStorage, and it lasts only until you close the tab: <code>intel:miss</code>, the searches already sent this visit, so the same dead search is not sent twice.</p>
 <p>Clear it the usual way: your browser’s site data for gtadropz.com. We have no account to log out of, and no copy of those ticks on a server.</p>
 <h2>What we actually receive</h2>
-<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. This site counts visits with GoatCounter, which uses no cookies and collects no personal info. It also counts three kinds of click, with no personal info: opening the map, pressing the patch alerts button, and following a link to Rockstar’s own site. There is no Google Analytics, no pixel, and no ad tag on the site.</p>
+<p>Netlify hosts the site. Like any host, their servers see the ordinary request line: IP address, browser, and the page you asked for. This site counts visits with GoatCounter, which uses no cookies and collects no personal info. It also counts a few kinds of click, with no personal info: opening the map, pressing the patch alerts button, and following a link to Rockstar’s own site. On a guide page it notes which guide the click came from when you open the map, go to another guide, or play a video. That count holds the guide’s web address and the kind of click, nothing you typed and nothing about you. There is no Google Analytics, no pixel, and no ad tag on the site.</p>
 <p>Three forms go to Netlify, because that is how the desk reads them:</p>
 <ul>
-<li><b>Get patch alerts.</b> Your email address and which signup box you used. Your email is used only to send patch alerts, and it is never sold or shared. To get off the list, email the address on the <a href="/contact/">contact page</a> and we delete it.</li>
+<li><b>Patch alerts waitlist.</b> Your email address and which signup box you used. Alert emails haven’t started yet. Your email is kept only for them, and it is never sold or shared. To get off the list, email the address on the <a href="/contact/">contact page</a> and we delete it.</li>
 <li><b>Send a tip or a fix</b> (<a href="/intel/submit/">the form</a>). It stores the kind of tip, an optional guide link, a title, what happened, platform, game update, proof links, the credit name you type, and a yes that we may quote you. It does not ask for your email, a password, or payment.</li>
 <li><b>A search that finds nothing.</b> The words you typed, and any filters, so we can see the gaps. No name is attached.</li>
 </ul>
@@ -946,6 +964,9 @@ for (const g of M.live) {
   const open = (decoded.match(/\(/g) || []).length;
   const close = (decoded.match(/\)/g) || []).length;
   if (open !== close) problems.push(`${g.id}: guide title has unbalanced parentheses`);
+  // A hand-written description is shown whole: never cut, never a fragment.
+  const sdBad = g.seoDesc !== undefined ? seoDescProblem(g.seoDesc) : '';
+  if (sdBad) problems.push(`${g.id}: seoDesc ${sdBad}`);
 }
 const hidden = M.guides.filter((g) => g.problem);
 for (const g of hidden) problems.push(`${g.id}: ${g.problem}`);
@@ -976,7 +997,7 @@ const stale = existing.filter((f) => !want.has(path.normalize(f)) && !(path.dirn
 // Every page in dist/ gets the "Back to top" button (tools/lib/backtotop.mjs), except the full-screen /map page.
 {
   const all = [];
-  const walkAll = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walkAll(f); else if (f.endsWith('.html')) all.push(path.relative(P('dist'), f)); } };
+  const walkAll = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walkAll(f); else if (f.endsWith('.html')) all.push(path.relative(P('dist'), f).split(path.sep).join('/')); } };
   walkAll(P('dist'));
   for (const k of all) if (out.has(k)) out.set(k, withPwa(withBackToTop(out.get(k), k)));
 }

@@ -271,9 +271,11 @@ function measureFree() {
   if (wide) free.l = Math.min(cw * 0.45, hr.right - c.left + 12); else free.t = Math.min(ch * 0.5, hr.bottom - c.top + 8);
   if (!el('card').hidden) { const k = el('card').getBoundingClientRect(); if (wide) free.r = Math.max(free.l + 200, k.left - c.left - 12); else free.b = Math.max(free.t + 140, k.top - c.top - 8); }
   const ctrl = box($('.ctrl'));
-  if (!wide) free.r = Math.min(cw - 58, ctrl.w ? ctrl.l - 6 : cw - 58);
+  // phone with a card open: the buttons sit in a row along the top, not in a column on the right
+  if (!wide) { if (ctrl.w > cw / 2) free.t = Math.max(free.t, ctrl.b + 6); else free.r = Math.min(cw - 58, ctrl.w ? ctrl.l - 6 : cw - 58); }
 }
-const pad = () => ({ left: Math.round(free.l), right: Math.round(Math.max(0, cw - free.r)), top: Math.round(free.t), bottom: Math.round(Math.max(0, ch - free.b)) });
+// MapLibre throws on a negative inset. A hidden panel measures 0 x 0, which made top negative on phones with a card open.
+const pad = () => ({ left: Math.max(0, Math.round(free.l)), right: Math.round(Math.max(0, cw - free.r)), top: Math.max(0, Math.round(free.t)), bottom: Math.round(Math.max(0, ch - free.b)) });
 
 /* ---------- camera: the old km camera <-> MapLibre ---------- */
 // A shared link keeps the canvas map's numbers (#x=&y=&z=&yaw=&pitch=, z = camera distance in km). The
@@ -993,7 +995,9 @@ function select(p, fromMap = false, focus = false) {
   el('card-status').className = 'lab ' + p.status; el('card-status').textContent = p.status;
   el('card-cat').textContent = cat.one || cat.label.replace(/s$/, ''); el('card-cat').style.setProperty('--c', cat.color);
   el('card-name').textContent = p.layer === 'challenge' ? p.challengeName + ': ' + p.name : p.name;
-  el('card-where').textContent = [p.area, REG[p.region]?.name || (p.region === null ? 'region not confirmed' : '')].filter(Boolean).join(' · ');
+  // Area, then region; when the area is the region itself (Vice City in Vice City) it is shown once.
+  const where = [p.area, REG[p.region]?.name || (p.region === null ? 'region not confirmed' : '')].filter(Boolean);
+  el('card-where').textContent = where.filter((t, i) => where.findIndex((u) => u.toLowerCase() === t.toLowerCase()) === i).join(' · ');
   paintShot(p);
   el('card-found').hidden = p.layer === 'challenge';
   el('card-prec').textContent = p.w ? PREC[p.precision](p) + (p.mw.length ? ` It has ${p.mw.length + 1} spots: numbered on the map while this card is open.` : '') : 'Not on the map yet: no source says exactly where.';

@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "_help": "The Leonida map. One entry per place. Edit here, then run: node tools/build-map.mjs (writes dist/data/map.js; --check validates only). pos is [x, y] in Open GTA 6 Map units (0 to 1024 across the map, y grows south; 1 unit = 32 m in game), the same numbers as https://github.com/fbritoferreira/gta6 data/locations.json, so a pin can be checked against that data. precision: 'spot' = we stood there ourselves or Rockstar placed it; 'mapped' = the community map data has this exact thing at this point (mapRef names the record); 'near' = pinned at the named landmark right beside it (mapRef); 'area' = only the town or district is known, so the pin sits at its middle; 'region' = only the region is known. pos null = no source says where yet (listed under Not placed yet). more = extra exact points that belong to the same entry (parts, labs, wrecks), shown when it is open. status follows the site's labels: Official, Tested, Reported, Patched, Unverified. A place may only be Tested with checked.on, checked.version and checked.platform. cat: weapon, vehicle, secret, meditation, money, mission, landmark, service, watch. Map data: Open GTA 6 Map (fbritoferreira) and GTADB.ORG, CC BY 4.0.",
- "updated": "2026-12-19",
+ "updated": "2026-12-26",
  "regions": [
   {
    "id": "vice-city",
@@ -1325,6 +1325,11 @@
      "publisher": "Push Square",
      "url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-find-cars-wyman-mission-walkthrough/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -1446,6 +1451,11 @@
      "publisher": "GamesRadar+",
      "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-fastest-cars/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/best-gta-6-standout-vehicles/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -1901,6 +1911,11 @@
      "publisher": "Push Square",
      "url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-find-cars-wyman-mission-walkthrough/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -1931,6 +1946,11 @@
      "publisher": "Push Square",
      "url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-find-cars-wyman-mission-walkthrough/",
+     "read": "2026-12-20"
     }
    ],
    "needs": "Ultimate Edition only.",
@@ -2051,6 +2071,11 @@
      "publisher": "Push Square",
      "url": "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -2118,6 +2143,11 @@
      "publisher": "PC Gamer",
      "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-bf-bandito-location/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-bf-bandito-77-steal-location-how/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -2434,6 +2464,11 @@
      "publisher": "GamesRadar+",
      "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cut-off-tool-how-to-unlock/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "HotCars",
+     "url": "https://www.hotcars.com/gta-6-shipping-container-cars/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -2452,14 +2487,14 @@
     498.6
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
    "summary": "Scan the No Flusher tags with WAiNK before you go. The garage stays shut until that chain is done. It is a modified Truffade Thrax that GamesRadar ranks as the fastest car in the game. No keys or tracker, but $70,000 to register. Where: Behind the garage doors on the west side of the building on Starfish Island, north of the southern middle dock.",
    "how": [
     "Do this first: scan 10 of the 15 No Flusher tags around Vice Beach with WAiNK, then follow the group-chat clues. Our page is [[no-flushers-dr-merle|No Flushers and Dr. Merle]]. The garage stays locked until that is done. The tag count is from the sources, not these clips.",
     "On Starfish Island, the house is north of the southern middle dock. Deal with the two security guards, then open the garage doors on the west side of the building. The island, the west side and the two guards are from the sources, not these clips.",
-    "Drive the Thrax off before security reacts. Sources say it has no keys and no tracker. In this playthrough she drove it out with no key prompt shown, and it registered at Pay 'N Spray for $70,000."
+    "Drive the Thrax off before security reacts. Sources say it has no keys and no tracker. In our clip she drove it out with no key prompt shown. At Pay 'N Spray, Register showed $70,000 and a lock, and the menu read 23/23 Stored vehicles. The clip does not show a completed registration."
    ],
-   "reward": "Fastest Thrax variant; registration $70,000.",
+   "reward": "Fastest Thrax variant; registration fee $70,000.",
    "needs": "No Flusher tags finished first. Private property with security.",
    "sources": [
     {
@@ -2481,7 +2516,14 @@
    "mapRef": {
     "id": "standout-vehicle-049",
     "name": "Truffade Andrew Node's Thrax"
-   }
+   },
+   "checked": {
+    "on": "2026-12-12",
+    "version": "1.003.001",
+    "platform": "PS5",
+    "clip": "https://gtadropz.com/img/intel/howto/andrew-node-09-take-the-car.mp4"
+   },
+   "statusNote": "Tested in our own playthrough: we got in with no key prompt and drove it out of the garage. At Pay 'N Spray, Register showed $70,000 and a lock; the clip does not show a completed registration."
   },
   {
    "id": "thrax-dalton-island",
@@ -2610,6 +2652,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/street-racer/mojito-tempesta/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-pegassi-tempesta/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -2689,6 +2736,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/blinged-up/gold-rope-infernus/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/best-gta-6-standout-vehicles/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -2707,7 +2759,13 @@
     500.4
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Found on Starfish Island in our own playthrough. The other details on this page are still from the sources.",
    "summary": "A one-off Pegassi Vitello with a custom finish (Dexerto speed 8.6). Where: At Dante Fresh's mansion on Starfish Island.",
    "how": [
     "Go to the spot named above.",
@@ -2720,6 +2778,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/ultra-luxe/dantes-vitello/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/best-gta-6-standout-vehicles/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -2751,6 +2814,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/ultra-luxe/dolce-vita-rsx/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/best-gta-6-standout-vehicles/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -2782,6 +2850,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/street-racer/tsunami-zorrusso/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-bulletproof-car-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -2800,7 +2873,13 @@
     494.2
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Found on Starfish Island in our own playthrough. The other details on this page are still from the sources.",
    "summary": "A leopard-print Piccia Furia from the Leonida Man set (Dexerto speed 7.8). Where: At a luxury residence on Starfish Island.",
    "how": [
     "Go to the spot named above.",
@@ -2813,6 +2892,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/leonida-man/big-cat-furia/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-leonida-man-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -3129,6 +3213,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/ripped-shredded/devils-rope-gauntlet/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-bulletproof-car-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -3160,6 +3249,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/ripped-shredded/revenant-gauntlet/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-ripped-shredded-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -3311,6 +3405,11 @@
      "publisher": "Push Square",
      "url": "https://www.pushsquare.com/guides/gta-6-moses-vehicle-drop-off-locations",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-sultan-location-and-how-to-get-moses-sultan/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -3343,6 +3442,11 @@
      "publisher": "Push Square",
      "url": "https://www.pushsquare.com/guides/gta-6-moses-vehicle-drop-off-locations",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-moses-vehicle-drop-off-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -3375,6 +3479,11 @@
      "publisher": "Push Square",
      "url": "https://www.pushsquare.com/guides/gta-6-moses-vehicle-drop-off-locations",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-moses-vehicle-drop-off-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -3405,6 +3514,11 @@
      "publisher": "VGC",
      "url": "https://www.videogameschronicle.com/guide/gta-6-dubious-provenance-walkthrough-should-you-trust-halifax/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-benedict-halifax-full-dubious-provenance-walkthrough/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -3432,6 +3546,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/driveshaft-famous/driveshaft-hustler/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -3463,6 +3582,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/hot-rods/red-hot-hustler/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-fumigated-house-mystery-capri-get-vapid-red-hot-hustle/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -3495,6 +3619,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/driveshaft-famous/driveshaft-banshee/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-driveshaft-famous-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -3558,6 +3687,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/law-order/enforcer-coquette/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-law-and-order-standout-police-vehicles/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -3589,6 +3723,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/street-racer/drifter-elegy/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "HotCars",
+     "url": "https://www.hotcars.com/gta-6-best-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -3607,7 +3746,13 @@
     497.4
    ],
    "precision": "mapped",
-   "status": "Reported",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Found on Starfish Island in our own playthrough. The other details on this page are still from the sources.",
    "summary": "A gold-finished Benefactor Dubsta SUV from the Blinged Up set. Where: At a wealthy residence on Starfish Island.",
    "how": [
     "Go to the spot named above.",
@@ -3620,6 +3765,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/blinged-up/gilded-dubsta/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-golden-car-locations-and-how-to-get-them/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -3699,6 +3849,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/all-terrain/black-moth-kamacho/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-black-moth-kamacho-location-and-how-to-get-it/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4047,6 +4202,11 @@
      "publisher": "GamesRadar+",
      "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-ultimate-edition-pre-order-bonuses/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/how-to-claim-gta-6-ultimate-edition-and-pre-order-rewards/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4293,6 +4453,11 @@
      "publisher": "PC Gamer",
      "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-first-plane-and-helicopter/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-how-to-get-a-fighter-jet-plane-and-helicopter/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4410,6 +4575,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/ultra-luxe/atlantic-volatus/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-ultra-luxe-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4441,6 +4611,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/throwback/love-fist-shamal/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-unique-private-jet-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4472,6 +4647,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/swamp-style/bogskimmer-sea-sparrow/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4503,6 +4683,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/retro/silver-bullet-mallard/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4534,6 +4719,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/hot-rods/blazing-mallard/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "HotCars",
+     "url": "https://www.hotcars.com/gta-6-hot-rod-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4565,6 +4755,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/retro/stolen-valor-300-h/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-retro-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4627,6 +4822,11 @@
      "publisher": "GamesRadar+",
      "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-ultimate-edition-pre-order-bonuses/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/how-to-claim-gta-6-ultimate-edition-and-pre-order-rewards/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4658,6 +4858,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/fine-art/street-art-squalo/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4689,6 +4894,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/swamp-style/dr-sheehans-airboat/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4720,6 +4930,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/swamp-style/kowaachobee-airboat/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-swamp-style-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4751,6 +4966,11 @@
      "publisher": "VGC",
      "url": "https://www.videogameschronicle.com/guide/gta-6-vice-city-retro-easter-egg-walkthrough-rewards/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Screen Rant",
+     "url": "https://screenrant.com/gta-6-portal-to-2002-vice-city-guide/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -4778,6 +4998,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/chopper/cultist-nightblade/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "HotCars",
+     "url": "https://www.hotcars.com/gta-6-chopper-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4809,6 +5034,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/chopper/midnight-sun-avarus/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "HotCars",
+     "url": "https://www.hotcars.com/gta-6-chopper-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4840,6 +5070,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/blinged-up/booty-fcr-1000/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Screen Rant",
+     "url": "https://screenrant.com/gta-6-best-standout-motorcycles/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4871,6 +5106,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/fine-art/hung-carbon-rs/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-fine-art-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4902,6 +5142,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/race-bikes/pharaoh-sanchez/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -4933,6 +5178,11 @@
      "publisher": "Dexerto",
      "url": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/race-bikes/emilios-lectro/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-race-bikes-standout-vehicle-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -5789,6 +6039,11 @@
      "publisher": "Game Rant",
      "url": "https://gamerant.com/gta-6-saber-shipping-facility-robbery-key-valuables-locations/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-guardia-brothers-robbery-locations-safe-codes-and-loot/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -5822,6 +6077,11 @@
      "publisher": "Game Rant",
      "url": "https://gamerant.com/gta-6-casa-guardia-safe-code-key-valuable-guardia-brothers-assault-rifle/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-guardia-brothers-robbery-locations-safe-codes-and-loot/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -5855,6 +6115,11 @@
      "publisher": "Game Rant",
      "url": "https://gamerant.com/gta-6-chatfield-storage-logistics-safe-code-key-valuable/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-purple-drank-emerus-location-and-chatfield-storage-safe-code/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -5925,6 +6190,11 @@
      "publisher": "Game Rant",
      "url": "https://gamerant.com/gta-6-biker-hideout-robbery-safe-code-key-valuable-locations/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-final-chapter-robbery-locations-safe-codes-and-loot/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -5957,6 +6227,11 @@
      "publisher": "Game Rant",
      "url": "https://gamerant.com/gta-6-carter-mining-boathouse-robbery-guide-key-valuables-location-safe-code/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-carter-mining-boathouse-safe-code/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -6050,6 +6325,11 @@
      "publisher": "Push Square",
      "url": "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-underwater-meteorite-research-facility-locations-code/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -6336,6 +6616,11 @@
      "publisher": "PC Gamer",
      "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-vault-how-to-open/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -6580,7 +6865,13 @@
     608.4
    ],
    "precision": "area",
-   "status": "Reported",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Finished in our own playthrough. The steps, rewards and timings on this page are still from the sources.",
    "summary": "A Strangers & Freaks chain: search for the Skunk Ape, inspect three of nine tree effigies in Pelican Valley, then help Kirk find 'Mr. Mangrove'. The ending depends on whom you shoot. Where: Flyers at Skeeter's bar in Hamlet or the Rusty Anchor in north Key Lento; Kirk meets you near Pelican River at night.",
    "how": [
     "Start: read a 'Have You Seen Skunk Ape???' flyer to add Kirk to your phone, then call him. Flyers are at Skeeter's bar in Hamlet and the Rusty Anchor in north Key Lento. Rock Paper Shotgun found one at Chuck's Tackle & Shot.",
@@ -8946,6 +9237,11 @@
      "publisher": "Game Rant",
      "url": "https://gamerant.com/gta-6-how-rob-san4san-janjak-garage-safe-code-vice-city/",
      "read": "2026-11-25"
+    },
+    {
+     "publisher": "VGC",
+     "url": "https://www.videogameschronicle.com/guide/gta-6-janjaks-garage-safe-code/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -10347,14 +10643,21 @@
     610.6
    ],
    "precision": "area",
-   "status": "Unverified",
-   "summary": "The story car carries a vanity plate reading 'ASS MAN' with a flamingo between the words, a nod to Kramer's plate in Seinfeld's 'The Fusilli Jerry'. Where: On the rear plate of the red Phoenix that Jason takes out of the Hamlet police impound in the Chapter 1 mission 'Unwanted Attention'.",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Tested in our own playthrough: finishing the fishing with Cal gives you the car with this plate, and it stays yours. The Seinfeld reference, the Phoenix model and the impound scene are still from the sources.",
+   "summary": "Finish the fishing with Cal and the car with the 'ASS MAN' vanity plate is yours to keep. The plate has a flamingo between the words, a nod to Kramer's plate in Seinfeld's 'The Fusilli Jerry'. Where: On the rear plate of the red Phoenix that Jason takes out of the Hamlet police impound in the Chapter 1 mission 'Unwanted Attention'.",
    "how": [
+    "Finish the fishing with Cal. You are given the car with the ASS MAN plate, and it stays yours (our own playthrough).",
     "During Unwanted Attention (Chapter 1), look at the rear plate of the Phoenix.",
     "Sources disagree: Vice City DB says Eurogamer and Screen Rant reported it; those pages were not opened. Some write it as one word, ASSMAN."
    ],
-   "reward": "None; reference only.",
-   "needs": "Chapter 1 story mission.",
+   "reward": "The car with the ASS MAN plate, yours to keep.",
+   "needs": "Finish the fishing with Cal to get the car. Seeing the plate takes the Chapter 1 story mission Unwanted Attention.",
    "sources": [
     {
      "publisher": "Red Bull Gaming",
@@ -10536,7 +10839,13 @@
     418.5
    ],
    "precision": "near",
-   "status": "Unverified",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Finished in our own playthrough. The steps, rewards and timings on this page are still from the sources.",
    "summary": "A five-part Lucia-only strand involving the Cellerica company. Where: Andy calls Lucia and texts her his address in Belville after Top Billing.",
    "how": [
     "Chapter 3: after Top Billing, answer Andy's call as Lucia and go to the Belville address."
@@ -10576,7 +10885,13 @@
     515.0
    ],
    "precision": "area",
-   "status": "Unverified",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Finished in our own playthrough. The steps, rewards and timings on this page are still from the sources.",
    "summary": "Street-racing strand. 'Race Against Yago' is time-sensitive and missable. Where: With the Hit 'n' Run VC racers in Salton, Vice City, once Vice City opens.",
    "how": [
     "Chapter 3: start Join a Street Race in Salton (either character).",
@@ -10610,7 +10925,13 @@
    "cat": "mission",
    "pos": null,
    "precision": "region",
-   "status": "Unverified",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Finished in our own playthrough. The steps, rewards and timings on this page are still from the sources.",
    "summary": "A six-part stunt-promotion strand that counts toward Strangers & Freaks. Where: A stuntman at a stunt show near Ocean Beach; later parts go to La Perle, Sundown Airfield and Neo Paloma Apartments.",
    "how": [
     "Chapter 3: meet the stuntman near Ocean Beach (The Unknown Stuntman).",
@@ -10647,7 +10968,13 @@
     375.8
    ],
    "precision": "mapped",
-   "status": "Unverified",
+   "status": "Tested",
+   "checked": {
+    "on": "2026-12-22",
+    "version": "1.003.001",
+    "platform": "PS5"
+   },
+   "statusNote": "Finished in our own playthrough. The steps, rewards and timings on this page are still from the sources.",
    "summary": "A Jason-only flying and smuggling strand of five quests that counts toward Strangers & Freaks. Where: Pete calls Jason; the first job is at Sundown Airfield in Leonard County, later ones from Wild Hog and Southpoint airfields.",
    "how": [
     "Chapter 4: take Pete's call as Jason and go to Sundown Airfield."
@@ -14188,13 +14515,13 @@
    "pos": null,
    "precision": "region",
    "status": "Reported",
-   "summary": "There are 9 Hit 'N' Run VC street races at 4 meetups in Vice City: 3 in Salton, 2 in La Perle, 2 on Gloriana Key and 2 in Ocean Beach. They open in Chapter 3 once Jason wins Join a Street Race. The two Ocean Beach races pay the most: $5,000 and $6,000 for first (IGN, LootMapped).",
+   "summary": "There are 9 Hit 'N' Run VC street races at 4 meetups in Vice City: 3 in Salton, 2 in La Perle, 2 on Gloriana Key and 2 in Ocean Beach. They open in Chapter 3 once Jason wins Join a Street Race. An in-game screen on 21 Dec 2026 shows Rialto Run's max payout as $10,000. Beach Blast pays up to $6,000 for first (IGN).",
    "how": [
     "Play Dealer's Choice in Chapter 3. A bit later Manuel adds Jason to a group chat and invites him to a race (LootMapped, gta6locations).",
     "Do the optional mission Join a Street Race in Salton, near the edge of Little Cuba. If you don't see it, switch to Jason (LootMapped).",
     "You don't need your own car for that first race. Bring your own and it has to be rated about 500 to 780 (LootMapped). Unverified, one source (LootMapped): the organiser rents one for $600 to $900, and that first race pays $3,000.",
     "Win it and the other Hit 'N' Run VC races show up on the map. Filter the map by Activities > Racing (LootMapped, gta6locations).",
-    "All 9 races. Ratings, buy-ins and 1st-place pay match on IGN and LootMapped. Neither lists a buy-in for the La Perle races. Buy-in is the minimum; renting a car at the meet costs extra (IGN). Lap and racer counts are on IGN.",
+    "All 9 races. For Salton, La Perle and Gloriana Key, ratings, buy-ins and 1st-place pay match on IGN and LootMapped. Neither lists a buy-in for the La Perle races. Ocean Beach buy-in and Rialto Run's payout are in the lines below.",
     "Shoreline, Salton. Rating 500-780. Buy-in from $150. 1st place $1,500 (IGN, LootMapped).",
     "Freeway Run, Salton. Rating 500-780. Buy-in from $150. 1st place $1,900 (IGN, LootMapped).",
     "Airport Run, Salton. Rating 500-780. Buy-in from $150. 1st place $2,250 (IGN, LootMapped).",
@@ -14202,18 +14529,18 @@
     "Mural Tour, La Perle. Rating 500-850. Buy-in not listed. 1st place $3,150 (IGN, LootMapped).",
     "Port Cruise, Gloriana Key. Rating 500-850. Buy-in from $250. 1st place $2,500 (IGN, LootMapped).",
     "The Tunnel, Gloriana Key. Rating 500-850. Buy-in from $250. 1st place $3,150 (IGN, LootMapped).",
-    "Rialto Run, Ocean Beach. Rating 500-999. Buy-in from $500. 1st place $5,000. 6 racers (IGN, LootMapped).",
-    "Beach Blast, Ocean Beach. Rating 500-999. Buy-in from $500. 1st place $6,000. 2 laps, 4 racers (IGN, LootMapped).",
+    "Rialto Run, Ocean Beach. Rating 500-999. 6 racers. An in-game screen on 21 Dec 2026 shows a max payout of $10,000. IGN and LootMapped list $5,000 for first place.",
+    "Beach Blast, Ocean Beach. Rating 500-999. Up to $6,000 for first place. 2 laps, 4 racers (IGN).",
     "Salton (3 races). Unverified, one source (LootMapped): one meet about 200 m south of the Vice River, close to where Join a Street Race starts.",
     "La Perle (2 races). Unverified, one source (LootMapped): Little Cuba Run and Mural Tour start side by side in the Stockyard area, about 250 m west of the Avis. gta6locations calls it a gas station meetup.",
     "Gloriana Key (2 races). Unverified, one source (LootMapped): a big parking area about 250 m north of the public restrooms on the south of the key. gta6locations describes this meet differently. Port Cruise and The Tunnel also have a page at /intel/money-making/hit-n-run-vc-gloriana-key/.",
-    "Ocean Beach (2 races). Unverified, one source (LootMapped): a parking garage 60 to 70 m west of Effluvia. Buy-in from $500, and renting a car costs from $300 (IGN). Rialto Run and Beach Blast pay the most.",
-    "Best order: Salton first (cheapest buy-in, lowest rating cap), then La Perle and Gloriana Key, and Ocean Beach last once you have a fast car. The two Ocean Beach races alone pay $11,000 (LootMapped).",
+    "Ocean Beach (2 races). Unverified, one source (LootMapped): a parking garage 60 to 70 m west of Effluvia. Buy-in is $1,000+ and vehicle rental is $600+ (in-game screen, 21 Dec 2026). IGN listed buy-in from $500 and rental from $300.",
+    "Best order: Salton first (cheapest buy-in, lowest rating cap), then La Perle and Gloriana Key, and Ocean Beach last once you have a fast car.",
     "Unverified, one source (LootMapped): the 9 street races count toward the Earn Cash, Not Kudos trophy (win 20 different races) and 100% (30 different races). No second source. Rockstar has not published a race list, and the 1.003.000 and 1.003.001 notes do not change street races."
    ],
-   "reward": "1st place from $1,500 (Shoreline) to $6,000 (Beach Blast). Ocean Beach pays the most (IGN, LootMapped).",
-   "needs": "Chapter 3, after winning Join a Street Race. Buy-in from $150 in Salton to $500 at Ocean Beach.",
-   "statusNote": "Reported: 9 races, 4 meetups, ratings, buy-ins and 1st-place pay. Unverified, one source: meetup distances, $600-$900 rental, $3,000 first-race pay, trophy and 100% count. Not from Rockstar.",
+   "reward": "Rialto Run max payout $10,000 (in-game screen, 21 Dec 2026). Beach Blast up to $6,000 for first place (IGN).",
+   "needs": "Chapter 3, after winning Join a Street Race. Ocean Beach buy-in $1,000+ (in-game screen, 21 Dec 2026).",
+   "statusNote": "Reported: 9 races and 4 meetups. Unverified: meetup distances, rental, first-race pay, trophy count. Ocean Beach buy-in and Rialto payout follow the 21 Dec in-game screen.",
    "sources": [
     {
      "publisher": "IGN",
@@ -14589,6 +14916,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Racing_Challenges",
      "read": "2026-12-11"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -14626,6 +14958,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Racing_Challenges",
      "read": "2026-12-11"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -14662,6 +14999,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Racing_Challenges",
      "read": "2026-12-11"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -15030,6 +15372,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
      "read": "2026-12-12"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -15061,6 +15408,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
      "read": "2026-12-12"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -15091,6 +15443,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
      "read": "2026-12-12"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-m7-robbery-locations-safe-code-and-loot/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -15121,6 +15478,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
      "read": "2026-12-12"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -15151,6 +15513,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
      "read": "2026-12-12"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -15180,6 +15547,11 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
      "read": "2026-12-13"
+    },
+    {
+     "publisher": "Screen Rant",
+     "url": "https://screenrant.com/gta-6-missable-collectibles-quests-items-chapter-2/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -15211,6 +15583,11 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
      "read": "2026-12-13"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-right-wing-americas-hero-collectible-card-set-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -15436,6 +15813,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
      "read": "2026-12-13"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-port-gellhorn-robberies-all-locations-and-safe-codes/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -15592,6 +15974,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
      "read": "2026-12-16"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-all-kingfishers-robbery-locations-safe-code-and-loot/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -15630,6 +16017,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
      "read": "2026-12-16"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -15661,6 +16053,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
      "read": "2026-12-16"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -15715,6 +16112,11 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
      "read": "2026-12-16"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations/",
+     "read": "2026-12-20"
     }
    ]
   },
@@ -15749,6 +16151,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
      "read": "2026-12-17"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -15787,6 +16194,11 @@
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
      "read": "2026-12-17"
+    },
+    {
+     "publisher": "KeenGamer",
+     "url": "https://www.keengamer.com/articles/guides/gta-6-vice-city-robberies-all-locations-and-safe-codes/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -15881,6 +16293,11 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
      "read": "2026-12-17"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-the-legends-of-ratface-collectible-card-set-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -15944,6 +16361,11 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-lummox-county/",
      "read": "2026-12-17"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-jack-of-hearts-dancers-card-locations",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -15975,6 +16397,11 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
      "read": "2026-12-17"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-the-legends-of-ratface-collectible-card-set-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -16038,6 +16465,11 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
      "read": "2026-12-18"
+    },
+    {
+     "publisher": "Game Rant",
+     "url": "https://gamerant.com/gta-6-how-get-cockroach-xtreme-556-assault-rifle-ar-location-no-92/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -16069,6 +16501,11 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
      "read": "2026-12-18"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-vice-city-flamingos-collectible-card-set-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -16131,6 +16568,11 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
      "read": "2026-12-18"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-key-lento-collectibles-and-secrets-walkthrough",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -16269,6 +16711,11 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
      "read": "2026-12-19"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-key-lento-collectibles-and-secrets-walkthrough",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -16300,6 +16747,11 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
      "read": "2026-12-19"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-key-lento-collectibles-and-secrets-walkthrough",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -16336,6 +16788,11 @@
      "publisher": "GameSpot",
      "url": "https://www.gamespot.com/articles/gta-6-luxury-watches-guide/",
      "read": "2026-12-19"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-nine1nine-dancers-collectible-card-set-locations/",
+     "read": "2026-12-20"
     }
    ],
    "mapRef": {
@@ -16378,6 +16835,1379 @@
     "id": "luxury-watch-010",
     "name": "Kaleidoscope"
    }
+  },
+  {
+   "id": "bret-place-porch-card",
+   "name": "Collectible card: Pricilla Pace (Bronze) (porch across from Bret's place)",
+   "region": "mount-kalaga",
+   "area": "Across the street from Bret's place, Mount Kalaga, Lummox County",
+   "cat": "money",
+   "pos": [
+    425.5,
+    281.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Pricilla Pace (Bronze, Jack of Hearts Dancers), a collectible card on the back porch of a house across the street from Bret's place, Jason's army buddy who starts the hunting missions (GameSpot). The homeowner and his dog might turn hostile. Pinned beside our Bret Vogel pin, which sits at Killtelligence Provisions.",
+   "how": [
+    "Go to Bret's place, Killtelligence Provisions in Mount Kalaga National Park, where Jason's hunting missions start.",
+    "Cross the street to the house opposite and check its back porch for the card (GameSpot).",
+    "Watch out: the homeowner and his dog might turn hostile when you step on the property (GameSpot)."
+   ],
+   "reward": "1 collectible card (Jack of Hearts Dancers set).",
+   "needs": "None listed. The homeowner and dog may turn hostile.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-lummox-county/",
+     "read": "2026-12-20"
+    }
+   ],
+   "mapRef": {
+    "id": "fence-010",
+    "name": "Killtelligence Provisions"
+   }
+  },
+  {
+   "id": "janjak-garage-roof-card",
+   "name": "Collectible card: Femi-Nemesis (Gold) (roof near Janjak's Garage, La Perle)",
+   "region": "vice-city",
+   "area": "Roof of a building near Janjak's Garage, La Perle, Vice City",
+   "cat": "money",
+   "pos": [
+    473.2,
+    474.1
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Femi-Nemesis (Gold, ED Comics Universe), a collectible card on the roof of a building near Janjak's Garage, a front used by the San4San gang (GameSpot). Pinned beside our Janjak's Garage pin.",
+   "how": [
+    "Go to the southern section of Del Rio Boulevard by Janjak's Garage in La Perle (GameSpot).",
+    "Climb onto the Janjak's Garage rooftop using a dumpster (GameSpot).",
+    "Cross to the opposite building, trying not to get spotted; the card is on that roof (GameSpot)."
+   ],
+   "reward": "1 collectible card (ED Comics Universe set).",
+   "needs": "San4San gang members nearby; avoid being spotted.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-20"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-ed-comics-universe-collectible-card-set-locations/",
+     "read": "2026-12-20"
+    }
+   ],
+   "mapRef": {
+    "id": "gang-operation-018",
+    "name": "JanJak\u2019s Garage"
+   }
+  },
+  {
+   "id": "waning-sands-vitello-manor-card",
+   "name": "Collectible card: Maximus Goldbart (Yellow) (Vitello manor, Flamingo Parkway)",
+   "region": "vice-city",
+   "area": "Manor with multiple garages, Flamingo Pkwy, Waning Sands",
+   "cat": "money",
+   "pos": [
+    533.2,
+    394.4
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Maximus Goldbart (Yellow, Los Santos Pounders), a collectible card at the manor with multiple garages along Flamingo Parkway in Waning Sands, where Randy's Wish List sends you to steal a Pegassi Vitello (GameSpot). Pinned beside our Waning Sands villa pin.",
+   "how": [
+    "Follow Flamingo Parkway in Waning Sands to the gated manor with multiple garages (GameSpot; our Waning Sands villa pin).",
+    "Look for the card at the manor (GameSpot). The Pegassi Vitello for Randy is kept here."
+   ],
+   "reward": "1 collectible card (Los Santos Pounders set), plus the Pegassi Vitello if you're doing Randy's list.",
+   "needs": "None listed for the card.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-leonard-county-belville-waning-sands/",
+     "read": "2026-12-20"
+    }
+   ],
+   "mapRef": {
+    "id": "vehicle-request-006",
+    "name": "Pegassi Vitello (Randy's request)"
+   }
+  },
+  {
+   "id": "payday-loan-roof-card",
+   "name": "Collectible card: Chibuike Bello (Silver) (Payday Loan Store roof, Little Cuba)",
+   "region": "vice-city",
+   "area": "Payday Loan Store roof, NW 4th Avenue, Little Cuba, Vice City",
+   "cat": "money",
+   "pos": [
+    471.7,
+    498.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Chibuike Bello (Silver, Los Santos Panic), a collectible card on a ledge next to a deck chair and a ladder on the roof of the Payday Loan Store on NW 4th Avenue in Little Cuba, the store Lucia tried to rob in the prologue (GameSpot). You can also pick up the gun she discarded there. Pinned beside our Low Point Nipper pin, which our entry puts on a roof vent opposite the store.",
+   "how": [
+    "Go to the Payday Loan Store on NW 4th Avenue in Little Cuba, the store from Lucia's prologue robbery (GameSpot).",
+    "Climb the ladder to the roof. The card is on a ledge next to a deck chair and a ladder (GameSpot).",
+    "Lucia's discarded Low Point Nipper .38 can be picked up here too (GameSpot)."
+   ],
+   "reward": "1 collectible card (Los Santos Panic set), plus Lucia's Low Point Nipper .38.",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-20"
+    },
+    {
+     "publisher": "PowerPyx",
+     "url": "https://www.powerpyx.com/gta-6-los-santos-panic-collectible-card-set-locations/",
+     "read": "2026-12-20"
+    }
+   ],
+   "mapRef": {
+    "id": "unique-weapon-083",
+    "name": "Low Point Nipper .38"
+   }
+  },
+  {
+   "id": "kenton-shop-barrel-card",
+   "name": "Collectible card: Marquise Bernard (barrel at Kenton's shop, Key Lento)",
+   "region": "leonida-keys",
+   "area": "Island Dreams Boat Charters, Kenton's shop, Key Lento",
+   "cat": "money",
+   "pos": [
+    450.2,
+    690.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Marquise Bernard (Los Santos Panic), a collectible card on a barrel at the left-hand side of the shop's exterior where you meet Kenton, who sends you diving for Underwater Discoveries (GameSpot). Pinned beside our Kenton's charter boat pin, at the dock next to Island Dreams Boat Charters.",
+   "how": [
+    "Go to Island Dreams Boat Charters in Key Lento, the yellow waterfront shop where you meet Kenton.",
+    "Look at the left-hand side of the shop's exterior for a barrel; the card is on it (GameSpot)."
+   ],
+   "reward": "1 collectible card (Los Santos Panic set).",
+   "needs": "None listed. You meet Kenton in a Chapter 1 mission.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-21"
+    }
+   ],
+   "mapRef": {
+    "id": "fence-014",
+    "name": "Kenton"
+   }
+  },
+  {
+   "id": "strachan-construction-card",
+   "name": "Collectible card: Georgia (Purple) (Steven Strachan Construction, Key Lento)",
+   "region": "leonida-keys",
+   "area": "Steven Strachan Construction, next to Three Sheets Liquor, Key Lento",
+   "cat": "money",
+   "pos": [
+    436,
+    699.3
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Georgia (Purple, Nine1Nine Dancers), a collectible card in the storage room at the back of Steven Strachan Construction, right next to the liquor store that hides the exotic animal operation (GameSpot). Pinned beside our Exotic Animals Front pin, which is behind Three Sheets Liquor.",
+   "how": [
+    "Find Three Sheets Liquor in Key Lento, the liquor store with the exotic animal operation behind it (GameSpot).",
+    "Go to Steven Strachan Construction right next to it, then to the back, and check the storage room (GameSpot)."
+   ],
+   "reward": "1 collectible card (Nine1Nine Dancers set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-21"
+    }
+   ],
+   "mapRef": {
+    "id": "gang-operation-025",
+    "name": "Exotic Animals Front"
+   }
+  },
+  {
+   "id": "rv-park-bulletin-card",
+   "name": "Collectible card: Flamer (White) (RV Park bulletin board, Watson Bay)",
+   "region": "ambrosia",
+   "area": "RV Park (Dominator Buggy, Paradise Garage), Watson Bay",
+   "cat": "money",
+   "pos": [
+    388.1,
+    606.1
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Flamer (White, Right Wing: America's Hero), a collectible card on the bulletin board beside the shed with the restrooms at the RV Park in Watson Bay (GameSpot). With the Ultimate Edition, this is also where you get the Vapid Dominator Buggy and unlock the Paradise Garage. Pinned beside our Dominator buggy pin.",
+   "how": [
+    "Go to the RV Park in Watson Bay, where the Ultimate Edition Dominator Buggy and Paradise Garage are (GameSpot).",
+    "Find the shed with the restrooms and check the bulletin board off to its side (GameSpot)."
+   ],
+   "reward": "1 collectible card (Right Wing: America's Hero set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-21"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-276",
+    "name": "Vapid Wyman's '67 Dominator Buggy"
+   }
+  },
+  {
+   "id": "tyrone-apartments-cards",
+   "name": "Collectible cards: Lev Volkov and Christel (Tyrone's apartments, La Perle)",
+   "region": "vice-city",
+   "area": "Tyrone's apartment complex, La Perle, Vice City",
+   "cat": "money",
+   "pos": [
+    487.4,
+    467.9
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Two collectible cards in the apartment complex where Tyrone, the narcotics fence, lives: Lev Volkov (Bronze, Liberty City Penetrators) in a third-floor unit, and Christel (Red, Jack of Hearts Dancers) on the roof by some lounge chairs (GameSpot). Pinned beside our Tyrone pin.",
+   "how": [
+    "Go to Tyrone's apartment complex in La Perle (GameSpot).",
+    "Lev Volkov: in a unit on the third floor, with a dirty mattress and garbage bags outside. A pitbull inside may attack (GameSpot).",
+    "Christel: on the roof, next to some lounge chairs (GameSpot)."
+   ],
+   "reward": "2 collectible cards (Liberty City Penetrators and Jack of Hearts Dancers sets).",
+   "needs": "None listed. Watch for the pitbull in the third-floor unit.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-21"
+    }
+   ],
+   "mapRef": {
+    "id": "fence-012",
+    "name": "Tyrone"
+   }
+  },
+  {
+   "id": "big-shots-billboard-card",
+   "name": "Collectible card: Vaccerine (Blue) (Big Shots billboard, Hamlet)",
+   "region": "vice-city",
+   "area": "Big Shots billboard behind the Ammu-Nation, Palmetto Ave, Hamlet",
+   "cat": "money",
+   "pos": [
+    440.5,
+    618.6
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Vaccerine (Blue, ED Comics Universe), a collectible card on the Big Shots billboard at the back of the Ammu-Nation store on Palmetto Avenue in Hamlet (GameSpot). Climb the ladder and walk to the end of the metal walkway overlooking the road. Pinned beside our Big Shots gun store pin.",
+   "how": [
+    "Go to the Ammu-Nation store on Palmetto Avenue in Hamlet and look for the Big Shots billboard at the back (GameSpot).",
+    "Climb the ladder and go to the end of the metal walkway overlooking the road to find the card (GameSpot)."
+   ],
+   "reward": "1 collectible card (ED Comics Universe set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-21"
+    }
+   ],
+   "mapRef": {
+    "id": "ammu-nation-010",
+    "name": "Big Shots"
+   }
+  },
+  {
+   "id": "park-apartments-ground-floor-card",
+   "name": "Collectible card: Right Wing (Gold) (Park Apartments ground floor)",
+   "region": "vice-city",
+   "area": "Park Apartments, SW 19th St and El Joven Blvd, Vice City",
+   "cat": "money",
+   "pos": [
+    461.5,
+    530.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Right Wing (Gold, ED Comics Universe), a collectible card on a table next to a TV in a ground-floor unit of the Park Apartments, on the corner of SW 19th Street and El Joven Boulevard (GameSpot). The Cyrus card is in the opposite building. Pinned beside our Park Apartments watch pin.",
+   "how": [
+    "Go to the Park Apartments on the corner of SW 19th Street and El Joven Boulevard, east of the airport (GameSpot).",
+    "Enter a ground-floor unit and check the table next to the TV (GameSpot).",
+    "The Cyrus card is in a unit in the opposite building, pinned on a fridge, with a luxury watch in the room (GameSpot)."
+   ],
+   "reward": "1 collectible card (ED Comics Universe set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-21"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-033",
+    "name": "Luxury Watch: Crowex Octane Pluto"
+   }
+  },
+  {
+   "id": "swamp-meditation-tower-card",
+   "name": "Collectible card: The Ratster (Purple) (Swamp Meditation tower, Buckskin Swamp)",
+   "region": "port-gellhorn",
+   "area": "Swamp Meditation Spot tower, Buckskin Swamp, Kelly County",
+   "cat": "money",
+   "pos": [
+    393.7,
+    461.1
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "The Ratster (Purple, The Legends of Ratface), a collectible card at the top level of the lookout tower at the Swamp Meditation Spot in the Buckskin Swamp marshlands, next to the crocodile statuette (GameSpot). Reach it by airboat. Pinned beside our Swamp meditation pin, which is on the wooden dock beside that lookout tower.",
+   "how": [
+    "Find an airboat and sail into the marshlands of Buckskin Swamp to the lookout tower that is the Swamp Meditation Spot (GameSpot).",
+    "Climb to the top level of the tower. The card is next to the crocodile statuette (GameSpot)."
+   ],
+   "reward": "1 collectible card (The Legends of Ratface set).",
+   "needs": "None listed. An airboat or boat helps, since alligators live in the swamp.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-22"
+    }
+   ],
+   "mapRef": {
+    "id": "meditation-001",
+    "name": "Swamp Meditation"
+   }
+  },
+  {
+   "id": "ambrosia-raceway-storage-card",
+   "name": "Collectible card: Right Wing's Truck (Blue) (Ambrosia Raceway storage area)",
+   "region": "ambrosia",
+   "area": "Ambrosia Raceway Park, Ambrosia",
+   "cat": "money",
+   "pos": [
+    419.6,
+    367.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Right Wing's Truck (Blue, Right Wing: America's Hero), a collectible card in the small storage area on your left just before the entrance to the bleachers at Ambrosia Raceway, on a shelf with several stacks of tissues (GameSpot). The raceway is on the west side of the highway heading north out of Ambrosia. Pinned beside our Ambrosia Raceway pin.",
+   "how": [
+    "Go to Ambrosia Raceway, on the west side of the highway heading north out of Ambrosia.",
+    "Before you go through the entrance to the bleachers, look at the small storage area on your left. The card is on a shelf with several stacks of tissues (GameSpot)."
+   ],
+   "reward": "1 collectible card (Right Wing: America's Hero set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-22"
+    }
+   ],
+   "mapRef": {
+    "id": "L590",
+    "name": "Ambrosia Raceway Park"
+   }
+  },
+  {
+   "id": "mural-1010-compliance-theater",
+   "name": "1010 Mural: Compliance Theater (Piker Financial Center, Downtown)",
+   "region": "vice-city",
+   "area": "Piker Financial Center, SE 2nd Ave, Downtown, Vice City",
+   "cat": "secret",
+   "pos": [
+    497.4,
+    527.1
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "One of five 1010 Murals needed for the free 1010 '95 Grotti Cheetah and Southside Storage garage (IGN, GameSpot). Unlock in early-to-mid Chapter 3 via artist 1010's Snapmatic Discovery post (missable after ~55% story). Stand at the radio tower top on Piker Financial Center's roof and photograph the colorful roof below. Pinned beside our Piker Financial Center pin.",
+   "how": [
+    "In early-to-mid Chapter 3, open Snapmatic's Discovery (middle) feed, find artist 1010's post, and open its comments to start the hunt (IGN, GameSpot).",
+    "Go to Piker Financial Center on SE 2nd Ave / Mariner's Highway in Downtown; unlock the side door with the Snap Gun (or kick it down) and slip past the worker (GameSpot).",
+    "Ride the lobby elevator to the rooftop, climb the radio tower ladder to the top, stand by 1010's mark, and photograph the colorful roof below (IGN, GameSpot)."
+   ],
+   "reward": "1 of 5 1010 Murals (all 5 unlock Southside Storage, code 1010, and the free '95 Grotti Cheetah).",
+   "needs": "Chapter 3 (find 1010's Snapmatic post before ~55% story; missable per GameSpot). Snap Gun avoids the alarm.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/1010_Murals",
+     "read": "2026-12-23"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-1010-murals-grotti-cheetah/",
+     "read": "2026-12-23"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-030",
+    "name": "Piker Financial Center"
+   }
+  },
+  {
+   "id": "mural-1010-extraction-service",
+   "name": "1010 Mural: Extraction Service (New Quay Plaza, Downtown)",
+   "region": "vice-city",
+   "area": "New Quay Plaza, SE 1st Ave, Downtown, Vice City",
+   "cat": "secret",
+   "pos": [
+    498,
+    519.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "One of five 1010 Murals needed for the free 1010 '95 Grotti Cheetah and Southside Storage garage (IGN, GameSpot). Unlock in early-to-mid Chapter 3 via artist 1010's Snapmatic Discovery post (missable after ~55% story). Ride the New Quay Plaza lobby elevator to the roof and photograph the colorful rooftop below. Pinned beside our New Quay Plaza rooftop pin.",
+   "how": [
+    "In early-to-mid Chapter 3, open Snapmatic's Discovery (middle) feed, find artist 1010's post, and open its comments to start the hunt (IGN, GameSpot).",
+    "Go to New Quay Plaza on SE 1st Ave / Catalan Blvd in Downtown, directly north of Piker Financial Center (IGN, GameSpot).",
+    "Ride the lobby elevator to the rooftop, stand on 1010's mark at the corner of the roof, and photograph the colorful rooftop mural below (IGN, GameSpot)."
+   ],
+   "reward": "1 of 5 1010 Murals (all 5 unlock Southside Storage, code 1010, and the free '95 Grotti Cheetah).",
+   "needs": "Chapter 3 (find 1010's Snapmatic post before ~55% story; missable per GameSpot).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/1010_Murals",
+     "read": "2026-12-23"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-1010-murals-grotti-cheetah/",
+     "read": "2026-12-23"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-265",
+    "name": "Buckingham Dragonfly Volatus"
+   }
+  },
+  {
+   "id": "nine1nine-rooftop-card",
+   "name": "Collectible card: MR. I (Orange) (NE 1st Ave beside NINE1NINE)",
+   "region": "vice-city",
+   "area": "NE 1st Ave beside NINE1NINE, Downtown, Vice City",
+   "cat": "money",
+   "pos": [
+    491.7,
+    497.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "MR. I (Orange, ED Comics Universe), a collectible card on a rooftop ledge overlooking the road on the large one-storey building right next to the NINE1NINE strip club along NE 1st Avenue (GameSpot). Pinned beside our NINE1NINE pin.",
+   "how": [
+    "Go to NE 1st Avenue in Downtown, right next to the NINE1NINE strip club, and find the large one-storey building with pried-loose walls (GameSpot).",
+    "Use the ladder inside that open homeless rest area to climb to the rooftop; the card sits on a ledge overlooking the road (GameSpot)."
+   ],
+   "reward": "1 collectible card (ED Comics Universe set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-23"
+    }
+   ],
+   "mapRef": {
+    "id": "nightclub-001",
+    "name": "NINE1NINE"
+   }
+  },
+  {
+   "id": "nine1nine-tram-station-card",
+   "name": "Collectible card: Beck R. Heffer (Teal) (tram station south of NINE1NINE)",
+   "region": "vice-city",
+   "area": "Tram station south of NINE1NINE, Downtown, Vice City",
+   "cat": "money",
+   "pos": [
+    491,
+    497.7
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Beck R. Heffer (Teal, Vice City Narcos), a collectible card on a bench next to a trash can at the tram station just south of the NINE1NINE strip club in Downtown (GameSpot). Pinned beside our NINE1NINE pin.",
+   "how": [
+    "From the NINE1NINE strip club in Downtown, head south to the nearby tram station (GameSpot).",
+    "Check the bench next to a trash can for the card (GameSpot)."
+   ],
+   "reward": "1 collectible card (Vice City Narcos set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-23"
+    }
+   ],
+   "mapRef": {
+    "id": "nightclub-001",
+    "name": "NINE1NINE"
+   }
+  },
+  {
+   "id": "tyrone-north-yellow-house-card",
+   "name": "Collectible card: Ali Zeidan (yellow house north of Tyrone's, La Perle)",
+   "region": "vice-city",
+   "area": "Yellow house north of Tyrone's apartment, La Perle, Vice City",
+   "cat": "money",
+   "pos": [
+    486.7,
+    466.9
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Ali Zeidan (Vice City Manatees), a collectible card pinned to the living room wall of a yellow house directly across the street north of Tyrone's apartment in La Perle (GameSpot). Pinned just north of our Tyrone pin.",
+   "how": [
+    "Go to Tyrone's apartment in La Perle and cross the street directly north (GameSpot).",
+    "Enter the yellow house; the card is pinned to the living room wall (GameSpot)."
+   ],
+   "reward": "1 collectible card (Vice City Manatees set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-23"
+    }
+   ],
+   "mapRef": {
+    "id": "fence-012",
+    "name": "Tyrone"
+   }
+  },
+  {
+   "id": "gellhorn-raceway-billboard-card",
+   "name": "Collectible card: Braelynn (Pink) (Gellhorn Raceway Xero Gas billboard)",
+   "region": "port-gellhorn",
+   "area": "Gellhorn Raceway, South Kelly County",
+   "cat": "money",
+   "pos": [
+    315.7,
+    472.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Braelynn (Pink, Nine1Nine Dancers), a collectible card tucked behind a Xero Gas billboard on a small hill along the Gellhorn Raceway track in South Kelly County (GameSpot). Pinned beside our Gellhorn Raceway stunt jump pin.",
+   "how": [
+    "Go to Gellhorn International Raceway in South Kelly County and drive along the track until you spot a Xero Gas billboard on a small hill (GameSpot).",
+    "Check the back of the Xero Gas billboard for the card (GameSpot)."
+   ],
+   "reward": "1 collectible card (Nine1Nine Dancers set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+     "read": "2026-12-23"
+    }
+   ],
+   "mapRef": {
+    "id": "stunt-jump-067",
+    "name": "Gellhorn International Raceway Stunt Jump"
+   }
+  },
+  {
+   "id": "southside-storage-1010-garage",
+   "name": "Southside Storage (1010 garage and '95 Grotti Cheetah)",
+   "region": "vice-city",
+   "area": "Southside Storage, next to Slator Towing Inc., south Salton, Vice City",
+   "cat": "secret",
+   "pos": [
+    467.5,
+    553.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "The locked garage with the free 1010 '95 Grotti Cheetah, yours once all five 1010 Murals are photographed and 1010 messages a clue (IGN, GameSpot). It is next to the Slator Towing Inc. Illegal Operation, east of the airport (IGN; Eurogamer: south end of Salton). Keypad code 1010; the garage becomes yours. Pinned beside our Bloodbath Phoenix pin, at that chop shop.",
+   "how": [
+    "Photograph all five 1010 Murals. The hunt starts in Chapter 3 from artist 1010's Snapmatic Discovery post, and GameSpot says that post is gone after about 55% story.",
+    "After the fifth mural, 1010 sends a message and a photo of the reward spot (IGN, GameSpot).",
+    "Go to the locked Southside Storage garage next to the Slator Towing Inc. Illegal Operation in south Salton, east of the airport (IGN, Eurogamer). GameSpot puts it north of Slator Towing.",
+    "Enter 1010 on the keypad to open the shutter. The '95 Grotti Cheetah is inside, and the garage is yours (IGN, GameSpot)."
+   ],
+   "reward": "Free 1010 '95 Grotti Cheetah and the Southside Storage garage, one more slot for a registered car (GameSpot).",
+   "needs": "All five 1010 Murals photographed (Chapter 3 hunt). Not needed for 100% (IGN).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/1010_Murals",
+     "read": "2026-12-24"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-1010-murals-grotti-cheetah/",
+     "read": "2026-12-24"
+    },
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-1010-mural-locations",
+     "read": "2026-12-24"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-062",
+    "name": "Imponte Bloodbath Phoenix"
+   }
+  },
+  {
+   "id": "vcia-lost-and-found-card",
+   "name": "Collectible card: Anthony Herndon (Silver) (VCIA Lost and Found)",
+   "region": "vice-city",
+   "area": "Lost and Found claims area, VCIA terminal, Vice City",
+   "cat": "money",
+   "pos": [
+    439.8,
+    536.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Anthony Herndon (Silver, Los Santos Corkers), a collectible card in the Lost and Found claims area of the VCIA terminal, which staff monitor (GameSpot). IGN puts it under a folder on the tables in the middle of the room behind the Lost & Found. Pinned beside our VCIA Lost and Found watch pin, which is in the same room.",
+   "how": [
+    "Go into the VCIA terminal and find the Lost and Found claims area (GameSpot).",
+    "Staff watch this area and will tell you to leave if you break in (GameSpot).",
+    "Look under a folder on the tables in the middle of the room behind the Lost & Found (IGN)."
+   ],
+   "reward": "1 collectible card (Los Santos Corkers set).",
+   "needs": "Staff monitor the claims area (GameSpot).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-24"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Anthony_Herndon_-_Silver",
+     "read": "2026-12-24"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-031",
+    "name": "Luxury Watch: B&G Ark Royal Ashore (Black Ceramic)"
+   }
+  },
+  {
+   "id": "badger-building-rooftop-card",
+   "name": "Collectible card: Emma Croydon (Gold) (Badger building by NINE1NINE, Downtown)",
+   "region": "vice-city",
+   "area": "Badger building west of the tram station by NINE1NINE, Downtown, Vice City",
+   "cat": "money",
+   "pos": [
+    490.3,
+    496.9
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Emma Croydon (Gold, Vice City Club de Futbol), a collectible card on the roof of the multi-storey Badger building directly west of the tram station south of NINE1NINE in Downtown (GameSpot). Take the elevator to the roof, watch for guards, and look near a chair and a football in the north-west part of the roof. Pinned beside our NINE1NINE pin.",
+   "how": [
+    "From the tram station just south of the NINE1NINE strip club in Downtown, go to the multi-storey Badger building directly west of it (GameSpot).",
+    "Take the elevator to the rooftop. Guards are near the elevator and on the roof (GameSpot).",
+    "Look near a chair and a football in the north-west part of the roof (GameSpot). IGN instead puts the card at the base of the roof entrance, under a large white sphere."
+   ],
+   "reward": "1 collectible card (Vice City Club de Futbol set).",
+   "needs": "Guards on the rooftop (GameSpot).",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-24"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Emma_Croydon_-_Gold",
+     "read": "2026-12-24"
+    }
+   ],
+   "mapRef": {
+    "id": "nightclub-001",
+    "name": "NINE1NINE"
+   }
+  },
+  {
+   "id": "sahara-arena-eris-stockroom-card",
+   "name": "Collectible card: Cristoph Schulz (Sahara Arena Eris store stockroom)",
+   "region": "vice-city",
+   "area": "Eris sports shop, Sahara Arena, Downtown, Vice City",
+   "cat": "money",
+   "pos": [
+    501.8,
+    498.6
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Cristoph Schulz (Vice City Narcos), a collectible card on a shelf in a storage room inside the big Eris sports shop at the Sahara Arena in Downtown (GameSpot). From the Dylan Ezequiel Mack Jr. card, unlock a door; the storage room is in the corridor just past it. Pinned beside our Sahara Arena pin.",
+   "how": [
+    "Go to the big Eris sports shop at the Sahara Arena in Downtown, where the Dylan Ezequiel Mack Jr. card is (GameSpot).",
+    "Find a door you can unlock. The storage room is in the corridor just past it (GameSpot).",
+    "Pick up the card on one of the shelves (GameSpot)."
+   ],
+   "reward": "1 collectible card (Vice City Narcos set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-24"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-010",
+    "name": "Sahara Arena"
+   }
+  },
+  {
+   "id": "port-vice-city-terminal-e-card",
+   "name": "Collectible card: Ichiro Yamada (Silver) (Port Vice City Terminal E)",
+   "region": "vice-city",
+   "area": "Terminal E baggage room, Port Vice City, Vice City",
+   "cat": "money",
+   "pos": [
+    538.7,
+    525.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Ichiro Yamada (Silver, Liberty City Swingers), a collectible card on top of a central table in the baggage room inside Terminal E of the Port Vice City, on the northwestern end of the island (IGN). GameSpot puts it in the storage area of the port office, a restricted area, with a luxury watch and contraband. Pinned beside our Port Vice City pin.",
+   "how": [
+    "Go to the Port VC Terminal on Gulf St in Port Vice City (Push Square). IGN puts the room in Terminal E, on the northwestern end of the island.",
+    "The storage area is restricted. GameSpot suggests climbing to the rooftop and jumping down the far side to avoid the guards, then lockpicking the door to the cargo/storage room.",
+    "Take the card on the central table in the baggage room (IGN). Push Square says it is on the big wooden table just inside the doors marked Storage.",
+    "A luxury watch and contraband are in the same room (GameSpot). IGN's Doggie Bag walkthrough lists a luxury watch on the shelf and a collectible card on the table in the room labeled Storage."
+   ],
+   "reward": "1 collectible card (Liberty City Swingers set).",
+   "needs": "Restricted area with guards (GameSpot). Push Square finds the card during the Chapter 5 mission Doggie Bag.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Ichiro_Yamada_-_Silver",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-liberty-city-swingers-card-locations",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Doggie_Bag_Walkthrough",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "landmark-009",
+    "name": "Port Vice City"
+   }
+  },
+  {
+   "id": "vcia-currency-exchange-card",
+   "name": "Collectible card: Otis Adams (Teal) (VCIA currency exchange)",
+   "region": "vice-city",
+   "area": "Central terminal, currency exchange, VCIA, Vice City",
+   "cat": "money",
+   "pos": [
+    440.6,
+    536.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Otis Adams (Teal, Vice City Narcos), a collectible card on a seat near the currency exchange booth in VCIA (GameSpot). IGN puts it on top of a black chair against the wall of the central terminal inside VCIA. Pinned beside our VCIA Lost and Found card, which is in the same terminal.",
+   "how": [
+    "Go into the central terminal of Vice City International Airport (IGN).",
+    "Find the currency exchange booth. The card is on a seat near it (GameSpot).",
+    "IGN describes the same spot as a black chair against the wall of the central terminal."
+   ],
+   "reward": "1 collectible card (Vice City Narcos set).",
+   "needs": "None listed.",
+   "sources": [
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Otis_Adams_-_Teal",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-031",
+    "name": "Luxury Watch: B&G Ark Royal Ashore (Black Ceramic)"
+   }
+  },
+  {
+   "id": "kamar-devon-community-center",
+   "name": "Kamar Devon Community Center (PTT Youngin$ Illegal Operation)",
+   "region": "vice-city",
+   "area": "Kamar Devon Community Center, Southside, Vice City",
+   "cat": "money",
+   "pos": [
+    459.3,
+    572.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A PTT Youngin$ Illegal Operation at the abandoned Kamar Devon Community Center in Southside, just south of the Illegal Goods Store and north of the Southside Trap House (Eurogamer, IGN). Two Key Valuables: the Novak Laurent Argonaut watch by the TV and games console in the office, and the PTT Youngin$ K17 Pistol beside the oven in the office kitchen (Eurogamer). Beside our Argonaut watch pin.",
+   "how": [
+    "Go to the middle of Southside. The center is just south of the Illegal Goods Store and north of the Southside Trap House (Eurogamer).",
+    "Key Valuable 1: the Novak Laurent Argonaut watch, by the TV and games console on the table inside the office (Eurogamer).",
+    "Key Valuable 2: the PTT Youngin$ K17 Pistol, beside the oven in the small kitchen area of the office (Eurogamer).",
+    "Both Key Valuables mark the operation complete (Eurogamer)."
+   ],
+   "reward": "Novak Laurent Argonaut watch and the PTT Youngin$ K17 Pistol, plus narcotics and stolen goods to fence (Eurogamer, IGN).",
+   "needs": "Gang hideout.",
+   "sources": [
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-kamar-devon-community-center-walkthrough",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-032",
+    "name": "Luxury Watch (PTT community centre)"
+   }
+  },
+  {
+   "id": "southside-trap-house",
+   "name": "Southside Trap House (PTT Youngin$ Illegal Operation)",
+   "region": "vice-city",
+   "area": "Southside Trap House, SW 3rd Ave, Southside, Vice City",
+   "cat": "money",
+   "pos": [
+    458.3,
+    580.3
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A PTT Youngin$ Illegal Operation in a small house in the middle of Southside, in the northern part of South Vice Dale County (Eurogamer, IGN). One Key Valuable: the B&G Ark Royal Ashore watch on the kitchen counter. Weed, cash, ecstasy and jewellery are in the other rooms (Eurogamer). Pinned beside our Ashore watch pin, inside this house.",
+   "how": [
+    "Find the small house in the middle of Southside (Eurogamer). Our watch pin puts it off SW 3rd Ave, next to the Xero Car Wash.",
+    "The only Key Valuable is the B&G Ark Royal Ashore watch on the counter in the kitchen (Eurogamer).",
+    "Extra loot: weed packages on the kitchen counter and under the purple lamp in the living room, cash in the counting machine by the living room chair, ecstasy on a table in the bedroom with the sleeping bags, and jewellery in the back bedroom (Eurogamer)."
+   ],
+   "reward": "B&G Ark Royal Ashore watch, plus weed, cash, ecstasy and jewellery to fence (Eurogamer).",
+   "needs": "Gang hideout.",
+   "sources": [
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-southside-trap-house-watch-location",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-040",
+    "name": "Luxury Watch: B&G Ark Royal Ashore"
+   }
+  },
+  {
+   "id": "watson-bay-safehouse",
+   "name": "Watson Bay Safehouse (La Polilla Negra Illegal Operation)",
+   "region": "grassrivers",
+   "area": "Watson Bay Safehouse, north of Watson Bay, west of Hamlet, Grassrivers",
+   "cat": "money",
+   "pos": [
+    369.7,
+    603.4
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A high-security La Polilla Negra Illegal Operation in a secluded house west of Hamlet, just north of Watson Bay (IGN). Four Key Valuables: the B&G Ark Royal Quantum watch, a safe (code 1819), the La Polilla Negra VF-G1 Assault Rifle and the Black Moth Kamacho in the garage (Eurogamer, IGN). Pinned beside our Quantum watch pin, inside this house.",
+   "how": [
+    "Approach the house and it appears on the map as a Robbery Opportunity. No extra intel is needed (IGN).",
+    "Eurogamer's quiet route: on the water side, jump the fence where a blue tarp covers it, use the generator to get onto the stairs, and enter the back door on the north side.",
+    "Key Valuables upstairs: the B&G Ark Royal Quantum watch on the table just inside the room on the left, the safe (code 1819, on the right-hand PC next to the watch), and the La Polilla Negra VF-G1 Assault Rifle on the table by the window (Eurogamer).",
+    "Key Valuable 4: the unlocked Black Moth Kamacho in the garage on the west side of the house (IGN, Eurogamer)."
+   ],
+   "reward": "B&G Ark Royal Quantum watch, safe cash (nearly $20,000, Eurogamer), La Polilla Negra VF-G1 Assault Rifle and the Black Moth Kamacho (IGN).",
+   "needs": "High security (IGN).",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Watson_Bay_Safehouse",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-watson-bay-safehouse-walkthrough",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-023",
+    "name": "Luxury Watch: B&G Ark Royal Quantum"
+   }
+  },
+  {
+   "id": "vespucci-mansion",
+   "name": "Vespucci Mansion (Illegal Operation)",
+   "region": "vice-city",
+   "area": "Vespucci Mansion, west side of Vespucci Island, Rialto Islands, Vice City",
+   "cat": "money",
+   "pos": [
+    528.7,
+    474.1
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "A heavily guarded Illegal Operation at a mansion on the west side of Vespucci Island, between Vice City and Vice Beach (Eurogamer, IGN). Four Key Valuables: the Kingpin Heathen Assault Rifle, two safes on the first floor, and the Royal Ruby Emerus parked out front (Eurogamer). Pinned beside our Royal Ruby Emerus pin, at this mansion.",
+   "how": [
+    "Go to the west side of Vespucci Island. Body armor and a shotgun help, and it is easier with your partner (Eurogamer).",
+    "Key Valuable 1: the Kingpin Heathen Assault Rifle on the wall of the first room on the right at the top of the stairs, opposite the bedroom (Eurogamer).",
+    "Key Valuables 2 and 3: two safes in that same room, one to the right and one to the left of the rifle. Neither needs a code (Eurogamer).",
+    "Key Valuable 4: the unlocked Royal Ruby Emerus parked out the front. Open the front gate and drive it out (Eurogamer)."
+   ],
+   "reward": "Kingpin Heathen Assault Rifle, cash from two safes, and the Royal Ruby Emerus, plus cocaine and cash (Eurogamer).",
+   "needs": "Armed guards. If the police are alerted before you reach the car, come back later for it (Eurogamer).",
+   "sources": [
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-vespucci-mansion-walkthrough",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-044",
+    "name": "Progen Royal Ruby Emerus"
+   }
+  },
+  {
+   "id": "leonida-carrier-warehouse",
+   "name": "Leonida Carrier Warehouse (Illegal Operation)",
+   "region": "vice-city",
+   "area": "Leonida Carrier Warehouse, Balsero, Vice City",
+   "cat": "money",
+   "pos": [
+    437.5,
+    490
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "An Illegal Operation run by an ex-military group in a Leonida Carrier warehouse in Balsero, north-west of the Pay 'n' Spray (Eurogamer, IGN). Four Key Valuables: the GRX 556 Assault Rifle, a safe (code 9256), the Crowex Octane 'Midas' watch and the Gunrunner Kamacho in the garage (Eurogamer). Pinned beside our Octane Midas watch pin, inside this warehouse.",
+   "how": [
+    "Go to Balsero, north-west of the Pay 'n' Spray (Eurogamer).",
+    "Quiet way in: a gap in the fence by the shipping containers alongside the warehouse. Go right around the containers and take cover behind the crates (Eurogamer).",
+    "Key Valuables: the GRX 556 Assault Rifle on a table in the loading bay, the office safe (code 9256, on the laptop in the next room), and the Crowex Octane 'Midas' watch next to that laptop (Eurogamer).",
+    "Key Valuable 4: the Gunrunner Kamacho in the garage. Open the gate to drive it out (Eurogamer)."
+   ],
+   "reward": "GRX 556 Assault Rifle, safe cash, Crowex Octane 'Midas' watch and the armored Gunrunner Kamacho (Eurogamer).",
+   "needs": "Armed guards. Bring a partner if you can (Eurogamer).",
+   "sources": [
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-leonida-carrier-warehouse-walkthrough",
+     "read": "2026-12-25"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-25"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-019",
+    "name": "Luxury Watch: B&G Ark Royal Ashore (gang hideout)"
+   }
+  },
+  {
+   "id": "badger-tower-thelma-card",
+   "name": "Collectible card: Thelma (Badger R&D Tower, Key Lento)",
+   "region": "leonida-keys",
+   "area": "Badger R&D Tower, central Key Lento, Mariana County",
+   "cat": "money",
+   "pos": [
+    430.1,
+    700.6
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Thelma (Standard, Delights Dancers), a collectible card on top of a desk in the control room at the top of the Badger R&D Tower next to the Badger warehouse in central Key Lento (IGN, GameSpot). Pinned beside our Badger R&D Tower pin.",
+   "how": [
+    "Go to the Badger R&D Tower next to the Badger warehouse in central Key Lento (IGN, GameSpot).",
+    "Climb the tower all the way to the top (GameSpot).",
+    "Enter the control room at the top and take the card from the desk (IGN, GameSpot)."
+   ],
+   "reward": "1 collectible card (Delights Dancers set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Thelma_-_Standard",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "waink-landmark-028",
+    "name": "Badger R&D Tower"
+   }
+  },
+  {
+   "id": "leaf-links-basketball-card",
+   "name": "Collectible card: Lev Volkov (Gold) (Leaf Links basketball court)",
+   "region": "vice-city",
+   "area": "Delamore Dr, south-east Leaf Links, Vice City",
+   "cat": "money",
+   "pos": [
+    540.6,
+    437.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Lev Volkov (Gold, Liberty City Penetrators), a collectible card under a folding chair on a front-lawn basketball court at a mansion on the south-eastern section of Delamore Dr in Leaf Links (IGN, GameSpot). GameSpot notes a luxury watch and a Vapid Brimstone Golfer in the nearby garage. Pinned beside our Leaf Links mansion garage watch pin.",
+   "how": [
+    "Go to the south-eastern section of Delamore Dr in Leaf Links, across from the golf course (IGN).",
+    "Check the basketball court on the mansion's front lawn (IGN, GameSpot).",
+    "Take the card from underneath a folding chair on the court (IGN).",
+    "While you are at the mansion, check the nearby garage for the B&G Ark Royal Quantum watch and a Vapid Brimstone Golfer (GameSpot)."
+   ],
+   "reward": "1 collectible card (Liberty City Penetrators set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Lev_Volkov_-_Gold",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-024",
+    "name": "Luxury Watch: B&G Ark Royal Quantum"
+   }
+  },
+  {
+   "id": "catalan-key-manor-garage-card",
+   "name": "Collectible card: Robbie Stine (Bronze) (Catalan Key manor garage)",
+   "region": "vice-city",
+   "area": "Ocean Sound Rd, southern Catalan Key, Vice City",
+   "cat": "money",
+   "pos": [
+    498.6,
+    599
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Robbie Stine (Bronze, Liberty City Wrath), a collectible card on a workbench inside the garage of a white modern mansion off Ocean Sound Rd on the southern peninsula of Catalan Key (IGN, GameSpot). GameSpot notes a Vapid Dominator GT inside the same garage. Pinned beside our Catalan Key manor watch pin.",
+   "how": [
+    "Drive down Ocean Sound Rd to the southern peninsula of Catalan Key (IGN, GameSpot).",
+    "Find the white modern mansion with an explorable interior (IGN, GameSpot).",
+    "Open the garage door and take the card from the workbench inside (IGN, GameSpot).",
+    "You can also take the Vapid Dominator GT in the garage (GameSpot) and check the upper balcony for the Novak Laurent Argonaut watch already on our map."
+   ],
+   "reward": "1 collectible card (Liberty City Wrath set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Robbie_Stine_-_Bronze",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-001",
+    "name": "Luxury Watch"
+   }
+  },
+  {
+   "id": "crosstown-vice-city-pawn-card",
+   "name": "Collectible card: Meghan (Bronze) (Vice City Pawn, Crosstown)",
+   "region": "vice-city",
+   "area": "Vice City Pawn, NE 3rd Ave, Crosstown, Vice City",
+   "cat": "money",
+   "pos": [
+    491.6,
+    474.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Meghan (Bronze, Nine1Nine Dancers), a collectible card on the second shelf of a shelving unit in the upper storage room on the side of Vice City Pawn off NE 3rd Ave in Crosstown, right next to the Jack of Hearts strip club (IGN, GameSpot). Pinned beside our Jack of Hearts mixtape poster pin.",
+   "how": [
+    "Go to Vice City Pawn off NE 3rd Ave in Crosstown, right next to the Jack of Hearts strip club (IGN, GameSpot).",
+    "Climb the metal steps on the side of the pawn shop building (GameSpot).",
+    "Enter the upper storage room and take the card from the second shelf of the shelving unit (IGN)."
+   ],
+   "reward": "1 collectible card (Nine1Nine Dancers set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Meghan_-_Bronze",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "playlist-004",
+    "name": "The Sniper of La Perle 1"
+   }
+  },
+  {
+   "id": "crosstown-mirimar-apt-card",
+   "name": "Collectible card: Alexander Avain (Silver) (Mirimar Dr, Crosstown)",
+   "region": "vice-city",
+   "area": "Mirimar Dr apartments, northern Crosstown, Vice City",
+   "cat": "money",
+   "pos": [
+    490,
+    474.5
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Alexander Avain (Silver, Liberty City Penetrators), a collectible card on the floor of a small closet in apartment 204 on the top floor of the orange-and-white apartment complex on Mirimar Dr in northern Crosstown, west of Jack of Hearts (IGN, GameSpot). Pinned beside our Jack of Hearts mixtape poster pin.",
+   "how": [
+    "Go to Mirimar Dr in northern Crosstown, just west of the Jack of Hearts strip club (IGN, GameSpot).",
+    "Find the orange-and-white (white-and-peach) apartment complex and go to the top floor (IGN, GameSpot).",
+    "Enter apartment 204 and check the floor of the small closet between the bathroom and bedroom (IGN)."
+   ],
+   "reward": "1 collectible card (Liberty City Penetrators set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Alexander_Avain_-_Silver",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "playlist-004",
+    "name": "The Sniper of La Perle 1"
+   }
+  },
+  {
+   "id": "crosstown-new-avalon-card",
+   "name": "Collectible card: Anthony Ross (Silver) (New Avalon Apts, Crosstown)",
+   "region": "vice-city",
+   "area": "New Avalon Apartments, NE 10th St, Crosstown, Vice City",
+   "cat": "money",
+   "pos": [
+    491.4,
+    475.1
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Anthony Ross (Silver, Vice City Manatees), a collectible card stuck to the side of a kitchen fridge in a second-floor unit of the yellow-and-maroon New Avalon Apartments on NE 10th St, directly south-east of Jack of Hearts in Crosstown (IGN, GameSpot). Pinned beside our Jack of Hearts mixtape poster pin.",
+   "how": [
+    "Go to NE 10th St in north-eastern Crosstown, directly south-east of the Jack of Hearts strip club (IGN, GameSpot).",
+    "Go up to the second floor of the yellow-and-maroon New Avalon Apartment complex (IGN, GameSpot).",
+    "Enter the center apartment with clothes baskets out front and take the card from the side of the kitchen fridge (IGN)."
+   ],
+   "reward": "1 collectible card (Vice City Manatees set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Anthony_Ross_-_Silver",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "playlist-004",
+    "name": "The Sniper of La Perle 1"
+   }
+  },
+  {
+   "id": "park-apartments-top-floor-card",
+   "name": "Collectible card: Cyrus (Park Apartments top floor, VCIA)",
+   "region": "vice-city",
+   "area": "Park Apartments, eastern VCIA, Vice City",
+   "cat": "money",
+   "pos": [
+    460,
+    530.2
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Cyrus (Standard, Delights Dancers), a collectible card on the side of the kitchen fridge in the second-to-last apartment on the right side of the top floor of Park Apartments in eastern VCIA (IGN, GameSpot). GameSpot notes a luxury watch in the same room. Pinned beside our Park Apartments watch pin.",
+   "how": [
+    "Go to the Park Apartments building in eastern VCIA (IGN).",
+    "Go to the top floor and enter the second-to-last apartment on the right side (IGN).",
+    "Take the card from the side of the fridge in the kitchen (IGN, GameSpot). Check the room for the Crowex Octane Plutus watch already on our map."
+   ],
+   "reward": "1 collectible card (Delights Dancers set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Cyrus_-_Standard",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "GameSpot",
+     "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "luxury-watch-033",
+    "name": "Luxury Watch: Crowex Octane Pluto"
+   }
+  },
+  {
+   "id": "hamlet-backyard-wrestling-card",
+   "name": "Collectible card: Chico Bonez (Backyard American Mania, Hamlet)",
+   "region": "vice-city",
+   "area": "Grisette Ave, east of Boone Speedway, Hamlet, Vice City",
+   "cat": "money",
+   "pos": [
+    417,
+    622.8
+   ],
+   "precision": "near",
+   "status": "Reported",
+   "summary": "Chico Bonez (Standard, B.A.M. Backyard Wrestling), a collectible card on the wooden bleachers next to the Backyard American Mania wrestling ring behind a green-and-white house on Grisette Ave in Hamlet, east of Boone Speedway (IGN, Push Square). Pinned beside our Boone Speedway pin.",
+   "how": [
+    "Go to Grisette Ave in Hamlet, east of Boone Speedway (IGN, Push Square).",
+    "Walk behind the green-and-white house to find the Backyard American Mania wrestling ring (IGN, Push Square).",
+    "Take the card from the wooden stands/bleachers next to the ring (IGN, Push Square)."
+   ],
+   "reward": "1 collectible card (B.A.M. Backyard Wrestling set).",
+   "needs": "None reported.",
+   "sources": [
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Chico_Bonez_-_Standard",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "Push Square",
+     "url": "https://www.pushsquare.com/guides/gta-6-backyard-wrestling-card-locations",
+     "read": "2026-12-26"
+    }
+   ],
+   "mapRef": {
+    "id": "vehicle-spawn-060",
+    "name": "Truffade Thrax"
+   }
+  },
+  {
+   "id": "parlor-apartments",
+   "name": "Parlor Apartments (San4San Illegal Operation)",
+   "region": "vice-city",
+   "area": "Southern Rockridge, northern Vice City",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "A San4San Illegal Operation in a bottom-floor unit of Parlor Apartments in southern Rockridge, northern Vice City (Eurogamer, IGN). Two Key Valuables: the San4San Gorse 425 Shotgun in the kitchen and a no-code safe in the living room, plus cocaine bricks and Purple Drank to fence (Eurogamer). Not placed yet: no Rockridge landmark pin on our map.",
+   "how": [
+    "Available any time after Gone Fishing in Chapter 1 (IGN). Go to Parlor Apartments in southern Rockridge (Eurogamer).",
+    "Enter the main building entrance, turn left (there is a first-aid kit on the wall), and clear the San4San guards outside the open first apartment on your right (Eurogamer).",
+    "Key Valuable 1: the San4San Gorse 425 Shotgun, on the kitchen counter to your left as you enter, next to Purple Drank bottles (Eurogamer).",
+    "Key Valuable 2: the safe against the living-room wall past the TV. No code needed; force it open and grab the cocaine bricks on the table in front of it (Eurogamer)."
+   ],
+   "reward": "San4San Gorse 425 Shotgun and safe cash, plus cocaine bricks and Purple Drank to fence (Eurogamer).",
+   "needs": "Gang hideout; available after Gone Fishing in Chapter 1 (IGN). Body armor and a shotgun recommended (Eurogamer).",
+   "sources": [
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-parlor-apartments-walkthrough",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "saber-shipping-yard",
+   "name": "Saber Shipping Yard (Guardia Brothers Illegal Operation)",
+   "region": "vice-city",
+   "area": "Western waterside, Little Cuba, Vice City",
+   "cat": "money",
+   "pos": null,
+   "precision": "region",
+   "status": "Reported",
+   "summary": "A Guardia Brothers Illegal Operation on the western waterside of Little Cuba (Eurogamer, IGN). Three Key Valuables: The Guardian ES18 Pistol, a safe in the main warehouse office (code 8046, found at Saber Shipping Facility), and the Dundreary Cherry Bomb Chino standout vehicle (Eurogamer). Not placed yet: separate site from Saber Shipping Facility.",
+   "how": [
+    "Available any time after Gone Fishing in Chapter 1 (IGN). Go to Saber Shipping Yard on the western waterside of Little Cuba (Eurogamer).",
+    "For a stealth entry, slip through the gap in the fence near the highway overpass (marked by a bonfire at night) and crouch behind the crate ahead (Eurogamer).",
+    "Key Valuable 1: The Guardian ES18 Pistol, next to the ladder in the middle of the main warehouse, beside body armor and a wall first-aid kit (Eurogamer).",
+    "Key Valuable 2: the safe inside the main warehouse office. Open it with code 8046 (found at Saber Shipping Facility) for cash, and grab the Dundreary Cherry Bomb Chino (Key Valuable 3) and cocaine (Eurogamer)."
+   ],
+   "reward": "The Guardian ES18 Pistol, Dundreary Cherry Bomb Chino, safe cash (code 8046) and cocaine to fence (Eurogamer).",
+   "needs": "Gang hideout; available after Gone Fishing in Chapter 1 (IGN). Safe code 8046 comes from Saber Shipping Facility (Eurogamer).",
+   "sources": [
+    {
+     "publisher": "Eurogamer",
+     "url": "https://www.eurogamer.net/gta-6-saber-shipping-yard-walkthrough",
+     "read": "2026-12-26"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/Illegal_Operations",
+     "read": "2026-12-26"
+    }
+   ]
   }
  ]
 }

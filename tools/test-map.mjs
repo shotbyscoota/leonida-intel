@@ -439,3 +439,18 @@ test('a label note explains a label, and is plain text', () => {
   d.places[0].statusNote = 'Dexerto confirms it; <b>only</b> fan guides say where.';
   assert.equal(build(d, world).places[0].statusNote, 'Dexerto confirms it; only fan guides say where.');
 });
+
+test('a map card names its area once when the area is the region itself, and keeps real nesting', () => {
+  const regions = Object.fromEntries(real.regions.map((r) => [r.id, r]));
+  for (const file of ['map-gl.js', 'map.js']) {
+    const src = readFileSync(join(root, 'dist', file), 'utf8');
+    // Run the card's own two lines on sample places, so the test checks the shipped code.
+    const m = src.match(/const where = (\[p\.area[^\n]*\]\.filter\(Boolean\));\r?\n\s*el\('card-where'\)\.textContent = (where\.filter[^\n]*);/);
+    assert.ok(m, `${file}: the card-where lines are where the test expects them`);
+    const label = new vm.Script(`(p) => { const where = ${m[1]}; return ${m[2]}; }`).runInNewContext({ REG: regions });
+    assert.equal(label({ area: 'Vice City', region: 'vice-city' }), 'Vice City', `${file}: Vice City is not repeated`);
+    assert.equal(label({ area: 'vice city', region: 'vice-city' }), 'vice city', `${file}: a repeat in other letter case is dropped too`);
+    assert.equal(label({ area: 'Permit Keys', region: 'leonida-keys' }), 'Permit Keys · Leonida Keys', `${file}: a real area inside a region keeps both`);
+    assert.equal(label({ area: '', region: null }), 'region not confirmed', `${file}: an unplaced spot still says so`);
+  }
+});

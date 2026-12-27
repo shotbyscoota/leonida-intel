@@ -649,7 +649,23 @@ html.standalone .pwa-hint{display:none}
 @media print{.pwa-hint{display:none}}
 </style>
 <!-- /PWA head -->
-</head>
+<!-- home:css --><style>
+.home-start{margin:22px 0 0;max-width:560px}
+.home-start-h{margin:0;font:700 clamp(18px,1.5vw,22px)/1.25 var(--body);color:var(--bone)}
+.home-start-sub{margin:6px 0 0;max-width:46ch;font-size:15px;line-height:1.45;color:var(--bone)}
+.home-start-acts{display:flex;flex-wrap:wrap;gap:12px 18px;margin:16px 0 0}
+.home-start-today{margin:18px 0 8px;font:700 13px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+.home-start-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.home-start-list a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--bone);background:rgba(11,10,12,.6);color:var(--bone);font:700 14px/1.1 var(--body);text-decoration:none}
+.home-start-list a:hover{background:var(--bone);color:var(--ink)}
+.home-tracker{margin:20px 0 0;font:700 16px/1.4 var(--body)}
+.home-tracker a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:640px){
+  .home-start{order:2;margin:0}
+  .home-start-acts{gap:10px 14px}
+  .home-start-acts .btn{flex:1 1 auto;justify-content:center;min-height:50px;padding:0 16px}
+}
+</style><!-- /home:css --></head>
 <body>
 <!-- kind: gaming (unofficial fan launch desk). Deal: Vice City after dark. Palette from the stand-in night photographs: asphalt black, bone, sunset pink to orange, sodium yellow, Miami teal.
      Type: Anton (poster), Mr Dafoe (neon script), DM Sans (body). Moments: caution-tape headline ticker in the hero; wanted-level stars that heat up toward your midnight. -->
@@ -684,28 +700,36 @@ html.standalone .pwa-hint{display:none}
       <h1 class="poster" id="h1">
         <span class="row in" style="--d:.15s">GTA VI is out.</span>
         <span class="row in fill-sunset" style="--d:.3s">Here's the intel.</span>
-      </h1>
+      </h1><!-- home:start -->
+      <div class="home-start in" style="--d:.4s" data-home-start>
+        <h2 class="home-start-h" id="start-h">GTA 6 guides, money routes and the Leonida map</h2>
+        <p class="home-start-sub">Find the entrance, check what unlocks next, or see what changed after a patch.</p>
+        <div class="home-start-acts"><a class="btn hot" href="/intel/search/" data-home-link="search">Search guides</a><a class="btn" href="/map" data-home-link="map">Open the map</a></div>
+        <p class="home-start-today" id="start-today" data-season-until="2026-12-26" data-season-after="Starting today?">New for the holidays? Start here</p>
+        <script>(function(e){if(e&&new Date()>new Date(e.dataset.seasonUntil+'T23:59:59'))e.textContent=e.dataset.seasonAfter})(document.getElementById('start-today'))</script>
+        <ul class="home-start-list" aria-labelledby="start-today"><li><a href="/intel/beginner-guides/gta6-first-hours-tips/" data-home-link="first-hours">First hours</a></li><li><a href="/intel/beginner-guides/save/" data-home-link="save">Save your game</a></li><li><a href="/intel/money-making/early-money-chapters-1-2/" data-home-link="early-money">Early money</a></li><li><a href="/intel/properties-businesses/vice-seven-condominiums-gym/" data-home-link="gym">Vice Seven gym</a></li></ul>
+      </div>
+      <!-- /home:start -->
       <div class="hero-alerts in" style="--d:.45s">
 <!-- alerts:hero -->
 <form class="alerts" name="patch-alerts" method="POST" action="/alerts/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-alerts="hero">
   <input type="hidden" name="form-name" value="patch-alerts">
   <input type="hidden" name="from" value="hero">
   <p class="alerts-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-  <label class="alerts-k" for="alerts-hero">Patch alerts and big GTA 6 news when it happens, plus a short roundup every week or so. Unsubscribe anytime.</label>
-  <div class="alerts-row"><input id="alerts-hero" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Your email"><button class="btn" type="submit">Get alerts</button></div>
+  <label class="alerts-k" for="alerts-hero">Join the waitlist for patch alerts. Emails haven’t started yet, and when they do they’ll only cover patches and big GTA 6 news.</label>
+  <div class="alerts-row"><input id="alerts-hero" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Your email"><button class="btn" type="submit">Join the waitlist</button></div>
 </form>
 <!-- /alerts:hero -->
       </div>
       <p class="facts in" style="--d:.6s"><span>Out since Thu 19 Nov 2026</span><span>PS5 + Xbox Series X|S</span><span>Latest update <b id="hero-patch">1.003.001</b></span></p>
       <div class="acts in" style="--d:.75s">
-        <a class="btn hot" href="/map">Open the map</a>
         <button class="trailer-link" type="button" data-play="launch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch the launch trailer</button>
       </div>
     </div>
     <div class="clock in" id="clock" style="--d:.9s">
       <p class="where">The desk · <b id="desk-scan">checked regularly</b></p>
       <div class="cd" aria-label="Findings on the intel board by label">
-        <div><b id="n-official">10</b><small>Official</small></div>
+        <div><b id="n-official">07</b><small>Official</small></div>
         <div id="c-tested" hidden><b id="n-tested">00</b><small>Tested</small></div>
         <div><b id="n-reported">26</b><small>Reported</small></div>
         <div><b id="n-leads">12</b><small>Leads</small></div>
@@ -761,15 +785,17 @@ html.standalone .pwa-hint{display:none}
       <div><span class="tear pink">Title updates</span><h2 class="poster" id="patches-h">Patch log</h2></div>
       <p class="lede">Every GTA VI update we can source, newest first. Check your own version in the kit below.</p>
     </div>
-    <ol class="plog" id="plog"><li><div class="v">1.003.001<small>8 Dec · PS5 + Xbox Series X|S</small></div><p>Third update (1.0.3.1 on Xbox). Rockstar added the notes to its Title Update 930.087.001 page. 13 fixes: Fully Catered, Power Play and The Cartel Heist no longer block progress, plus autosaves, heat haze, merged or invisible player models, Joey’s Mod Shop, falling through the map with the phone and Wanted levels.<small>About 600 MB on PS5 (612 MB per Insider Gaming); 1.77 GB on Xbox Series X|S (Digital Foundry, Pure Xbox) · Source: Rockstar Games Customer Support</small></p><a class="lab Official" href="https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s" target="_blank" rel="noopener">Official</a></li><li><div class="v">1.003.000<small>30 Nov · PS5 + Xbox Series X|S</small></div><p>Second update (Rockstar's name: Title Update 930.087.001). 117 fixes in 10 sections: crashes and progress blockers, Xbox frame rate after resuming, stuck first-person view, stuck weather, the Chapter 3 character switch, ‘Fully Catered’ (also reported as “Catering Truck”), BuckMe interest and stunt jumps.<small>1.178 GB on PS5; 2.34 GB on Xbox Series X|S (Push Square, Game Rant) · Source: Rockstar Games Customer Support</small></p><a class="lab Official" href="https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s" target="_blank" rel="noopener">Official</a></li><li><div class="v">1.002.002<small>23 Nov · PS5 + Xbox Series X|S</small></div><p>First post-launch update. Seven fixes: crashes, weather, autosave, story phone calls, stuck Wanted Level, gym deadlift, partner bag hand-off.<small>About 1.6 GB on Xbox Series X|S; 603.8 MB on PS5 (dataminer Tex2, via VICE) · Source: Pure Xbox, quoting Rockstar Support</small></p><a class="lab Reported" href="https://www.purexbox.com/news/2026/11/gta-6-update-now-live-on-xbox-series-xs-includes-seven-official-fixes" target="_blank" rel="noopener">Reported</a></li><li><div class="v">Pre-launch<small>16 Nov · PS5 + Xbox Series X|S</small></div><p>Second pre-launch update, installed on top of the preload.<small>Source: Forbes</small></p><a class="lab Reported" href="https://www.forbes.com/sites/erikkain/2026/11/16/gta-6-release-date-time-ps5-xbox-series-x-download-size-day-one-update/" target="_blank" rel="noopener">Reported</a></li><li><div class="v">Pre-launch<small>13 Nov · PS5 + Xbox Series X|S</small></div><p>First pre-launch update after preload opened on 10 November.<small>Source: Forbes</small></p><a class="lab Reported" href="https://www.forbes.com/sites/erikkain/2026/11/16/gta-6-release-date-time-ps5-xbox-series-x-download-size-day-one-update/" target="_blank" rel="noopener">Reported</a></li></ol>
+    <ol class="plog" id="plog"><li><div class="v">1.003.001<small>8 Dec · PS5 + Xbox Series X|S</small></div><p>Third update (1.0.3.1 on Xbox). Rockstar added the notes to its Title Update 930.087.001 page. 13 fixes: Fully Catered, Power Play and The Cartel Heist no longer block progress, plus autosaves, heat haze, merged or invisible player models, Joey’s Mod Shop, falling through the map with the phone and Wanted levels.<small>About 600 MB on PS5 (612 MB per Insider Gaming); 1.77 GB on Xbox Series X|S (Digital Foundry, Pure Xbox) · Source: Rockstar Games Customer Support</small></p><a class="lab Official" href="https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s" target="_blank" rel="noopener">Official</a></li><li><div class="v">1.003.000<small>30 Nov · PS5 + Xbox Series X|S</small></div><p>Second update (Rockstar's name: Title Update 930.087.001). 117 fixes in 10 sections: crashes and progress blockers, Xbox frame rate after resuming, stuck first-person view, stuck weather, the Chapter 3 character switch, ‘Fully Catered’ (also reported as “Catering Truck”), BuckMe interest and stunt jumps.<small>1.178 GB on PS5; 2.34 GB on Xbox Series X|S (Push Square, Game Rant) · Source: Rockstar Games Customer Support</small></p><a class="lab Official" href="https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s" target="_blank" rel="noopener">Official</a></li><li><div class="v">1.002.002<small>23 Nov · PS5 + Xbox Series X|S</small></div><p>First post-launch update. Seven fixes: crashes, weather, autosave, story phone calls, stuck Wanted Level, gym deadlift, partner bag hand-off.<small>About 1.6 GB on Xbox Series X|S; 603.8 MB on PS5 (dataminer Tex2, via VICE) · Source: Pure Xbox, quoting Rockstar Support</small></p><a class="lab Reported" href="https://www.purexbox.com/news/2026/11/gta-6-update-now-live-on-xbox-series-xs-includes-seven-official-fixes" target="_blank" rel="noopener">Reported</a></li><li><div class="v">Pre-launch<small>16 Nov · PS5 + Xbox Series X|S</small></div><p>Second pre-launch update, installed on top of the preload.<small>Source: Forbes</small></p><a class="lab Reported" href="https://www.forbes.com/sites/erikkain/2026/11/16/gta-6-release-date-time-ps5-xbox-series-x-download-size-day-one-update/" target="_blank" rel="noopener">Reported</a></li><li><div class="v">Pre-launch<small>13 Nov · PS5 + Xbox Series X|S</small></div><p>First pre-launch update after preload opened on 10 November.<small>Source: Forbes</small></p><a class="lab Reported" href="https://www.forbes.com/sites/erikkain/2026/11/16/gta-6-release-date-time-ps5-xbox-series-x-download-size-day-one-update/" target="_blank" rel="noopener">Reported</a></li></ol><!-- home:tracker -->
+    <p class="home-tracker"><a href="/intel/glitches-exploits/gta-6-glitch-tracker/" data-home-link="tracker">Glitch tracker: reported fixes and open issues by update</a></p>
+    <!-- /home:tracker -->
     <div class="alerts-box">
 <!-- alerts:patch-log -->
 <form class="alerts" name="patch-alerts" method="POST" action="/alerts/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-alerts="patch-log">
   <input type="hidden" name="form-name" value="patch-alerts">
   <input type="hidden" name="from" value="patch-log">
   <p class="alerts-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-  <label class="alerts-k" for="alerts-patch-log">Patch alerts and big GTA 6 news when it happens, plus a short roundup every week or so. Unsubscribe anytime.</label>
-  <div class="alerts-row"><input id="alerts-patch-log" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Your email"><button class="btn" type="submit">Get alerts</button></div>
+  <label class="alerts-k" for="alerts-patch-log">Join the waitlist for patch alerts. Emails haven’t started yet, and when they do they’ll only cover patches and big GTA 6 news.</label>
+  <div class="alerts-row"><input id="alerts-patch-log" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Your email"><button class="btn" type="submit">Join the waitlist</button></div>
 </form>
 <!-- /alerts:patch-log -->
     </div>
@@ -820,8 +846,8 @@ html.standalone .pwa-hint{display:none}
     <div class="paper">
       <article class="lead" id="lead">
         <span class="stamp">Front page · Polygon.com</span>
-        <h3><a id="lead-link" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE92MzVVRVF1aDNObjJ4eG8wcUk5V2dYSUh5RzU0ZWIzYmVuVngtR3Q3NWtYdG0yRG9oX2p4VHFMZnZza3N5Z2MzdnFEOG9zelNkcXBGcEhWRHZaSnBjM1Atd2NWSzVjTDBKYm03MHAwWnBpRkZX?oc=5" target="_blank" rel="noopener">GTA 6 Exploit Lets Players Register Tanks, Boats, and More</a></h3>
-        <p id="lead-body">Polygon.com · 18 Dec. Picked from Google News; open the outlet for the full story.</p>
+        <h3><a id="lead-link" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9PMnJJdlloSjh6eXowWXVSNXRSVWMtc3JJd2tXN1JqQmVkR1R0VnBZd0tkdHA5WWtuWVBEaDJ6UmY1aWxvMndYemxPLWtwRzk2NzdZeEFlelRTUDBYRExOSFIwVW1DcVlGUENkNjdNMWprOXBfdFlubFNmcGJEWUU?oc=5" target="_blank" rel="noopener">How to get the cursed knife from the ghost ship Easter egg in GTA 6</a></h3>
+        <p id="lead-body">Polygon.com · 24 Dec. Picked from Google News; open the outlet for the full story.</p>
         <div class="pic"><img src="img/bridge.webp" alt="A city skyline and a lit bridge reflected in the bay at night" loading="lazy" width="1400" height="933" data-source="stand-in"></div>
       </article>
       <div class="cols" id="stories" aria-label="Latest headlines"></div>
@@ -953,7 +979,7 @@ html.standalone .pwa-hint{display:none}
         </ul>
       </div>
     </div>
-    <p class="legal">Facts last checked: <span id="facts-checked">19 December 2026</span>. Intel board: automatic, see each card. Photographs: Pexels. Videos play from YouTube only when you press play.</p>
+    <p class="legal">Facts last checked: <span id="facts-checked">26 December 2026</span>. Intel board: automatic, see each card. Photographs: Pexels. Videos play from YouTube only when you press play.</p>
   </div>
 </footer>
 
@@ -968,10 +994,18 @@ html.standalone .pwa-hint{display:none}
 <!-- Visitor counter (GoatCounter). See tools/lib/analytics.mjs. -->
 <script>(function(){if(location.hostname!=='gtadropz.com'&&location.hostname!=='www.gtadropz.com')return;
 var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gtadropz.goatcounter.com/count');document.head.appendChild(s);
-function ev(p,t){var g=window.goatcounter;if(g&&g.count)g.count({path:p,title:t||p,event:true});}
-document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.href,location.href);}catch(x){return;}
-if(u.host===location.host&&/^\/map(\.html)?$/.test(u.pathname))ev('map-open','Open the map');
-else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);},true);
+var sent={};function ev(p,t){t=t||p;var k=p+'|'+t,g=window.goatcounter;if(sent[k]||!g||!g.count)return;sent[k]=1;g.count({path:p,title:t,event:true});}
+addEventListener('pageshow',function(e){if(e.persisted)sent={};});
+function guide(p){var m=/^\/intel\/([a-z0-9-]+)\/([a-z0-9-]+)\/$/.exec(p);return m&&m[1]!=='submit'?m[2]:'';}
+var G=guide(location.pathname),VID=/^((www|m)\.)?(youtube\.com\/(watch|shorts\/.|live\/.)|youtu\.be\/.|tiktok\.com\/@[^\/]+\/video\/|twitch\.tv\/(videos\/|[^\/]+\/clip\/))|^clips\.twitch\.tv\/./;
+document.addEventListener('click',function(e){var x=e.target;if(!x||!x.closest)return;
+if(G&&x.closest('[data-yt]')){ev('proof-video/'+G,'YouTube player');return;}
+var a=x.closest('a[href]');if(!a)return;var u;try{u=new URL(a.href,location.href);}catch(z){return;}
+if(u.host===location.host){if(/^\/map(\.html)?$/.test(u.pathname)){if(G)ev('map-open/'+G,/^#p=/.test(u.hash)?'Pin link':'Other map link');else ev('map-open','Open the map');}
+else{var d=G&&guide(u.pathname);if(d&&d!==G)ev('next-guide/'+G,'to '+d);}}
+else if(/(^|\.)rockstargames\.com$/.test(u.hostname))ev('outbound-rockstar',u.hostname+u.pathname);
+else if(G&&VID.test(u.hostname+u.pathname))ev('proof-video/'+G,'Video link '+u.hostname.replace(/^(www|m)\./,''));},true);
+document.addEventListener('play',function(e){var v=e.target;if(!G||!v||v.tagName!=='VIDEO'||v.autoplay)return;var n=navigator.userActivation;if(n&&!n.isActive)return;ev('proof-video/'+G,'Clip on the page');},true);
 document.addEventListener('submit',function(e){var f=e.target;if(f&&f.getAttribute&&f.getAttribute('name')==='patch-alerts')ev('signup-submit','Patch alerts signup');},true);})();</script>
 <!-- /Visitor counter -->
 <!-- Back to top. See tools/lib/backtotop.mjs. -->

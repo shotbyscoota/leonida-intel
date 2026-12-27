@@ -7,7 +7,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { verify, countOrigins, originKey, buildModel, contentScore, readJSON, P, SITE } from './intel/lib.mjs';
+import { verify, countOrigins, originKey, buildModel, contentScore, readJSON, P, SITE, loadSources, seoDescProblem, metaDesc, sentences } from './intel/lib.mjs';
 import { createIndex, search, lev } from '../dist/intel/search.mjs';
 
 const node = (...a) => spawnSync(process.execPath, a, { cwd: P(), encoding: 'utf8', timeout: 120000 });
@@ -122,8 +122,10 @@ test('pin labels match the map, and the phone-call steps stay at the top', () =>
   assert.match(andrew, /href="\/intel\/side-missions\/no-flushers-dr-merle\/"/);
   assert.match(andrew, /Possibly patched shortcut/);
   assert.doesNotMatch(andrew, /Glitch route/);
-  assert.match(andrew, /<span class="st corroborated">Corroborated<\/span>/);
-  assert.doesNotMatch(andrew, /Gameplay verified/);
+  // Tested on the owner's yes (20 Dec 2026): PS5, update 1.003.001, clips from 12 Dec.
+  assert.match(andrew, /Gameplay verified/);
+  assert.match(andrew, /the clip does not show a completed registration/);
+  assert.doesNotMatch(andrew, /<span class="st corroborated">/);
   assert.doesNotMatch(andrew, /No screenshot yet/);
   assert.match(andrew, /class="shots"/);
   assert.doesNotMatch(andrew, /class="shot-grid"/);
@@ -131,7 +133,9 @@ test('pin labels match the map, and the phone-call steps stay at the top', () =>
   assert.match(andrew, /src="\/img\/intel\/howto\/andrew-node-01-waink-no-flusher-tags\.mp4"/);
   assert.match(andrew, /Clips from our own playthrough \(PS5, update 1\.003\.001, 12 Dec 2026\)\./);
   assert.match(andrew, /no key prompt shown/);
-  assert.match(andrew, /registered at Pay &#39;N Spray for \$70,000/);
+  assert.match(andrew, /Register showed \$70,000 and a lock/);
+  assert.match(andrew, /The clip does not show a completed registration\./);
+  assert.doesNotMatch(andrew, /registered at Pay|registering Truffade/);
 });
 
 test('search: typos, no-answer, and a real hit', () => {
@@ -335,7 +339,7 @@ test('the home page HTML already carries the counters, patch log, top story and 
   assert.equal((home.match(/name="patch-alerts"/g) || []).length, 2, 'hero and patch log signup');
   assert.match(home, /netlify-honeypot="bot-field"/);
   assert.match(home, /action="\/alerts\/thanks\/"/);
-  assert.match(home, /<a class="btn hot" href="\/map">Open the map<\/a>/);
+  assert.match(home, /<a class="btn" href="\/map" data-home-link="map">Open the map<\/a>/);
   assert.doesNotMatch(home, /Leonida Intel/);
   assert.ok(fs.existsSync(P('dist/alerts/thanks/index.html')));
   // Tested stays hidden at 0 and comes back on its own once a desk entry is Tested.
@@ -361,6 +365,88 @@ test('guides carry Article and BreadcrumbList schema with the author and their o
   assert.match(h, /name="patch-alerts"/);
   assert.doesNotMatch(h, /id="alternatives"/, 'a one-bullet Other ways list is folded into Good to know');
   assert.match(h, /We list 39 luxury watch spots/);
+});
+
+test('a guide’s own seoDesc comes from guides.json or overrides.json, and a cut one is refused', () => {
+  const src = loadSources();
+  const byId = new Map(buildModel(src).guides.map((g) => [g.id, g]));
+  assert.match(byId.get('gta-6-glitch-tracker').seoDesc, /^Which GTA 6 glitches/, 'an editorial guide keeps its own seoDesc');
+  assert.match(byId.get('save').seoDesc, /^How to save by hand/, 'a how-to gets one from overrides.json');
+  const own = `${'A full sentence about a guide, written out in full. '.repeat(2)}`.trim();
+  src.overrides['gta-6-glitch-tracker'] = { seoDesc: own };
+  assert.equal(buildModel(src).guides.find((g) => g.id === 'gta-6-glitch-tracker').seoDesc, own, 'an override wins');
+  assert.equal(seoDescProblem(own), '');
+  assert.match(seoDescProblem('Too short.'), /70 to 160/);
+  assert.match(seoDescProblem(`${'word '.repeat(40)}end.`), /70 to 160/);
+  assert.match(seoDescProblem(`${own.slice(0, -1)} and then…`), /ellipsis/);
+  assert.match(seoDescProblem(own.slice(0, -1)), /full sentence/);
+});
+
+test('a description made from a long answer keeps whole sentences and only falls back to … when it must', () => {
+  const s1 = 'Starting the Tourist Trap mission is the point of no return for Chapter 1: you get three missions in a row.';
+  const s2 = 'Jason keeps his car, his cash and every weapon he bought before the mission starts.';
+  assert.equal(metaDesc(`${s1} ${s2}`), s1, 'stops at the last whole sentence that fits');
+  assert.equal(metaDesc('A short answer that fits.'), 'A short answer that fits.', 'a short answer is kept as it is');
+  // A number with a dot inside (a speed rating, a patch version) does not end a sentence.
+  assert.deepEqual(sentences('A Pegassi Tempesta (Dexerto speed 8.2). Where: Outside a hotel.'), ['A Pegassi Tempesta (Dexerto speed 8.2).', 'Where: Outside a hotel.']);
+  assert.deepEqual(sentences('The patch is 1.003.001 on PS5. It fixed 13 bugs.'), ['The patch is 1.003.001 on PS5.', 'It fixed 13 bugs.']);
+  const long = `${'a very long first sentence that keeps going '.repeat(5)}end. Second.`;
+  assert.match(metaDesc(long), /…$/, 'a first sentence over the limit is still cut, with an ellipsis');
+  assert.match(metaDesc(`Yes. ${'and then it keeps on going without a stop '.repeat(5)}end.`), /…$/, 'one tiny sentence is too thin to stand alone');
+  // Every guide page built from its answer: either whole sentences (no cut) or the fallback.
+  const dir = P('dist', 'intel'); let whole = 0;
+  for (const cat of fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory())) {
+    for (const g of fs.readdirSync(path.join(dir, cat.name), { withFileTypes: true }).filter((e) => e.isDirectory())) {
+      const f = path.join(dir, cat.name, g.name, 'index.html'); if (!fs.existsSync(f)) continue;
+      const d = ((fs.readFileSync(f, 'utf8').match(/<meta name="description" content="([^"]*)"/) || [])[1] || '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      if (!d.endsWith('…')) whole++;
+      assert.ok(d.length <= 160, `${cat.name}/${g.name}: description is ${d.length} characters`);
+    }
+  }
+  assert.ok(whole > 250, `most guide descriptions are whole sentences (${whole})`);
+});
+
+test('the reworked guides agree across title, description, link preview, Article data and short answer', () => {
+  const dec = (s) => String(s || '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const pages = {
+    'properties-businesses/vice-seven-condominiums-gym': /elevator to the Bar floor[\s\S]*balcony/,
+    'beginner-guides/save': /Game, then Save Game/,
+    'random-encounters/how-random-encounters-work': /shouting or sirens[\s\S]*Focus/,
+    'money-making/hit-n-run-vc-ocean-beach': /Salton street race[\s\S]*Dealer's Choice/,
+    'glitches-exploits/gta-6-glitch-tracker': /latest GTA 6 update is 1\.003\.001/,
+  };
+  for (const [p, lead] of Object.entries(pages)) {
+    const h = fs.readFileSync(P('dist/intel', p, 'index.html'), 'utf8');
+    const get = (re) => dec((re.exec(h) || [])[1]);
+    const title = get(/<title>([^<]*)<\/title>/);
+    const desc = get(/<meta name="description" content="([^"]*)">/);
+    const h1 = get(/<h1>([^<]*)<\/h1>/);
+    const answer = get(/<span class="k">Short answer<\/span><p>([^<]*)<\/p>/);
+    const art = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((x) => x['@type'] === 'Article');
+    assert.equal(get(/<link rel="canonical" href="([^"]*)">/), `${SITE}/intel/${p}/`, `${p}: canonical unchanged`);
+    assert.doesNotMatch(h, /<meta name="robots" content="noindex/, `${p} stays indexable`);
+    assert.equal(get(/<meta property="og:title" content="([^"]*)">/), title, `${p}: og:title`);
+    assert.equal(get(/<meta property="og:description" content="([^"]*)">/), desc, `${p}: og:description`);
+    assert.equal(art.description, desc, `${p}: Article description`);
+    assert.equal(art.headline, h1, `${p}: Article headline is the heading`);
+    assert.match(title, /^GTA 6 /, `${p}: ${title}`);
+    assert.ok(title.length <= 65 && !title.includes('…'), `${p}: ${title}`);
+    assert.ok((title.match(/\|/g) || []).length <= 1 && (title.match(/GTADROPZ/g) || []).length <= 1, `${p}: one brand, one bar: ${title}`);
+    assert.equal(seoDescProblem(desc), '', `${p}: ${desc}`);
+    assert.match(answer, lead, `${p}: the short answer leads with the fix`);
+    assert.doesNotMatch(answer, /…/, `${p}: short answer is whole`);
+  }
+});
+
+test('the glitch tracker headline never names an update older than the latest one', () => {
+  const m = buildModel();
+  const g = m.live.find((x) => x.id === 'gta-6-glitch-tracker');
+  assert.ok(m.latest, 'content/patches.json has a latest update');
+  for (const field of ['title', 'seoTitle', 'seoDesc']) {
+    for (const v of String(g[field] || '').match(/\d\.\d{3}\.\d{3}/g) || []) assert.equal(v, m.latest, `${field} names ${v}, but the latest update is ${m.latest}`);
+  }
+  // the table keeps each row's own build: statuses are for 1.003.000 unless the row says 1.003.001
+  assert.match(g.extraHtml, /Status \(1\.003\.000 unless the row says 1\.003\.001\)/);
 });
 
 test('Back to top button is on every page except the full-screen map', async () => {
@@ -435,4 +521,269 @@ test('every page is installable and the worker stays out of the way of new deplo
   }
   assert.match(fs.readFileSync(path.join(dist, 'map.html'), 'utf8'), /html\.standalone \.stage\{[^}]*100dvh/);
   assert.match(fs.readFileSync(path.join(dist, 'offline.html'), 'utf8'), /You are offline/);
+});
+
+test('the Where line never repeats its region, and nested places keep theirs', async () => {
+  const { placeWhere } = await import('./intel/where.mjs');
+  // the copy in dist/intel/intel.js (search result cards) is the same function, character for character
+  const fn = (file) => fs.readFileSync(P(file), 'utf8').replace(/\r\n/g, '\n').match(/function whereText\(area, region\) \{[\s\S]*?\n\}/)?.[0];
+  const src = fn('tools/intel/where.mjs');
+  assert.ok(src, 'where.mjs has whereText');
+  assert.equal(fn('dist/intel/intel.js'), src, 'intel.js whereText matches tools/intel/where.mjs');
+  const clientWhere = new Function(`${src}; return whereText;`)();
+  const cases = [
+    [{ area: 'Downtown Vice City, Vice City (Vice-Dale County)', regionName: 'Vice City' }, 'Downtown Vice City (Vice-Dale County)'],
+    [{ area: 'Kingpin Bowling, Port Gellhorn, Kelly County', regionName: 'Port Gellhorn' }, 'Kingpin Bowling, Port Gellhorn, Kelly County'],
+    [{ area: 'Mariana (5), Vice-Dale (14), Kelly (3)', regionName: '' }, 'Mariana (5), Vice-Dale (14), Kelly (3)'],
+    [{ area: 'Tequesta, Vice City', regionName: 'Vice City' }, 'Tequesta, Vice City'],
+    [{ area: 'Port Gellhorn, Kelly County', regionName: 'Port Gellhorn' }, 'Port Gellhorn, Kelly County'],
+    [{ area: 'Balsero, Vice City (Vice-Dale County)', regionName: 'Vice City' }, 'Balsero, Vice City (Vice-Dale County)'],
+    [{ area: 'Capri (a gazebo, per community map data)', regionName: 'Capri' }, 'Capri (a gazebo, per community map data)'],
+    [{ area: 'Grassrivers (Mariana County)', regionName: 'Grassrivers' }, 'Grassrivers (Mariana County)'],
+    [{ area: 'Capri', regionName: 'capri' }, 'Capri'],
+    [{ area: 'East of Ambrosia', regionName: 'Ambrosia' }, 'East of Ambrosia'],
+    [{ area: 'Southern Port Gellhorn', regionName: 'Port Gellhorn' }, 'Southern Port Gellhorn'],
+    [{ area: 'Mount Kalaga National Park, Lummox County', regionName: 'Mount Kalaga' }, 'Mount Kalaga National Park, Lummox County'],
+    // legit nesting: a district or island inside a city keeps its region, and a longer word is not the region
+    [{ area: 'Vice Beach', regionName: 'Vice City' }, 'Vice Beach, Vice City'],
+    [{ area: 'Tequesta', regionName: 'Vice City' }, 'Tequesta, Vice City'],
+    [{ area: 'Downtown', regionName: 'Vice City' }, 'Downtown, Vice City'],
+    [{ area: 'Waxman Island', regionName: 'Vice City' }, 'Waxman Island, Vice City'],
+    [{ area: 'Capricorn Point', regionName: 'Capri' }, 'Capricorn Point, Capri'],
+    [{ area: '', regionName: 'Ambrosia' }, 'Ambrosia'],
+    [{ area: 'Unknown', regionName: '' }, 'Unknown'],
+  ];
+  for (const [loc, want] of cases) {
+    assert.equal(placeWhere(loc), want, JSON.stringify(loc));
+    assert.equal(clientWhere(loc.area, loc.regionName), want, `intel.js ${JSON.stringify(loc)}`);
+  }
+  assert.equal(placeWhere(null), '');
+  // no built page repeats a region, and the gym's map label and accessible name are clean
+  const regions = ['Vice City', 'Port Gellhorn', 'Grassrivers', 'Ambrosia', 'Capri', 'Leonida Keys', 'Mount Kalaga'];
+  const rep = new RegExp(`\\b(${regions.join('|')}), \\1\\b`);
+  const pages = [];
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name === 'index.html') pages.push(f); } };
+  walk(P('dist/intel'));
+  const bad = pages.filter((f) => rep.test(fs.readFileSync(f, 'utf8')));
+  assert.deepEqual(bad.map((f) => path.relative(P('dist'), f)), []);
+  const gym = fs.readFileSync(P('dist/intel/properties-businesses/vice-seven-condominiums-gym/index.html'), 'utf8');
+  assert.match(gym, /aria-label="Map preview of Tequesta, Vice City"/);
+  assert.match(gym, /<dt>Where<\/dt><dd>Tequesta, Vice City<\/dd>/);
+});
+
+test('a guide on a phone: short answer, jump to the steps, small map link, then the steps', () => {
+  const read = (u) => fs.readFileSync(P(`dist${u}index.html`), 'utf8');
+  const gym = read('/intel/properties-businesses/vice-seven-condominiums-gym/');
+  const at = (re) => { const m = re.exec(gym); assert.ok(m, String(re)); return m.index; };
+  const answer = at(/<div class="answer glass">/);
+  const jump = at(/<a class="btn sm g-jump-steps" href="#steps" data-jump="steps">Jump to the 3 steps<\/a>/);
+  const map = at(/<a class="g-jump-map" href="\/map#p=vice-seven-condominiums-gym" data-map-link="vice-seven-condominiums-gym">On the map: Tequesta, Vice City <small>\(approximate area\)<\/small><\/a>/);
+  const steps = at(/<section id="steps"/);
+  const found = at(/data-found-toggle="vice-seven-condominiums-gym"/);
+  const facts = at(/<section id="facts"/);
+  const rail = at(/<aside class="rail"/);
+  assert.ok(answer < jump && jump < map && map < steps && steps < found && found < facts && facts < rail, 'reading order');
+  assert.ok(gym.indexOf('Bar floor', answer) > answer && gym.indexOf('Bar floor', answer) < jump, 'the short answer names the Bar floor');
+  assert.ok(gym.indexOf('Bar floor', steps) > steps, 'the Bar floor is in step 1');
+  // step progress keeps its storage key, and the map card still says how exact the pin is
+  assert.match(gym, /<ol class="steps" data-steps="vice-seven-condominiums-gym">/);
+  assert.match(gym, /Pin accuracy<\/dt><dd>Approximate area/);
+  // no picture: no empty Pictures section and no contents link, but a small capture request below the guide
+  assert.doesNotMatch(gym, /class="nosh"|id="pictures"|href="#pictures"/);
+  assert.ok(gym.indexOf('data-tip-link="screenshot"') > gym.indexOf('<div class="acts">'), 'capture request sits under the guide');
+  assert.match(gym, /<b>No screenshot yet\.<\/b>/);
+  // a guide with real captures keeps its Pictures, its contents link, its clips and their captions
+  const thrax = read('/intel/rare-vehicles/andrew-node-thrax/');
+  assert.match(thrax, /<section id="pictures"/);
+  assert.match(thrax, /href="#pictures"/);
+  assert.match(thrax, /<video src="\/img\/intel\/howto\/andrew-node-01-waink-no-flusher-tags\.mp4"/);
+  assert.match(thrax, /<figcaption>/);
+  assert.ok(thrax.indexOf('<section id="steps"') < thrax.indexOf('<section id="pictures"'));
+  assert.doesNotMatch(thrax, /No screenshot yet/);
+  // no steps: no jump link; no pin: no map link
+  const hidden = read('/intel/beginner-guides/hidden-controls/');
+  assert.doesNotMatch(hidden, /data-jump=|data-map-link=/);
+  const flip = read('/intel/beginner-guides/flip-car/');
+  assert.match(flip, /data-jump="steps">Jump to the 3 steps/);
+  assert.doesNotMatch(flip, /data-map-link=/);
+  // across every guide page: no empty Pictures block is left
+  const pages = [];
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name === 'index.html') pages.push(f); } };
+  walk(P('dist/intel'));
+  assert.deepEqual(pages.filter((f) => /class="nosh"/.test(fs.readFileSync(f, 'utf8'))), []);
+});
+
+test('first hours leads on to saving and early money', () => {
+  const html = fs.readFileSync(P('dist/intel/beginner-guides/gta6-first-hours-tips/index.html'), 'utf8');
+  const next = html.indexOf('<section id="next"');
+  assert.ok(next > html.indexOf('<section id="steps"'), 'Next up follows the steps');
+  assert.match(html, /<a data-next-link="save" href="\/intel\/beginner-guides\/save\/"/);
+  assert.match(html, /<a data-next-link="early-money-chapters-1-2" href="\/intel\/money-making\/early-money-chapters-1-2\/"/);
+  assert.match(html, /<li><a href="#next">Next up<\/a><\/li>/);
+});
+
+test('the holiday label over the starter guides ends after its date, in the build and in the browser', async () => {
+  const { withHomeStart, HOME_START } = await import('./lib/home.mjs');
+  const h = '<html><head></head><body><h1 class="poster" id="h1">X</h1><ol class="plog" id="plog"></ol></body></html>';
+  const label = (o) => (o.match(/id="start-today"[^>]*>([^<]*)</) || [])[1];
+  const during = withHomeStart(h, new Date('2026-12-27T04:30:00Z')); // 23:30 on 26 Dec in Leonida (US Eastern)
+  assert.equal(label(during), HOME_START.season.label);
+  assert.match(during, /data-season-until="2026-12-26" data-season-after="Starting today\?"/);
+  // the browser swap: run the inline script on a stand-in element, before and after the date
+  const js = during.match(/<script>([\s\S]*?)<\/script>/)[1];
+  for (const [when, want] of [['2026-12-26T12:00:00', HOME_START.season.label], ['2026-12-27T00:01:00', 'Starting today?']]) {
+    const el = { textContent: HOME_START.season.label, dataset: { seasonUntil: '2026-12-26', seasonAfter: 'Starting today?' } };
+    const RealDate = Date; const FakeDate = class extends RealDate { constructor(...a) { super(...(a.length ? a : [when])); } };
+    new Function('document', 'Date', js)({ getElementById: () => el }, FakeDate);
+    assert.equal(el.textContent, want, `browser at ${when}`);
+  }
+  const after = withHomeStart(h, new Date('2026-12-27T05:30:00Z')); // 00:30 on 27 Dec in Leonida
+  assert.equal(label(after), 'Starting today?');
+  assert.ok(!after.includes('<script>'), 'no script once the season is over');
+  assert.equal((during.match(/data-home-link=/g) || []).length, (after.match(/data-home-link=/g) || []).length, 'the same links either way');
+});
+
+test('the home page opens with search, the map and four starter guides, above the signup', async () => {
+  const { withHomeStart, HOME_START } = await import('./lib/home.mjs');
+  const home = fs.readFileSync(P('dist/index.html'), 'utf8');
+  const at = (s) => { const i = home.indexOf(s); assert.ok(i > -1, s); return i; };
+  const order = [
+    '<h1 class="poster" id="h1">',
+    `<h2 class="home-start-h" id="start-h">${HOME_START.heading}</h2>`,
+    'data-home-link="search">Search guides</a>',
+    'data-home-link="map">Open the map</a>',
+    'id="start-today"', // the label text is seasonal; its own test is below
+    'data-home-link="first-hours">First hours</a>',
+    'data-home-link="save">Save your game</a>',
+    'data-home-link="early-money">Early money</a>',
+    'data-home-link="gym">Vice Seven gym</a>',
+    'data-alerts="hero"',
+    '<b id="hero-patch">',
+    'data-play="launch"',
+  ].map(at);
+  assert.deepEqual(order, [...order].sort((a, b) => a - b), 'home first-screen order');
+  assert.equal((home.match(/href="\/map"[^>]*>Open the map</g) || []).length, 1, 'one Open the map button');
+  // the patch log links to the glitch tracker
+  const tracker = at('data-home-link="tracker"');
+  assert.ok(tracker > at('<ol class="plog" id="plog">') && tracker < at('data-alerts="patch-log"'));
+  // every destination exists
+  for (const u of [...home.matchAll(/href="([^"]+)" data-home-link=/g)].map((m) => m[1])) {
+    const f = u === '/map' ? P('dist/map.html') : P(`dist${u}index.html`);
+    assert.ok(fs.existsSync(f), u);
+  }
+  // a second build changes nothing
+  assert.equal(withHomeStart(home), home);
+  assert.equal((home.match(/<!-- home:start -->/g) || []).length, 1);
+  assert.equal((home.match(/<!-- home:css -->/g) || []).length, 1);
+});
+
+// Nothing in the repo sends alert email (no function, no email provider), so no page may promise a
+// cadence or an unsubscribe link. The form, thanks page and privacy page say waitlist instead.
+test('the patch alerts signup is a waitlist and promises no emails the site cannot send', () => {
+  const pages = ['index.html', 'alerts/thanks/index.html', 'privacy/index.html', 'intel/rare-vehicles/rhino-tank/index.html'];
+  for (const f of pages) {
+    const h = fs.readFileSync(P('dist', f), 'utf8');
+    assert.doesNotMatch(h, /Unsubscribe anytime|roundup every week|You’ll get an email/i, f);
+  }
+  const home = fs.readFileSync(P('dist', 'index.html'), 'utf8');
+  assert.equal((home.match(/<button class="btn" type="submit">Join the waitlist<\/button>/g) || []).length, 2, 'both home forms');
+  assert.match(fs.readFileSync(P('dist', 'intel', 'rare-vehicles', 'rhino-tank', 'index.html'), 'utf8'), /Join the waitlist for patch alerts\./);
+  assert.match(fs.readFileSync(P('dist', 'alerts', 'thanks', 'index.html'), 'utf8'), /<title>You’re on the patch alerts waitlist/);
+  assert.match(fs.readFileSync(P('dist', 'privacy', 'index.html'), 'utf8'), /Alert emails haven’t started yet\./);
+});
+
+test('guide and category pages share their own topic card, and the card file exists', () => {
+  const dir = P('dist', 'intel'); let n = 0;
+  for (const cat of fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory() && fs.existsSync(P('dist', 'og', `${e.name}.jpg`)))) {
+    const pages = [path.join(dir, cat.name, 'index.html'), ...fs.readdirSync(path.join(dir, cat.name), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path.join(dir, cat.name, e.name, 'index.html'))];
+    for (const f of pages.filter((f) => fs.existsSync(f))) {
+      const h = fs.readFileSync(f, 'utf8');
+      const og = (h.match(/<meta property="og:image" content="([^"]*)"/) || [])[1], tw = (h.match(/<meta name="twitter:image" content="([^"]*)"/) || [])[1];
+      assert.equal(og, `${SITE}/og/${cat.name}.jpg`, `${path.relative(dir, f)} og:image`);
+      assert.equal(tw, og, `${path.relative(dir, f)} twitter:image matches`);
+      n++;
+    }
+  }
+  assert.ok(n > 300, `checked ${n} pages`);
+  assert.match(fs.readFileSync(P('dist', 'intel', 'search', 'index.html'), 'utf8'), /<meta property="og:image" content="https:\/\/gtadropz\.com\/og\.jpg">/, 'other pages keep the site card');
+});
+
+// Runs tools/pwa/sw.js in a sandbox with fake caches and a fake network, then asks it for pages.
+// The 2026-12-20 bug: /intel/rare-vehicles (Netlify 301 -> /intel/rare-vehicles/) showed the offline
+// page to every visitor the worker already controlled, because a navigation fetched with
+// redirect: 'manual' comes back as an 'opaqueredirect' response with status 0.
+test('the worker passes a page redirect to the browser and keeps offline.html for a real outage', async () => {
+  const fs = await import('node:fs'); const path = await import('node:path');
+  const { fileURLToPath } = await import('node:url'); const vm = await import('node:vm');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const src = fs.readFileSync(path.join(root, 'tools/pwa/sw.js'), 'utf8');
+  const ORIGIN = 'https://gtadropz.com';
+  const keyOf = (k) => (typeof k === 'string' ? new URL(k, ORIGIN).href : k.url);
+  const stores = new Map();
+  const open = async (name) => {
+    if (!stores.has(name)) stores.set(name, new Map());
+    const m = stores.get(name);
+    return {
+      match: async (k) => m.get(keyOf(k)),
+      put: async (k, res) => { m.set(keyOf(k), res); },
+      keys: async () => [...m.keys()].map((url) => ({ url })),
+      delete: async (k) => m.delete(keyOf(k)),
+    };
+  };
+  const caches = {
+    open,
+    keys: async () => [...stores.keys()],
+    delete: async (name) => stores.delete(name),
+    match: async (k) => { for (const m of stores.values()) if (m.has(keyOf(k))) return m.get(keyOf(k)); return undefined; },
+  };
+  const listeners = {};
+  let network = null;
+  const calls = [];
+  const self = {
+    location: { origin: ORIGIN },
+    addEventListener: (type, fn) => { listeners[type] = fn; },
+    skipWaiting: () => {},
+    clients: { claim: () => {} },
+  };
+  const fetch = async (req, init) => { calls.push({ url: typeof req === 'string' ? req : req.url, init }); return network(req, init); };
+  vm.runInNewContext(src, { self, caches, fetch, Response, Headers, URL });
+  const offlinePage = new Response('offline page', { status: 200 });
+  await (await caches.open('gtadropz-shell-v' + src.match(/const VERSION = '(\d+)'/)[1])).put('/offline.html', offlinePage);
+
+  const ask = async (pathname, { mode = 'navigate', accept = 'text/html' } = {}) => {
+    let answer = null;
+    const request = { url: ORIGIN + pathname, method: 'GET', mode, cache: 'default', redirect: mode === 'navigate' ? 'manual' : 'follow', headers: new Headers({ accept }) };
+    listeners.fetch({ request, respondWith: (p) => { answer = p; }, waitUntil: () => {} });
+    assert.ok(answer, `the worker answered ${pathname}`);
+    return answer;
+  };
+
+  // 1. A 301 from Netlify reaches the browser as the opaque redirect, so it follows it to /intel/rare-vehicles/.
+  const redirect = { type: 'opaqueredirect', status: 0, ok: false, headers: new Headers() };
+  network = async () => redirect;
+  calls.length = 0;
+  assert.equal(await ask('/intel/rare-vehicles'), redirect, 'slashless guide URL: the 301 goes to the browser, not offline.html');
+  assert.equal(calls[0].init.redirect, 'manual', 'navigations still ask for the redirect instead of following it');
+  assert.equal(await ask('/howto.html'), redirect, '/howto.html: the 301 to /howto goes to the browser');
+  assert.equal(await ask('/map.html'), redirect, '/map.html: the 301 to /map goes to the browser, not the cached /map under the old URL');
+
+  // 2. The network is really down: the cached offline page, as before.
+  network = async () => { throw new TypeError('Failed to fetch'); };
+  assert.equal(await ask('/intel/rare-vehicles'), offlinePage, 'a real outage still shows offline.html');
+  // Chrome offline quirk: a status-0 error response instead of a throw.
+  network = async () => ({ type: 'error', status: 0, ok: false, headers: new Headers() });
+  assert.equal(await ask('/intel/rare-vehicles/'), offlinePage, 'an error response still counts as offline');
+
+  // 3. A missing page keeps Netlify's real 404.
+  const missing = new Response('wasted', { status: 404 });
+  network = async () => missing;
+  assert.equal((await ask('/no-such-page-xyz')).status, 404, 'a missing page is the real 404, not offline.html');
+
+  // 4. A script fetch that accepts HTML is not a navigation: it keeps its own redirect mode (follow),
+  //    because an opaque redirect handed to a non-navigation request is a network error.
+  const followed = new Response('guide', { status: 200 });
+  network = async () => followed;
+  calls.length = 0;
+  assert.equal(await ask('/intel/rare-vehicles', { mode: 'cors' }), followed);
+  assert.notEqual(calls[0].init.redirect, 'manual', 'only real navigations use redirect: manual');
 });

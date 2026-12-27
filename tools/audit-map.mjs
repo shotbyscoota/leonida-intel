@@ -5,6 +5,7 @@
 //
 //   node tools/audit-map.mjs            text, duplicates, positions, labels
 //   node tools/audit-map.mjs --links    also requests every source URL once (slow, needs network)
+//   node tools/audit-map.mjs --batch b.json   also audits the batch's places, before desk.py adds them
 //
 // Exit code 1 when anything at level ERROR is found. WARN lines are for a human to look at.
 import { readFileSync } from 'node:fs';
@@ -13,6 +14,14 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(readFileSync(join(root, 'content/map/places.json'), 'utf8'));
+// --batch <file>: audit a pin batch before it enters review, as if its places were already in
+// places.json. Same rules, nothing is written. Run it before `desk.py add`.
+const bi = process.argv.indexOf('--batch');
+const batchIds = new Set();
+if (bi > -1) {
+  const batch = JSON.parse(readFileSync(process.argv[bi + 1], 'utf8'));
+  for (const p of batch.places || []) { batchIds.add(p.id); data.places.push(p); }
+}
 const world = JSON.parse(readFileSync(join(root, 'content/map/leonida.json'), 'utf8'));
 // land outlines (outer rings) in map units; 1 unit = 32 m
 const KM = 0.032;
@@ -43,7 +52,7 @@ for (const p of data.places) {
   // text
   for (const [k, n] of Object.entries(LIMITS)) {
     const v = p[k] || '';
-    if (v.length >= n) err(id, `${k} is exactly at the ${n}-character cap, so it was probably cut off: "…${v.slice(-30)}"`);
+    if (v.length >= n) err(id, `${k} is ${v.length} characters, at or over the ${n}-character cap (keep it to ${n - 1} or fewer, or it reads as cut off): "…${v.slice(-30)}"`);
     if (/\s{2,}|\s$|^\s/.test(v)) warn(id, `${k} has stray spaces`);
     if (/\b(\w+) \1\b/i.test(v) && !/\b(very very|bye bye|no no)\b/i.test(v)) warn(id, `${k} repeats a word: "${v.match(/\b(\w+) \1\b/i)[0]}"`);
     if (/<[a-z/]|&[a-z]+;/i.test(v)) err(id, `${k} contains markup or an HTML entity`);
@@ -52,7 +61,7 @@ for (const p of data.places) {
   if (p.summary && !ENDS.test(p.summary.trim())) err(id, `summary does not end with a full stop: "…${p.summary.slice(-40)}"`);
   for (const [i, h] of (p.how || []).entries()) {
     if (/\uFFFD|Ã.|â€/.test(h)) err(id, `how step ${i + 1} has a broken character`);
-    if (h.length >= 300) err(id, `how step ${i + 1} is at the 300-character cap (cut off)`);
+    if (h.length >= 300) err(id, `how step ${i + 1} is ${h.length} characters, at or over the 300-character cap (keep it to 299 or fewer)`);
     if (!ENDS.test(h.trim())) warn(id, `how step ${i + 1} has no closing punctuation: "…${h.slice(-30)}"`);
   }
   if ((p.summary.match(/Where:/g) || []).length > 1) err(id, 'summary has "Where:" twice');
@@ -126,4 +135,5 @@ for (const [lvl, id, m] of out) console.log(`${lvl.padEnd(5)} ${id}: ${m}`);
 if (noRegion.length) console.log(`INFO  ${noRegion.length} pinned spot(s) with "region not confirmed" on purpose: ${noRegion.join(', ')}`);
 const e = out.filter((x) => x[0] === 'ERROR').length, w = out.length - e;
 console.log(`${P.length} places: ${e} error(s), ${w} warning(s)`);
+if (batchIds.size) console.log(`batch: ${batchIds.size} place(s), ${out.filter((x) => x[0] === 'ERROR' && x[1].split(' / ').some((i) => batchIds.has(i))).length} error(s) on batch places`);
 process.exit(e ? 1 : 0);

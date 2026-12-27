@@ -115,12 +115,17 @@ async function networkFirst(req, navigate) {
   const path = new URL(req.url).pathname;
   const shellish = SHELL_SET.has(path);
   try {
-    const res = await fetch(req, navigate
+    // Only a real navigation may take redirect: 'manual'. A script fetch that accepts HTML
+    // keeps its own mode (follow): an opaque redirect handed to it would be a network error.
+    const res = await fetch(req, req.mode === 'navigate'
       ? { cache: 'no-cache', redirect: 'manual' }
       : { cache: 'no-cache' });
+    // A 301/302 to a navigation comes back as an 'opaqueredirect' with status 0. It is the
+    // server answering, not a network failure: hand it to the browser so it follows it
+    // (/intel/x -> /intel/x/, /howto.html -> /howto). It must be checked before the line below.
+    if (res && res.type === 'opaqueredirect') return res;
     // Offline Chrome sometimes resolves with a status-0 error response instead of throwing.
     if (!res || res.type === 'error' || res.status === 0) throw new Error('network');
-    if (navigate && res.status >= 300 && res.status < 400) return res;
     if (res && res.ok && res.type === 'basic') {
       try {
         if (shellish) {

@@ -1,6 +1,6 @@
 # Leads that need a write-up
 
-Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-17. Each one has at least two independent publishers or is Rockstar's own. Read the articles, then write the guide in the leonida-scout batch format and import it with tools/intel/import-batch.mjs. Never write a guide from the headline alone.
+Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-24. Each one has at least two independent publishers or is Rockstar's own. Read the articles, then write the guide in the leonida-scout batch format and import it with tools/intel/import-batch.mjs. Never write a guide from the headline alone.
 
 ## GTA 6 First Update 1.002.002 Released on November 23
 - Proposed: Officially confirmed (95), suggested category: troubleshooting
@@ -14,10 +14,11 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-17. Each one has at 
 
 ## GTA 6 Brings Back a Legendary Rockstar Easter Egg
 - Proposed: Officially confirmed (95), suggested category: easter-eggs
-- Publishers: polygoncom, rockstarintel, keengamer
+- Publishers: polygoncom, rockstarintel, keengamer, khelnow
   - Polygon.com: GTA 6 Brings Back a Legendary Rockstar Easter Egg (2026-11-19) https://news.google.com/rss/articles/CBMia0FVX3lxTFB1aWx5THdMdDJRZWE2a043OTRTZ3M2VmZPRV93UGI5WElYOEhRc3N4dlhQWEJnQVJwMVB3Vi0yV1ZHSjl0QXZseXlQWDdRX1NNV1JDWWhHVkJ0VExtYVJrRE5reC1sZHNJVDEw?oc=5
   - RockstarINTEL: GTA VI Brings Back a Classic GTA III Banshee Easter Egg (2026-12-01) https://news.google.com/rss/articles/CBMiigFBVV95cUxQWjlYM1ItVGlqZ1ktUkFYVVdDb041eGw0N1BNd1N4Z0NTRWYzTngxYmxKM241a0NmQy1GeTNNMkJuYzVHOWp0eFhxblNHT2s1UVJ4bzdIUWltbm1VZjFxVmRlNWRxaFlYcUF4cXBmMGI1bWxSc1EzMTJKdVBJajloUmJ6bXFPdjF5aVE?oc=5
   - KeenGamer: GTA VI: How to Complete the Pet Sematary Easter Egg and Bring the Ghost Cat Back to Life (2026-12-16) https://news.google.com/rss/articles/CBMiygFBVV95cUxPMDYwZldwdmh6ZU9lYUhTZ2ozWXkyZzk1QW5IOVZGaldzaVIyakFMS2NMZXk0enFyMjNTTG5KdWV1YmxlS0ozN3RwVnBCVGlCRGFzOEJ2V2FON0VjV2JkaXZ4cjZqNGRJT3ZaSmItbUlRTTZhY0h1dndnM0M4SUtSVW1yRkw3RktFZ0JWalZlajZ0Ri04VlJtMlNkRnQwalBEaWdGOTNOQVNoZVV5WGhaM3hsNGJsYkxza2FPeXVPSFNhUnR6LVNpX0dR?oc=5
+  - Khel Now: GTA 6 Back to the Future car easter egg - How to get Delorean & more details (2026-12-12) https://news.google.com/rss/articles/CBMihAFBVV95cUxPdUt3R0pqdWd3czRMQ3R5LVdicjFURlB1MS1BZS1qcW5URzd0WkJTNGlsS1lPZTU2dHJpTVhLVWQ0U2RLUkZOZC16cFNneGFFczJKd3RDQUxEeXp2aFlkT2J1VGthdGpfNnNYTlppZ3FaenFub000YlZoLUZIS0hXUFAzdm4?oc=5
 
 ## How to change Grand Theft Auto VI settings
 - Proposed: Officially confirmed (95), suggested category: beginner-guides
@@ -36,6 +37,12 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-17. Each one has at 
 - Publishers: rockstarintel, gamebyte
   - RockstarINTEL: GTA VI Players Discover a New Glitch That Sends Them Flying Across the Map (2026-12-14) https://news.google.com/rss/articles/CBMiowFBVV95cUxNS0NzSUhNR2kzNUlWbmphWWVJcFpYWlBsd3BkOVlLSTAzdEc5dmdnenlhNEFMV2ItTU5FeFlhLURhQmJTYWMxYTI1bzRuX3JBOW1QVkJXaENENFNIVkJoN2U5TWRhM3ozOHpBdU1TcWxzWmNmZVVydWw3eXVfSDFOS3ZpTm9jbFp2WVVYckRLdmtRdWdLSU51bG5Gd09SSDk4N09n?oc=5
   - GameByte: GTA 6 Launch Glitch Sends Trucks Flying (2026-12-15) https://news.google.com/rss/articles/CBMiWEFVX3lxTFBhRzY4MG9BUkZzWXZQd0UyTEVNUWR6UU1yRklzUFhVb1BuQVpROVl2T3Z2QTEtUG91d2tBQzZ1T2xvTFhINnpSTV9STjlnd1NWamRGUTk1eDM?oc=5
+
+## GTA VI Players May Have Discovered the Lost City of Atlantis
+- Proposed: Officially confirmed (95), suggested category: easter-eggs
+- Publishers: rockstarintel, gamespot
+  - RockstarINTEL: GTA VI Players May Have Discovered the Lost City of Atlantis (2026-12-14) https://news.google.com/rss/articles/CBMikAFBVV95cUxNZmRscTBFQXBZT1JEc0R4ZWp6TDFKNnBQc0ZKa0tla3pvQk5VUzB4T0Ntanp5VF9QRTNDcWxYNzNodDgxUkhQeEZHajJzLWxiRDluN3hJZkFhZ3VTdHlNRXdOMDVsYkV2Mk9DMlZaQmFOYm1zU1BEVExqS0FCUlpaNHdKS2ZBQ21Eclp4QS1uS3Y?oc=5
+  - GameSpot: GTA 6 Players May Have Discovered Leonida’s Own Version Of Atlantis (2026-12-21) https://news.google.com/rss/articles/CBMidEFVX3lxTE56YWxUdExtb1YwTmVFYzh4elRqMzJqODJvcnRjZWwxWG5UWG44NlpTejBfLVFjMWVEYThqdWZ2alZySWF4ZTl3Yzg3c0JUdkFSRU5kOHBuUVpjRzl5R0FVM3k0NU40SEYwUEhVcnU2ZWZRRmlt?oc=5
 
 ## First GTA VI Patch Release Time Revealed, Download Size Confirmed
 - Proposed: Officially confirmed (95), suggested category: troubleshooting
@@ -72,10 +79,15 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-17. Each one has at 
 - Publishers: rockstarintel
   - RockstarINTEL: GTA VI Has A Bird That Can Crash The Entire Game (2026-12-08) https://news.google.com/rss/articles/CBMigAFBVV95cUxQbWtwcmIyMUF3YTVVWnZ1VXkyN3dNTGlZSmkyWWFUc3p5eWx3ZUp3R2ZVNVpRSDhKRWhnX3dLVERYR21hR3RoX1hycUdaYUl2clhmMTZvbVJwS2ZPSWNqXzIxWmRCV0lVamM4LUNHa3VoanRDdHVOSVZacFZZRU8yOQ?oc=5
 
-## GTA VI Players May Have Discovered the Lost City of Atlantis
-- Proposed: Officially confirmed (95), suggested category: easter-eggs
-- Publishers: rockstarintel
-  - RockstarINTEL: GTA VI Players May Have Discovered the Lost City of Atlantis (2026-12-14) https://news.google.com/rss/articles/CBMikAFBVV95cUxNZmRscTBFQXBZT1JEc0R4ZWp6TDFKNnBQc0ZKa0tla3pvQk5VUzB4T0Ntanp5VF9QRTNDcWxYNzNodDgxUkhQeEZHajJzLWxiRDluN3hJZkFhZ3VTdHlNRXdOMDVsYkV2Mk9DMlZaQmFOYm1zU1BEVExqS0FCUlpaNHdKS2ZBQ21Eclp4QS1uS3Y?oc=5
+## GTA 6 Safe Codes And Robberies Guide
+- Proposed: Community corroborated (88), suggested category: easter-eggs
+- Publishers: gamespot, vgc, radiotimes, videogameschronicle, eurogamernet, space4games, gtaboom, comicbook, polygoncom, keengamer, vice, destroyallfanboys
+  - GameSpot: GTA 6 Safe Codes And Robberies Guide (2026-11-18) https://news.google.com/rss/articles/CBMie0FVX3lxTE9uYnFsRG1qZHpyMjM1eWhFMTZwWWlnWUNvUHpQXzJ0ZFM1bGJZWE5lRVRDQl8wbXAxZ0FGQmFWZWd6UU9vU01OVU9lMkttX1JXenBtaGZGTGVMTmJGcE5JMXl1TVFLZk1Vcm5ncDBCSzhabEk3aG9oNERPSQ?oc=5
+  - VGC: GTA 6 Marbelle Hotel location and safe code: How to find the Silent Hill Easter egg (2026-11-25) https://videogameschronicle.com/guide/gta-6-marbelle-hotel-location-and-safe-code-how-to-find-the-silent-hill-easter-egg
+  - Radio Times: Where is the Silent Hill Easter egg in GTA 6? Marbelle Hotel location and safe code (2026-11-27) https://news.google.com/rss/articles/CBMinwFBVV95cUxPYk8zRU1hRXlyUGdZcm5QdWplX3BCT0JIR1hqYmVCOWlWZ0l3RUNOTnBKNnlfWjUtX3pVU2IwRWlzVGRSVERrS1N6bFJILVJtdFZFOWY3YWlFdFRlVmZKczdnVGZHWXoxRnZzdG9DQklXbGt0aklwcUx0UjlSc3ZQdUJ2dnVPejFRdnd3UTBRdk1oMmU5UUxTMHlzdUpVRzA?oc=5
+  - VGC: GTA 6 All Safe Codes: Every Safe Combination and Location (2026-11-30) https://videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location
+  - Video Games Chronicle: GTA 6 Janjak’s Garage safe code: How to find and open the safe (2026-12-03) https://news.google.com/rss/articles/CBMifkFVX3lxTE9GQ1JaT3VJdEFSLWNZUFo3a1pfRmE2b1VZb2dBa3k5VUpYMjZjdEd1cmdXSmNnN3dXMGJIaFpUVXNoMElIeGFUNU5OamI4d0hqRnZmdmxIQzljMzZhZ2dwM2tUZlQ4SWlDcVBURWhzckUzNlpfNVRzQmw0eXFjQQ?oc=5
+  - Video Games Chronicle: GTA 6 Nova Auto Junkyard safe code: How to find and open the safe (2026-12-03) https://news.google.com/rss/articles/CBMigwFBVV95cUxQdEpKblVuMU1PanNXbllNSDdJWW9MYkZHWFk3V203Q3hfeUkxVS1CeHZUMXVPaWRtZUw2NUM1d1laamVEZkh3N2JyeW9fMjRpTHo5MFJJSGxzaUZkejRvUFEtNDIyWXhHNnJuLWVaZ29LcUVlSFVsY1ZpUGQ2VHNVckVncw?oc=5
 
 ## GTA 6’s First Patch Is Rolling Out, Here’s What It Does
 - Proposed: Community corroborated (88), suggested category: troubleshooting
@@ -87,19 +99,19 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-17. Each one has at 
   - GameSpot: GTA 6’s New Patch May Have Killed An Xbox 60fps Trick (2026-11-30) https://gamespot.com/articles/gta-6-new-patch-may-have-killed-an-xbox-60fps-trick
   - IGN: GTA 6 Update 01.003.000 Rolling Out Now — Rockstar Releases Official Patch Notes (2026-11-30) https://ign.com/articles/gta-6-update-01003000-out-now-patch-notes
 
-## GTA 6 Safe Codes And Robberies Guide
+## GTA 6 Pet Cemetery Easter Egg Location and Guide
 - Proposed: Community corroborated (88), suggested category: easter-eggs
-- Publishers: gamespot, vgc, radiotimes, videogameschronicle, eurogamernet, space4games, gtaboom, comicbook, polygoncom, keengamer
-  - GameSpot: GTA 6 Safe Codes And Robberies Guide (2026-11-18) https://news.google.com/rss/articles/CBMie0FVX3lxTE9uYnFsRG1qZHpyMjM1eWhFMTZwWWlnWUNvUHpQXzJ0ZFM1bGJZWE5lRVRDQl8wbXAxZ0FGQmFWZWd6UU9vU01OVU9lMkttX1JXenBtaGZGTGVMTmJGcE5JMXl1TVFLZk1Vcm5ncDBCSzhabEk3aG9oNERPSQ?oc=5
-  - VGC: GTA 6 Marbelle Hotel location and safe code: How to find the Silent Hill Easter egg (2026-11-25) https://videogameschronicle.com/guide/gta-6-marbelle-hotel-location-and-safe-code-how-to-find-the-silent-hill-easter-egg
-  - Radio Times: Where is the Silent Hill Easter egg in GTA 6? Marbelle Hotel location and safe code (2026-11-27) https://news.google.com/rss/articles/CBMinwFBVV95cUxPYk8zRU1hRXlyUGdZcm5QdWplX3BCT0JIR1hqYmVCOWlWZ0l3RUNOTnBKNnlfWjUtX3pVU2IwRWlzVGRSVERrS1N6bFJILVJtdFZFOWY3YWlFdFRlVmZKczdnVGZHWXoxRnZzdG9DQklXbGt0aklwcUx0UjlSc3ZQdUJ2dnVPejFRdnd3UTBRdk1oMmU5UUxTMHlzdUpVRzA?oc=5
-  - VGC: GTA 6 All Safe Codes: Every Safe Combination and Location (2026-11-30) https://videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location
-  - Video Games Chronicle: GTA 6 Janjak’s Garage safe code: How to find and open the safe (2026-12-03) https://news.google.com/rss/articles/CBMifkFVX3lxTE9GQ1JaT3VJdEFSLWNZUFo3a1pfRmE2b1VZb2dBa3k5VUpYMjZjdEd1cmdXSmNnN3dXMGJIaFpUVXNoMElIeGFUNU5OamI4d0hqRnZmdmxIQzljMzZhZ2dwM2tUZlQ4SWlDcVBURWhzckUzNlpfNVRzQmw0eXFjQQ?oc=5
-  - Video Games Chronicle: GTA 6 Nova Auto Junkyard safe code: How to find and open the safe (2026-12-03) https://news.google.com/rss/articles/CBMigwFBVV95cUxQdEpKblVuMU1PanNXbllNSDdJWW9MYkZHWFk3V203Q3hfeUkxVS1CeHZUMXVPaWRtZUw2NUM1d1laamVEZkh3N2JyeW9fMjRpTHo5MFJJSGxzaUZkejRvUFEtNDIyWXhHNnJuLWVaZ29LcUVlSFVsY1ZpUGQ2VHNVckVncw?oc=5
+- Publishers: mobalytics, eurogamernet, howllink, vice, dexerto, playstationlifestyle, thegamer, polygoncom, destroyallfanboys
+  - Mobalytics: GTA 6 Pet Cemetery Easter Egg Location and Guide (2026-12-02) https://news.google.com/rss/articles/CBMihwFBVV95cUxPV0ZFS0VIYTRHMmlaZm13aWphaDhGOWZ6SHRsVU9odWhGTDI3N05jaWk5VDVvcGVtZU5KcUlIdm0xblQxSXc3SlZNRktZbE9aMXlyZUNvbVBrRFlVVUpoUHVlb0VGTGVZOG4tRzluUVBxY3Z4Q2lZXzV2dEpCN1dxYWFiN2UydVU?oc=5
+  - Mobalytics: GTA 6 Giant Crab Easter Egg Guide (Map Location) (2026-12-01) https://news.google.com/rss/articles/CBMihAFBVV95cUxNVlN4dks2MFRQdWF2UVp2SDZzcGdpTHJNRFBneGJHUkxIR0VpNGdOajcwcWZCeGljZkVIWC1hejRHY3RIWDFCeUlpV1ppTDRXS1FUd1pXQXpqd1pZMDh6b3FQVUd3dFdiSUducEdYNWZUWXRaRndqRlZhUmFlSXB6TEpaT3g?oc=5
+  - Mobalytics: GTA 6 Iguana Shooting Challenge Easter Egg Guide and Location (2026-12-08) https://news.google.com/rss/articles/CBMiigFBVV95cUxNcUZnRWhCUUFYckhSUTZPd29fTEYwdXNib2tVUUdlQWpzZDVDb005NnFiSmpiVldLc1ZyeDNiM3JWTjAybWY0VlJ4Nno2SWkxa19FTGpaVVpPVzJtTS02bDJwenEzUFhtblU5SktXYll0MW1JXzc1Yk1JdTlURVI2VU5CbC1WMEdjaVE?oc=5
+  - Mobalytics: GTA 6 Kyle Quest (McKittrick Farm) Easter Egg Guide and Location (2026-12-10) https://news.google.com/rss/articles/CBMifEFVX3lxTFBLRVM3cEV1LXdSc2lSLUYzT2V0bmxRU25Kd3huSWxUel80S0pVZkxOU1UzRHFiT1poYzUtNUdqOGlkSEN5TjJpSFg4bkI1NkR6Mm4xVHZBZGRNT09zU0pZVG8xeU91UWpCRENMWnp5WTJ5dFhTZTFCZEd5b3U?oc=5
+  - Mobalytics: GTA 6 Brainwashing Program Easter Egg Guide (Map Location) (2026-12-11) https://news.google.com/rss/articles/CBMikgFBVV95cUxPUXhaRVBYdmktNnplU2NFZWYzQ1hTaHp0VVRjbmtjTW1rb3BNN1ZMZ3RYRzh4TzNTYnFuY3ByNjRobVJqLXctZ0FELU50dDF2TGlZX2diX3JOVFBuVXM1dnAtWHBHTnROb01Na0ZybVVQT2pTV3lvWFJTMkk5WngxTVZKN2RHRTJULVVtR21VYzh2dw?oc=5
+  - Eurogamer.net: How to solve the Pet Cemetery easter egg in GTA 6 (2026-12-09) https://news.google.com/rss/articles/CBMiZkFVX3lxTFBOSlBCQ1p2aU9JaURvZEJXcVJEZWZ6cGY3bGJHbWlmaFBkanFsSFM0WUlSc3RaUy0yS0h5eXpGcEp0VFJCd2pkazh4dFJ1Umlhek5YUm84b3dSazA5amlldXpwbXd0QQ?oc=5
 
 ## How to Get the Little Friend SMG in GTA 6 – Scarface Easter Egg
 - Proposed: Community corroborated (88), suggested category: easter-eggs
-- Publishers: vice, redbull, insidergaming, screenrant, ignafrica, ign, gamespot, beebom, videogameschronicle, svg
+- Publishers: vice, redbull, insidergaming, screenrant, ignafrica, ign, gamespot, beebom, videogameschronicle, svg, eurogamernet
   - VICE: How to Get the Little Friend SMG in GTA 6 – Scarface Easter Egg (2026-11-25) https://news.google.com/rss/articles/CBMiggFBVV95cUxOekFESktOSUlMX1Jfb2pUaGZDUF9IOEFFVFZOM1JzN3RWS0xNQ2ZDV1NQWGt6bW9mLWYwMHdfczZfb0RHUTBKMnkwcG1Vb01VYnRFbG45YzIxNkVJSE1jWUd2U0dlSmRSb1Rpc1VLU0tLZ2tJMWc5S003aERkX0lVeVJn?oc=5
   - Red Bull: GTA 6 Easter eggs: The best secrets and where to find them (2026-11-23) https://news.google.com/rss/articles/CBMiXEFVX3lxTE1pb2J4Y1Y1dXp0M3FRTUtlcFVLWHhhN2FpeHVvYzI3dmxsSjg0anVRaHI4dTVGcVBaMi1rTlYyOXdwRHhKY3VmSGgtUWRxUUdLWm9KMFF1UUJlODAy?oc=5
   - Insider Gaming: Every Easter Egg In GTA 6—Locations & How To Find Them (2026-11-23) https://news.google.com/rss/articles/CBMibEFVX3lxTE5UaE53bm1HZ1BYelpneUEtQlRKeHV1MXdNb3Q2T0prU25HMGx2dmlXbFJoOTFVa0sxR2U5aFlteXpwanFoajFodWdoeFRzaTNsYnpYQTdXSmFTTW11OEppVlVNSWdTMlFoZEJPUQ?oc=5
@@ -109,7 +121,7 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-17. Each one has at 
 
 ## Guide: GTA 6: Vice City Easter Egg Walkthrough & Tommy Vercetti Shirt Unlock
 - Proposed: Community corroborated (88), suggested category: easter-eggs
-- Publishers: pushsquare, rockpapershotgun, kotaku, vice, playdayone, videogameschronicle, polygoncom, eurogamernet, ign, destroyallfanboys, mobalytics
+- Publishers: pushsquare, rockpapershotgun, kotaku, vice, playdayone, videogameschronicle, polygoncom, eurogamernet, ign, destroyallfanboys, mobalytics, influxmagazine
   - Push Square: Guide: GTA 6: Vice City Easter Egg Walkthrough & Tommy Vercetti Shirt Unlock (2026-11-24) https://pushsquare.com/guides/gta-6-vice-city-easter-egg-walkthrough
   - Rock Paper Shotgun: How to get Tommy Vercetti's Shirt and Bike in GTA 6 (2026-11-24) https://news.google.com/rss/articles/CBMickFVX3lxTE5PX0poWXFWNFVRYUozSllkSEI2YVpLRExxUDM1VEY4RndhNm5GeUtZWVhIcGR5VVJLY3ZRR0pqcHkyVFZJOUhVdVNzNWtwckFJVzVpeUREUFJWMklqUzJnemNDQ1ZnTlUzNGtuLTF6Y2F1UQ?oc=5
   - Kotaku: How To Unlock GTA 6's Amazing PS2 Vice City Easter Egg (2026-11-23) https://news.google.com/rss/articles/CBMivgFBVV95cUxPM1RycS1QZ0swampYYjMzZ2xMWHpuWERKV0FrX1ZtOFRvdkxNaWJkWEwwLVZpZjRUaTZkd2VuREU0WTd3REp4MlZEdzNsRzVvMzE3YS1GOThLVy00R1ZsT0FiTUZ1eEluLUNCcTNZVG9IQkxvcUt5MG1aN1M5RDdPc2gxejBmc0s1VVNZSEZEOGtyY2pkS2JVV2g1bV9BMjZtSHpzWGJMQy1PUUVKRlJFei1ubHJfUEJYMDZUR2pn?oc=5
@@ -147,6 +159,16 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-17. Each one has at 
   - GTA BOOM: The GTA 6 Stash Money Glitch Still Works After Update 1.003.000 (2026-12-01) https://news.google.com/rss/articles/CBMiigFBVV95cUxNVDZPN1ZaMHRZMnZlcEVsQ19wVUhjZUM2dGozMEZoRGw4Y0d3Y09JTUQ5aWRRTlFVWnB0SHoyYXhrdmhnbmtJT2hwRGdQREZSejBvSGZqRkJDa25XQWFlVjRmNzlPWjYxSjAwam1rNEx3OFhsZmIxSDF0aGFPVjl3bkJiTW1DR2M2RHc?oc=5
   - IGN: GTA 6 Infinite Money Glitch Seemingly Removed in Latest Update (2026-12-08) https://news.google.com/rss/articles/CBMilgFBVV95cUxOZ3daYU9SRGZQQ2dTUHB1NzRGVlpwZFZINGlwWFc1Z1YyM2FjY19oY2Q1eUltQ2l5M0NvX3lzclNaWFVlX3VMbTJPMVVMWEZDMzlwT09uN0h6ZGd5amx0ZDBDRkhGbTJCdWRFX1BDMk9sY2ZXSmlxckpxNGQ2c21qT3Job09rTUdWaGt0eHBGS2swaDRMaGc?oc=5
 
+## GTA 6: All Randy's Car Locations | Complete Randy's Wish List Guide
+- Proposed: Community corroborated (88), suggested category: easter-eggs
+- Publishers: ignnordic, polygoncom, vgc, radiotimes, gamespot, pushsquare, gtaboom, keengamer, eurogamernet
+  - IGN Nordic: GTA 6: All Randy's Car Locations | Complete Randy's Wish List Guide (2026-11-25) https://news.google.com/rss/articles/CBMisgFBVV95cUxOeDdfQ3g0aEEyUEdHbGRTN3BGWG1hRERLN1pER2gyVFk0NGpjLUZaQXg2VjRoMDRmOXJlNEFBbm03UkxnbnY0LTZJNUtVOF9RUDhFbnI0QmZBSkhZdkhpeXRZeVExUmRmTDVmTmVGT01BMzhRRlFMck9VNHBueVdZbjFPRGo2VUZCN0tNeWFIZEhYU1M5V0tqQ0taRWNlQjJqRkFtQW4xS2hnSlFfSVotb193?oc=5
+  - Polygon.com: All Randy's wish list car locations in GTA 6 (2026-11-27) https://news.google.com/rss/articles/CBMifkFVX3lxTE1PM2hSR29Yckhrc3RXc1BmZG1obV9GQUx0OHdXVzMtSElvVk84NVBBazRYWjQxRWRSM0ZRTDdnRlBtX0FwRlhzNlZReTBvWF9VU1RzSTJyUTdoWEVhSVRJSUpzcjRoN1hDcmYwcnBOQmJSWXBXT0NPVkFTT1BTdw?oc=5
+  - VGC: GTA 6: All Randy’s Wish List car locations (2026-11-30) https://videogameschronicle.com/guide/gta-6-randys-wish-list-car-locations
+  - Radio Times: GTA 6 Randy's Wishlist car locations: Where to find all cars (2026-11-30) https://news.google.com/rss/articles/CBMifEFVX3lxTE1MLWl5dS1YNllreUxuOGVUVjRJbmJmZ0xFeWVOQ0tfT2lidTNKRFBNNF9jeWNQQUYwTUhLZXBxMXU4TUwybjBoa1NBeFU1R2xKaUkxTlFqdHV3aTN6bVVWS0dqTnRxdjJVVXpGU3g2NHNLdHV3S2hsMjZFakM?oc=5
+  - GameSpot: How To Find All Cars On Randy’s Wish List In GTA 6 (2026-12-01) https://news.google.com/rss/articles/CBMijAFBVV95cUxNZWxNNDFqNHBIMjJnSUxuclVCaG9pUUw0QUoyS2g5RGNtaGVwX2o2cHVQc0NJQ0pHSlI3VjNfczEtQ2IySi1RWXItakQ2QjRlR3diMzF5ZnBGcnBSRlFPNGdGUkpmMFp2X0NjUzk3XzVxRjB5SWZZT1RlMkhCa2FlV2NTUmZ5VGVQaGlJaw?oc=5
+  - Push Square: GTA 6: Randy's Wish List Vehicle Locations (2026-11-29) https://news.google.com/rss/articles/CBMif0FVX3lxTE5JMW9GOGpzVWpPczJra19QY19xejc4Mmx5cDNuZWd0TDdiSnRjVnRfMDdwRDlCTGs1VjU5ZEIxODJXcGplOHk0S0o3RXlsTzM5SVF6Z0hFOVd4WE80QlEwdGlzWThNMHhYQ0dWbVZ3V3IybG9IdmpySkw1N0UwMms?oc=5
+
 ## GTA 6 Players Are Optimizing the Money Glitch to Within an Inch of Its Life to Make $100,000 in Just 10 Minutes
 - Proposed: Community corroborated (88), suggested category: glitches-exploits
 - Publishers: ign, vice, virushr, gamesradar, eurogamernet, yahootech
@@ -166,26 +188,6 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-17. Each one has at 
   - VGChartz: GTA 6 Update Fixes Over 100 Bugs and Issues (2026-11-30) https://news.google.com/rss/articles/CBMijAFBVV95cUxQcnpNNjBTaDdidVlsZHFKX2tpTU9lNmRnTHVXWFNyY1FxREl2dFBWZ1NFejg3M1hrUTJGSlZsNVdYdTNFVk9YTXVYUnlGSkZjeUJUb05OalFiZmc1bzVhQkZudGViSENtYTVXaWh5YWhFcTloVlZCVjljaExBdzYtWTI5WjZ2c0w0MEstcg?oc=5
   - Sortir à Paris: GTA 6 update: What the December 8 patch fixes—and the bugs that remain (2026-12-10) https://news.google.com/rss/articles/CBMi3AFBVV95cUxOQXVxWVFKQW5tZEZxUklDSkJVcm5EeU9UTXY4RnRNT2dVdk9ROG1jbXh0MFdEUmxnMUpwcWQtQ3FGQUdKcXBfSkJKcHVxRWlSRTVET1JOVlJGNUtiMk1qZ3FZbUdoc2FQSXlGUEQwUUlnRWZwWk9TaHlQdzJEbHhOdmp2MUpOSjJtT0FEcWVxajkyZV9UeUxIRGJxampCeW1DdnIwc0hCWnYyMng5NG1qRUpiM1lWMmpOVGVib1U5MVQ4bm5EZ3VpZHlCUG9BeVcwZDYzbGgtMGtDSWxY?oc=5
   - Demokratis.co.id: GTA 6 Update Fixes Mission Bugs and Gameplay Issues (2026-12-08) https://news.google.com/rss/articles/CBMiakFVX3lxTE1LWHIzZzNVZ19vcFlOaE93dkpGaFBpOHNLa3RvMTRWMGFJZjVNeDRkUTI2aTF4VUpkVUNzd1RDMHhROU9WamN4ZnN2S3Y0MzVjZmQ2Y2lwRUFSVUM1eE04cEl4ZkR5MkVSMlE?oc=5
-
-## GTA 6: All Randy's Car Locations | Complete Randy's Wish List Guide
-- Proposed: Community corroborated (88), suggested category: easter-eggs
-- Publishers: ignnordic, polygoncom, vgc, radiotimes, gamespot, pushsquare, gtaboom, keengamer
-  - IGN Nordic: GTA 6: All Randy's Car Locations | Complete Randy's Wish List Guide (2026-11-25) https://news.google.com/rss/articles/CBMisgFBVV95cUxOeDdfQ3g0aEEyUEdHbGRTN3BGWG1hRERLN1pER2gyVFk0NGpjLUZaQXg2VjRoMDRmOXJlNEFBbm03UkxnbnY0LTZJNUtVOF9RUDhFbnI0QmZBSkhZdkhpeXRZeVExUmRmTDVmTmVGT01BMzhRRlFMck9VNHBueVdZbjFPRGo2VUZCN0tNeWFIZEhYU1M5V0tqQ0taRWNlQjJqRkFtQW4xS2hnSlFfSVotb193?oc=5
-  - Polygon.com: All Randy's wish list car locations in GTA 6 (2026-11-27) https://news.google.com/rss/articles/CBMifkFVX3lxTE1PM2hSR29Yckhrc3RXc1BmZG1obV9GQUx0OHdXVzMtSElvVk84NVBBazRYWjQxRWRSM0ZRTDdnRlBtX0FwRlhzNlZReTBvWF9VU1RzSTJyUTdoWEVhSVRJSUpzcjRoN1hDcmYwcnBOQmJSWXBXT0NPVkFTT1BTdw?oc=5
-  - VGC: GTA 6: All Randy’s Wish List car locations (2026-11-30) https://videogameschronicle.com/guide/gta-6-randys-wish-list-car-locations
-  - Radio Times: GTA 6 Randy's Wishlist car locations: Where to find all cars (2026-11-30) https://news.google.com/rss/articles/CBMifEFVX3lxTE1MLWl5dS1YNllreUxuOGVUVjRJbmJmZ0xFeWVOQ0tfT2lidTNKRFBNNF9jeWNQQUYwTUhLZXBxMXU4TUwybjBoa1NBeFU1R2xKaUkxTlFqdHV3aTN6bVVWS0dqTnRxdjJVVXpGU3g2NHNLdHV3S2hsMjZFakM?oc=5
-  - GameSpot: How To Find All Cars On Randy’s Wish List In GTA 6 (2026-12-01) https://news.google.com/rss/articles/CBMijAFBVV95cUxNZWxNNDFqNHBIMjJnSUxuclVCaG9pUUw0QUoyS2g5RGNtaGVwX2o2cHVQc0NJQ0pHSlI3VjNfczEtQ2IySi1RWXItakQ2QjRlR3diMzF5ZnBGcnBSRlFPNGdGUkpmMFp2X0NjUzk3XzVxRjB5SWZZT1RlMkhCa2FlV2NTUmZ5VGVQaGlJaw?oc=5
-  - Push Square: GTA 6: Randy's Wish List Vehicle Locations (2026-11-29) https://news.google.com/rss/articles/CBMif0FVX3lxTE5JMW9GOGpzVWpPczJra19QY19xejc4Mmx5cDNuZWd0TDdiSnRjVnRfMDdwRDlCTGs1VjU5ZEIxODJXcGplOHk0S0o3RXlsTzM5SVF6Z0hFOVd4WE80QlEwdGlzWThNMHhYQ0dWbVZ3V3IybG9IdmpySkw1N0UwMms?oc=5
-
-## Does the GTA 6 money glitch still work after the update? Yes, patch 01.002.002 left the red barn exploit
-- Proposed: Community corroborated (88), suggested category: glitches-exploits
-- Publishers: nacionale, vice, dualshockers, comicbook, gamerant, gamesgg, notebookcheck
-  - Nacionale: Does the GTA 6 money glitch still work after the update? Yes, patch 01.002.002 left the red barn exploit (2026-11-23) https://news.google.com/rss/articles/CBMiswFBVV95cUxQVXVQZFpBMkxvMC1CTGJVUE5NM01DMFJTcDAyUzJmbzRoNWF4UW9ab0J3MExmZGVkRzZoeGFBdDFwNFJOY3h6bGRxcWxUTjhHVjk1bi1sYkVpS1R0bVl5T0tMQkZWTVFPUFNnSURoZEVfZGRITzJuTElYNFZQWWJNcG5DbGV6ZzhqR1VtakhmaGx2MExERzF2aHFqcHpiSHhFZzFKbkxSaUJidVZXUUtOZFNCNA?oc=5
-  - VICE: GTA 6 Money Glitch After Patch – How to Duplicate Money (2026-12-09) https://news.google.com/rss/articles/CBMicEFVX3lxTFBCaFdaV1pSejllbTM0SlVtQ3FtMFdEU1NIU2dXQ0NTc2lFTmo4RGxKR3lSQ0VvUW1IaEQ3MElZTTVXM2dLanlsWTM2TUdIWEdjQk41OGc3VGh0YVVCME9aVUdPV0lxZ1d5Q0tTeHZ2M2Q?oc=5
-  - DualShockers: New GTA 6 Money Glitch Found After Recent Patch (2026-12-09) https://news.google.com/rss/articles/CBMigwFBVV95cUxNV1dFcktJcDhJXzExMlZSVEFHSmdCZ1VlRmoyXzFVNlpNSFFNR0I4V0dZTVBwZUJZUnV6elZubjI0SWN2cVktWlp3WXd0RGl3QUU0ZGhreHRhWFVZcTdCQ1RqWTJ4T1I2VFdmUGkxRFRKTURoZ2NCRWdfbWNSTVNWT2hMcw?oc=5
-  - ComicBook.com: GTA 6 Players Find New Money Glitch After Patch & It’s Just As Good As Before (2026-12-10) https://news.google.com/rss/articles/CBMisgFBVV95cUxQRkdkcnNHemdfLWZUTGtyc1Q3Z1NNbGNIYWs1OGFlLU9qNWV5eEV1SG1Vd2N0X3FHWk9MV2t3QTllRUI1eklIek00MWs5Q0lUai1HTks4S2FaaThDd0JVNjhmQk05d3U0U1RoaHB6OEV3YV9ycV92UkEzLVNxZEVqYmFTb2FxVlYzcjdQTG16Z1U0YTdTNEJKZDNiR1R4YVlXNkIxcFNxSEc4Tjd0SDRBb29n?oc=5
-  - GameRant: Stash Bag Money Glitch in GTA 6 (Works After Patch) (2026-12-12) https://news.google.com/rss/articles/CBMiekFVX3lxTFBNRzhLMUtYdF8wU3JfQTZxSnlkSzdrNHViUXVGZmtVenFjNFdjTnBEam1mVFZfX0F0YnE1RzFPajdMUDNzNTE3eElxZ0ZZVXBPYTJkckljRG4xQUpyR29zeXBPeG93dURIT2dDakpVR21OS0ZNN3BaRlJR?oc=5
-  - games.gg: Grand Theft Auto 6 Guide: New Money Glitch After Patch 1.003.001 (2026-12-09) https://news.google.com/rss/articles/CBMipAFBVV95cUxOUjZuNDgwVlRVcGN3N2R5dnNLTDZCZ2F3eldtby1RVXoyX2NrY2xybWJ1VUM2UlVLSkJyR1dUQ0dpektDMHhzVjQ2MnRmcDVFVEhEblhyX2pPZkpVM1otZzU0VGVPZUUzT2pMQ3JhQmx3SlJobUVYMFlJMlpkbGNxYnFVTlBPNkJOUTcyTXBXSUtsaGhobGhjVDdxbTBkOFRtMFhDQw?oc=5
 
 ## GTA 6 Players Are Running Into a Game-Breaking Bug
 - Proposed: Community corroborated (88), suggested category: glitches-exploits

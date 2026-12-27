@@ -90,9 +90,34 @@ $$('[data-q]').forEach((b) => b.addEventListener('click', () => { location.href 
 // ---------- result cards (same markup as the build) ----------
 const saved = () => store.get('intel:saved', []);
 const done = () => store.get('intel:done', []);
+// Same function as tools/intel/where.mjs (the test checks they match): no "Tequesta, Vice City, Vice City".
+function whereText(area, region) {
+  area = String(area || '').trim(); region = String(region || '').trim();
+  const key = (s) => s.toLowerCase().replace(/\s+/g, ' ');
+  const names = (text, name) => new RegExp(`(^|[^a-z0-9])${key(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`).test(key(text));
+  // "Downtown Vice City, Vice City (Vice-Dale County)": a part the part before it already names is dropped, its brackets kept
+  const parts = [];
+  let depth = 0, cur = '';
+  for (const ch of area) {
+    if (ch === '(') depth++;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    if (ch === ',' && !depth) { parts.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  parts.push(cur.trim());
+  const kept = [];
+  for (const p of parts.filter(Boolean)) {
+    const core = p.replace(/\s*\([^)]*\)\s*$/, '');
+    const prev = kept[kept.length - 1];
+    if (prev && core && names(prev, core)) { const tail = p.slice(core.length).trim(); if (tail) kept[kept.length - 1] = `${prev} ${tail}`; continue; }
+    kept.push(p);
+  }
+  const place = kept.join(', ');
+  if (!place || !region) return place || region;
+  return names(place, region) ? place : `${place}, ${region}`;
+}
 function cardHtml(d, idx, matched = []) {
   const c = idx.catById[d.c] || {};
-  const where = [d.ar, d.r].filter(Boolean).join(', ');
+  const where = whereText(d.ar, d.r);
   const on = saved().includes(d.i);
   return `<li class="card glass${done().includes(d.i) ? ' done' : ''}" style="--c:${c.color}" data-id="${esc(d.i)}" data-st="${d.s}">
   <div class="tp"><span>${esc(c.short || '')}</span><span><span class="st sm ${d.s}">${LABEL[d.s]}</span> <button class="bm" type="button" data-bm="${esc(d.i)}" aria-pressed="${on}" aria-label="Save ${esc(d.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></span></div>
