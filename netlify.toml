@@ -2,10 +2,12 @@
 # Static site: nothing to build, Netlify serves dist/ as-is.
 [build]
   publish = "dist"
-  # Deploy only when something the site serves changed. Commits that touch only the scan ledger
-  # (data/), the creator kit, docs or tests are skipped, so they cost no deploy.
-  # Exit 1 = build, exit 0 = skip. The first build (no cached ref yet) always builds.
-  ignore = "if [ -z \"$CACHED_COMMIT_REF\" ] || [ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ]; then exit 1; fi; git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- dist/ netlify.toml"
+  # Production deploys at most once a day: only a commit with [deploy] in its message builds, and
+  # .github/workflows/daily-deploy.yml makes that commit when dist/ changed. Each production deploy
+  # costs 15 credits (Personal plan: 1,000 a month); deploying every merge ran the team out on
+  # 25 Dec 2026. Deploy previews are free and still build when dist/ or netlify.toml changed.
+  # Exit 1 = build, exit 0 = skip. The rules and their tests: tools/netlify-ignore.sh, tools/test-deploy-gate.mjs.
+  ignore = "bash tools/netlify-ignore.sh"
 
 # The feed must never be served stale from a browser cache.
 [[headers]]

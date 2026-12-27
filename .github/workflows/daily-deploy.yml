@@ -1,0 +1,73 @@
+# Deploys the site to Netlify at most once a day, and checks the deploy really went live.
+#
+# Why: each production deploy costs 15 Netlify credits and the Personal plan has 1,000 a month.
+# Deploying every merge used 57 deploys from 7 to 25 Dec 2026; the credits ran out and Netlify
+# skipped every deploy after that, so the live site froze for days without anyone being told.
+#
+# How: tools/netlify-ignore.sh (netlify.toml) skips production builds unless the commit message has
+# [deploy]. This job reads https://gtadropz.com/deploy.txt to learn which commit the live site was
+# built from. If dist/ or netlify.toml changed since then, it commits dist/deploy.txt naming the new
+# commit, with [deploy] in the message, and waits until the live deploy.txt shows it. If Netlify
+# skipped or failed the deploy, the run fails, so GitHub emails the owner. Nothing changed = no deploy.
+#
+# Deploy now (an urgent fix): Actions > daily-deploy > Run workflow, or: gh workflow run daily-deploy.yml
+name: daily-deploy
+on:
+  schedule:
+    - cron: "0 21 * * *" # 13:00 Pacific in winter (14:00 in summer), after the noon release
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: What is the live site built from?
+        id: live
+        run: |
+          LIVE=$(curl -fsS "https://gtadropz.com/deploy.txt?run=$GITHUB_RUN_ID" 2>/dev/null | sed -n 's/^built-from: \([0-9a-f]\{40\}\)$/\1/p' | head -1 || true)
+          echo "Live site built from: ${LIVE:-unknown}"
+          NEED=yes
+          if [ -n "$LIVE" ] && git fetch --no-tags --depth=1 origin "$LIVE" 2>/dev/null; then
+            if git diff --quiet "$LIVE" HEAD -- dist/ netlify.toml ':(exclude)dist/deploy.txt'; then NEED=no; fi
+          fi
+          echo "need=$NEED" >> "$GITHUB_OUTPUT"
+          if [ "$NEED" = no ]; then echo "The live site already has main's dist/. Nothing to deploy."; fi
+
+      - name: Ask Netlify for one production deploy
+        id: push
+        if: steps.live.outputs.need == 'yes'
+        run: |
+          git config user.name "leonida-deploy-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+            git reset -q --hard origin/main
+            BUILT=$(git rev-parse HEAD)
+            printf 'built-from: %s\ndeployed: %s\nrun: %s\n' "$BUILT" "$(date -u +%Y-%m-%dT%H:%MZ)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > dist/deploy.txt
+            git add dist/deploy.txt
+            git commit -q -m "deploy: daily $(date -u +%Y-%m-%dT%H:%MZ) [deploy]"
+            if git push origin HEAD:main; then echo "built=$BUILT" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "main moved while pushing; trying again ($attempt)"
+            sleep 10
+          done
+          echo "::error::Could not push the deploy commit to main after 3 tries."
+          exit 1
+
+      - name: Check the live site updated
+        if: steps.live.outputs.need == 'yes'
+        run: |
+          WANT="${{ steps.push.outputs.built }}"
+          for i in $(seq 1 40); do
+            GOT=$(curl -fsS "https://gtadropz.com/deploy.txt?run=$GITHUB_RUN_ID-$i" 2>/dev/null | sed -n 's/^built-from: //p' | head -1 || true)
+            if [ "$GOT" = "$WANT" ]; then echo "Live after about $((i * 15)) s: built from $WANT."; exit 0; fi
+            sleep 15
+          done
+          echo "::error::The live site did not update within 10 minutes (it says built-from: ${GOT:-nothing}). Netlify most likely skipped the deploy because the team is out of credits, or the build failed. Open app.netlify.com > gtadropz > Deploys."
+          exit 1
