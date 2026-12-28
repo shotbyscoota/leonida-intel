@@ -18399,6 +18399,152 @@
    "id": "luxury-watch-020",
    "name": "Luxury Watch: Novak"
   }
+ },
+ {
+  "id": "hamlet-apollo-aggregates-leroy-rook-card",
+  "name": "Collectible card: Leroy Rook (Silver) (Apollo Aggregates, Hamlet)",
+  "region": "vice-city",
+  "area": "Apollo Aggregates, off Calderone Ave, outside Hamlet, South Vice-Dale County",
+  "cat": "money",
+  "pos": [
+   455.2,
+   602.3
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Leroy Rook (Silver) sits in an office inside the Apollo Aggregates warehouse, the one with the teddy-bear vans full of cocaine that is known for the respawning loot exploit (GameSpot, IGN). Pinned beside our teddy-bear warehouse pin.",
+  "how": [
+   "Go to the Apollo Aggregates warehouse off Calderone Ave, outside Hamlet in South Vice-Dale County (IGN). It is the warehouse with the teddy-bear vans (GameSpot).",
+   "Go into the interior rooms. The card is in an office (GameSpot), inside a safe on a filing cabinet in the corner of one of the rooms (IGN)."
+  ],
+  "reward": "1 collectible card (Leroy Rook, Silver).",
+  "needs": "None reported.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2026-12-28"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Leroy_Rook_-_Silver",
+    "read": "2026-12-28"
+   }
+  ],
+  "mapRef": {
+   "id": "L2453",
+   "name": "Apollo Aggregates"
+  }
+ },
+ {
+  "id": "belville-self-aware-npc-illuminaughty-card",
+  "name": "Collectible card: Illuminaughty (Purple) (self-aware NPC garage, Belville)",
+  "region": "ambrosia",
+  "area": "Grace Ave, Belville, Leonard County",
+  "cat": "money",
+  "pos": [
+   465,
+   419.5
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Illuminaughty (Purple) is pinned to the conspiracy board in the garage of the self-aware NPC house, the Easter egg house in Belville (GameSpot). IGN puts it on the side of the corkboard in a conspiracy theorist's garage, in a cream-colored house for sale on Grace Ave. Pinned beside our Self-aware NPC house pin.",
+  "how": [
+   "Go to the self-aware NPC house on Grace Ave in Belville: a cream-colored house with a for-sale sign (IGN).",
+   "Get into the garage. The card is on the side of the corkboard covered in notes (GameSpot, IGN)."
+  ],
+  "reward": "1 collectible card (Illuminaughty, Purple).",
+  "needs": "None reported.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-leonard-county-belville-waning-sands/",
+    "read": "2026-12-28"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Illuminaughty_-_Purple",
+    "read": "2026-12-28"
+   }
+  ],
+  "mapRef": {
+   "id": "easter-egg-056",
+   "name": "Self-Aware NPC House"
+  }
+ },
+ {
+  "id": "southside-sw-13th-sue-prettyman-card",
+  "name": "Collectible card: Sue Prettyman (blue house, SW 13th St, Southside)",
+  "region": "vice-city",
+  "area": "SW 13th St, northern Southside, Vice City",
+  "cat": "money",
+  "pos": [
+   457.6,
+   569.6
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Sue Prettyman is by the front door of a small blue house on SW 13th St in northern Southside, just before the two PTT Youngin$ hideouts as you go east (GameSpot, IGN). Pinned beside our Illegal Goods Store pin, on its west side.",
+  "how": [
+   "Go to SW 13th St in northern Southside (IGN).",
+   "Heading east, look for a small blue house just before the two PTT Youngin$ hideouts (GameSpot).",
+   "The card is on top of a small blue wall next to the front door (IGN)."
+  ],
+  "reward": "1 collectible card (Sue Prettyman).",
+  "needs": "None reported.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2026-12-28"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Sue_Prettyman_-_Standard",
+    "read": "2026-12-28"
+   }
+  ],
+  "mapRef": {
+   "id": "standout-vehicle-064",
+   "name": "Maibatsu Tropical Manchez"
+  }
+ },
+ {
+  "id": "waning-sands-mamey-circle-flamer-right-wing-card",
+  "name": "Collectible card: Flamer & Right Wing (White) (Mamey Cir garage, Waning Sands)",
+  "region": "vice-city",
+  "area": "Mamey Cir, Waning Sands, Leonard County",
+  "cat": "money",
+  "pos": [
+   511.9,
+   403
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Flamer & Right Wing (White) is in the garage of the corner-lot home on Mamey Circle (GameSpot), on top of a key holder in the garage of a white house in southern Waning Sands (IGN). Pinned beside our Mamey Cir watch pin, so watch and card can be done in one trip.",
+  "how": [
+   "Go to Mamey Circle in southern Waning Sands (GameSpot, IGN).",
+   "Find the corner-lot home (GameSpot), a white house (IGN), and open its garage.",
+   "The card is on top of the key holder in the garage (IGN)."
+  ],
+  "reward": "1 collectible card (Flamer & Right Wing, White).",
+  "needs": "None reported.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-leonard-county-belville-waning-sands/",
+    "read": "2026-12-28"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Flamer_%26_Right_Wing_-_White",
+    "read": "2026-12-28"
+   }
+  ],
+  "mapRef": {
+   "id": "luxury-watch-003",
+   "name": "Luxury Watch: B&G Ark Royal Ashore"
+  }
  }
  ]
 }
