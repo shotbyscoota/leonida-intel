@@ -18545,6 +18545,48 @@
    "id": "luxury-watch-003",
    "name": "Luxury Watch: B&G Ark Royal Ashore"
   }
+ },
+ {
+  "id": "casanova-lustrous-toros-garage-john-morgan-cards",
+  "name": "Collectible cards: John Morgan (Pink and Green), Lustrous Toros garage",
+  "region": "vice-city",
+  "area": "Rialto Cswy, south side of Casanova Island, Rialto Islands, Vice City",
+  "cat": "money",
+  "pos": [
+   540.2,
+   472.3
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Two John Morgan cards (Vice City Manatees) are pinned to a framed John Morgan jersey at the back of the garage that holds the gold Pegassi Lustrous Toros, on the south side of Casanova Island (GameSpot). IGN puts both on the corner of a poster resting on the ground at the back of the garage of a large creme villa on Rialto Cswy, and calls the pink one Dusty Pink.",
+  "how": [
+   "Go to the south side of Casanova Island and find the large creme villa on Rialto Cswy whose garage holds the gold Lustrous Toros (GameSpot, IGN).",
+   "Lift the garage door and go to the back of the garage.",
+   "Both cards are on the framed John Morgan jersey (GameSpot), on the corner of the poster resting on the ground (IGN). Take both."
+  ],
+  "reward": "2 collectible cards (John Morgan, Pink or Dusty Pink, and John Morgan, Green).",
+  "needs": "None reported for the cards. Stealing the Toros itself needs the Key Cloner (see the Lustrous Toros pin).",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2026-12-29"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/John_Morgan_-_Dusty_Pink",
+    "read": "2026-12-29"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/John_Morgan_-_Green",
+    "read": "2026-12-29"
+   }
+  ],
+  "mapRef": {
+   "id": "standout-vehicle-140",
+   "name": "Pegassi Lustrous Toros"
+  }
  }
  ]
 }
