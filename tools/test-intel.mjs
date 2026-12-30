@@ -244,6 +244,19 @@ test('how-to clips sit in the matching step and leave the step text alone', () =
   assert.match(s[4], /blacksite-05-brainwasher-pistol\.mp4/);
   assert.match(s[4], /spiral light/);
   assert.equal(/preload="none"/.test(s[4]) && /poster="\/img\/intel\/howto\/blacksite-05-brainwasher-pistol\.jpg"/.test(s[4]), true);
+  const gym = fs.readFileSync(P('dist/intel/properties-businesses/vice-seven-condominiums-gym/index.html'), 'utf8');
+  const g = lis(gym);
+  assert.match(g[0], /Enter Vice Seven Condominiums and take the lift to the Bar floor/);
+  assert.match(g[0], /vice-seven-01-gym-route\.mp4/);
+  assert.match(g[0], /class="clip clip-portrait"/);
+  assert.match(g[0], /width="720" height="1280"/);
+  assert.match(g[0], /poster="\/img\/intel\/howto\/vice-seven-01-gym-route\.jpg"/);
+  assert.match(g[0], /The Vice Seven Condominiums sign, the lobby, the lift menu with BAR selected, the lift ride, the bar, the balcony, the glass door under red lamps, and the gym\./);
+  assert.equal((gym.match(/vice-seven-01-gym-route\.mp4/g) || []).length, 1);
+  assert.equal(g[1].includes('vice-seven-01-gym-route'), false);
+  const css = fs.readFileSync(P('dist/intel/intel.css'), 'utf8');
+  assert.match(css, /\.steps \.clip video\{[^}]*aspect-ratio:16\/9/);
+  assert.match(css, /\.steps \.clip\.clip-portrait video\{[^}]*aspect-ratio:9\/16/);
 });
 
 test('the importer re-decides the status and never counts unread sources', () => {

@@ -131,7 +131,8 @@ function rewrite(html) {
 function clipFigure(c) {
   const cap = esc(c.caption || '');
   const w = +c.w || 1280, h = +c.h || 720;
-  return `<figure class="clip"><video src="${esc(c.src)}" poster="${esc(c.poster)}" width="${w}" height="${h}" muted loop playsinline controls preload="none"${cap ? ` aria-label="${cap}"` : ''}></video>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+  const portrait = h > w ? ' clip-portrait' : '';
+  return `<figure class="clip${portrait}"><video src="${esc(c.src)}" poster="${esc(c.poster)}" width="${w}" height="${h}" muted loop playsinline controls preload="none"${cap ? ` aria-label="${cap}"` : ''}></video>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
 }
 function clipsForStep(id, i) {
   const list = STEP_CLIPS[id]?.[String(i + 1)] || [];
