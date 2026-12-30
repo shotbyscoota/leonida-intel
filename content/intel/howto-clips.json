@@ -293,6 +293,17 @@
           "h": 720
         }
       ]
+    },
+    "vice-seven-condominiums-gym": {
+      "1": [
+        {
+          "src": "/img/intel/howto/vice-seven-01-gym-route.mp4",
+          "poster": "/img/intel/howto/vice-seven-01-gym-route.jpg",
+          "caption": "The Vice Seven Condominiums sign, the lobby, the lift menu with BAR selected, the lift ride, the bar, the balcony, the glass door under red lamps, and the gym.",
+          "w": 720,
+          "h": 1280
+        }
+      ]
     }
   }
 }
