@@ -18587,6 +18587,157 @@
    "id": "standout-vehicle-140",
    "name": "Pegassi Lustrous Toros"
   }
+ },
+ {
+  "id": "little-cuba-northbrook-jakob-markic-card",
+  "name": "Collectible card: Jakob Markic (Silver), Northbrook Dr apartments, Little Cuba",
+  "region": "vice-city",
+  "area": "Northbrook Dr, northern Little Cuba, Vice City",
+  "cat": "money",
+  "pos": [
+   470.8,
+   498.6
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Jakob Markic (Silver, Los Santos Panic) is in the laundry area at the back of the red-and-white apartment complex just west of the Payday Loan Store (GameSpot). IGN puts it on a dirty washing machine under the staircase between the two halves of that complex, on Northbrook Dr in northern Little Cuba. Pinned beside our Payday Loan Store roof card, so both cards are one stop.",
+  "how": [
+   "Start at the Payday Loan Store on NW 4th Avenue in Little Cuba (the roof card and Lucia's Low Point Nipper are there too).",
+   "Go west to the red-and-white apartment complex on Northbrook Dr (GameSpot, IGN).",
+   "Walk to the back, to the laundry area under the staircase that splits the building in two halves.",
+   "The card is on top of the dirty washing machine (IGN)."
+  ],
+  "reward": "1 collectible card (Jakob Markic, Silver).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2026-12-30"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Jakob_Markic_-_Silver",
+    "read": "2026-12-30"
+   }
+  ],
+  "mapRef": {
+   "id": "unique-weapon-083",
+   "name": "Low Point Nipper .38"
+  }
+ },
+ {
+  "id": "la-perle-del-rio-lockup-terrance-ericks-card",
+  "name": "Collectible card: Terrance Ericks (Bronze), Del Rio Blvd lockup, La Perle",
+  "region": "vice-city",
+  "area": "Del Rio Blvd, La Perle, Vice City",
+  "cat": "money",
+  "pos": [
+   481.8,
+   469.4
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Terrance Ericks (Bronze, Los Santos Panic) is in a small garage or storage unit in the yard near Aunt Zola's Soul Food, close to where Vanessa's Growler sits (GameSpot). IGN says it is on a shelf at the back of the lockup behind the Tropical Thrift shop on Del Rio Blvd. Pinned beside our Vanessa's Growler pin.",
+  "how": [
+   "Go to Del Rio Blvd in La Perle, where Vanessa's pink Growler is kept (the car needs the Chapter 3 laptop puzzle; the card does not, as far as sources say).",
+   "Find the Tropical Thrift shop and Aunt Zola's Soul Food on that block (IGN, GameSpot).",
+   "Go into the small lockup in the yard behind the thrift shop.",
+   "The card is on a shelf at the back (IGN)."
+  ],
+  "reward": "1 collectible card (Terrance Ericks, Bronze).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2026-12-30"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Terrance_Ericks_-_Bronze",
+    "read": "2026-12-30"
+   }
+  ],
+  "mapRef": {
+   "id": "standout-vehicle-112",
+   "name": "Pfister Growler (Vanessa's)"
+  }
+ },
+ {
+  "id": "salton-juliet-terrance-apartments-cards",
+  "name": "Collectible cards: Maximus Goldbart, Vanessa and Swallow, south Salton",
+  "region": "vice-city",
+  "area": "Juliet Terrance Apartments, SW 8th Ave and SW 6th St, south Salton, Vice City",
+  "cat": "money",
+  "pos": [
+   467.5,
+   552.5
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Three cards in one building complex at the southern edge of Salton, just before the Slator Towing Inc. hideout (GameSpot). Pinned beside our Southside Storage pin, which sits next to Slator Towing. GameSpot spells the first card Maximum Goldbart; our other card for this player is spelled Maximus.",
+  "how": [
+   "Head to the southern edge of Salton, just before the Slator Towing Inc. hideout and Southside Storage.",
+   "Maximus Goldbart (Red): on a table under the Vice City Parking Department logo in the complex (GameSpot).",
+   "Vanessa (Silver): take the elevator in Juliet Terrance Apartments to the roof. The card is on the small ledge around the highest roof, looking over the freeway (GameSpot, IGN).",
+   "Swallow (Blue): on a picnic table on the front patio, south side of the Juliet Terrance Apartments, at street level (GameSpot, IGN)."
+  ],
+  "reward": "3 collectible cards (Maximus Goldbart Red, Vanessa Silver, Swallow Blue).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2026-12-30"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Vanessa_-_Silver",
+    "read": "2026-12-30"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Swallow_-_Blue",
+    "read": "2026-12-30"
+   }
+  ],
+  "mapRef": {
+   "id": "standout-vehicle-062",
+   "name": "Imponte Bloodbath Phoenix"
+  }
+ },
+ {
+  "id": "tequesta-retreat-vacant-lot-lenora-card",
+  "name": "Collectible card: Lenora (Red), Tequesta Retreat vacant lot",
+  "region": "vice-city",
+  "area": "Tequesta Retreat, Vice City",
+  "cat": "money",
+  "pos": [
+   498.4,
+   545.8
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Lenora (Red, Nine1Nine Dancers) is on a yellow sofa in a vacant lot on Tequesta Retreat, the island at the east end of Bayside Drive (GameSpot). Pinned just past our Tequesta Retreat Bridge pin, on the left as you cross.",
+  "how": [
+   "Follow Bayside Drive east and cross the bridge onto Tequesta Retreat.",
+   "Turn left once you are on the island and look for a vacant lot.",
+   "The card is on a yellow sofa next to paper bags and trash bags (GameSpot)."
+  ],
+  "reward": "1 collectible card (Lenora, Red).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2026-12-30"
+   }
+  ],
+  "mapRef": {
+   "id": "L540",
+   "name": "Tequesta Retreat Bridge"
+  }
  }
  ]
 }
