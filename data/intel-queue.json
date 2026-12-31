@@ -39887,9 +39887,9 @@
     },
     {
       "key": "lead:backyard-wrestling-gta-6-location-how-to-unlock-the-luchador",
-      "state": "open",
+      "state": "covered",
       "firstSeen": "2026-12-16T06:32:52.948Z",
-      "updated": "2026-12-16T06:32:52.948Z",
+      "updated": "2026-12-31T15:28:20.402Z",
       "type": "lead",
       "title": "Backyard Wrestling GTA 6 Location – How to Unlock the Luchador Mask",
       "tokens": [
@@ -39911,13 +39911,15 @@
         }
       ],
       "suggestedCat": "easter-eggs",
-      "step": "watch",
+      "step": "covered",
       "origins": [
         "vice"
       ],
       "proposed": "unverified",
       "confidence": 40,
-      "matches": []
+      "matches": [
+        "hamlet-backyard-wrestling"
+      ]
     },
     {
       "key": "lead:gta-vi-players-may-have-discovered-the-lost-city-of-atlantis",
