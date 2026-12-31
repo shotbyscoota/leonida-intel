@@ -257,6 +257,19 @@ test('how-to clips sit in the matching step and leave the step text alone', () =
   const css = fs.readFileSync(P('dist/intel/intel.css'), 'utf8');
   assert.match(css, /\.steps \.clip video\{[^}]*aspect-ratio:16\/9/);
   assert.match(css, /\.steps \.clip\.clip-portrait video\{[^}]*aspect-ratio:9\/16/);
+  const bank = fs.readFileSync(P('dist/intel/money-making/late-money-chapters-3-5/index.html'), 'utf8');
+  const k = lis(bank);
+  assert.match(k[2], /Small bank jobs \(Chapter 3\)/);
+  assert.match(k[2], /fleeca-01-small-bank-job\.mp4/);
+  assert.match(k[2], /class="clip"/);
+  assert.equal(/clip-portrait/.test(k[2]), false);
+  assert.match(k[2], /width="1280" height="720"/);
+  assert.match(k[2], /poster="\/img\/intel\/howto\/fleeca-01-small-bank-job\.jpg"/);
+  assert.match(k[2], /Walking to the Fleeca staff door, entering the bank with a partner, a hallway, the safe keypad, looting the open safe, walking into the vault, collecting cash from the vault, and driving away from the police\./);
+  assert.equal((bank.match(/fleeca-01-small-bank-job\.mp4/g) || []).length, 1);
+  assert.equal(k[1].includes('fleeca-01-small-bank-job'), false);
+  assert.equal(k[3].includes('fleeca-01-small-bank-job'), false);
+  assert.equal(/Dye Pack Jammer|Credit Check|\$5,000|\$45,000/.test(k[2].match(/<figcaption>[\s\S]*?<\/figcaption>/)?.[0] || ''), false);
 });
 
 test('the importer re-decides the status and never counts unread sources', () => {
