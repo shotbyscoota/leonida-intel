@@ -1,7 +1,7 @@
 {
   "_help": "Capture tasks: guides with no real screenshot. Take the shot in game, then add it in the admin (Pictures). Never use a made-up or AI image.",
-  "made": "2026-12-24",
-  "count": 441,
+  "made": "2026-12-31",
+  "count": 478,
   "tasks": [
     {
       "id": "ascot-paragon-banana-hole",
@@ -372,11 +372,43 @@
       "priority": 8
     },
     {
+      "id": "atlantis-hotel-lalo-velasco-card",
+      "title": "Collectible card: Lalo Velasco (Silver) (Atlantis Hotel, Ocean Beach)",
+      "url": "/intel/money-making/atlantis-hotel-lalo-velasco-card/",
+      "status": "corroborated",
+      "what": "In game at Atlantis Hotel, Shore Dr, Ocean Beach, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "avery-pawn-shop",
       "title": "Avery Pawn robbery",
       "url": "/intel/money-making/avery-pawn-shop/",
       "status": "corroborated",
       "what": "In game at Crossroad Park Mall, Port Gellhorn, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "badger-building-rooftop-card",
+      "title": "Collectible card: Emma Croydon (Gold) (Badger building by NINE1NINE, Downtown)",
+      "url": "/intel/money-making/badger-building-rooftop-card/",
+      "status": "corroborated",
+      "what": "In game at Badger building west of the tram station by NINE1NINE, Downtown, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "badger-tower-thelma-card",
+      "title": "Collectible card: Thelma (Badger R&D Tower, Key Lento)",
+      "url": "/intel/hidden-locations/badger-tower-thelma-card/",
+      "status": "corroborated",
+      "what": "In game at Badger R&D Tower, central Key Lento, Mariana County, Leonida Keys: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "belville-self-aware-npc-illuminaughty-card",
+      "title": "Collectible card: Illuminaughty (Purple) (self-aware NPC garage, Belville)",
+      "url": "/intel/money-making/belville-self-aware-npc-illuminaughty-card/",
+      "status": "corroborated",
+      "what": "In game at Grace Ave, Belville, Leonard County, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
     },
     {
@@ -500,6 +532,14 @@
       "priority": 8
     },
     {
+      "id": "capri-coconut-cove-franklin-turner-card",
+      "title": "Collectible card: Franklin Turner (Gold) (Coconut Cove Ct mansion, Capri)",
+      "url": "/intel/money-making/capri-coconut-cove-franklin-turner-card/",
+      "status": "corroborated",
+      "what": "In game at Coconut Cove Ct, west Capri, Mariana County, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "capri-garage",
       "title": "Seaspray Emerus (north-west Capri garage)",
       "url": "/intel/rare-vehicles/capri-garage/",
@@ -521,6 +561,22 @@
       "url": "/intel/money-making/casa-guardia/",
       "status": "corroborated",
       "what": "In game at Little Cuba, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "casanova-lustrous-toros-garage-john-morgan-cards",
+      "title": "Collectible cards: John Morgan (Pink and Green), Lustrous Toros garage",
+      "url": "/intel/money-making/casanova-lustrous-toros-garage-john-morgan-cards/",
+      "status": "corroborated",
+      "what": "In game at Rialto Cswy, south side of Casanova Island, Rialto Islands, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "catalan-key-manor-garage-card",
+      "title": "Collectible card: Robbie Stine (Bronze) (Catalan Key manor garage)",
+      "url": "/intel/money-making/catalan-key-manor-garage-card/",
+      "status": "corroborated",
+      "what": "In game at Ocean Sound Rd, southern Catalan Key, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
     },
     {
@@ -556,11 +612,35 @@
       "priority": 8
     },
     {
+      "id": "crosstown-mirimar-apt-card",
+      "title": "Collectible card: Alexander Avain (Silver) (Mirimar Dr, Crosstown)",
+      "url": "/intel/money-making/crosstown-mirimar-apt-card/",
+      "status": "corroborated",
+      "what": "In game at Mirimar Dr apartments, northern Crosstown, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "crosstown-new-avalon-card",
+      "title": "Collectible card: Anthony Ross (Silver) (New Avalon Apts, Crosstown)",
+      "url": "/intel/money-making/crosstown-new-avalon-card/",
+      "status": "corroborated",
+      "what": "In game at New Avalon Apartments, NE 10th St, Crosstown, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "crosstown-police",
       "title": "Crosstown Police Station",
       "url": "/intel/weapons-equipment/crosstown-police/",
       "status": "corroborated",
       "what": "In game at Crosstown, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "crosstown-vice-city-pawn-card",
+      "title": "Collectible card: Meghan (Bronze) (Vice City Pawn, Crosstown)",
+      "url": "/intel/money-making/crosstown-vice-city-pawn-card/",
+      "status": "corroborated",
+      "what": "In game at Vice City Pawn, NE 3rd Ave, Crosstown, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
     },
     {
@@ -796,6 +876,30 @@
       "priority": 8
     },
     {
+      "id": "hamlet-apollo-aggregates-leroy-rook-card",
+      "title": "Collectible card: Leroy Rook (Silver) (Apollo Aggregates, Hamlet)",
+      "url": "/intel/money-making/hamlet-apollo-aggregates-leroy-rook-card/",
+      "status": "corroborated",
+      "what": "In game at Apollo Aggregates, off Calderone Ave, outside Hamlet, South Vice-Dale County, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "hamlet-backyard-wrestling-card",
+      "title": "Collectible card: Chico Bonez (Backyard American Mania, Hamlet)",
+      "url": "/intel/money-making/hamlet-backyard-wrestling-card/",
+      "status": "corroborated",
+      "what": "In game at Grisette Ave, east of Boone Speedway, Hamlet, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "hamlet-globe-oil-funny-bones-card",
+      "title": "Collectible card: Funny Bones (Pink) (Globe Oil staff bathroom, Hamlet)",
+      "url": "/intel/money-making/hamlet-globe-oil-funny-bones-card/",
+      "status": "corroborated",
+      "what": "In game at Palmetto Ave, Hamlet, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "hamlet-teddy-bear-warehouse",
       "title": "Hamlet teddy-bear warehouse (respawning loot exploit)",
       "url": "/intel/money-making/hamlet-teddy-bear-warehouse/",
@@ -916,6 +1020,14 @@
       "priority": 8
     },
     {
+      "id": "kamar-devon-community-center",
+      "title": "Kamar Devon Community Center (PTT Youngin$ Illegal Operation)",
+      "url": "/intel/money-making/kamar-devon-community-center/",
+      "status": "corroborated",
+      "what": "In game at Kamar Devon Community Center, Southside, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "karin-futo-moses",
       "title": "Karin Futo (Moses)",
       "url": "/intel/rare-vehicles/karin-futo-moses/",
@@ -996,11 +1108,51 @@
       "priority": 8
     },
     {
+      "id": "la-perle-del-rio-lockup-terrance-ericks-card",
+      "title": "Collectible card: Terrance Ericks (Bronze), Del Rio Blvd lockup, La Perle",
+      "url": "/intel/money-making/la-perle-del-rio-lockup-terrance-ericks-card/",
+      "status": "corroborated",
+      "what": "In game at Del Rio Blvd, La Perle, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "la-perle-trap-house",
       "title": "La Perle Trap House (San4San Illegal Operation)",
       "url": "/intel/money-making/la-perle-trap-house/",
       "status": "corroborated",
       "what": "In game at La Perle, Northern Vice City (west of the Pawn Stash pawn shop), Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "leaf-links-basketball-card",
+      "title": "Collectible card: Lev Volkov (Gold) (Leaf Links basketball court)",
+      "url": "/intel/money-making/leaf-links-basketball-card/",
+      "status": "corroborated",
+      "what": "In game at Delamore Dr, south-east Leaf Links, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "leonida-carrier-warehouse",
+      "title": "Leonida Carrier Warehouse (Illegal Operation)",
+      "url": "/intel/money-making/leonida-carrier-warehouse/",
+      "status": "corroborated",
+      "what": "In game at Leonida Carrier Warehouse, Balsero, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "little-cuba-farmacia-kandi-card",
+      "title": "Collectible card: Kandi (above Farmacia Tu Salud, Little Cuba)",
+      "url": "/intel/money-making/little-cuba-farmacia-kandi-card/",
+      "status": "corroborated",
+      "what": "In game at Corner of Northbrook Dr and NW 4th Ave, Little Cuba, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "little-cuba-northbrook-jakob-markic-card",
+      "title": "Collectible card: Jakob Markic (Silver), Northbrook Dr apartments, Little Cuba",
+      "url": "/intel/money-making/little-cuba-northbrook-jakob-markic-card/",
+      "status": "corroborated",
+      "what": "In game at Northbrook Dr, northern Little Cuba, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
     },
     {
@@ -1228,6 +1380,14 @@
       "priority": 8
     },
     {
+      "id": "park-apartments-top-floor-card",
+      "title": "Collectible card: Cyrus (Park Apartments top floor, VCIA)",
+      "url": "/intel/money-making/park-apartments-top-floor-card/",
+      "status": "corroborated",
+      "what": "In game at Park Apartments, eastern VCIA, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "paul-walker-car",
       "title": "Paul Walker's car",
       "url": "/intel/rare-vehicles/paul-walker-car/",
@@ -1273,6 +1433,14 @@
       "url": "/intel/money-making/port-gellhorn-stash-house/",
       "status": "corroborated",
       "what": "In game at Port Gellhorn, Kelly County, Port Gellhorn: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "port-vice-city-terminal-e-card",
+      "title": "Collectible card: Ichiro Yamada (Silver) (Port Vice City Terminal E)",
+      "url": "/intel/money-making/port-vice-city-terminal-e-card/",
+      "status": "corroborated",
+      "what": "In game at Terminal E baggage room, Port Vice City, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
     },
     {
@@ -1340,6 +1508,14 @@
       "priority": 8
     },
     {
+      "id": "salton-juliet-terrance-apartments-cards",
+      "title": "Collectible cards: Maximus Goldbart, Vanessa and Swallow, south Salton",
+      "url": "/intel/money-making/salton-juliet-terrance-apartments-cards/",
+      "status": "corroborated",
+      "what": "In game at Juliet Terrance Apartments, SW 8th Ave and SW 6th St, south Salton, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "san-andreas-house-belville",
       "title": "Self-aware NPC house (San Andreas photo)",
       "url": "/intel/easter-eggs/san-andreas-house-belville/",
@@ -1385,6 +1561,30 @@
       "url": "/intel/mysteries/skunk-ape-sighting/",
       "status": "corroborated",
       "what": "In game at Grassrivers swamp, around Cottonmouth Lake / Gullet Marsh (Mariana County), Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "southside-storage-1010-garage",
+      "title": "Southside Storage (1010 garage and '95 Grotti Cheetah)",
+      "url": "/intel/easter-eggs/southside-storage-1010-garage/",
+      "status": "corroborated",
+      "what": "In game at Southside Storage, next to Slator Towing Inc., south Salton, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "southside-sw-13th-sue-prettyman-card",
+      "title": "Collectible card: Sue Prettyman (blue house, SW 13th St, Southside)",
+      "url": "/intel/money-making/southside-sw-13th-sue-prettyman-card/",
+      "status": "corroborated",
+      "what": "In game at SW 13th St, northern Southside, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "southside-trap-house",
+      "title": "Southside Trap House (PTT Youngin$ Illegal Operation)",
+      "url": "/intel/money-making/southside-trap-house/",
+      "status": "corroborated",
+      "what": "In game at Southside Trap House, SW 3rd Ave, Southside, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
     },
     {
@@ -1548,6 +1748,30 @@
       "priority": 8
     },
     {
+      "id": "vcia-currency-exchange-card",
+      "title": "Collectible card: Otis Adams (Teal) (VCIA currency exchange)",
+      "url": "/intel/money-making/vcia-currency-exchange-card/",
+      "status": "corroborated",
+      "what": "In game at Central terminal, currency exchange, VCIA, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "vcia-lost-and-found-card",
+      "title": "Collectible card: Anthony Herndon (Silver) (VCIA Lost and Found)",
+      "url": "/intel/money-making/vcia-lost-and-found-card/",
+      "status": "corroborated",
+      "what": "In game at Lost and Found claims area, VCIA terminal, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "vespucci-mansion",
+      "title": "Vespucci Mansion (Illegal Operation)",
+      "url": "/intel/money-making/vespucci-mansion/",
+      "status": "corroborated",
+      "what": "In game at Vespucci Mansion, west side of Vespucci Island, Rialto Islands, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "vespucci-north-manor-card",
       "title": "Collectible card: Jesenia (north-west Vespucci Island manor)",
       "url": "/intel/money-making/vespucci-north-manor-card/",
@@ -1572,6 +1796,14 @@
       "priority": 8
     },
     {
+      "id": "waning-sands-mamey-circle-flamer-right-wing-card",
+      "title": "Collectible card: Flamer & Right Wing (White) (Mamey Cir garage, Waning Sands)",
+      "url": "/intel/money-making/waning-sands-mamey-circle-flamer-right-wing-card/",
+      "status": "corroborated",
+      "what": "In game at Mamey Cir, Waning Sands, Leonard County, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
       "id": "watch-ambrosia-vr-gamer-safe",
       "title": "Watch: Reservoir St hallway safe (Quantum Red)",
       "url": "/intel/collectibles/watch-ambrosia-vr-gamer-safe/",
@@ -1593,6 +1825,22 @@
       "url": "/intel/collectibles/watch-southside-trap-house-ashore/",
       "status": "corroborated",
       "what": "In game at Southside Trap House, SW 3rd Ave, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "watson-bay-nikkander-orlov-card",
+      "title": "Collectible card: Nikkander Orlov (Silver) (Seabell Ave, Watson Bay)",
+      "url": "/intel/money-making/watson-bay-nikkander-orlov-card/",
+      "status": "corroborated",
+      "what": "In game at Off Seabell Ave, eastern Watson Bay, Ambrosia: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 8
+    },
+    {
+      "id": "watson-bay-safehouse",
+      "title": "Watson Bay Safehouse (La Polilla Negra Illegal Operation)",
+      "url": "/intel/money-making/watson-bay-safehouse/",
+      "status": "corroborated",
+      "what": "In game at Watson Bay Safehouse, north of Watson Bay, west of Hamlet, Grassrivers, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 8
     },
     {
@@ -1820,6 +2068,14 @@
       "priority": 7
     },
     {
+      "id": "hamlet-backyard-wrestling",
+      "title": "How do you start the Hamlet backyard wrestling fight in GTA 6?",
+      "url": "/intel/side-missions/hamlet-backyard-wrestling/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
       "id": "hauners-apc",
       "title": "Hauners APC",
       "url": "/intel/rare-vehicles/hauners-apc/",
@@ -1972,6 +2228,14 @@
       "priority": 7
     },
     {
+      "id": "parlor-apartments",
+      "title": "Parlor Apartments (San4San Illegal Operation)",
+      "url": "/intel/money-making/parlor-apartments/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
+      "priority": 7
+    },
+    {
       "id": "patch-1-002-002-graphics-claims",
       "title": "Did update 1.002.002 make GTA 6 look worse on PS5? Players disagree, nothing has been measured, and some say a quick HDR and resolution reset brings the launch look back",
       "url": "/intel/updates-patches/patch-1-002-002-graphics-claims/",
@@ -2033,6 +2297,14 @@
       "url": "/intel/properties-businesses/rideout-customs/",
       "status": "corroborated",
       "what": "One shot of the moment in step 1.",
+      "priority": 7
+    },
+    {
+      "id": "saber-shipping-yard",
+      "title": "Saber Shipping Yard (Guardia Brothers Illegal Operation)",
+      "url": "/intel/money-making/saber-shipping-yard/",
+      "status": "corroborated",
+      "what": "One shot of the moment in step 1 and one of the last step.",
       "priority": 7
     },
     {
@@ -2273,6 +2545,14 @@
       "url": "/intel/rare-vehicles/caliente-picador/",
       "status": "unverified",
       "what": "In game at Old rail yard northeast of Grassrivers, North Mariana County, Grassrivers: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "capri-clovis-way-garage-cards",
+      "title": "Collectible cards: Blake Balls and Remy Herbert (Blue) (Clovis Way, Capri)",
+      "url": "/intel/money-making/capri-clovis-way-garage-cards/",
+      "status": "unverified",
+      "what": "In game at Clovis Way, north Capri, Mariana County, Capri: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {
@@ -2756,6 +3036,14 @@
       "priority": 3
     },
     {
+      "id": "sahara-arena-eris-stockroom-card",
+      "title": "Collectible card: Cristoph Schulz (Sahara Arena Eris store stockroom)",
+      "url": "/intel/money-making/sahara-arena-eris-stockroom-card/",
+      "status": "unverified",
+      "what": "In game at Eris sports shop, Sahara Arena, Downtown, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
       "id": "satan-hell-hole-port-gellhorn",
       "title": "Satan's party house",
       "url": "/intel/mysteries/satan-hell-hole-port-gellhorn/",
@@ -2929,6 +3217,14 @@
       "url": "/intel/rare-vehicles/taci-ragno/",
       "status": "unverified",
       "what": "In game at Vinewood Beach, Waning Sands: one wide shot that shows where it is, one close shot of the thing itself.",
+      "priority": 3
+    },
+    {
+      "id": "tequesta-retreat-vacant-lot-lenora-card",
+      "title": "Collectible card: Lenora (Red), Tequesta Retreat vacant lot",
+      "url": "/intel/money-making/tequesta-retreat-vacant-lot-lenora-card/",
+      "status": "unverified",
+      "what": "In game at Tequesta Retreat, Vice City, Vice City: one wide shot that shows where it is, one close shot of the thing itself.",
       "priority": 3
     },
     {

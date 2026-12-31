@@ -1,6 +1,6 @@
 # Leads that need a write-up
 
-Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-24. Each one has at least two independent publishers or is Rockstar's own. Read the articles, then write the guide in the leonida-scout batch format and import it with tools/intel/import-batch.mjs. Never write a guide from the headline alone.
+Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-31. Each one has at least two independent publishers or is Rockstar's own. Read the articles, then write the guide in the leonida-scout batch format and import it with tools/intel/import-batch.mjs. Never write a guide from the headline alone.
 
 ## GTA 6 First Update 1.002.002 Released on November 23
 - Proposed: Officially confirmed (95), suggested category: troubleshooting
@@ -44,6 +44,12 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-24. Each one has at 
   - RockstarINTEL: GTA VI Players May Have Discovered the Lost City of Atlantis (2026-12-14) https://news.google.com/rss/articles/CBMikAFBVV95cUxNZmRscTBFQXBZT1JEc0R4ZWp6TDFKNnBQc0ZKa0tla3pvQk5VUzB4T0Ntanp5VF9QRTNDcWxYNzNodDgxUkhQeEZHajJzLWxiRDluN3hJZkFhZ3VTdHlNRXdOMDVsYkV2Mk9DMlZaQmFOYm1zU1BEVExqS0FCUlpaNHdKS2ZBQ21Eclp4QS1uS3Y?oc=5
   - GameSpot: GTA 6 Players May Have Discovered Leonida’s Own Version Of Atlantis (2026-12-21) https://news.google.com/rss/articles/CBMidEFVX3lxTE56YWxUdExtb1YwTmVFYzh4elRqMzJqODJvcnRjZWwxWG5UWG44NlpTejBfLVFjMWVEYThqdWZ2alZySWF4ZTl3Yzg3c0JUdkFSRU5kOHBuUVpjRzl5R0FVM3k0NU40SEYwUEhVcnU2ZWZRRmlt?oc=5
 
+## Hidden GTA VI Setting Revealed, Rockstar To Fix A Major Complaint
+- Proposed: Officially confirmed (95), suggested category: easter-eggs
+- Publishers: rockstarintel, uniladtech
+  - RockstarINTEL: Hidden GTA VI Setting Revealed, Rockstar To Fix A Major Complaint (2026-12-26) https://news.google.com/rss/articles/CBMilgFBVV95cUxPR2t3eUR1WFozR1pCSlJGaE1ub1ZiQTJkN01RWGlxcy11NVBoaVNaMTU4V25VZDk5MFZsbF9CUlpTc3hURlUzTkp2VUNSbEJKVTNLZldqcjFkVmN6RFhTWjc4T2c4SjQxZDQwMTBvWTMtanJNUEoxU3JCMGp1d0xtdnJubUlJLWNsWEI1TlREWTZ3UV9SOHc?oc=5
+  - UNILAD Tech: GTA 6's hidden new setting could finally fix one of players’ biggest complaints (2026-12-29) https://news.google.com/rss/articles/CBMikgFBVV95cUxOa2Vvem1kWUQwUGxHS0o0MjYycUc0R1ZUcW1YYVR6QmZiTm5kejR4MzN2RG94SmZqYjJIdEJUdjRYa1JGR1ZhLVVFRi1meUZSaHN4aG9KUmgzVnVfU2o3UUFZMXpVM3ZHWjhGS0ktR19KYnpXZlNCZzRWOHZ2bE41TENRQUdOUE9MOFB4c1I1bU0wQQ?oc=5
+
 ## First GTA VI Patch Release Time Revealed, Download Size Confirmed
 - Proposed: Officially confirmed (95), suggested category: troubleshooting
 - Publishers: rockstarintel
@@ -81,7 +87,7 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-24. Each one has at 
 
 ## GTA 6 Safe Codes And Robberies Guide
 - Proposed: Community corroborated (88), suggested category: easter-eggs
-- Publishers: gamespot, vgc, radiotimes, videogameschronicle, eurogamernet, space4games, gtaboom, comicbook, polygoncom, keengamer, vice, destroyallfanboys
+- Publishers: gamespot, vgc, radiotimes, videogameschronicle, eurogamernet, space4games, gtaboom, comicbook, polygoncom, keengamer, vice, destroyallfanboys, sportskeeda
   - GameSpot: GTA 6 Safe Codes And Robberies Guide (2026-11-18) https://news.google.com/rss/articles/CBMie0FVX3lxTE9uYnFsRG1qZHpyMjM1eWhFMTZwWWlnWUNvUHpQXzJ0ZFM1bGJZWE5lRVRDQl8wbXAxZ0FGQmFWZWd6UU9vU01OVU9lMkttX1JXenBtaGZGTGVMTmJGcE5JMXl1TVFLZk1Vcm5ncDBCSzhabEk3aG9oNERPSQ?oc=5
   - VGC: GTA 6 Marbelle Hotel location and safe code: How to find the Silent Hill Easter egg (2026-11-25) https://videogameschronicle.com/guide/gta-6-marbelle-hotel-location-and-safe-code-how-to-find-the-silent-hill-easter-egg
   - Radio Times: Where is the Silent Hill Easter egg in GTA 6? Marbelle Hotel location and safe code (2026-11-27) https://news.google.com/rss/articles/CBMinwFBVV95cUxPYk8zRU1hRXlyUGdZcm5QdWplX3BCT0JIR1hqYmVCOWlWZ0l3RUNOTnBKNnlfWjUtX3pVU2IwRWlzVGRSVERrS1N6bFJILVJtdFZFOWY3YWlFdFRlVmZKczdnVGZHWXoxRnZzdG9DQklXbGt0aklwcUx0UjlSc3ZQdUJ2dnVPejFRdnd3UTBRdk1oMmU5UUxTMHlzdUpVRzA?oc=5
@@ -91,13 +97,23 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-24. Each one has at 
 
 ## GTA 6’s First Patch Is Rolling Out, Here’s What It Does
 - Proposed: Community corroborated (88), suggested category: troubleshooting
-- Publishers: gamespot, kotaku, wellplayed, beebom, ign, playdayone, ignpakistan, digg, gamesradar, maketecheasier, eurogamer, xboxachievements, silivecom, gtaboom, playstationlifestyle
+- Publishers: gamespot, kotaku, wellplayed, beebom, ign, playdayone, ignpakistan, digg, gamesradar, maketecheasier, eurogamer, xboxachievements, silivecom, gtaboom, playstationlifestyle, keengamer, jeuvideo
   - GameSpot: GTA 6’s First Patch Is Rolling Out, Here’s What It Does (2026-11-23) https://gamespot.com/articles/gta-6-first-patch-is-rolling-out
   - Kotaku: GTA 6's First Patch Fixes Some Crashes And Bugs (2026-11-23) https://news.google.com/rss/articles/CBMif0FVX3lxTE5ycUdTbjdlUHlZUXAxcVdMSnVMcWF5b3FnZTRQV2s4Ukp1VEE4OS1JalJQVENUVHdSRTBndFVXOEZjWUh1NmZ1RllRSUtjZmNxNFVQQmFkT0VQM0FWUDhmNkhYeGdvczlSWTM2cGNPRUVwR3VhU19zY0VLd1A5ZTA?oc=5
   - WellPlayed: GTA 6’s first patch arrives four days after launch, rolling out in phases (2026-11-24) https://news.google.com/rss/articles/CBMidkFVX3lxTE9KT2xjb3JpMVdBMHJXZ2g0djJnR0lkREtaZW9iWFlzN0JqZURFYU5aTzUzbEJCVVVvQ0E2eFVocVNDWi0yT3FsT25NRVphX3JYTFFBN2NpSXozOGJrbVBIeGhRUVJ4Z0s0eXV5SC12MmZtVUVyS3c?oc=5
   - Beebom: First GTA 6 Update Is Rolling Out; Check Out Version 01.002.002 Patch Notes Here (2026-11-23) https://news.google.com/rss/articles/CBMicEFVX3lxTE1OWGxleTZMQVM1UXJlMVNnXzBaRmlLaldUdlUyX0ttR0VUNkhrNjhaeHJRcG1yR1BDcDBrRjdYX2JLTkhwSE5kdkZoNl9NLWRlblJLWElaWHc3aTJTSW5FYi1KeGsta0MyS3QzLWVZaHjSAXZBVV95cUxOOEVlZE9hX0tRNU8xREZuanE1QlNid2lmQ3d3akNVZlpLTGRMMjI1cVpaNWdFRlpoUXBMOEV5dWxYYVN1dm8xVnBQeDBaY3k3UXdpN2NQR2NNRkNTcGQ5RHBlbl9MYVlzR19RTkNFR1FjWkNpX3pn?oc=5
   - GameSpot: GTA 6’s New Patch May Have Killed An Xbox 60fps Trick (2026-11-30) https://gamespot.com/articles/gta-6-new-patch-may-have-killed-an-xbox-60fps-trick
   - IGN: GTA 6 Update 01.003.000 Rolling Out Now — Rockstar Releases Official Patch Notes (2026-11-30) https://ign.com/articles/gta-6-update-01003000-out-now-patch-notes
+
+## How to Get the Little Friend SMG in GTA 6 – Scarface Easter Egg
+- Proposed: Community corroborated (88), suggested category: easter-eggs
+- Publishers: vice, redbull, insidergaming, screenrant, ignafrica, ign, gamespot, beebom, videogameschronicle, svg, eurogamernet, keengamer
+  - VICE: How to Get the Little Friend SMG in GTA 6 – Scarface Easter Egg (2026-11-25) https://news.google.com/rss/articles/CBMiggFBVV95cUxOekFESktOSUlMX1Jfb2pUaGZDUF9IOEFFVFZOM1JzN3RWS0xNQ2ZDV1NQWGt6bW9mLWYwMHdfczZfb0RHUTBKMnkwcG1Vb01VYnRFbG45YzIxNkVJSE1jWUd2U0dlSmRSb1Rpc1VLU0tLZ2tJMWc5S003aERkX0lVeVJn?oc=5
+  - Red Bull: GTA 6 Easter eggs: The best secrets and where to find them (2026-11-23) https://news.google.com/rss/articles/CBMiXEFVX3lxTE1pb2J4Y1Y1dXp0M3FRTUtlcFVLWHhhN2FpeHVvYzI3dmxsSjg0anVRaHI4dTVGcVBaMi1rTlYyOXdwRHhKY3VmSGgtUWRxUUdLWm9KMFF1UUJlODAy?oc=5
+  - Insider Gaming: Every Easter Egg In GTA 6—Locations & How To Find Them (2026-11-23) https://news.google.com/rss/articles/CBMibEFVX3lxTE5UaE53bm1HZ1BYelpneUEtQlRKeHV1MXdNb3Q2T0prU25HMGx2dmlXbFJoOTFVa0sxR2U5aFlteXpwanFoajFodWdoeFRzaTNsYnpYQTdXSmFTTW11OEppVlVNSWdTMlFoZEJPUQ?oc=5
+  - VICE: How to Find Pennywise in GTA 6 – IT Easter Egg Guide (2026-11-25) https://news.google.com/rss/articles/CBMib0FVX3lxTFBvQXpmeUhFWEp4Rjc5Z1g5Tk1RbHAyWElMdnVFNl94WHZjd19wcjgwVDFjZ3lZa1pHUWtweWZ4dlFjNDV5SGFTLUJIQzgwY1g4Z2kwdE5lMEhVaTdGQTlYQTUybGlPU2xBVDZWTURCTQ?oc=5
+  - ScreenRant: 10 Best Easter Eggs In GTA 6 (2026-12-01) https://news.google.com/rss/articles/CBMiWkFVX3lxTE1WRDNYdE45VUFsTnV2ZTd2MmUyemxwUnN0NFRWRVN1ajJra2tNcFRiVjg5cVFSNW5HZ3ctajBPSTNWVllTcGxGcEdlei1seFRERjF0Y2VBdHJidw?oc=5
+  - IGN Africa: GTA 6: How to Find the IT (Pennywise) Easter Egg (2026-12-01) https://news.google.com/rss/articles/CBMilgFBVV95cUxPVzFvTHVhVk42TFBGOHRPN2NmWXdiZnJjMmg0TWUzblA0ZTh0S25iMDB6MmdKMXdoR2VKcXo3N2wyTzAyZG9McGtMZU5Hdk9RZ3NJajBmSldWelp2Z1ZCakt6WGNFMnQzdDZrajFPZXMyNWQyTGkxTlJZUXFKYldOMHJYakJUbk5VVFlYcWNxSHk3eHYwd0E?oc=5
 
 ## GTA 6 Pet Cemetery Easter Egg Location and Guide
 - Proposed: Community corroborated (88), suggested category: easter-eggs
@@ -108,16 +124,6 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-24. Each one has at 
   - Mobalytics: GTA 6 Kyle Quest (McKittrick Farm) Easter Egg Guide and Location (2026-12-10) https://news.google.com/rss/articles/CBMifEFVX3lxTFBLRVM3cEV1LXdSc2lSLUYzT2V0bmxRU25Kd3huSWxUel80S0pVZkxOU1UzRHFiT1poYzUtNUdqOGlkSEN5TjJpSFg4bkI1NkR6Mm4xVHZBZGRNT09zU0pZVG8xeU91UWpCRENMWnp5WTJ5dFhTZTFCZEd5b3U?oc=5
   - Mobalytics: GTA 6 Brainwashing Program Easter Egg Guide (Map Location) (2026-12-11) https://news.google.com/rss/articles/CBMikgFBVV95cUxPUXhaRVBYdmktNnplU2NFZWYzQ1hTaHp0VVRjbmtjTW1rb3BNN1ZMZ3RYRzh4TzNTYnFuY3ByNjRobVJqLXctZ0FELU50dDF2TGlZX2diX3JOVFBuVXM1dnAtWHBHTnROb01Na0ZybVVQT2pTV3lvWFJTMkk5WngxTVZKN2RHRTJULVVtR21VYzh2dw?oc=5
   - Eurogamer.net: How to solve the Pet Cemetery easter egg in GTA 6 (2026-12-09) https://news.google.com/rss/articles/CBMiZkFVX3lxTFBOSlBCQ1p2aU9JaURvZEJXcVJEZWZ6cGY3bGJHbWlmaFBkanFsSFM0WUlSc3RaUy0yS0h5eXpGcEp0VFJCd2pkazh4dFJ1Umlhek5YUm84b3dSazA5amlldXpwbXd0QQ?oc=5
-
-## How to Get the Little Friend SMG in GTA 6 – Scarface Easter Egg
-- Proposed: Community corroborated (88), suggested category: easter-eggs
-- Publishers: vice, redbull, insidergaming, screenrant, ignafrica, ign, gamespot, beebom, videogameschronicle, svg, eurogamernet
-  - VICE: How to Get the Little Friend SMG in GTA 6 – Scarface Easter Egg (2026-11-25) https://news.google.com/rss/articles/CBMiggFBVV95cUxOekFESktOSUlMX1Jfb2pUaGZDUF9IOEFFVFZOM1JzN3RWS0xNQ2ZDV1NQWGt6bW9mLWYwMHdfczZfb0RHUTBKMnkwcG1Vb01VYnRFbG45YzIxNkVJSE1jWUd2U0dlSmRSb1Rpc1VLU0tLZ2tJMWc5S003aERkX0lVeVJn?oc=5
-  - Red Bull: GTA 6 Easter eggs: The best secrets and where to find them (2026-11-23) https://news.google.com/rss/articles/CBMiXEFVX3lxTE1pb2J4Y1Y1dXp0M3FRTUtlcFVLWHhhN2FpeHVvYzI3dmxsSjg0anVRaHI4dTVGcVBaMi1rTlYyOXdwRHhKY3VmSGgtUWRxUUdLWm9KMFF1UUJlODAy?oc=5
-  - Insider Gaming: Every Easter Egg In GTA 6—Locations & How To Find Them (2026-11-23) https://news.google.com/rss/articles/CBMibEFVX3lxTE5UaE53bm1HZ1BYelpneUEtQlRKeHV1MXdNb3Q2T0prU25HMGx2dmlXbFJoOTFVa0sxR2U5aFlteXpwanFoajFodWdoeFRzaTNsYnpYQTdXSmFTTW11OEppVlVNSWdTMlFoZEJPUQ?oc=5
-  - VICE: How to Find Pennywise in GTA 6 – IT Easter Egg Guide (2026-11-25) https://news.google.com/rss/articles/CBMib0FVX3lxTFBvQXpmeUhFWEp4Rjc5Z1g5Tk1RbHAyWElMdnVFNl94WHZjd19wcjgwVDFjZ3lZa1pHUWtweWZ4dlFjNDV5SGFTLUJIQzgwY1g4Z2kwdE5lMEhVaTdGQTlYQTUybGlPU2xBVDZWTURCTQ?oc=5
-  - ScreenRant: 10 Best Easter Eggs In GTA 6 (2026-12-01) https://news.google.com/rss/articles/CBMiWkFVX3lxTE1WRDNYdE45VUFsTnV2ZTd2MmUyemxwUnN0NFRWRVN1ajJra2tNcFRiVjg5cVFSNW5HZ3ctajBPSTNWVllTcGxGcEdlei1seFRERjF0Y2VBdHJidw?oc=5
-  - IGN Africa: GTA 6: How to Find the IT (Pennywise) Easter Egg (2026-12-01) https://news.google.com/rss/articles/CBMilgFBVV95cUxPVzFvTHVhVk42TFBGOHRPN2NmWXdiZnJjMmg0TWUzblA0ZTh0S25iMDB6MmdKMXdoR2VKcXo3N2wyTzAyZG9McGtMZU5Hdk9RZ3NJajBmSldWelp2Z1ZCakt6WGNFMnQzdDZrajFPZXMyNWQyTGkxTlJZUXFKYldOMHJYakJUbk5VVFlYcWNxSHk3eHYwd0E?oc=5
 
 ## Guide: GTA 6: Vice City Easter Egg Walkthrough & Tommy Vercetti Shirt Unlock
 - Proposed: Community corroborated (88), suggested category: easter-eggs
@@ -138,6 +144,16 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-24. Each one has at 
   - Video Games Chronicle: GTA 6: How to use the first-person mode glitch in Grand Theft Auto 6 (2026-11-20) https://news.google.com/rss/articles/CBMilAFBVV95cUxPRXBhRzA4cHN3Z1ZQLXR3V1Y3X190dmdzZVdHdk9fSDJTWG01eFA2bzNNWDNIdkhMVm1DUW1KdkJTMVBSQ3dTQkJyZGtsRDZkWXFiZ25IT0hsQ3hYWFR5VFgtVlRGajNBNXM3ZDZhMjdpZ0dmMHhITHBfRXpyQ2lwQ3YyNXgwMEgxX3IzY1BXRGR3X1Vi?oc=5
   - Yahoo Tech: GTA 6 glitch adds the first-person mode that Rockstar skipped (2026-11-20) https://news.google.com/rss/articles/CBMigwFBVV95cUxQeFVQZk1lckJZQkRQQ0hIeU1haWhibFhWekJtVFlOcmNZZl9JZjBFWHgxTVJfZ1lNQXU5OUNuLTFNcFJQQW8yY1BYQ1ZhX0tJbXE2VHlJbVhCQUc3LUVoYjgtNkhBbE9USGFOMGhjVElhSXpCMXUtQ190S1JuMGRVbmZJbw?oc=5
   - GamesRadar+: How to play GTA 6 in first-person mode: FPS glitch explained (2026-11-23) https://news.google.com/rss/articles/CBMijAFBVV95cUxPVXkwSDVSeFF6NXdPOXJwNDlFWXExMUtJT2VWVVhoTk93VFU3TWZFVjJ0SWJoQzBXV09LUEl3bkdyNDBIQnJVR3VvRUcxWkJVeDNXUkNMc3FBdi1CUjhxOFJhZlBOZVRvU1Y2aV9ueWNBZDdOVGtoMEktNTA1NTd5d1JXUDY5RmlCWFN5Yg?oc=5
+
+## GTA 6 Safe Word Mission Walkthrough: How to Steal the Practice Safe
+- Proposed: Community corroborated (88), suggested category: easter-eggs
+- Publishers: videogameschronicle, vgc, ign, eurogamernet, keengamer, ignindia
+  - Video Games Chronicle: GTA 6 Safe Word Mission Walkthrough: How to Steal the Practice Safe (2026-11-24) https://news.google.com/rss/articles/CBMirgFBVV95cUxQbDlQcHp3dEZyZEt5YTRPRndBLVotb2FPLUtOUV8zLU1ia18xeVdCb2Z2ajdDS0ZkWFBHMkgzLVQtOUZrR19Eb3BMZ0ZsY0FUeFRjQ3RTbkt1aWFiNV9Iczg1Q1ZVQjR3SXM1VDByUGNTbFZGUXBzY1ZyeUpFVlM2cGlWWVF6UGhVd0owQzYtV21CYWZza0VVSW5kbG54MHVNT0xacEZzMkJRQV9hTkE?oc=5
+  - VGC: GTA 6 Cooties Mission Walkthrough (2026-11-25) https://videogameschronicle.com/guide/gta-6-cooties-mission-walkthrough
+  - VGC: GTA 6 Watch It mission walkthrough (2026-12-02) https://videogameschronicle.com/guide/gta-6-watch-it-mission-walkthrough
+  - VGC: GTA 6 Lawyer Up mission walkthrough (2026-12-02) https://videogameschronicle.com/guide/gta-6-lawyer-up-mission-walkthrough
+  - Video Games Chronicle: GTA 6 Just Moved In Mission Walkthrough (2026-11-19) https://news.google.com/rss/articles/CBMiigFBVV95cUxOa3RMaXpLWTVHODVPUnBoX2tKNzkwdjQxZktwUTBOdFkxMWlQSjIwc19kczJqNWZGNGNlLXc4eE9leWpRWE5kTkU5VmlrdWFCQk1NV2xGdUpJbTc1R3puem5Mbm12VHFvYTJJOV9zd3JBS1VseXp6b0VaTURjVUR0RTZBa0tQOVl4M0E?oc=5
+  - IGN: Safe Word Walkthrough - GTA 6 Guide (2026-11-30) https://news.google.com/rss/articles/CBMiY0FVX3lxTE1lTlVvR2xzd0xkZ1hURlJQZ0dRdEVVTTJES2dOZ1BhX2FSMlE5dDNVZGNPYzRhTFVrY1hZaExnbTVRU1BzTzJnSmM0dkYzZEdOYzhnQkt2NFpraGlZVGkzamtqaw?oc=5
 
 ## GTA 6 Update 01.002.002 Out Now, Rockstar Releases Official Patch Notes
 - Proposed: Community corroborated (88), suggested category: troubleshooting
@@ -171,30 +187,10 @@ Made by tools/intel/pipeline.mjs (editorial agent), 2026-12-24. Each one has at 
 
 ## GTA 6 Players Are Optimizing the Money Glitch to Within an Inch of Its Life to Make $100,000 in Just 10 Minutes
 - Proposed: Community corroborated (88), suggested category: glitches-exploits
-- Publishers: ign, vice, virushr, gamesradar, eurogamernet, yahootech
+- Publishers: ign, vice, virushr, gamesradar, eurogamernet, yahootech, comicbook
   - IGN: GTA 6 Players Are Optimizing the Money Glitch to Within an Inch of Its Life to Make $100,000 in Just 10 Minutes (2026-11-24) https://news.google.com/rss/articles/CBMib0FVX3lxTE1uNEFzOHhMSmxLdzkxX2ZCR1VZUjlTelQ5OWhHcm14R1Bxd1BZWHUyV0htaXJxWDJRMVFpemExZE9tdnp6ejZDOUdGNlJqd2NPN3dhVGRHZXAzVnZGNUU4cU1WM3B2V2lCOTlxbVVoOA?oc=5
   - VICE: GTA 6 Money Glitch – How to Get Unlimited Money (2026-11-21) https://news.google.com/rss/articles/CBMiYEFVX3lxTE5td0V5eEJmN2xQTUxMZ3huVlZ0U0FMNnFXSHJlUzJyNW5FbHJLbkt0dDRmV1AtaTd4UjVNX2xQRXRhM0Vzb3BkVE9vVzJqNTNCVVRzTWxWZjVyWDJORXpxeA?oc=5
   - virus.hr: GTA 6 money glitch optimized to $100,000 in 10 minutes (2026-11-24) https://news.google.com/rss/articles/CBMif0FVX3lxTE04YU41QkxxRzJZRnE1UVl0N0pkN05RNV9rbWlIMG1jWjhHbnlwWEd0Y1hoWnM3cURLX25aNTFadDB3RW11VEZxaFFpVG1fdlhCMnFiX0ttNXVxajdET0NOQ1FCcF9nT0xnWFg2RklMOUtIaTNvam51Z2VnOFpGS00?oc=5
   - GamesRadar+: How to do the GTA 6 money glitch with stashes (2026-11-30) https://news.google.com/rss/articles/CBMieEFVX3lxTE5yNThvSVM4OWFOS3ZDZWRxSkF1VlhWNmVhNHRINUlaSV90bDRIRmFoZEhKT29aZno1NncxYWlibk1aSEtyS011M3FWSnhUckE3MmstOVhSX0ZWdUMwTlFJY1NmTFd0OWNpN0ticHhVanp0SWRzVEtscg?oc=5
   - IGN: Best Ways to Make Money - GTA 6 Guide (2026-12-02) https://news.google.com/rss/articles/CBMiZkFVX3lxTE9nVDljUlAzNDBBM0cyZGNseVo1UE5qWVlOc25SeTJQOGhXcjF4U05FTS0tWVVWbFR0S3Vic1hKbzJMU3h3UHNDSnphdjVoTmJqY3BqbnRwV1ZFa3p2N0FtaFFSRXlmQQ?oc=5
   - IGN: Best Ways to Make Money Early - GTA 6 Guide (2026-12-02) https://news.google.com/rss/articles/CBMibkFVX3lxTE8tQ2p5Yk5pdlpwWWNfSnF4ckx3U01PZk5LV1ZIQ1lPOXhaOTRXamM0Z3lKbTNOeTJpNUoxdkUxdk04SFRaVGhpS1djRjNIbERHMHM5U0s4Wms3aExiY1dJNWlROE1WTnd0TXlZZ3VR?oc=5
-
-## GTA 6's first free update fixes major progression bugs, but one frustrating issue remains
-- Proposed: Community corroborated (88), suggested category: troubleshooting
-- Publishers: gamingbible, comicbookresources, notebookcheck, vgchartz, sortirparis, demokratiscoid, wwwsuaralandakcoid
-  - GAMINGbible: GTA 6's first free update fixes major progression bugs, but one frustrating issue remains (2026-11-23) https://news.google.com/rss/articles/CBMiogFBVV95cUxPTHA5ajVxdENTUUViZGFhV3ZLVkZHUlMyQmhNTlFPbzBOS2ZPekpRc1RWQnFwTzZSbFFvczZreFQxS21VeXJZMzBmX3NMcFphUVUyMFM3YzNSWmxDVHNTS0ZBSGw2d3huTS0zc0dzdnh6dnc4SnBrZVpRaDRGTTdlR05nY2RXMnc4cnA1a203RkRKcXJ5aWxEMW1YcmtRV3cwREE?oc=5
-  - Comic Book Resources: First GTA 6 Update Fixes Major Open-World Issue (2026-11-24) https://news.google.com/rss/articles/CBMibEFVX3lxTE1MbHE4RTg4WkIxUTRKOUdoeUF4OXpDNVUxYmZjeTYwYlZFd0stWlE0RHVmSk9YSlFTU2xlQUhPa1d5WDdvZlMtSWZBLXgzMTg1TzRxYklENXhISEdVRFRCUmZISE55eVRzVllXQQ?oc=5
-  - Notebookcheck: GTA 6 update fixes crashes, Xbox issues, and major bugs (2026-11-30) https://news.google.com/rss/articles/CBMinwFBVV95cUxQOFdMMnZPbEZoWXJ2THRfWnQtQ05HVVR2T29CNDN4Um45bGQ5cXlfSDFMYUlZZ2NBbjZtUE10M3lkOW1sdlhRd3YtT0lDeEVab2RNNWJhUFVIS1pDazhmdVV1R0xrUE1wTHdqcThMSjFCRlNhUi1PcVUwWEJ5MXVSeVdpdjR0NGVkYlF6SGZ0aXZzanhLOUl1VkRwNnJ5WEU?oc=5
-  - VGChartz: GTA 6 Update Fixes Over 100 Bugs and Issues (2026-11-30) https://news.google.com/rss/articles/CBMijAFBVV95cUxQcnpNNjBTaDdidVlsZHFKX2tpTU9lNmRnTHVXWFNyY1FxREl2dFBWZ1NFejg3M1hrUTJGSlZsNVdYdTNFVk9YTXVYUnlGSkZjeUJUb05OalFiZmc1bzVhQkZudGViSENtYTVXaWh5YWhFcTloVlZCVjljaExBdzYtWTI5WjZ2c0w0MEstcg?oc=5
-  - Sortir à Paris: GTA 6 update: What the December 8 patch fixes—and the bugs that remain (2026-12-10) https://news.google.com/rss/articles/CBMi3AFBVV95cUxOQXVxWVFKQW5tZEZxUklDSkJVcm5EeU9UTXY4RnRNT2dVdk9ROG1jbXh0MFdEUmxnMUpwcWQtQ3FGQUdKcXBfSkJKcHVxRWlSRTVET1JOVlJGNUtiMk1qZ3FZbUdoc2FQSXlGUEQwUUlnRWZwWk9TaHlQdzJEbHhOdmp2MUpOSjJtT0FEcWVxajkyZV9UeUxIRGJxampCeW1DdnIwc0hCWnYyMng5NG1qRUpiM1lWMmpOVGVib1U5MVQ4bm5EZ3VpZHlCUG9BeVcwZDYzbGgtMGtDSWxY?oc=5
-  - Demokratis.co.id: GTA 6 Update Fixes Mission Bugs and Gameplay Issues (2026-12-08) https://news.google.com/rss/articles/CBMiakFVX3lxTE1LWHIzZzNVZ19vcFlOaE93dkpGaFBpOHNLa3RvMTRWMGFJZjVNeDRkUTI2aTF4VUpkVUNzd1RDMHhROU9WamN4ZnN2S3Y0MzVjZmQ2Y2lwRUFSVUM1eE04cEl4ZkR5MkVSMlE?oc=5
-
-## GTA 6 Players Are Running Into a Game-Breaking Bug
-- Proposed: Community corroborated (88), suggested category: glitches-exploits
-- Publishers: polygoncom, tweaktown, gamespot, ign, comicbook, dlcomparecom
-  - Polygon.com: GTA 6 Players Are Running Into a Game-Breaking Bug (2026-11-25) https://news.google.com/rss/articles/CBMid0FVX3lxTFB5ZVdCdEZHbi1FdXRKZEhORDdZVWJ0emZnR1o4VUttdkx5aXgxYUUxWDZFT29XLWNrcjZJMkJvQkhadUlsbHh4ZE9XeHJLX1hSZnptd0NNREx3MDFXdUtGTUlmY2tQa2hpUXl2SVNlLVV1UldUSFhF?oc=5
-  - TweakTown: New GTA 6 update fixes tons of mission-breaking bugs and glitches (2026-11-30) https://news.google.com/rss/articles/CBMitAFBVV95cUxObS11WHd4bXQzaklNQ1F4dHZkMFNzSEwtS1NDYVpiSGNWZ2MwMHByMUQ4c2tXYjZ5bHd5eDhYTDdTUHJfb1ZLT2dRVjR4YU1ORXowYWZKVEp0WUNYSUdtbWc1b1B5c096Um82N0FuM3kzUVFyb2NDcE1wMC1yLWV3MVB0R2RYM3lQU0JRdUctWVR2SnN0X2hSUWdnNkZZRXl3NDZiUXR0S1JER042WHdMVDlQZ2Y?oc=5
-  - GameSpot: GTA 6’s New Update Fixes Several Mission-Breaking Bugs And Other Issues (2026-12-08) https://gamespot.com/articles/gta-6-new-update-fixes-several-mission-breaking-bugs-and-other-issues
-  - IGN: GTA 6 - Latest Patch Fixes Quest-Breaking Bugs (2026-12-08) https://news.google.com/rss/articles/CBMie0FVX3lxTE9KNUtvcmtLTlVnVmszRDZRNnZkVHBVYnlaaWhyS3JHV3hXNkxMUEZGZUl3YU5reXdsYVZVOTVENEpWcEI1azVZTWV2OXZRbGJSWHV2TFlFQUZRZHBrWTdpbFBITE5WdWljQ1dWel9mVVMwdGtBbHRYN2tHQQ?oc=5
-  - ComicBook.com: New GTA 6 Patch Notes Reveal Major Changes for Game-Breaking Bugs & Other Fixes - Here's What's In the Update (2026-12-08) https://news.google.com/rss/articles/CBMivAFBVV95cUxOTFJBdWZsMGRHQy12cVN2T0IxX1N4V1hoZmduMzE3NTdXeFlTRU9GdHdSSVQzdnNuTFZVVlU5Wmt3cFZYZ3NkYmZ5XzhUdF84MlVwYmZXRjJ6R3pUN0lfRjBna0MtLXQxSTVzWjk2X1psVWRqbVIxZ1BuM3p4UkNNeUNOQjh6ZlcweWk2ZTJRV19KNDE3dlBGNjRUUHpCVk5iaE9raFc5YklraU5QNnNnZlI1ZVo3VnMyYmJWaQ?oc=5
-  - DLCompare.com: GTA 6 Update 930.087.001: Mission-Breaking Bugs Fixed, Money Glitch Patched (2026-12-10) https://news.google.com/rss/articles/CBMisAFBVV95cUxQUGR3VmVSOWVnZ2J5aGZXbDZBbERjdEdDMHZ6MnA4TFMxY0VRcUhEWTM2U3JIMlpEckc0bDA1WWw2VWhDcnphNnVGeVRkWDdISXlpdFFGanJRZ3BEWmNDMGc0S2pDUF9fV1AzT0cwX2owVGpKWlRvcDN2Ums4WldLNjlOVVc2YkRGMDJoblR0X2hZWGgwT19WbWxJV3QxVVM2NWxndnpJYzNUdGdISWRwaA?oc=5
