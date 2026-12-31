@@ -304,6 +304,17 @@
           "h": 1280
         }
       ]
+    },
+    "late-money-chapters-3-5": {
+      "3": [
+        {
+          "src": "/img/intel/howto/fleeca-01-small-bank-job.mp4",
+          "poster": "/img/intel/howto/fleeca-01-small-bank-job.jpg",
+          "caption": "Walking to the Fleeca staff door, entering the bank with a partner, a hallway, the safe keypad, looting the open safe, walking into the vault, collecting cash from the vault, and driving away from the police.",
+          "w": 1280,
+          "h": 720
+        }
+      ]
     }
   }
 }
