@@ -18738,6 +18738,87 @@
    "id": "L540",
    "name": "Tequesta Retreat Bridge"
   }
+ },
+ {
+  "id": "crosstown-marbelle-hotel-death-of-swallow-card",
+  "name": "Collectible card: Death of Swallow (Purple), Marbelle Hotel, Crosstown",
+  "region": "vice-city",
+  "area": "Marbelle Hotel, NW 8th St, southern Crosstown, Vice City",
+  "cat": "money",
+  "pos": [
+   492.3,
+   490.4
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Death of Swallow (Purple, The Legends of Ratface) is in the abandoned Marbelle Hotel, the same building as the Silent Hill fog Easter egg (GameSpot). IGN says it is on top of a cabinet at the highest level of the staircase at the back of the hotel. Pinned beside our Marbelle Hotel pin.",
+  "how": [
+   "Go to the abandoned Marbelle Hotel on NW 8th St in southern Crosstown, just north of the freeway (IGN, PowerPyx). GameSpot says to go solo.",
+   "Enter through the back and take the staircase all the way up.",
+   "The card is on top of a cabinet (a wooden dresser, per GameSpot) on the top level of the stairs, in the room with a mannequin on the bed (GameSpot).",
+   "Going on through the door to the roof starts the fog. The rooftop note gives the code for the safe under the stairs (GameSpot); see [[marbelle-hotel-silent-hill|Marbelle Hotel Silent Hill Easter egg]]."
+  ],
+  "reward": "1 collectible card (Death of Swallow, Purple).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2026-12-31"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Death_of_Swallow_-_Purple",
+    "read": "2026-12-31"
+   },
+   {
+    "publisher": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-the-legends-of-ratface-collectible-card-set-locations/",
+    "read": "2026-12-31"
+   }
+  ],
+  "mapRef": {
+   "id": "easter-egg-010",
+   "name": "Easter Egg: Haunted Marbelle Hotel"
+  }
+ },
+ {
+  "id": "salton-sw-7th-ave-tayson-briggs-card",
+  "name": "Collectible card: Tayson Briggs, Partytown U.S.A. patio, Salton",
+  "region": "vice-city",
+  "area": "SW 7th Ave, Salton, Vice City",
+  "cat": "money",
+  "pos": [
+   468.2,
+   529.7
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Tayson Briggs (Liberty City Wrath) is on the back second-floor patio of the Partytown U.S.A. liquor store at SW 17th St and SW 7th Ave (IGN). GameSpot describes it as the blue-green building directly east of the 7th Avenue Garage, reached over the roof. Pinned beside our Willie's Service pin, which sits just north of the 7th Avenue Garage on SW 7th Ave.",
+  "how": [
+   "Go to SW 7th Ave in Salton. Willie's Service (blue and yellow) is just north of the 7th Avenue Garage.",
+   "Find the blue-green Partytown U.S.A. liquor store directly east of the garage, on the corner of SW 17th St (GameSpot, IGN).",
+   "Climb onto the roof and drop down to the balcony on the far side (GameSpot).",
+   "The card is on the stone railing of the back second-floor patio (IGN)."
+  ],
+  "reward": "1 collectible card (Tayson Briggs).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2026-12-31"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Tayson_Briggs_-_Standard",
+    "read": "2026-12-31"
+   }
+  ],
+  "mapRef": {
+   "id": "wyman-car-011",
+   "name": "Reynolds Kit Car part 1/5"
+  }
  }
  ]
 }
