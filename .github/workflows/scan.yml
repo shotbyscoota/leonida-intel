@@ -6,11 +6,12 @@
 # Heartbeat: heartbeatHours is 7 days, and only when nothing has published in that week.
 # Intel: "intelPublish".everyMinutes is 7 days. When the feed is publishing in the same run, they share one commit.
 # A push to content/**, tools/** or this file runs the scan with --no-publish and does not commit dist/.
-# Netlify (site "gtadropz") deploys a commit that changes dist/ or netlify.toml. The ignore command in
-# netlify.toml skips every other commit (exit 0 = skip, exit 1 = build). There is no GitHub Pages deploy.
-# Each production deploy costs about 15 of 300 monthly credits. Budget: about 10 feed deploys (150 credits)
-# plus up to 4 intel-only deploys (60) = 150 to 210, leaving about 6 to 10 hand deploys. Once a day would be
-# 30 x 15 = 450 credits, over the plan. Actions minutes on this public repo are free (about 1-2 minutes a run).
+# A publish commit does not deploy by itself. Netlify (site "gtadropz") deploys production at most once a day:
+# .github/workflows/daily-deploy.yml commits dist/deploy.txt with [deploy] when dist/ changed, and the ignore
+# command in netlify.toml (tools/netlify-ignore.sh) skips every production commit without [deploy].
+# Each production deploy costs 15 credits; the Personal plan has 1,000 a month. Once a day is about
+# 31 x 15 = 465 credits plus bandwidth. Deploying every merge used 57 deploys from 7 to 25 Dec 2026 and ran out.
+# There is no GitHub Pages deploy. Actions minutes on this public repo are free (about 1-2 minutes a run).
 # After the scan, the eight ALL LEONIDA INTEL agents run (tools/intel/pipeline.mjs: discovery, verification,
 # editorial, visual, seo, qc, publishing, maintenance; one log line each in data/intel-log.jsonl).
 name: scan-and-publish
@@ -44,7 +45,7 @@ jobs:
           node-version: 22
       - name: Tests and content check
         run: |
-          node --test tools/test-updater.mjs tools/test-map.mjs tools/test-map-gl.mjs
+          node --test tools/test-updater.mjs tools/test-map.mjs tools/test-map-gl.mjs tools/test-deploy-gate.mjs
           node tools/update-feed.mjs --check
           node tools/build-map.mjs --check
           node tools/map-gl/build.mjs --check

@@ -1,2 +1,5 @@
 # Vector map tiles are binary: never convert line endings inside them.
 *.pbf binary
+
+# Shell scripts run under bash on Netlify and in CI: keep LF line endings.
+*.sh text eol=lf
