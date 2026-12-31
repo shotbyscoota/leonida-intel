@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://gtadropz.com/</loc><lastmod>2026-12-30</lastmod><changefreq>hourly</changefreq></url>
+<url><loc>https://gtadropz.com/</loc><lastmod>2026-12-31</lastmod><changefreq>hourly</changefreq></url>
 <url><loc>https://gtadropz.com/map</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/spots</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/howto</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq></url>
@@ -11,12 +11,12 @@
 <url><loc>https://gtadropz.com/affiliate-disclosure/</loc><changefreq>yearly</changefreq></url>
 <url><loc>https://gtadropz.com/legal/</loc><changefreq>monthly</changefreq></url>
 <url><loc>https://gtadropz.com/contact/</loc><changefreq>yearly</changefreq></url>
-<url><loc>https://gtadropz.com/intel/</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://gtadropz.com/intel/</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/how-we-verify/</loc><changefreq>monthly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/main-story/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq></url>
-<url><loc>https://gtadropz.com/intel/side-missions/</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://gtadropz.com/intel/side-missions/</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/random-encounters/</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq></url>
-<url><loc>https://gtadropz.com/intel/hidden-locations/</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://gtadropz.com/intel/hidden-locations/</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/vaults-safes/</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/rare-vehicles/</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://gtadropz.com/intel/vehicle-customization/</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq></url>
@@ -344,6 +344,7 @@
 <url><loc>https://gtadropz.com/intel/rare-vehicles/wyman-transgressor/</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/rare-vehicles/zorrusso-hathaway-apartments/</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/side-missions/bret-hunting/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq></url>
+<url><loc>https://gtadropz.com/intel/side-missions/hamlet-backyard-wrestling/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/side-missions/no-flushers-dr-merle/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/side-missions/stranger-andy-cellerica/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq></url>
 <url><loc>https://gtadropz.com/intel/side-missions/stranger-papa-audacity/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq></url>

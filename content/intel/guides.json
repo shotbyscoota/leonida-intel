@@ -2992,6 +2992,156 @@
       "statusNote": "The list is Reported (it comes from Polygon and PC Gamer). The three mission names in Rockstar's 1.003.001 notes are Official. Nothing here is our own check.",
       "lastVerified": "2026-12-08",
       "state": "published"
+    },
+    {
+      "id": "hamlet-backyard-wrestling",
+      "cat": "side-missions",
+      "also": [
+        "hidden-locations"
+      ],
+      "slug": "hamlet-backyard-wrestling",
+      "title": "How do you start the Hamlet backyard wrestling fight in GTA 6?",
+      "seoTitle": "GTA 6 Hamlet backyard wrestling: how to start",
+      "seoDesc": "Find the hidden Backyard American Mania ring in Hamlet, start the fight with The Gentrifier, and get the Luchador Mask in GTA 6.",
+      "answer": "Go to the backyard behind the white-and-green house on Grisette Avenue in Hamlet, east of Boone Speedway and north of the Globe Oil gas station. Knock on the trailer door by the wrestling ring, wait a few seconds, and knock again to fight The Gentrifier.",
+      "summary": "Backyard American Mania (B.A.M.) is a hidden wrestling fight in Hamlet. Jason or Lucia can start it.",
+      "aliases": [
+        "Hamlet brawls",
+        "Hamlet brawl",
+        "Hamlet wrestling",
+        "backyard wrestling",
+        "Backyard American Mania",
+        "B.A.M.",
+        "BAM",
+        "The Gentrifier",
+        "Luchador Mask",
+        "caravan fight",
+        "Grisette Avenue"
+      ],
+      "difficulty": "",
+      "time": "",
+      "progress": "Open world. Reach western Hamlet, east of Boone Speedway.",
+      "equipment": "Optional: a protein bar or other food that boosts stamina",
+      "character": "Either",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "version": "",
+      "steps": [
+        "[[save|Make a manual save]]. The fight can fail, and The Gentrifier's final dive kills you if it lands.",
+        "Optional: eat a protein bar or other food that boosts stamina. Breaking his holds drains stamina.",
+        "Go to Grisette Avenue in western Hamlet, east of Boone Speedway. The ring is not marked on the map.",
+        "Go into the backyard behind the white-and-green house. Look for the wrestling ring and the yellow B.A.M. banner.",
+        "Knock on the door of the green-and-white trailer beside the ring. Use Triangle on PS5. He will tell you to go away.",
+        "Wait a few seconds and knock again. The Gentrifier comes out and the fight starts.",
+        "Repeatedly press the button shown on screen (Square on PS5, X on Xbox) to break out of his holds.",
+        "When he climbs the corner post, get ready to dodge. Press Square on PS5 or X on Xbox to roll away from his dive.",
+        "After he misses, climb the corner post yourself and jump on him to win.",
+        "Enter the trailer and pick up the Luchador Mask from the table at the far end. Take the cash and other loot if you want.",
+        "Pick up the [[hamlet-backyard-wrestling-card|Chico Bonez card]] from the wooden bleachers by the ring."
+      ],
+      "mistakes": [
+        "Leaving after one knock. He doesn't come out the first time.",
+        "Expecting the mask to be added to your wardrobe after the win. You have to pick it up inside the trailer.",
+        "Standing still when he climbs the corner post. Dodge his dive or you lose."
+      ],
+      "alternatives": [
+        "If knocking twice doesn't bring him out, pick up empty bottles or cans around the yard, throw one at the trailer, and knock again. IGN says throwing anything is optional.",
+        "If you can't find a way in, walk around the east side of the house (VICE) or climb over the tin fence on the north side (AllThingsHow)."
+      ],
+      "rewards": "Luchador Mask, cash and other items in the trailer, including Adrenaline, Zombix and Anabolics. The mask hides your face during crimes.",
+      "missable": false,
+      "notes": [
+        "Time of day: Game Rant says you can only knock during the day, when music is playing in the trailer. AllThingsHow says to go around 9 pm. VICE says to try daytime if the fight won't start.",
+        "Story progress: IGN says you can reach the ring pretty much any time in the campaign, and a player on X posted the fight in Chapter 1. Game Rant's writer couldn't knock on a first visit in Chapter 1 but could after returning in Chapter 2. If there's no knock prompt, come back later.",
+        "Characters: VICE completed the fight as Lucia and picked up the mask, so Jason is not required. VICE says only Jason can wear the Luchador Mask.",
+        "Follow-up fights: IGN and Shacknews were unsure whether the fight repeats or leads to more matches. No rematch has been confirmed.",
+        "Trophies: no trophy has been reported for winning this fight. The Chico Bonez card is one of 12 in the Backyard Wrestling card set. Completing any three card sets earns the Don't Touch My Deck trophy."
+      ],
+      "media": [],
+      "videos": [
+        {
+          "id": "fIWUHYFBmrI",
+          "title": "GTA 6 - How to Become a Backyard Wrestler"
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "IGN",
+          "url": "https://www.youtube.com/watch?v=fIWUHYFBmrI",
+          "date": "2026-11-19",
+          "title": "GTA 6 - How to Become a Backyard Wrestler",
+          "origin": "ign"
+        },
+        {
+          "publisher": "IGN",
+          "url": "https://www.ign.com/wikis/gta-6/Chico_Bonez_-_Standard",
+          "date": "2026-12-01",
+          "title": "Chico Bonez - Standard"
+        },
+        {
+          "publisher": "Shacknews",
+          "url": "https://www.shacknews.com/article/151430/backyard-wrestling-gta6",
+          "date": "2026-11-19",
+          "title": "How to start backyard wrestling in GTA 6"
+        },
+        {
+          "publisher": "Game Rant",
+          "url": "https://gamerant.com/gta-6-backyard-wrestle-wrestler-location/",
+          "date": "2026-11-21",
+          "title": "Where to Find the Backyard Wrestling Match in GTA 6"
+        },
+        {
+          "publisher": "Insider Gaming",
+          "url": "https://insider-gaming.com/backyard-wrestling-gta-6/",
+          "date": "2026-11-22",
+          "title": "How to Find Backyard Wrestling in GTA 6—Location, Luchador Mask and More"
+        },
+        {
+          "publisher": "Push Square",
+          "url": "https://www.pushsquare.com/guides/gta-6-backyard-wrestling-card-locations",
+          "date": "2026-11-26",
+          "title": "GTA 6: All Backyard Wrestling Card Locations"
+        },
+        {
+          "publisher": "TheGamer",
+          "url": "https://www.thegamer.com/grand-theft-auto-6-wrestling-mask-location-gta-luchador-where-to-find-guide/",
+          "date": "2026-12-10",
+          "title": "Where To Find The Luchador Wrestling Mask In GTA 6"
+        },
+        {
+          "publisher": "TechWiser",
+          "url": "https://techwiser.com/gta-6-backyard-wrestling-luchador-mask/",
+          "date": "2026-12-10",
+          "title": "GTA 6 Backyard Wrestling Location and How to Get Luchador Mask"
+        },
+        {
+          "publisher": "VICE",
+          "url": "https://www.vice.com/en/article/gta-6-backyard-wrestling-location-luchador-mask/",
+          "date": "2026-12-15",
+          "title": "Backyard Wrestling GTA 6 Location – How to Unlock the Luchador Mask"
+        },
+        {
+          "publisher": "Leonida Wanted",
+          "url": "https://www.leonidawanted.net/en/guides/luchador-mask-gentrifier-backyard-wrestling-gta-6",
+          "date": "2026-12-23",
+          "title": "How to get the Luchador Mask in GTA 6: the fight against The Gentrifier"
+        },
+        {
+          "publisher": "AllThingsHow",
+          "url": "https://allthings.how/gta-6-backyard-wrestling-location/",
+          "date": "2026-12-25",
+          "title": "GTA 6 Backyard Wrestling Location and How to Start a Match"
+        }
+      ],
+      "rawStatus": "Reported",
+      "officialClaim": false,
+      "disputed": false,
+      "statusNote": "",
+      "lastVerified": "2026-12-31",
+      "state": "published",
+      "extraHtml": "<h3>Related guides</h3>\n<ul>\n<li><a href=\"/intel/money-making/hamlet-backyard-wrestling-card/\">Chico Bonez card location in Hamlet</a></li>\n<li><a href=\"/intel/collectibles/collectible-card-sets/\">All collectible card sets</a></li>\n</ul>"
     }
   ]
 }
