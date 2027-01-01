@@ -107,8 +107,8 @@ test('Capri is a region filter and its places use it', () => {
   assert.match(banshee.how.join(' '), /sunrise-premium-autos-banshee/);
   const showroom = real.places.find((p) => p.id === 'sunrise-premium-autos-banshee');
   assert.equal(showroom.status, 'Reported');
-  assert.equal(showroom.precision, 'region');
-  assert.equal(showroom.pos, null);
+  assert.equal(showroom.precision, 'near');
+  assert.deepEqual(showroom.pos, [459, 568.4]);
   assert.equal(showroom.region, 'vice-city');
   assert.ok(showroom.sources.some((s) => s.publisher === 'Push Square'));
   assert.ok(showroom.sources.some((s) => s.publisher === 'AllThingsHow'));

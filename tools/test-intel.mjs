@@ -107,8 +107,8 @@ test('pin labels match the map, and the phone-call steps stay at the top', () =>
   assert.match(exact, /href="\/intel\/rare-vehicles\/sunrise-premium-autos-banshee\/"/);
   assert.match(exact, /3 AM/);
   const rough = fs.readFileSync(P('dist/intel/rare-vehicles/sunrise-premium-autos-banshee/index.html'), 'utf8');
-  assert.match(rough, /Pin accuracy<\/dt><dd>Region only/);
-  assert.doesNotMatch(rough, /Approximate area/);
+  assert.match(rough, /Pin accuracy<\/dt><dd>Approximate area/);
+  assert.match(rough, /Approximate area/);
   assert.match(rough, /Reported|Corroborated/);
   assert.doesNotMatch(rough, /Gameplay verified|class="st gameplay"/);
   const area = fs.readFileSync(P('dist/intel/rare-vehicles/thrax-dalton-island/index.html'), 'utf8');

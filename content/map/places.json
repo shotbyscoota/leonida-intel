@@ -3635,15 +3635,19 @@
    "id": "sunrise-premium-autos-banshee",
    "name": "Bravado Banshee (Sunrise Premium Autos)",
    "region": "vice-city",
-   "area": "Sunrise Premium Autos, Southside",
+   "area": "Sunrise Premium Autos, El Joven Blvd, northern Southside, Vice City",
    "cat": "vehicle",
-   "pos": null,
-   "precision": "region",
+   "pos": [
+    459,
+    568.4
+   ],
+   "precision": "near",
    "status": "Reported",
-   "summary": "Randy's reliable Bravado Banshee is the blue-and-white car on the showroom floor at Sunrise Premium Autos in Southside, the next building south of Marlin Motors. Push Square and AllThingsHow both name this showroom. No community-map record gives the door, so the spot is the Southside district only. Where: El Joven Blvd, Southside, Vice City.",
+   "summary": "Randy's reliable Bravado Banshee is the blue-and-white car on the showroom floor at Sunrise Premium Autos in Southside, the next building south of Marlin Motors (Push Square, AllThingsHow). VICE says the dealership is right next to the Illegals Good Store operation. Pinned beside our Tropical Manchez pin, inside that PTT Youngin$ warehouse (Krystal Inc. Electronics).",
    "how": [
     "Get the Key Cloner from Randy in Chapter 3 before you go. The showroom Banshee is keyless and will not open before that.",
-    "In Southside, find Marlin Motors by the hexagonal roofs and the MARLIN MOTORS sign. Sunrise Premium Autos is the next showroom south, with the red-and-black SUNRISE PREMIUM AUTOS sign, on El Joven Blvd.",
+    "Go to northern Southside. The PTT Youngin$ Illegal Goods Store (Krystal Inc. Electronics, off SW 13th St) is next to the Kamar Devon Community Center; Sunrise Premium Autos is right next to the store (VICE).",
+    "Pick the right showroom: Marlin Motors has the hexagonal roofs and the MARLIN MOTORS sign. Sunrise Premium Autos is the next showroom south, with the red-and-black SUNRISE PREMIUM AUTOS sign, on El Joven Blvd (AllThingsHow).",
     "Go inside. The Banshee is the blue car with a white stripe, facing the front glass. Use Clone Key at the driver's door.",
     "Drive out through that glass for the Capital Offense trophy, then take the car to Randy.",
     "A separate 3 AM random spawn is reported outside the Sweetbay Inn in Capri: [[bravado-banshee-capri|Bravado Banshee at the Sweetbay Inn]]."
@@ -3654,14 +3658,43 @@
     {
      "publisher": "Push Square",
      "url": "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations",
-     "read": "2026-12-13"
+     "read": "2026-12-27"
     },
     {
      "publisher": "AllThingsHow",
      "url": "https://allthings.how/gta-6-car-dealerships/",
-     "read": "2026-12-13"
+     "read": "2026-12-27"
+    },
+    {
+     "publisher": "VICE",
+     "url": "https://www.vice.com/en/article/gta-6-bravado-banshee-location-capital-offense-trophy/",
+     "read": "2026-12-27"
+    },
+    {
+     "publisher": "PC Gamer",
+     "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-bravado-banshee-location/",
+     "read": "2026-12-27"
+    },
+    {
+     "publisher": "Beebom",
+     "url": "https://beebom.com/gta-6-bravado-banshee/",
+     "read": "2026-12-27"
+    },
+    {
+     "publisher": "GTA EXP (fan site)",
+     "url": "https://gtaexp.com/reference/vehicles-equipment/gta-6-bravado-banshee",
+     "read": "2026-12-27"
+    },
+    {
+     "publisher": "GTA Xtreme (fan site)",
+     "url": "https://www.gta-xtreme.com/en/gta-6-ptt-youngins-location",
+     "read": "2026-12-27"
     }
-   ]
+   ],
+   "mapRef": {
+    "id": "standout-vehicle-064",
+    "name": "Maibatsu Tropical Manchez"
+   }
   },
   {
    "id": "enforcer-coquette",
@@ -13839,29 +13872,32 @@
    "id": "watch-rialto-islands-gene-haute-grandeur",
    "name": "Watch: Novak Laurent Haute Grandeur (Gene stranger event)",
    "region": "vice-city",
-   "area": "Vice Beach and Rialto Islands, Vice City",
+   "area": "Gene's house, Rialto Islands (event starts in Vice Beach), Vice City",
    "cat": "watch",
-   "pos": null,
-   "precision": "region",
+   "pos": [
+    527.5,
+    473
+   ],
+   "precision": "area",
    "status": "Reported",
-   "summary": "A Novak Laurent Haute Grandeur (Platinum and Lacquered Red) you get from the Naked Gene stranger event. Where: The event starts in the Vice Beach and Ocean Beach area, usually at night. No source gives one exact spot.",
+   "summary": "A Novak Laurent Haute Grandeur (Platinum and Lacquered Red) that Gene gives you at his house on the Rialto Islands after the Naked Gene stranger event, if you cover for him (IGN). The event starts with a naked man running along the street, usually at night around Vice Beach (IGN). Pin is only at the Rialto Islands middle, where his house is.",
    "how": [
     "Look for a naked man shouting that someone took everything, usually at night around Vice Beach (IGN).",
-    "Drive him home and cover for him when asked, without snitching. IGN says he hands you the watch.",
-    "GTABase instead says the watch is on a round table on a back balcony after you meet Gene. Sources disagree, so we have no pin."
+    "Accept his request, pick him up, and drive him home to his house on the Rialto Islands.",
+    "When his wife comes out, choose Cover for Gene, not Snitch. He hands you the watch (IGN)."
    ],
    "reward": "A watch for your wardrobe (Accessories, Watches). Counts toward Discovered Styles.",
-   "needs": "Random stranger event; no exact spot known.",
+   "needs": "Random stranger event, usually at night around Vice Beach (IGN).",
    "sources": [
-    {
-     "publisher": "GTABase (fan site)",
-     "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch",
-     "read": "2026-12-07"
-    },
     {
      "publisher": "IGN",
      "url": "https://www.ign.com/wikis/gta-6/Luxury_Watches",
-     "read": "2026-12-07"
+     "read": "2026-12-27"
+    },
+    {
+     "publisher": "IGN",
+     "url": "https://www.ign.com/wikis/gta-6/All_Luxury_Watch_Locations_16-34",
+     "read": "2026-12-27"
     }
    ]
   },
@@ -18818,6 +18854,192 @@
   "mapRef": {
    "id": "wyman-car-011",
    "name": "Reynolds Kit Car part 1/5"
+  }
+ },
+ {
+  "id": "la-perle-alvin-orlowski-card",
+  "name": "Collectible card: Alvin Orlowski (San4San apartments off NW 11th Pl, La Perle)",
+  "region": "vice-city",
+  "area": "Yellow apartment complex off Mirimar Dr / NW 11th Pl, La Perle, Vice City",
+  "cat": "money",
+  "pos": [
+   488.1,
+   467.6
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Alvin Orlowski (Standard, Liberty City Wrath) is in apartment 16 on the third floor of a yellow complex off Mirimar Dr, La Perle, third shelf from the bottom of a bookshelf by the door (IGN). GameSpot (spells it Arvin) says from Tyrone's along NW 11th Place to a convenience store next to a San4San operation; the card is in a third-floor room beside it. Pinned beside our Tyrone pin.",
+  "how": [
+   "From Tyrone's apartment in La Perle, travel along NW 11th Place until you see a convenience store next to a San4San illegal operation (GameSpot).",
+   "Go into the yellow apartment building next to it and up to the third floor, apartment 16 (IGN).",
+   "The card is on the third shelf from the bottom of the bookshelf at the entrance (IGN).",
+   "Everyone living here is San4San; grab it and leave if you don't want a fight (GameSpot)."
+  ],
+  "reward": "1 collectible card (Liberty City Wrath set).",
+  "needs": "None listed. Expect a gang fight if spotted.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Alvin_Orlowski_-_Standard",
+    "read": "2027-01-01"
+   }
+  ],
+  "mapRef": {
+   "id": "fence-012",
+   "name": "Tyrone"
+  }
+ },
+ {
+  "id": "la-perle-nw-10th-ave-immigrantasma-card",
+  "name": "Collectible card: Immigrantasma (White), fridge, NW 10th Ave, La Perle",
+  "region": "vice-city",
+  "area": "NW 10th Ave, north of Tyrone's apartment, La Perle, Vice City",
+  "cat": "money",
+  "pos": [
+   486.4,
+   466.3
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Immigrantasma (White, Right Wing: America's Hero) is inside one of two houses side by side just north of the yellow house across from Tyrone's (GameSpot says the orange-and-white one). IGN says it hangs from the fridge inside a white-and-brick house on NW 10th Ave. Pinned just north of our Tyrone pin.",
+  "how": [
+   "Go to Tyrone's apartment in La Perle, cross the street north to the yellow house (Ali Zeidan card), then keep going north (GameSpot).",
+   "Of the two houses side by side, enter the one GameSpot calls orange-and-white (IGN: white-and-brick, on NW 10th Ave).",
+   "The card hangs from the fridge (IGN)."
+  ],
+  "reward": "1 collectible card (Right Wing: America's Hero set).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Immigrintasma_-_White",
+    "read": "2027-01-01"
+   }
+  ],
+  "mapRef": {
+   "id": "fence-012",
+   "name": "Tyrone"
+  }
+ },
+ {
+  "id": "la-perle-nw-10th-ave-badge-teal-card",
+  "name": "Collectible card: Badge (Teal), bedroom bookshelf, NW 10th Ave, La Perle",
+  "region": "vice-city",
+  "area": "NW 10th Ave, north of Tyrone's apartment, La Perle, Vice City",
+  "cat": "money",
+  "pos": [
+   487,
+   466.3
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Badge (Teal, Vice City Club de Futbol) is in the white-beige house next to the Immigrantasma house, north of the yellow house across from Tyrone's (GameSpot). IGN says it is on the top shelf of a bookshelf in a bedroom of a white house on NW 10th Ave. Pinned just north of our Tyrone pin.",
+  "how": [
+   "Go to Tyrone's apartment in La Perle, cross the street north past the yellow house (GameSpot).",
+   "Enter the white-beige house of the two side by side (GameSpot; IGN says NW 10th Ave).",
+   "The card is on the top shelf of a bookshelf in a bedroom (IGN)."
+  ],
+  "reward": "1 collectible card (Vice City Club de Futbol set).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Badge_-_Teal",
+    "read": "2027-01-01"
+   }
+  ],
+  "mapRef": {
+   "id": "fence-012",
+   "name": "Tyrone"
+  }
+ },
+ {
+  "id": "la-perle-nw-8th-ave-dr-placebo-card",
+  "name": "Collectible card: Dr. Placebo, Del Rio Blvd / NW 8th Ave, La Perle",
+  "region": "vice-city",
+  "area": "Del Rio Blvd at NW 8th Ave, southern La Perle, Vice City",
+  "cat": "money",
+  "pos": [
+   472.6,
+   473.6
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Dr. Placebo (ED Comics Universe) is on a shelf through the back door of a business on the block after Janjak's Garage on Del Rio Blvd; GameSpot says it handles income tax. IGN lists Dr. Placebo (Light Blue) on the second shelf from the bottom in the back storage room of La Perle Coin Laundry on NW 8th Ave in southern La Perle. Pinned beside our Janjak's Garage pin.",
+  "how": [
+   "Go to Janjak's Garage (San4San front) on Del Rio Blvd in southern La Perle, then the next block along (GameSpot).",
+   "Open the back door of the business there (GameSpot: an income tax office; IGN: La Perle Coin Laundry storage room).",
+   "The card is on a storage shelf, second shelf from the bottom (IGN)."
+  ],
+  "reward": "1 collectible card (ED Comics Universe set).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Dr._Placebo_-_Light_Blue",
+    "read": "2027-01-01"
+   }
+  ],
+  "mapRef": {
+   "id": "gang-operation-018",
+   "name": "JanJak\u2019s Garage"
+  }
+ },
+ {
+  "id": "la-perle-jeffs-discount-center-ratface-card",
+  "name": "Collectible card: Ratface (Bronze) (Jeff's Discount Center, southern La Perle)",
+  "region": "vice-city",
+  "area": "Jeff's Discount Center, NW 8th Ave, southern La Perle, Vice City",
+  "cat": "money",
+  "pos": [
+   472.6,
+   473
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Ratface (Bronze, ED Comics Universe) is on a sofa inside the garbage-filled back of Jeff's Discount Center, directly north of the Dr. Placebo card off Del Rio Blvd (GameSpot). IGN says it is on a blue couch inside the Jeff's Discount Center warehouse on NW 8th Ave in southern La Perle. Pinned beside our Janjak's Garage pin.",
+  "how": [
+   "From Janjak's Garage on Del Rio Blvd, go past the Dr. Placebo block and directly north to Jeff's Discount Center (GameSpot; IGN: NW 8th Ave).",
+   "Go round the back and lift the garage shutter (GameSpot).",
+   "The card is on the blue couch against the wall (IGN)."
+  ],
+  "reward": "1 collectible card (ED Comics Universe set).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/Ratface_-_Bronze",
+    "read": "2027-01-01"
+   }
+  ],
+  "mapRef": {
+   "id": "gang-operation-018",
+   "name": "JanJak\u2019s Garage"
   }
  }
  ]
