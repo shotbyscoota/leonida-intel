@@ -315,6 +315,62 @@
           "h": 720
         }
       ]
+    },
+    "backyard-wrestling-cards": {
+      "1": [
+        {
+          "src": "/img/intel/howto/backyard-wrestling-chico-bonez.mp4",
+          "poster": "/img/intel/howto/backyard-wrestling-chico-bonez.jpg",
+          "caption": "Walking to the Chico Bonez card by the Hamlet wrestling ring.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "3": [
+        {
+          "src": "/img/intel/howto/backyard-wrestling-axel-hughes.mp4",
+          "poster": "/img/intel/howto/backyard-wrestling-axel-hughes.jpg",
+          "caption": "Walking to the Axel Hughes card on the sofa outside the Ambrosia trailer.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "5": [
+        {
+          "src": "/img/intel/howto/backyard-wrestling-katie-k.mp4",
+          "poster": "/img/intel/howto/backyard-wrestling-katie-k.jpg",
+          "caption": "Walking to the Katie K card on the Rockridge roof.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "6": [
+        {
+          "src": "/img/intel/howto/backyard-wrestling-chrissy-deangelo.mp4",
+          "poster": "/img/intel/howto/backyard-wrestling-chrissy-deangelo.jpg",
+          "caption": "Walking to the Chrissy DeAngelo card on the Boulder Cabin porch.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "7": [
+        {
+          "src": "/img/intel/howto/backyard-wrestling-luke-x.mp4",
+          "poster": "/img/intel/howto/backyard-wrestling-luke-x.jpg",
+          "caption": "Walking to the Luke X card in the trailer bedroom near Grayson.",
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "8": [
+        {
+          "src": "/img/intel/howto/backyard-wrestling-shovel.mp4",
+          "poster": "/img/intel/howto/backyard-wrestling-shovel.jpg",
+          "caption": "Walking to the Shovel card in the Wild Hog Point trailer.",
+          "w": 1280,
+          "h": 720
+        }
+      ]
     }
   }
 }

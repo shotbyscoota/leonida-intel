@@ -19041,6 +19041,246 @@
    "id": "gang-operation-018",
    "name": "JanJak\u2019s Garage"
   }
+ },
+ {
+  "id": "breakwater-quarry-cherry-oglade-card",
+  "name": "Collectible card: Cherry O'Glade (yellow train car, Breakwater Quarry)",
+  "region": "grassrivers",
+  "area": "Old rail yard at the south-east edge of Breakwater Quarry, North Mariana County",
+  "cat": "money",
+  "pos": [
+   389.4,
+   576.9
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Cherry O'Glade (Backyard Wrestling) is on the floor inside an abandoned yellow train car. IGN and The Click put the car at the southern corner of Breakwater Quarry; GameSpot says SW 3rd Avenue; Push Square and PowerPyx say off Seabell Avenue. Pinned beside our Caliente Picador pin in the old rail yard; the Open GTA 6 Map puts the card about 40 m away.",
+  "how": [
+   "Find the abandoned yellow train car on the tracks at the south-east edge of Breakwater Quarry (GameSpot, IGN).",
+   "Climb in through the open side (PowerPyx).",
+   "The card is on the floor in the left-hand corner. The Kandi card is in a toolbox in the same car (GameSpot)."
+  ],
+  "reward": "1 collectible card (Backyard Wrestling set).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/All_B.A.M._Backyard_Wrestling_Novelty_Card_Locations",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-backyard-wrestling-card-locations",
+    "read": "2027-01-01"
+   }
+  ],
+  "mapRef": {
+   "id": "standout-vehicle-065",
+   "name": "Declasse Caliente Picador"
+  }
+ },
+ {
+  "id": "manatee-motel-jd-wild-card",
+  "name": "Collectible card: J.D. Wild (shack north-east of the Manatee Motel)",
+  "region": "grassrivers",
+  "area": "North-east of the Manatee Motel, Grassrivers, south of Hamlet, Mariana County",
+  "cat": "money",
+  "pos": [
+   418.5,
+   640.3
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "J.D. Wild (Backyard Wrestling) is in the mouth of a decapitated alligator inside a rundown shack. PowerPyx puts the shack directly north-east of the Manatee Motel; Push Square and IGN say off Aminita Road. Pinned beside our Manatee Motel pin. The Open GTA 6 Map places this card about 70 m from that pin.",
+  "how": [
+   "From the Manatee Motel south of Hamlet, go north-east to the small settlement (PowerPyx).",
+   "Go into the rundown shack (IGN, Sportskeeda).",
+   "The card is in the mouth of the decapitated alligator (GameSpot, PowerPyx)."
+  ],
+  "reward": "1 collectible card (Backyard Wrestling set).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations/",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-backyard-wrestling-card-locations",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/All_B.A.M._Backyard_Wrestling_Novelty_Card_Locations",
+    "read": "2027-01-01"
+   }
+  ],
+  "mapRef": {
+   "id": "gang-operation-003",
+   "name": "Manatee Motel"
+  }
+ },
+ {
+  "id": "ambrosia-axel-hughes-card",
+  "name": "Collectible card: Axel Hughes (sofa by a green-and-white trailer, Ambrosia)",
+  "region": "ambrosia",
+  "area": "Trailer park, western Ambrosia, Kelly County",
+  "cat": "money",
+  "pos": [
+   417,
+   387.6
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Axel Hughes (Backyard Wrestling) is on a black sofa outside a green-and-white mobile home in a trailer park in western Ambrosia, south-east of Biff's Gun Supply (Push Square, IGN). GameSpot lists it under Kelly County. PowerPyx labels it Leonard County. Pinned beside our Iron Building Supply pin; the Open GTA 6 Map puts the card about 75 m away.",
+  "how": [
+   "Go to the trailer park in western Ambrosia, south-east of Biff's Gun Supply (Push Square).",
+   "Find the green-and-white mobile home (Push Square, IGN).",
+   "The card is on the black sofa outside it (Push Square, IGN, GameSpot)."
+  ],
+  "reward": "1 collectible card (Backyard Wrestling set).",
+  "needs": "None listed. GameSpot says the residents may turn hostile if you trespass.",
+  "sources": [
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-backyard-wrestling-card-locations",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/All_B.A.M._Backyard_Wrestling_Novelty_Card_Locations",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+    "read": "2027-01-01"
+   }
+  ],
+  "mapRef": {
+   "id": "gang-operation-014",
+   "name": "Irons Building Supply"
+  }
+ },
+ {
+  "id": "kalaga-lookout-chrissy-deangelo-card",
+  "name": "Collectible card: Chrissy DeAngelo (Boulder Cabin porch, eastern Mount Kalaga)",
+  "region": "mount-kalaga",
+  "area": "Eastern Mount Kalaga National Park, Lummox County",
+  "cat": "money",
+  "pos": [
+   430,
+   320.5
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Chrissy DeAngelo (Backyard Wrestling) is on the front porch of the Boulder Cabin, next to the door and a backpack (Push Square, IGN, GameSpot, PowerPyx). Area pin only: the nearest pin on our map is the Mount Kalaga Lookout Point stunt jump, about 200 m from where the Open GTA 6 Map places the cabin. Use the steps, not the pin, to find the porch.",
+  "how": [
+   "Go to the camping area with several cabins in eastern Mount Kalaga National Park (GameSpot, Push Square).",
+   "Find the Boulder Cabin (Push Square, IGN).",
+   "The card is on the porch floor by the front door, next to a backpack (IGN, PowerPyx)."
+  ],
+  "reward": "1 collectible card (Backyard Wrestling set).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-backyard-wrestling-card-locations",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/All_B.A.M._Backyard_Wrestling_Novelty_Card_Locations",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-lummox-county/",
+    "read": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "id": "grayson-luke-x-card",
+  "name": "Collectible card: Luke X (trailer bedroom, south-west Lummox County)",
+  "region": "mount-kalaga",
+  "area": "South-west Lummox County, north of the Grayson pet cemetery",
+  "cat": "money",
+  "pos": [
+   336.2,
+   305.5
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Luke X (Backyard Wrestling) is on a dresser next to the bed in a red-and-gray mobile home in south-west Lummox County (IGN, Push Square, Sportskeeda). Area pin only: the nearest pin on our map is the Grayson pet cemetery, about 310 m south of where the Open GTA 6 Map places the trailer. IGN says the trailer is near SR-73; GameSpot says a path parallel to SR-45.",
+  "how": [
+   "Find the red-and-gray mobile home in south-west Lummox County (IGN, Sportskeeda).",
+   "Go inside to the bedroom (Push Square).",
+   "The card is on the dresser next to the bed (IGN)."
+  ],
+  "reward": "1 collectible card (Backyard Wrestling set).",
+  "needs": "Sportskeeda says the door may need the Snap Gun.",
+  "sources": [
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/All_B.A.M._Backyard_Wrestling_Novelty_Card_Locations",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-backyard-wrestling-card-locations",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-lummox-county/",
+    "read": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "id": "watson-bay-danny-mclean-card",
+  "name": "Collectible card: Danny McLean (gym behind a red house, Watson Bay)",
+  "region": "grassrivers",
+  "area": "Watson Bay, Mariana County",
+  "cat": "money",
+  "pos": [
+   370.2,
+   603.8
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Danny McLean (Backyard Wrestling) is on the floor under a punching bag in a small gym behind a red house in Watson Bay (Push Square, IGN, PowerPyx, GameSpot). Area pin only: the nearest pin on our map is the Watson Bay Safehouse, about 240 m from where the Open GTA 6 Map places the gym. Push Square says the house is in western Watson Bay; IGN says the east part of the northern island.",
+  "how": [
+   "Find the red house with a small gym at the back in Watson Bay (Push Square, PowerPyx).",
+   "Go to the workout area behind the house (GameRant).",
+   "The card is on the floor under the punching bag, next to a magazine (IGN, GameSpot)."
+  ],
+  "reward": "1 collectible card (Backyard Wrestling set).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-backyard-wrestling-card-locations",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/All_B.A.M._Backyard_Wrestling_Novelty_Card_Locations",
+    "read": "2027-01-01"
+   },
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+    "read": "2027-01-01"
+   }
+  ]
  }
  ]
 }
