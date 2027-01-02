@@ -270,6 +270,28 @@ test('how-to clips sit in the matching step and leave the step text alone', () =
   assert.equal(k[1].includes('fleeca-01-small-bank-job'), false);
   assert.equal(k[3].includes('fleeca-01-small-bank-job'), false);
   assert.equal(/Dye Pack Jammer|Credit Check|\$5,000|\$45,000/.test(k[2].match(/<figcaption>[\s\S]*?<\/figcaption>/)?.[0] || ''), false);
+  const wrestling = fs.readFileSync(P('dist/intel/collectibles/backyard-wrestling-cards/index.html'), 'utf8');
+  const w = lis(wrestling);
+  const wrestlingClips = [
+    [0, 'backyard-wrestling-chico-bonez', 'Walking to the Chico Bonez card by the Hamlet wrestling ring.'],
+    [2, 'backyard-wrestling-axel-hughes', 'Walking to the Axel Hughes card on the sofa outside the Ambrosia trailer.'],
+    [4, 'backyard-wrestling-katie-k', 'Walking to the Katie K card on the Rockridge roof.'],
+    [5, 'backyard-wrestling-chrissy-deangelo', 'Walking to the Chrissy DeAngelo card on the Boulder Cabin porch.'],
+    [6, 'backyard-wrestling-luke-x', 'Walking to the Luke X card in the trailer bedroom near Grayson.'],
+    [7, 'backyard-wrestling-shovel', 'Walking to the Shovel card in the Wild Hog Point trailer.'],
+  ];
+  for (const [i, file, caption] of wrestlingClips) {
+    assert.match(w[i], new RegExp(`${file}\\.mp4`));
+    assert.match(w[i], /class="clip"/);
+    assert.equal(/clip-portrait/.test(w[i]), false);
+    assert.match(w[i], /width="1280" height="720"/);
+    assert.match(w[i], new RegExp(`poster="/img/intel/howto/${file}\\.jpg"`));
+    assert.match(w[i], new RegExp(caption.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.equal((wrestling.match(new RegExp(`${file}\\.mp4`, 'g')) || []).length, 1);
+  }
+  assert.equal(w[1].includes('backyard-wrestling-'), false);
+  assert.equal(w[3].includes('backyard-wrestling-'), false);
+  assert.equal(w[8].includes('backyard-wrestling-'), false);
 });
 
 test('the importer re-decides the status and never counts unread sources', () => {

@@ -673,6 +673,7 @@
         "Push Square says the fee on that call is $1,000. Fan sites say $1,500."
       ]
     },
-    "hamlet-backyard-wrestling-card": { "next": ["hamlet-backyard-wrestling"] }
+    "hamlet-backyard-wrestling": { "next": ["backyard-wrestling-cards"] },
+    "hamlet-backyard-wrestling-card": { "next": ["hamlet-backyard-wrestling", "backyard-wrestling-cards"] }
   }
 }
