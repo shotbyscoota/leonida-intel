@@ -138,6 +138,13 @@ function clipsForStep(id, i) {
   const list = STEP_CLIPS[id]?.[String(i + 1)] || [];
   return list.map(clipFigure).join('');
 }
+// One map pin per step, when a guide lists several spots (the wrestling-cards set).
+// The link uses the same /map#p=<id> hash as a card page's "Open on the map".
+function stepMapLink(g, i) {
+  const id = Array.isArray(g.stepPlaces) ? g.stepPlaces[i] : '';
+  if (!id || !placeById.has(id)) return '';
+  return ` <a class="step-map" href="/map#p=${encodeURIComponent(id)}" data-map-link="${esc(id)}">Show on map</a>`;
+}
 
 // ---------- small parts ----------
 const ICON = {
@@ -439,7 +446,7 @@ function guidePage(g) {
 
   // steps come first: on a phone the route is what a stuck player came for (step progress and
   // its intel:steps:<id> key are unchanged)
-  if (g.steps.length) sec('steps', 'Step by step', `<ol class="steps" data-steps="${esc(g.id)}">${g.steps.map((s, i) => `<li>${linkGuides(rewrite(s))}${clipsForStep(g.id, i)}<button class="tick" type="button" aria-pressed="false" aria-label="Mark step ${i + 1} done"></button></li>`).join('')}</ol>`);
+  if (g.steps.length) sec('steps', 'Step by step', `<ol class="steps" data-steps="${esc(g.id)}">${g.steps.map((s, i) => `<li>${linkGuides(rewrite(s))}${stepMapLink(g, i)}${clipsForStep(g.id, i)}<button class="tick" type="button" aria-pressed="false" aria-label="Mark step ${i + 1} done"></button></li>`).join('')}</ol>`);
   // "next": [guide ids] in content/intel/overrides.json is the reading path after the steps.
   const nextIds = (src.overrides[g.id]?.next || []).map(String);
   for (const id of nextIds) if (!byId.has(id)) problems.push(`${g.id}: next guide ${id} is not a live guide`);
@@ -962,6 +969,10 @@ for (const g of M.live) {
   const decoded = stripTags((/<title>([\s\S]*?)<\/title>/.exec(h) || [])[1] || '');
   if (!GAME_IN_TITLE.test(decoded)) problems.push(`${g.id}: guide title does not name GTA 6`);
   if (decoded.length > GUIDE_MAX) problems.push(`${g.id}: guide title is ${decoded.length} decoded characters`);
+  if (g.stepPlaces != null) {
+    if (!Array.isArray(g.stepPlaces) || g.stepPlaces.length !== g.steps.length) problems.push(`${g.id}: stepPlaces must list one map pin per step`);
+    else for (const [i, id] of g.stepPlaces.entries()) if (!placeIds.has(id)) problems.push(`${g.id}: step ${i + 1} unknown map pin ${id}`);
+  }
   const open = (decoded.match(/\(/g) || []).length;
   const close = (decoded.match(/\)/g) || []).length;
   if (open !== close) problems.push(`${g.id}: guide title has unbalanced parentheses`);

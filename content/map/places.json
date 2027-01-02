@@ -19281,6 +19281,162 @@
     "read": "2027-01-01"
    }
   ]
+ },
+ {
+  "id": "wild-hog-point-shovel-card",
+  "name": "Collectible card: Shovel (Wild Hog Point mobile home)",
+  "region": "port-gellhorn",
+  "area": "Mobile home on the beach at the end of Wild Hog Point, Kelly County",
+  "cat": "money",
+  "pos": [
+   274.2,
+   417.5
+  ],
+  "precision": "near",
+  "status": "Reported",
+  "summary": "Shovel (Backyard Wrestling) is on the small table between two armchairs in the living room of the mobile home on the beach at the end of Wild Hog Point (GameSpot, Sportskeeda, PowerPyx). Pinned beside our Pharaoh Sanchez pin at that residence. The older Wild Hog Point airfield cards pin sits at the town middle, about 260 m north.",
+  "how": [
+   "Find the mobile home on the beach at the end of Wild Hog Point (GameSpot, Sportskeeda).",
+   "Go inside to the living room. Sportskeeda says to use the back door to avoid the owner.",
+   "The card is on the small table between two armchairs (Sportskeeda, PowerPyx)."
+  ],
+  "reward": "1 collectible card (Backyard Wrestling set).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-kelly-county-port-gellhorn/",
+    "read": "2027-01-02"
+   },
+   {
+    "publisher": "Sportskeeda",
+    "url": "https://www.sportskeeda.com/gta/all-backyard-wrestling-collectible-card-location-gta-6",
+    "read": "2027-01-02"
+   },
+   {
+    "publisher": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations/",
+    "read": "2027-01-02"
+   }
+  ],
+  "mapRef": {
+   "id": "pharaoh-sanchez",
+   "name": "Pharaoh Sanchez"
+  }
+ },
+ {
+  "id": "rockridge-katie-k-card",
+  "name": "Collectible card: Katie K (Harper Simmons roof, Rockridge)",
+  "region": "vice-city",
+  "area": "Harper Simmons Legal Services roof, south of Fleeca Field, Rockridge",
+  "cat": "money",
+  "pos": [
+   465.4,
+   484.5
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Katie K (Backyard Wrestling) is on a ledge by some chairs on the roof of Harper Simmons Legal Services, south of Fleeca Field in Rockridge (GameSpot, PowerPyx, Push Square). Area pin only: Harper Simmons has no pin of its own on our map. The spot sits about 195 m south of our Fleeca Field pin.",
+  "how": [
+   "Go into Harper Simmons Legal Services, south of Fleeca Field in Rockridge (GameSpot, PowerPyx).",
+   "Take the elevator, then go up to the roof (GameSpot).",
+   "The card is on a ledge by some chairs and a radio (GameSpot, Push Square)."
+  ],
+  "reward": "1 collectible card (Backyard Wrestling set).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
+    "read": "2027-01-02"
+   },
+   {
+    "publisher": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations/",
+    "read": "2027-01-02"
+   },
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-backyard-wrestling-card-locations",
+    "read": "2027-01-02"
+   }
+  ]
+ },
+ {
+  "id": "gloriana-aqua-stadium-judas-sterling-card",
+  "name": "Collectible card: Judas Sterling (Aqua Stadium roof, Gloriana Key)",
+  "region": "vice-city",
+  "area": "Aqua Stadium roof, south end of Gloriana Key, Vice City",
+  "cat": "money",
+  "pos": [
+   530.1,
+   569.4
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "Judas Sterling (Backyard Wrestling) is on the Aqua Stadium roof on Gloriana Key, just to the left as you come through the roof hatch, next to some garden gnomes (Push Square, IGN, PowerPyx). Area pin only: our map has no Aqua Stadium pin. The spot sits at the south end of Gloriana Key, about 410 m south of our Gloriana Key pin.",
+  "how": [
+   "Go into Aqua Stadium on Gloriana Key and out to the bleachers (Push Square, PowerPyx).",
+   "Climb to the platform above the seats, then take the ladder up to the roof (IGN).",
+   "The card is just to your left as you come out, next to some garden gnomes (Push Square, IGN)."
+  ],
+  "reward": "1 collectible card (Backyard Wrestling set).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-backyard-wrestling-card-locations",
+    "read": "2027-01-02"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/All_B.A.M._Backyard_Wrestling_Novelty_Card_Locations",
+    "read": "2027-01-02"
+   },
+   {
+    "publisher": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations/",
+    "read": "2027-01-02"
+   }
+  ]
+ },
+ {
+  "id": "watson-bay-l-heavy-card",
+  "name": "Collectible card: L.Heavy (container crane, Watson Bay)",
+  "region": "grassrivers",
+  "area": "Container crane on the Watson Bay waterfront, Mariana County",
+  "cat": "money",
+  "pos": [
+   347.8,
+   602.6
+  ],
+  "precision": "area",
+  "status": "Reported",
+  "summary": "L.Heavy (Backyard Wrestling) is on a ledge of the container crane on the Watson Bay waterfront, after the walkway under the mechanical arm, next to an ashtray and some cans (GameSpot, IGN, Push Square). Area pin only: our map has no crane pin. The nearest pins are the Sweetbay Rd cabin and Palmer Fishing Warehouse, each about 250 m away.",
+  "how": [
+   "Find the container crane by the water in Watson Bay (GameSpot, IGN).",
+   "Climb the ladders, follow the walkway around and duck under the mechanical arm (Push Square).",
+   "The card is on the ledge on the other side, next to an ashtray and some cans (IGN, GameSpot)."
+  ],
+  "reward": "1 collectible card (Backyard Wrestling set).",
+  "needs": "None listed.",
+  "sources": [
+   {
+    "publisher": "GameSpot",
+    "url": "https://www.gamespot.com/articles/gta-6-collectible-cards-mariana-county/",
+    "read": "2027-01-02"
+   },
+   {
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/gta-6/All_B.A.M._Backyard_Wrestling_Novelty_Card_Locations",
+    "read": "2027-01-02"
+   },
+   {
+    "publisher": "Push Square",
+    "url": "https://www.pushsquare.com/guides/gta-6-backyard-wrestling-card-locations",
+    "read": "2027-01-02"
+   }
+  ]
  }
  ]
 }
