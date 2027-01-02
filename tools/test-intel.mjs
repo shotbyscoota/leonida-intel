@@ -292,6 +292,26 @@ test('how-to clips sit in the matching step and leave the step text alone', () =
   assert.equal(w[1].includes('backyard-wrestling-'), false);
   assert.equal(w[3].includes('backyard-wrestling-'), false);
   assert.equal(w[8].includes('backyard-wrestling-'), false);
+  const wrestlingPins = [
+    'hamlet-backyard-wrestling-card',
+    'gloriana-aqua-stadium-judas-sterling-card',
+    'ambrosia-axel-hughes-card',
+    'breakwater-quarry-cherry-oglade-card',
+    'rockridge-katie-k-card',
+    'kalaga-lookout-chrissy-deangelo-card',
+    'grayson-luke-x-card',
+    'wild-hog-point-shovel-card',
+    'manifest-canyon-treehouse-card',
+    'watson-bay-l-heavy-card',
+    'manatee-motel-jd-wild-card',
+    'watson-bay-danny-mclean-card',
+  ];
+  assert.equal(w.length, 12);
+  for (const [i, id] of wrestlingPins.entries()) {
+    assert.match(w[i], new RegExp(`<a class="step-map" href="/map#p=${id}" data-map-link="${id}">Show on map</a>`));
+  }
+  assert.match(css, /\.steps \.step-map\{[^}]*display:flex/);
+  assert.match(css, /\.steps \.step-map\{[^}]*min-height:44px/);
 });
 
 test('the importer re-decides the status and never counts unread sources', () => {

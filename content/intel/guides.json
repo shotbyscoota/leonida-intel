@@ -3197,6 +3197,20 @@
         "J.D. Wild, Grassrivers, south of Hamlet. 1. Find the small settlement off Aminita Road, north-east of the Manatee Motel. 2. Go into the rundown shack. 3. The card is in the mouth of a decapitated alligator.",
         "Danny McLean, Watson Bay. 1. Find the red house with a small gym at the back. 2. Go to the workout area behind the house. 3. The card is on the floor under the punching bag, next to a magazine."
       ],
+      "stepPlaces": [
+        "hamlet-backyard-wrestling-card",
+        "gloriana-aqua-stadium-judas-sterling-card",
+        "ambrosia-axel-hughes-card",
+        "breakwater-quarry-cherry-oglade-card",
+        "rockridge-katie-k-card",
+        "kalaga-lookout-chrissy-deangelo-card",
+        "grayson-luke-x-card",
+        "wild-hog-point-shovel-card",
+        "manifest-canyon-treehouse-card",
+        "watson-bay-l-heavy-card",
+        "manatee-motel-jd-wild-card",
+        "watson-bay-danny-mclean-card"
+      ],
       "mistakes": [
         "Skipping the bleachers after the Hamlet fight. The Chico Bonez card stays there after the match.",
         "Looking for Judas Sterling in the stadium seats. The card is on the roof above them.",
@@ -3288,7 +3302,7 @@
       "officialClaim": false,
       "disputed": false,
       "statusNote": "",
-      "lastVerified": "2027-01-01",
+      "lastVerified": "2027-01-02",
       "state": "published",
       "extraHtml": "<h3>Related guides</h3>\n<ul>\n<li><a href=\"/intel/side-missions/hamlet-backyard-wrestling/\">How to start the Hamlet backyard wrestling fight</a></li>\n<li><a href=\"/intel/collectibles/collectible-card-sets/\">All collectible card sets</a></li>\n</ul>"
     }
